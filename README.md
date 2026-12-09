@@ -18,6 +18,13 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 - Allenamento d'ascolto: riconosci giri e gradi, su tre livelli
 - Analizza una canzone: gradi, prestiti, dominanti secondarie e giri famosi nascosti
 
+## Come è organizzata
+
+- **Esplora**: ruota 3D o mappa delle emozioni, storia e canzoni del giro, pulsante «Usa nel brano»
+- **Componi**: il brano a blocchi al centro; per la sezione scelta accordi, pentagramma, varianti, accordi a mano, guida alla melodia, armonizzazione della tua melodia, cambio di tonalità
+- **Allena e analizza**: allenamento d'ascolto e analisi degli accordi di una canzone
+- Barra di ascolto fissa in basso; annulla/ripeti (Ctrl+Z, Ctrl+Y), spazio per ascoltare, più brani salvati con un nome
+
 ## Struttura
 
 - `index.html`: tutta l'app (HTML, CSS, JavaScript; Three.js r128 da cdnjs)
