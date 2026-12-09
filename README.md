@@ -23,6 +23,9 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 - **Esplora**: ruota 3D o mappa delle emozioni, storia e canzoni del giro, pulsante «Usa nel brano»
 - **Componi**: il brano a blocchi al centro; per la sezione scelta accordi, pentagramma, varianti, accordi a mano, guida alla melodia, armonizzazione della tua melodia, cambio di tonalità
 - **Allena e analizza**: allenamento d'ascolto e analisi degli accordi di una canzone
+- Melodia per ogni sezione (griglia con le note sicure, «Proponi una melodia», traccia a parte nel MIDI)
+- Energia per sezione (leggera, media, piena) con piatto all'ingresso e stacco di batteria tra le sezioni
+- «Condividi»: un link che contiene tutto il brano
 - Barra di ascolto fissa in basso; annulla/ripeti (Ctrl+Z, Ctrl+Y), spazio per ascoltare, più brani salvati con un nome
 
 ## Struttura
