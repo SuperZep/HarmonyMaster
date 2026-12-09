@@ -195,6 +195,9 @@ footer p{max-width:90ch;margin:0 0 6px}
 .blk .en{letter-spacing:1px;color:var(--ink);opacity:.8}
 .sharebox{display:flex;gap:6px;align-items:center;flex:1 1 100%}.sharebox input{flex:1;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 10px;font:13px Inter,sans-serif}
 .exp{display:flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.modbox{border:1px solid color-mix(in srgb,var(--dom) 50%,transparent)}.vch.ins{outline:2px dashed var(--dom);outline-offset:1px}
+.lyl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:2px}.lyl li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:6px 0;border-top:1px solid var(--line)}.lyl b{font-variant-numeric:tabular-nums;color:var(--maj)}.lyl small{grid-column:1/-1;color:var(--mut);font-size:12px}
+.blk .pre{font-style:normal;color:var(--dom)}
 </style>
 </head>
 <body>
@@ -257,7 +260,14 @@ footer p{max-width:90ch;margin:0 0 6px}
 <div class="cgrid">
 <section class="cblock" aria-label="Sezione selezionata">
 <ol class="slist one" id="slist"></ol>
+<div class="card modbox" id="modbox" hidden></div>
 <div class="slot" id="comp-chips"></div>
+<div class="card" id="plyrc">
+<div class="gtop"><h3 class="h3s">Testo della sezione</h3></div>
+<p class="hint2">Una riga per verso. Conto le sillabe come si cantano, unendo le vocali tra una parola e l'altra (sinalefe), e le confronto con le battute della sezione e con le note della melodia. Il conteggio è automatico e può sbagliare su qualche iato o dittongo.</p>
+<textarea id="lyr" class="ta" rows="4" placeholder="Es.: Nel blu dipinto di blu" aria-label="Testo della sezione"></textarea>
+<div id="lyrout"></div>
+</div>
 <div class="card" id="pmelo">
 <div class="gtop"><h3 class="h3s">Melodia della sezione</h3><div class="sa"><div class="seg sm2" id="rlen" role="group" aria-label="Durata della nota"><button type="button" data-l=".5">croma</button><button type="button" data-l="1" class="on">semiminima</button><button type="button" data-l="2">minima</button><button type="button" data-l="4">semibreve</button></div><button type="button" class="sm" id="rgen">Proponi una melodia</button><button type="button" class="sm" id="rclr">Cancella</button></div></div>
 <p class="hint2">Tocca la griglia per mettere una nota, toccala di nuovo per toglierla; la melodia è una voce sola, quindi una nota nuova sostituisce quelle che si sovrappongono. Le righe color corallo sotto ogni accordo sono le sue note sicure; le righe scure sono note fuori scala, da usare solo di passaggio. La melodia si ripete a ogni giro della sezione, cambia tonalità con lei e finisce nel MIDI su una traccia a parte.</p>
@@ -1053,19 +1063,19 @@ const SECN=['Intro','Strofa','Pre-ritornello','Ritornello','Ponte','Assolo','Out
 const SPRESET=[{n:'Intro',p:'asse',r:1,k:0,e:1},{n:'Strofa',p:'malinconico',r:2,k:0,e:1},{n:'Ritornello',p:'asse',r:2,k:0,e:3},{n:'Strofa',p:'malinconico',r:2,k:0,e:2},{n:'Ritornello',p:'asse',r:2,k:0,e:3},{n:'Ponte',p:'creep',r:1,k:0,e:1},{n:'Ritornello',p:'asse',r:2,k:2,e:3},{n:'Outro',p:'anni50',r:1,k:2,e:1}];
 const KOFF=[[0,'stessa tonalità'],[1,'+1 semitono'],[2,'+1 tono'],[-2,'−1 tono'],[5,'alla quarta'],[7,'alla quinta'],[3,'+3 semitoni']];
 let song=SPRESET.map(x=>({...x})),skey=0;
-const okSec=x=>!!x&&typeof x==='object'&&SECN.includes(x.n)&&P.some(p=>p.id===x.p)&&Number.isInteger(x.r)&&x.r>=1&&x.r<=4&&Number.isInteger(x.k)&&KOFF.some(z=>z[0]===x.k)&&(x.c==null||Array.isArray(x.c)&&x.c.length<=12&&x.c.every(c=>Array.isArray(c)&&Number.isInteger(c[0])&&typeof c[1]==='string'&&c[1] in Q))&&(x.e==null||[1,2,3].includes(x.e))&&(x.m==null||Array.isArray(x.m)&&x.m.length<=256&&x.m.every(n=>n&&typeof n.b==='number'&&n.b>=0&&n.b<400&&typeof n.l==='number'&&n.l>0&&n.l<=16&&Number.isInteger(n.d)&&n.d>=-12&&n.d<=36));
+const okSec=x=>!!x&&typeof x==='object'&&SECN.includes(x.n)&&P.some(p=>p.id===x.p)&&Number.isInteger(x.r)&&x.r>=1&&x.r<=4&&Number.isInteger(x.k)&&KOFF.some(z=>z[0]===x.k)&&(x.c==null||Array.isArray(x.c)&&x.c.length<=12&&x.c.every(c=>Array.isArray(c)&&Number.isInteger(c[0])&&typeof c[1]==='string'&&c[1] in Q))&&(x.e==null||[1,2,3].includes(x.e))&&(x.ly==null||typeof x.ly==='string'&&x.ly.length<=3000)&&(x.pre==null||Array.isArray(x.pre)&&x.pre.length>=1&&x.pre.length<=4&&x.pre.every(c=>Array.isArray(c)&&Number.isInteger(c[0])&&c[0]>=0&&c[0]<12&&typeof c[1]==='string'&&c[1] in Q))&&(x.m==null||Array.isArray(x.m)&&x.m.length<=256&&x.m.every(n=>n&&typeof n.b==='number'&&n.b>=0&&n.b<400&&typeof n.l==='number'&&n.l>0&&n.l<=16&&Number.isInteger(n.d)&&n.d>=-12&&n.d<=36));
 try{const s=JSON.parse(localStorage.getItem('ruota.song'));if(Array.isArray(s)&&s.length&&s.every(okSec))song=s.slice(0,16)}catch(e){}
 const saveSong=()=>{try{localStorage.setItem('ruota.song',JSON.stringify(song))}catch(e){}if(!restoring){snap();libSave()}};
 function secItems(sec,si2){
  const p=P.find(x=>x.id===sec.p),t=(skey+sec.k+12)%12,beats=p.beats||4;
  const list=p.lab?(sec.c||lab).map(([o,q])=>({pc:(o+t)%12,q})):p.ch.map(c=>{const x=parse(c);return{pc:(x.pc+t)%12,q:x.q}});
- const out=[],e=sec.e||2,M=sec.m||[];for(let r=0;r<sec.r;r++)list.forEach((c,i)=>{const b0=i*beats;out.push({ch:mkCh(c.pc,c.q,p.minor?(t+9)%12:t,!!p.minor),beats,sec:si2,mark:r===0&&i===0?sec.n:null,e,crash:r===0&&i===0&&si2>0&&e>=2,mel:M.filter(n=>n.b>=b0&&n.b<b0+beats).map(n=>({o:n.b-b0,l:n.l,m:60+t+n.d})),pos:b0})});return out;
+ const out=[],e=sec.e||2,M=sec.m||[],tk=p.minor?(t+9)%12:t;(sec.pre||[]).forEach(([o,q],i,a)=>out.push({ch:mkCh((o+t)%12,q,tk,!!p.minor),beats:a.length>1?2:4,sec:si2,mark:i===0?sec.n:null,e,mel:[],pos:-1}));for(let r=0;r<sec.r;r++)list.forEach((c,i)=>{const b0=i*beats;out.push({ch:mkCh(c.pc,c.q,p.minor?(t+9)%12:t,!!p.minor),beats,sec:si2,mark:r===0&&i===0&&!sec.pre?sec.n:null,e,crash:r===0&&i===0&&si2>0&&e>=2,mel:M.filter(n=>n.b>=b0&&n.b<b0+beats).map(n=>({o:n.b-b0,l:n.l,m:60+t+n.d})),pos:b0})});return out;
 }
 const songItems=()=>{const a=song.flatMap((s,i)=>secItems(s,i));a.forEach((x,i)=>{if(a[i+1]&&a[i+1].mark)x.fill=true});return a};
 function renderSong(){
  const its=songItems(),bars=its.reduce((a,x)=>a+x.beats/4,0),sec=its.reduce((a,x)=>a+x.beats*60/st.bpm,0);
  $('ssum').textContent=`${song.length} sezioni, ${Math.round(bars)} battute, circa ${Math.floor(sec/60)} min ${String(Math.round(sec%60)).padStart(2,'0')} s a ${st.bpm} bpm.`;
- $('stl').innerHTML=song.map((s,i)=>{const p=P.find(x=>x.id===s.p),b=secItems(s,i).reduce((a,x)=>a+x.beats/4,0);return`<button type="button" class="blk${i===ssel?' sel':''}" data-s="${i}" style="flex:${b} 1 0;--c:${p.col}" aria-pressed="${i===ssel}"><b>${esc(s.n)}</b><span><i class="en" aria-label="energia ${s.e||2} su 3">${'●'.repeat(s.e||2)}${'○'.repeat(3-(s.e||2))}</i>${s.m&&s.m.length?' ♪':''} ${esc(p.lab?'Personalizzato':p.name)} ×${s.r}${s.k?' · '+esc(KOFF.find(z=>z[0]===s.k)?.[1]||''):''}</span></button>`}).join('')+(song.length<16?'<button type="button" class="blk add" id="sadd2" aria-label="Aggiungi sezione">+</button>':'');
+ $('stl').innerHTML=song.map((s,i)=>{const p=P.find(x=>x.id===s.p),b=secItems(s,i).reduce((a,x)=>a+x.beats/4,0);return`<button type="button" class="blk${i===ssel?' sel':''}" data-s="${i}" style="flex:${b} 1 0;--c:${p.col}" aria-pressed="${i===ssel}"><b>${esc(s.n)}</b><span>${s.pre?'<i class="pre" title="Con passaggio di tonalità">↪</i> ':''}${s.ly?'<i class="pre" title="Con testo">✎</i> ':''}<i class="en" aria-label="energia ${s.e||2} su 3">${'●'.repeat(s.e||2)}${'○'.repeat(3-(s.e||2))}</i>${s.m&&s.m.length?' ♪':''} ${esc(p.lab?'Personalizzato':p.name)} ×${s.r}${s.k?' · '+esc(KOFF.find(z=>z[0]===s.k)?.[1]||''):''}</span></button>`}).join('')+(song.length<16?'<button type="button" class="blk add" id="sadd2" aria-label="Aggiungi sezione">+</button>':'');
 if(ssel>=song.length)ssel=song.length-1;
  $('slist').innerHTML=song.map((s,i)=>i!==ssel?'':`<li data-s="${i}"><select data-f="n" aria-label="Sezione">${SECN.map(n=>`<option${n===s.n?' selected':''}>${n}</option>`).join('')}</select><select data-f="p" aria-label="Giro">${P.map(p=>`<option value="${p.id}"${p.id===s.p?' selected':''}>${esc(p.lab?'Accordi personalizzati':p.name)}</option>`).join('')}</select><select data-f="r" aria-label="Ripetizioni">${[1,2,3,4].map(r=>`<option value="${r}"${r===s.r?' selected':''}>×${r}</option>`).join('')}</select><select data-f="e" aria-label="Energia della sezione">${[[1,'leggera'],[2,'media'],[3,'piena']].map(([v,l])=>`<option value="${v}"${v===(s.e||2)?' selected':''}>energia ${l}</option>`).join('')}</select><select data-f="k" aria-label="Tonalità della sezione">${KOFF.map(([v,l])=>`<option value="${v}"${v===s.k?' selected':''}>${l}</option>`).join('')}</select><span class="sa"><button type="button" class="sm" data-a="u" aria-label="Sposta su"${i?'':' disabled'}>↑</button><button type="button" class="sm" data-a="d" aria-label="Sposta giù"${i<song.length-1?'':' disabled'}>↓</button><button type="button" class="sm" data-a="c" aria-label="Duplica sezione" title="Duplica">⧉</button><button type="button" class="sm" data-a="x" aria-label="Togli sezione" title="Togli">✕</button></span></li>`).join('');
 }
@@ -1076,7 +1086,7 @@ $('sadd').addEventListener('click',addSec);
 $('sreset').addEventListener('click',()=>{song=SPRESET.map(x=>({...x}));skey=0;ssel=0;saveSong();selSec(0)});
 const hlSec=i=>document.querySelectorAll('#stl .blk').forEach(b=>b.classList.toggle('on',+b.dataset.s===i));
 $('splay').addEventListener('click',()=>{if(st.playing&&st.qkind==='song'){stop();return}const its=songItems();playQueue(its,false,k=>{const it=its[k];hlSec(it?it.sec:-1);if(it&&it.sec===ssel){rPh=it.pos;renderRoll()}});st.qkind='song';$('splay').textContent='Ferma il brano';btn()});
-$('smid').addEventListener('click',()=>{const its=songItems();if(!its.length)return;saveZip(slug(curName)+'-'+slug(nn(skey,false))+'-'+st.bpm+'bpm',[{name:'brano.mid',data:buildMidi(its,curName)},{name:'struttura.txt',data:u8(song.map(s=>{const p=P.find(x=>x.id===s.p);return`${s.n}: ${p.lab?'Accordi personalizzati ('+(s.c||lab).map(([o,q])=>FL[o]+q).join(' ')+')':p.name} x${s.r}${s.k?' ('+(KOFF.find(z=>z[0]===s.k)||[,''])[1]+')':''}`}).join('\n')+`\nTonalità: ${keyLabel(skey,0)} - Stile: ${STY[st.sty]} - ${st.bpm} bpm\n`)}],$('smsg'))});
+$('smid').addEventListener('click',()=>{const its=songItems();if(!its.length)return;saveZip(slug(curName)+'-'+slug(nn(skey,false))+'-'+st.bpm+'bpm',[{name:'brano.mid',data:buildMidi(its,curName)},{name:'struttura.txt',data:u8(song.map(s=>{const p=P.find(x=>x.id===s.p);return`${s.n}: ${p.lab?'Accordi personalizzati ('+(s.c||lab).map(([o,q])=>FL[o]+q).join(' ')+')':p.name} x${s.r}${s.k?' ('+(KOFF.find(z=>z[0]===s.k)||[,''])[1]+')':''}${s.pre?' - passaggio: '+s.pre.map(([o,q])=>FL[(o+skey+s.k+24)%12]+q).join(' '):''}${s.ly?'\n  '+s.ly.trim().split('\n').join('\n  '):''}`}).join('\n')+`\nTonalità: ${keyLabel(skey,0)} - Stile: ${STY[st.sty]} - ${st.bpm} bpm\n`)}],$('smsg'))});
 
 /* ---------- spazi, sezione selezionata, annulla, brani ---------- */
 function curRel(sc){const p=P.find(x=>x.id===sc.p);if(p.lab)return(sc.c||lab).map(c=>c.slice());return p.ch.map(c=>{const x=parse(c);return[x.pc,x.q]})}
@@ -1086,7 +1096,7 @@ function selSec(i){
  restoring=true;if(p.lab){lab=(sc.c||lab).map(c=>c.slice());lsel=-1;syncLab()}
  select(k);restoring=false;
  st.tonic=(skey+sc.k+(p.minor?9:0)+24)%12;renderTon();renderChips();if(typeof setInv==='function'){setInv();drawStaff()}if(!$('pgd').hidden)renderGuide();if(R)R.notes();
- renderSong();updLabPanel();rPh=-1;renderRoll();
+ renderSong();updLabPanel();rPh=-1;renderRoll();renderLyr();renderMod();
 }
 function updLabPanel(){const custom=VIEW==='comp'&&song[ssel]&&song[ssel].p==='laboratorio';$('labcta').hidden=!!custom;if(VIEW==='comp')$('lab').hidden=!custom;if(custom)renderLab()}
 function updUse(){const sc=song[ssel];$('userep').textContent=sc?`Al posto di «${sc.n}» (sezione ${ssel+1})`:'';$('userep').hidden=!sc}
@@ -1150,7 +1160,7 @@ function renderRoll(){
  (sc.m||[]).forEach(n=>{if(n.d<RLO||n.d>RHI||n.b>=L)return;s+=`<rect x="${RLX+n.b*RCW+1.5}" y="${y(n.d)+1.5}" width="${Math.max(6,Math.min(n.l,L-n.b)*RCW-3)}" height="${RH-3}" rx="3" fill="#f4ecf6" stroke="#ff6b5b"/>`});
  if(rPh>=0)s+=`<line x1="${RLX+rPh*RCW}" x2="${RLX+rPh*RCW}" y1="${RTY}" y2="${H-4}" stroke="#ff6b5b" stroke-width="2"/>`;
  svg.innerHTML=s;
- const n=(sc.m||[]).length;$('rinfo').textContent=n?`${n} note su ${L/4>=1?Math.round(L/4)+' battute':L+' tempi'}, ripetute ${sc.r===1?'una volta':sc.r+' volte'} nella sezione.`:'Nessuna nota: tocca la griglia oppure «Proponi una melodia».';
+ if(typeof renderLyr==='function')renderLyr();const n=(sc.m||[]).length;$('rinfo').textContent=n?`${n} note su ${L/4>=1?Math.round(L/4)+' battute':L+' tempi'}, ripetute ${sc.r===1?'una volta':sc.r+' volte'} nella sezione.`:'Nessuna nota: tocca la griglia oppure «Proponi una melodia».';
 }
 $('roll').addEventListener('click',e=>{const sc=song[ssel];if(!sc)return;const{t,L}=secOne(sc),r=$('roll').getBoundingClientRect(),x=e.clientX-r.left,yy=e.clientY-r.top;
  if(x<RLX||yy<RTY)return;const b=Math.floor((x-RLX)/RCW*2)/2,d=RHI-Math.floor((yy-RTY)/RH);if(b<0||b>=L||d<RLO||d>RHI)return;
@@ -1169,7 +1179,7 @@ function genMel(sc){
  return out;
 }
 $('rgen').addEventListener('click',()=>{const sc=song[ssel];if(!sc)return;sc.m=genMel(sc);saveSong();renderSong();renderRoll();playSec()});
-function playSec(){const sc=song[ssel];if(!sc)return;const its=secItems({...sc,r:1},ssel);playQueue(its,true,k=>{const it=its[k];if(!it)return;st.step=k%its.length;mark();rPh=it.pos;renderRoll()});st.qkind='sec';btn()}
+function playSec(){const sc=song[ssel];if(!sc)return;const its=secItems({...sc,r:1,pre:null},ssel);playQueue(its,true,k=>{const it=its[k];if(!it)return;st.step=k%its.length;mark();rPh=it.pos;renderRoll()});st.qkind='sec';btn()}
 /* ---------- link al brano ---------- */
 const SHARE_BASE='https://superzep.github.io/HarmonyMaster/';
 const b64u=u=>{let s='';u.forEach(c=>s+=String.fromCharCode(c));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
@@ -1239,13 +1249,15 @@ function leadSheet(){
  const EN=['','leggera','media','piena'];
  song.forEach((s,si)=>{const p=P.find(x=>x.id===s.p),{t,beats,list}=secOne(s),minor=!!p.minor,tk=minor?(t+9)%12:t;
   const cells=[];let pos=0;list.forEach(([o,q])=>{cells.push({b:pos,name:nameAbs((o+t)%12,q,tk,minor),deg:roman(o,q)});pos+=beats});
-  const nb=Math.max(1,Math.ceil(pos/4)),rows=Math.ceil(nb/4),bw=(IW-40)/4,bh=34;need(30+rows*(bh+6)+16);
+  const nb=Math.max(1,Math.ceil(pos/4)),rows=Math.ceil(nb/4),bw=(IW-40)/4,bh=34,lyl=(s.ly||'').split('\n').map(x=>x.trim()).filter(Boolean);need(30+rows*(bh+6)+16+(s.pre?14:0)+Math.min(lyl.length,6)*12);
   txt(M,y,`${si+1}. ${s.n}`,13,1);
   const info=`${p.lab?'accordi personalizzati':p.name} · ×${s.r} · energia ${EN[s.e||2]}${s.k?' · '+(KOFF.find(z=>z[0]===s.k)||[,''])[1]:''} · ${keyLabel(tk,minor)}`;txt(M+tw(`${si+1}. ${s.n}`,13,1)+12,y,info,9.5,0,.35);y-=12;
+  if(s.pre){y-=4;txt(M,y,'Passaggio prima della sezione: '+s.pre.map(([o,q])=>nameAbs((o+t)%12,q,tk,minor)).join(' – '),9.5,1,.25);y-=8}
   const y0=y;for(let r=0;r<rows;r++){const yy=y-bh;for(let k=0;k<4;k++){const bi=r*4+k;if(bi>=nb)break;c+=`0.55 G 0.8 w ${(M+k*bw).toFixed(1)} ${yy.toFixed(1)} ${bw.toFixed(1)} ${bh} re S\n`}
    cells.filter(x=>Math.floor(x.b/4)>=r*4&&Math.floor(x.b/4)<r*4+4).forEach(x=>{const bx=M+(x.b/4-r*4)*bw;txt(bx+7,yy+15,x.name,14,1);txt(bx+7,yy+5,x.deg,7.5,0,.45)});
    y-=bh+6}
   if(s.r>1)txt(M+4*bw+10,y0-bh/2-5,'×'+s.r,14,1,.3);
+  if(lyl.length)y-=6;  lyl.forEach(l=>{need(14);txt(M+6,y-4,l.length>95?l.slice(0,94)+'…':l,10,0,.15);y-=13});if(lyl.length)y-=4;
   if(s.m&&s.m.length){txt(M,y-4,`Melodia: ${s.m.length} note, nel MIDI del brano.`,8.5,0,.45);y-=8}
   y-=20});
  need(20);txt(M,M,'Creato con Ruota dei giri · superzep.github.io/HarmonyMaster',8,0,.5);pages.push(c);
@@ -1262,6 +1274,46 @@ $('spdf').addEventListener('click',()=>{try{const pdf=leadSheet(),name=slug(curN
  $('inst').addEventListener('click',async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;$('inst').hidden=true});
  window.addEventListener('appinstalled',()=>{$('inst').hidden=true});
 })();
+
+/* ---------- testo e sillabe ---------- */
+const VOW='aeiouàèéìíòóùúAEIOUÀÈÉÌÍÒÓÙÚ',STRONG='aeoàèéòóìíùú';
+function sylWord(w){w=w.toLowerCase().replace(/[^a-zàèéìíòóùúïü]/g,'');if(!w)return 0;
+ let n=0,i=0;const g=[];while(i<w.length){if(VOW.includes(w[i])){let j=i;while(j<w.length&&VOW.includes(w[j]))j++;g.push([i,w.slice(i,j)]);i=j}else i++}
+ g.forEach(([at,v],k)=>{let s=0;for(const ch of v)if(STRONG.includes(ch))s++;
+  if(!s)s=1;else{let h=0;for(let x=0;x+1<v.length;x++)if(STRONG.includes(v[x])&&'aeoàèéò'.includes(v[x+1])&&!(v[x]===v[x+1]&&false))h++;
+   if(/^[iu][aeo]$/.test(v)&&k===g.length-1&&w.length<=4&&at===w.length-2&&!/^(qu|gu|gi|ci|gl|sc)/.test(w.slice(at-1,at+1)+'')&&!/(gi|ci|qu|gu)$/.test(w.slice(0,at+1)))s=2}
+  n+=s});
+ return Math.max(1,n);
+}
+function sylLine(l){const ws=l.split(/[\s\-–—]+/).filter(x=>/[a-zàèéìíòóùú]/i.test(x));let n=0,sin=0;
+ ws.forEach((w,k)=>{n+=sylWord(w);const a=w.replace(/[^a-zàèéìíòóùú']/gi,''),nx=ws[k+1]&&ws[k+1].replace(/[^a-zàèéìíòóùúh]/gi,'');if(nx&&VOW.includes(a.slice(-1))&&(VOW.includes(nx[0])||(nx[0]==='h'&&VOW.includes(nx[1]||''))))sin++});
+ return{n,s:n-sin}}
+function renderLyr(){const sc=song[ssel];if(!sc)return;const ta=$('lyr');if(document.activeElement!==ta)ta.value=sc.ly||'';
+ const lines=(ta.value||'').split('\n').map(x=>x.trim()).filter(Boolean),{L}=secOne(sc),bars=Math.max(1,Math.round(L/4)),out=$('lyrout');
+ if(!lines.length){out.innerHTML='<p class="empty">Scrivi una riga per verso: conto le sillabe e le confronto con le battute e con la melodia.</p>';return}
+ const cnt=lines.map(sylLine),tot=cnt.reduce((a,c)=>a+c.s,0),per=tot/sc.r,notes=(sc.m||[]).length,spb=per/bars;
+ let msg=`${lines.length} ${lines.length===1?'verso':'versi'}, ${tot} sillabe cantate in tutto: circa ${Math.round(per)} per ogni giro di ${bars} ${bars===1?'battuta':'battute'} (${spb.toFixed(1)} a battuta a ${st.bpm} bpm). `;
+ msg+=spb>10?'È molto fitto: a questo tempo rischia di diventare un parlato veloce; togli parole o allunga la sezione.':spb<2.5?'È molto rado: va bene per un ritornello disteso, altrimenti aggiungi parole o accorcia la sezione.':'La densità è comoda da cantare.';
+ if(notes)msg+=` La melodia ha ${notes} note per giro: ${Math.round(per)===notes?'tornano esattamente.':Math.round(per)>notes?`servono ${Math.round(per)-notes} note in più (o ${Math.round(per)-notes} sillabe in meno).`:`ci sono ${notes-Math.round(per)} note in più delle sillabe: allunga qualche vocale (melisma) o aggiungi parole.`}`;
+ out.innerHTML=`<p class="gt">${esc(msg)}</p><ol class="lyl">${lines.map((l,i)=>`<li><span>${esc(l)}</span><b>${cnt[i].s}</b>${cnt[i].s!==cnt[i].n?`<small>${cnt[i].n} senza sinalefi</small>`:''}</li>`).join('')}</ol>`;
+}
+let lyT=0;$('lyr').addEventListener('input',()=>{const sc=song[ssel];if(!sc)return;const v=$('lyr').value.slice(0,3000);if(v.trim())sc.ly=v;else delete sc.ly;renderLyr();clearTimeout(lyT);lyT=setTimeout(()=>{saveSong();renderSong()},600)});
+/* ---------- cambi di tonalità tra le sezioni ---------- */
+function secKey(sc){const p=P.find(x=>x.id===sc.p),t=(skey+sc.k+12)%12;return p.minor?[(t+9)%12,1]:[t,0]}
+let MB=[];
+function renderMod(){const box=$('modbox'),sc=song[ssel],pv=song[ssel-1];if(!sc||!pv){box.hidden=true;return}
+ const[a,am]=secKey(pv),[b,bm]=secKey(sc);if(a===b&&am===bm&&!sc.pre){box.hidden=true;return}
+ box.hidden=false;const t=(skey+sc.k+12)%12;
+ if(sc.pre){box.innerHTML=`<p class="gh">Passaggio prima di questa sezione: <b>${sc.pre.map(([o,q])=>esc(nameAbs((o+t)%12,q,b,bm))).join(' → ')}</b></p><div class="sa"><button type="button" class="sm" id="mbplay">Ascolta il passaggio</button><button type="button" class="sm" id="mbdel">Togli il passaggio</button></div>`;MB=[];return}
+ MB=bridges(a,am,b,bm).map(r=>({...r,mid:r.c.slice(1,-1)})).filter(r=>r.mid.length);
+ box.innerHTML=`<p class="gh">La sezione precedente è in <b>${esc(keyLabel(a,am))}</b>, questa in <b>${esc(keyLabel(b,bm))}</b>. Vuoi preparare il cambio?</p><ol class="vlist">${MB.map((r,j)=>`<li><b>${esc(r.t)}</b><div class="vc">${r.c.map((c,i)=>`<span class="vch${i>0&&i<r.c.length-1?' ins':''}" style="--c:${COL[kind(c.q)]}">${esc(nameAbs(c.pc,c.q,i===0?a:b,i===0?am:bm))}</span>`).join('<span class="arr">→</span>')}</div><p class="vw2">${esc(r.w)}</p><div class="sa"><button type="button" class="sm" data-mh="${j}">Ascolta</button><button type="button" class="sm on" data-mi="${j}">Inserisci ${r.mid.length===1?'l\'accordo':'gli accordi'} prima della sezione</button></div></li>`).join('')}</ol>`;
+}
+$('modbox').addEventListener('click',e=>{const bt=e.target.closest('button');if(!bt)return;const sc=song[ssel];if(!sc)return;const t=(skey+sc.k+12)%12;
+ if(bt.id==='mbdel'){delete sc.pre;saveSong();selSec(ssel);return}
+ if(bt.id==='mbplay'){const pv=song[ssel-1],[a,am]=secKey(pv),[b,bm]=secKey(sc);preview([{pc:a,q:am?'m':''},...sc.pre.map(([o,q])=>({pc:(o+t)%12,q})),{pc:b,q:bm?'m':''}]);return}
+ const j=+(bt.dataset.mh??bt.dataset.mi),r=MB[j];if(!r)return;
+ if(bt.dataset.mh!=null){preview(r.c);return}
+ sc.pre=r.mid.slice(0,4).map(c=>[(c.pc-t+12)%12,c.q]);saveSong();selSec(ssel)});
 
 /* ---------- 9. allenamento d'ascolto ---------- */
 const quiz={mode:'giri',lvl:1,ans:null,opts:[],ok:0,tot:0,streak:0,done:false,items:null,key:0};
