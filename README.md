@@ -26,12 +26,15 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 - Melodia per ogni sezione (griglia con le note sicure, «Proponi una melodia», traccia a parte nel MIDI)
 - Energia per sezione (leggera, media, piena) con piatto all'ingresso e stacco di batteria tra le sezioni
 - «Condividi»: un link che contiene tutto il brano
+- Export del brano: MIDI, audio WAV e sigla in PDF
+- App installabile e utilizzabile offline (pulsante «Installa l'app» su Chrome ed Edge)
 - Barra di ascolto fissa in basso; annulla/ripeti (Ctrl+Z, Ctrl+Y), spazio per ascoltare, più brani salvati con un nome
 
 ## Struttura
 
 - `index.html`: tutta l'app (HTML, CSS, JavaScript; Three.js r128 da cdnjs)
 - `piano/`: campioni di pianoforte (raccolta tonejs-instruments)
+- `manifest.webmanifest`, `sw.js`, `icon-*.png`: app installabile e cache per l'uso offline
 
 ## In locale
 
