@@ -13,6 +13,10 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 - Ponte tra tonalità: modi classici per modulare, da ascoltare e mostrare sulla ruota
 - Dalla tua melodia: tastiera a schermo, tastiera MIDI, microfono o file MIDI/audio, con accordi e giri famosi proposti
 - Export MIDI (accordi, basso, batteria) per la tua DAW
+- Voci e rivolti sul pentagramma, con condotta delle voci e basso che cammina
+- Forma del brano: strofa, ritornello, ponte a blocchi, ascolto completo e MIDI con i marcatori
+- Allenamento d'ascolto: riconosci giri e gradi, su tre livelli
+- Analizza una canzone: gradi, prestiti, dominanti secondarie e giri famosi nascosti
 
 ## Struttura
 
