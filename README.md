@@ -28,6 +28,8 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 - «Condividi»: un link che contiene tutto il brano
 - Testo per sezione con il conteggio delle sillabe (con le sinalefi), confrontato con battute e melodia
 - Cambi di tonalità guidati: tra due sezioni in tonalità diverse l'app propone e inserisce gli accordi di passaggio
+- Ritmo armonico libero: durata di ogni accordo, anticipi di una croma, battute di pausa; tempi 4/4, 3/4 e 6/8
+- «Proponi il ritornello» (o il ponte): giri che fanno contrasto con la sezione scelta, da ascoltare e aggiungere con una melodia più alta
 - Export del brano: MIDI, audio WAV e sigla in PDF
 - App installabile e utilizzabile offline (pulsante «Installa l'app» su Chrome ed Edge)
 - Barra di ascolto fissa in basso; annulla/ripeti (Ctrl+Z, Ctrl+Y), spazio per ascoltare, più brani salvati con un nome
