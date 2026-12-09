@@ -9,6 +9,9 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 - Laboratorio per costruire il proprio giro, con somiglianze e sostituzioni
 - Guida alla melodia: note sicure, tensioni e note da evitare su ogni accordo
 - "Rendilo meno scontato": varianti più audaci con indice di originalità
+- Mappa delle emozioni: i giri su luminoso/scuro e stabile/teso, e un giro su misura per il punto scelto
+- Ponte tra tonalità: modi classici per modulare, da ascoltare e mostrare sulla ruota
+- Dalla tua melodia: tastiera a schermo, tastiera MIDI, microfono o file MIDI/audio, con accordi e giri famosi proposti
 - Export MIDI (accordi, basso, batteria) per la tua DAW
 
 ## Struttura

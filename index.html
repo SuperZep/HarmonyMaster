@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ruota dei giri</title>
-<meta name="claude:search" content="Ruota tridimensionale interattiva dei giri di accordi per compositori, con un laboratorio per costruire il proprio giro, vedere a quali giri famosi somiglia e provare sostituzioni, varianti meno scontate, una guida alle note per la melodia ed export MIDI. Si fa girare la ruota, si sceglie un giro (asse del pop, anni '50, ii–V–I, cadenza andalusa, canone di Pachelbel, blues in 12 battute e altri) e lo si ascolta in qualsiasi tonalità, con storia e canzoni famose che lo usano. Scena 3D notturna con un disco centrale che mostra gli accordi sul circolo delle quinte.">
+<meta name="claude:search" content="Ruota tridimensionale interattiva dei giri di accordi per compositori, con un laboratorio per costruire il proprio giro, vedere a quali giri famosi somiglia e provare sostituzioni, varianti meno scontate, una guida alle note per la melodia, una mappa delle emozioni, i ponti tra tonalità, l'armonizzazione di una melodia ed export MIDI. Si fa girare la ruota, si sceglie un giro (asse del pop, anni '50, ii–V–I, cadenza andalusa, canone di Pachelbel, blues in 12 battute e altri) e lo si ascolta in qualsiasi tonalità, con storia e canzoni famose che lo usano. Scena 3D notturna con un disco centrale che mostra gli accordi sul circolo delle quinte.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -109,6 +109,21 @@ i.ct{background:var(--maj)}i.tn{background:var(--min)}i.av{background:#6e5a74}i.
 .vch{--c:var(--maj);padding:4px 10px;border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 70%,transparent);background:color-mix(in srgb,var(--c) 14%,var(--bg));font:800 15px Syne,Inter,sans-serif}
 .vch small{display:block;font:500 12px Inter,sans-serif;color:var(--mut)}
 .vw{margin:4px 0 10px;padding-left:18px;font-size:14px;color:var(--mut)}
+.tools{margin-top:16px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.tabs [role=tab]{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
+.tabs [role=tab][aria-selected=true]{background:var(--ink);color:var(--bg)}
+.tabs [role=tab]:focus-visible,.file:focus-within{outline:3px solid var(--min);outline-offset:2px}
+.emap{display:block;width:100%;height:400px;margin:8px 0;cursor:crosshair}
+.emap text{paint-order:stroke;stroke:#120a17;stroke-width:4px;font:500 13px Inter,sans-serif;fill:var(--ink)}
+.emap .ax{fill:var(--mut)}.mdot{cursor:pointer}
+.brow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
+.arr{color:var(--mut);align-self:center}
+.vw2{font-size:14px;color:var(--mut);margin:0 0 8px}
+.h4{margin:16px 0 0;font:600 15px Inter,sans-serif}
+.file{display:inline-flex;align-items:center;position:relative;overflow:hidden}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.mk{height:120px}.mrow{align-items:center;margin-top:8px}
 footer{padding:8px max(4vw,16px) 32px;color:var(--mut);font-size:14px;max-width:1440px;margin:0 auto}
 footer p{max-width:90ch;margin:0 0 6px}
 @media(max-width:600px){.fig{height:58vh;min-height:320px}.top{padding-top:16px}input[type=range]{width:96px}}
@@ -144,6 +159,28 @@ footer p{max-width:90ch;margin:0 0 6px}
 <div id="gtext"></div>
 <svg id="kbd" class="kbd" role="img" aria-label="Tastiera con le note consigliate per la melodia"></svg>
 <p class="hint2">Tocca un accordo per vederne le note, oppure avvia l'ascolto e la guida seguirà il giro. Tocca un tasto per sentirlo; il cerchio indica le note guida (terza e settima).</p>
+</section>
+<section class="guide tools" aria-label="Strumenti per comporre">
+<div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-p="pmap">Mappa delle emozioni</button><button type="button" role="tab" aria-selected="false" data-p="pbr">Ponte tra tonalità</button><button type="button" role="tab" aria-selected="false" data-p="pmel">Dalla tua melodia</button></div>
+<div id="pmap" role="tabpanel">
+<p class="hint2">Ogni giro della ruota è un punto: a sinistra i più scuri, a destra i più luminosi, in alto i più tesi. Tocca un punto vuoto per ricevere un giro con quel carattere, nella tonalità scelta sopra; tocca un punto colorato per aprire quel giro.</p>
+<svg id="emap" class="emap" role="img" aria-label="Mappa delle emozioni dei giri di accordi"></svg>
+<div class="sa"><button type="button" class="sm" id="mmore">Altre proposte</button></div>
+<div id="mres"></div>
+</div>
+<div id="pbr" role="tabpanel" hidden>
+<p class="hint2">Scegli da quale tonalità parti e dove vuoi arrivare: ti propongo i modi classici per modulare, da ascoltare o da mostrare sulla ruota.</p>
+<div class="brow"><label class="ctl" for="bfrom">Da <select id="bfrom"></select></label><button type="button" class="sm" id="bswap" aria-label="Scambia le tonalità">⇄</button><label class="ctl" for="bto">A <select id="bto"></select></label></div>
+<div id="bres"></div>
+</div>
+<div id="pmel" role="tabpanel" hidden>
+<p class="hint2">Inserisci una melodia: suonala sulla tastiera qui sotto o con una tastiera MIDI, cantala nel microfono, oppure carica un file MIDI o audio con una sola voce. Ti propongo gli accordi e i giri famosi che le stanno sotto.</p>
+<div class="sa"><button type="button" class="sm" id="mmidi">Collega tastiera MIDI</button><button type="button" class="sm" id="mmic">Canta nel microfono</button><label class="sm file" for="mfile">Carica file MIDI o audio<input type="file" id="mfile" accept=".mid,.midi,audio/*"></label></div>
+<p class="lstat" id="mstat" aria-live="polite"></p>
+<svg id="mkbd" class="kbd mk" role="img" aria-label="Tastiera per inserire la melodia"></svg>
+<div class="sa mrow"><span id="mcount" class="lstat"></span><button type="button" class="sm" id="mundo">Togli l'ultima</button><button type="button" class="sm" id="mclear">Cancella</button><label class="ctl" for="hn">Accordi <select id="hn"><option>2</option><option selected>4</option><option>8</option></select></label></div>
+<div id="hres"></div>
+</div>
 </section>
 <nav class="picker" id="picker" aria-label="Scegli un giro"></nav>
 </section>
@@ -384,7 +421,7 @@ try{const s=JSON.parse(localStorage.getItem('ruota.lab'));if(Array.isArray(s)&&s
 const LAB=P.findIndex(p=>p.lab);
 function syncLab(){const p=P[LAB];p.ch=lab.map(([o,q])=>FL[(o%12+12)%12]+q);p.num=lab.map(([o,q])=>roman(o,q))}
 function setLab(n,keepSel){undo.push(lab.map(c=>c.slice()));if(undo.length>40)undo.shift();lab=n.slice(0,12).map(([o,q])=>[(o%12+12)%12,q]);if(!keepSel)lsel=Math.min(lsel,lab.length-1);try{localStorage.setItem('ruota.lab',JSON.stringify(lab))}catch(e){}labChanged()}
-function labChanged(){syncLab();VAR=[];renderVars();renderChips();renderLab();if(R)R.choose(st.i);if(R)R.notes();if(st.playing&&!lab.length)stop()}
+function labChanged(){syncLab();try{drawMap()}catch(e){}VAR=[];renderVars();renderChips();renderLab();if(R)R.choose(st.i);if(R)R.notes();if(st.playing&&!lab.length)stop()}
 const labCh=(o,q)=>{const off=(st.tonic+12)%12,pc=(o+off)%12;return{pc,q,k:kind(q),name:nn(pc,spell(P[LAB],st.tonic,pc))+qn(q)}};
 function sig(list){const out=[];list.forEach(c=>{const x={o:c[0]%12,c:cls(c[1])};const l=out[out.length-1];if(!l||l.o!==x.o||l.c!==x.c)out.push(x)});if(out.length>1&&out[0].o===out[out.length-1].o&&out[0].c===out[out.length-1].c)out.pop();return out}
 function matches(){return matchList(lab)}
@@ -448,7 +485,7 @@ function renderSel(){$('sty').innerHTML=Object.entries(STY).map(([k,v])=>`<optio
 function renderChips(){const cs=chords(),p=P[st.i];$('chips').innerHTML=cs.length?cs.map((c,k)=>`<button type="button" class="chip" data-k="${k}" style="--c:${COL[c.k]}">${esc(c.name)}<small>${esc(p.num[k])}</small></button>`).join(''):'<p class="empty">Nessun accordo: costruisci il tuo giro nel laboratorio.</p>';mark()}
 function mark(){document.querySelectorAll('#chips .chip').forEach((b,k)=>b.classList.toggle('on',k===st.step));if(st.step>=0)st.g=st.step;if(R)R.pulse();if(typeof renderGuide==='function')renderGuide()}
 function renderInfo(){
- const p=P[st.i];VAR=[];if($('vgen'))$('vgen').textContent='Genera 3 varianti';renderVars();$('famous').hidden=!!p.lab;$('lab').hidden=!p.lab;if(p.lab){renderLab();return}
+ const p=P[st.i];if(typeof drawMap==='function'&&$('emap'))try{drawMap()}catch(e){}VAR=[];if($('vgen'))$('vgen').textContent='Genera 3 varianti';renderVars();$('famous').hidden=!!p.lab;$('lab').hidden=!p.lab;if(p.lab){renderLab();return}
  $('iname').textContent=p.name;$('inum').textContent=p.num.join(' – ');$('inum').style.color=p.col;$('iera').textContent=p.era+(p.beats?` · un accordo ogni ${p.beats} tempi`:'');
  $('ist').textContent=p.st;$('icp').textContent=p.cp;
  $('isongs').innerHTML=p.s.map(([t,a,y,n,f])=>`<li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(t+' '+a)}" target="_blank" rel="noopener">${esc(t)}</a><span class="y">${y}</span><span class="by">${esc(a)}${n?' · '+esc(n):''}${f?'<span class="flag">da verificare</span>':''}</span></li>`).join('');
@@ -633,6 +670,174 @@ $('mid').addEventListener('click',()=>{
  if(DL){DL.save({filename:base+'.zip',data:z}).then(()=>{msg.textContent='Fatto: apri lo zip e trascina il file .mid nella tua DAW.'}).catch(e=>{const c=e&&e.code;msg.textContent=c==='declined'?'Download annullato.':c==='rate_limited'?'Attendi un attimo e riprova.':'Qui il download non è disponibile: apri la pagina in un browser sul computer.'});return}
  try{const u=URL.createObjectURL(new Blob([z],{type:'application/zip'})),a=document.createElement('a');a.href=u;a.download=base+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent='Download avviato.'}catch(e){msg.textContent='Download non disponibile in questa vista.'}
 });
+
+/* ---------- strumenti: comuni ---------- */
+const nameAbs=(pc,q,t,minor)=>nn(pc,spell({minor},t,pc))+qn(q);
+const keyLabel=(t,minor)=>nn(t,spell({minor},t,t))+(minor?' minore':' maggiore');
+function toLab(abs,tonic){select(LAB);st.tonic=tonic;lsel=-1;setLab(abs.map(c=>[(c.pc-tonic+12)%12,c.q]));renderTon();renderChips();if(R)R.notes();$('info').scrollIntoView({behavior:'smooth',block:'start'})}
+const chipsHTML=(list,t,minor)=>list.map(c=>{const r=(c.pc-t+12)%12;return`<span class="vch" style="--c:${COL[kind(c.q)]}">${esc(nameAbs(c.pc,c.q,t,minor))}<small>${esc(roman(r,c.q))}</small></span>`}).join('');
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(!b)return;document.querySelectorAll('#tabs [role=tab]').forEach(x=>{const on=x===b;x.setAttribute('aria-selected',on);$(x.dataset.p).hidden=!on});if(b.dataset.p==='pmap')drawMap()});
+
+/* ---------- 5. mappa delle emozioni ---------- */
+function emo(list,minor){
+ if(!list.length)return{x:0,y:0};const ks=keyset(0,minor);let B=0,Tn=0;
+ list.forEach(([r,q])=>{const c=cls(q);let b=c==='maj'?(q==='7'?.5:q==='sus4'?.6:1):c==='min'?(q==='m7'?-.8:-1):-1.3;
+  if(!minor&&[3,8,10].includes(r))b-=.35;if(!minor&&r===6)b+=.3;if(minor)b-=.6;
+  let t=q==='7'?1:q==='m7b5'?.9:q==='dim'?1:q==='sus4'?.6:q==='maj7'?.25:q==='add9'||q==='m7'?.2:0;
+  if(r===7||r===11)t+=.35;if(r===0)t-=.3;if(!(Q[q]||Q['']).map(i=>(r+i)%12).every(x=>ks.includes(x)))t+=.45;B+=b;Tn+=t});
+ return{x:Math.max(-1,Math.min(1,B/list.length/1.1)),y:Math.max(0,Math.min(1,Tn/list.length/1.1))};
+}
+const relOf=p=>p.ch.map(c=>{const x=parse(c);return[(x.pc-p.base+12)%12,x.q]});
+const labMinor=()=>lab.length&&lab[0][0]===0&&cls(lab[0][1])==='min';
+function mood(x,y){const h=y>.5,d=x<-.15,b=x>.15;return h?(d?'drammatico e inquieto':b?'euforico, carico di attesa':'sospeso, in cerca di una risoluzione'):(d?'malinconico e raccolto':b?'sereno e luminoso':'nostalgico, agrodolce')}
+const POOL={maj:[[0,''],[2,'m'],[4,'m'],[5,''],[7,''],[9,'m'],[7,'7'],[0,'maj7'],[5,'maj7'],[2,'m7'],[9,'m7'],[5,'m'],[3,''],[8,''],[10,''],[2,'7'],[4,'7'],[9,'7'],[0,'add9'],[7,'sus4'],[11,'m7b5'],[1,'maj7']],
+ min:[[0,'m'],[0,'m7'],[5,'m'],[5,'m7'],[7,''],[7,'7'],[3,''],[3,'maj7'],[8,''],[8,'maj7'],[10,''],[10,'7'],[2,'m7b5'],[5,''],[1,'maj7'],[11,'dim']]};
+let mapT=null,mapRes=[],mseed=3;
+function genMood(tx,ty){
+ const minor=tx<-.2,pool=POOL[minor?'min':'maj'];let s=mseed*104729;const r=()=>(s=s*16807%2147483647)/2147483647;const best=[];
+ for(let n=0;n<5000;n++){const seq=[minor?[0,'m']:[0,'']];for(let i=1;i<4;i++)seq.push(pool[Math.floor(r()*pool.length)]);
+  const e=emo(seq,minor);let sc=(e.x-tx)**2+(e.y-ty)**2;
+  for(let i=1;i<4;i++)if(seq[i][0]===seq[i-1][0]&&seq[i][1]===seq[i-1][1])sc+=1;
+  if(new Set(seq.map(c=>c.join())).size<4)sc+=.15;if(![7,5,10,2,11,8,1].includes(seq[3][0]))sc+=.06;
+  const key=seq.map(c=>c.join()).join('|');if(best.some(b=>b.key===key))continue;best.push({seq,sc,key,e});best.sort((a,b)=>a.sc-b.sc);if(best.length>3)best.pop()}
+ return best.map(b=>({...b,minor}));
+}
+function drawMap(){
+ const svg=$('emap'),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const m={l:16,r:16,t:34,b:34},X=x=>m.l+(x+1)/2*(W-m.l-m.r),Y=y=>H-m.b-Math.sqrt(Math.max(0,y))*(H-m.t-m.b);
+ let s=`<rect x="${X(-1)}" y="${Y(1)}" width="${X(1)-X(-1)}" height="${Y(0)-Y(1)}" rx="12" fill="url(#eg)"/><defs><linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="#2a1640"/><stop offset="1" stop-color="#4a2030"/></linearGradient></defs>`;
+ s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${Y(1)}" y2="${Y(0)}" stroke="#3a2741"/><line x1="${X(-1)}" x2="${X(1)}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="#3a2741"/>`;
+ s+=`<text x="${X(-1)}" y="${H-8}" class="ax">← più scuro</text><text x="${X(1)}" y="${H-8}" text-anchor="end" class="ax">più luminoso →</text><text x="${X(-1)}" y="18" class="ax">↑ più teso</text><text x="${X(0)}" y="${H-8}" text-anchor="middle" class="ax">↓ più stabile</text>`;
+ const placed=[],pts=P.map((p,i)=>{if(p.lab&&!lab.length)return null;const e=p.lab?emo(lab,labMinor()):emo(relOf(p),p.minor);return{i,p,x:X(e.x),y:Y(e.y)}}).filter(Boolean);
+ pts.forEach(o=>{let ly=o.y-10,lw=o.p.name.length*7.2,anc=o.x>W*.7?'end':'start',lx=anc==='end'?o.x-8:o.x+8;const y0=ly,lo=m.t+14,hi=H-m.b-4;for(let k=0;k<9;k++){ly=Math.max(lo,Math.min(hi,y0+(k%2?1:-1)*Math.ceil(k/2)*17*(k?1:0)));const hit=placed.some(q=>Math.abs(q.y-ly)<16&&!(lx+lw<q.x1||lx-(anc==='end'?lw:0)>q.x2));if(!hit)break}
+  const x1=anc==='end'?lx-lw:lx,x2=anc==='end'?lx:lx+lw;placed.push({y:ly,x1,x2});
+  s+=`<g class="mdot" data-i="${o.i}"><circle cx="${o.x}" cy="${o.y}" r="${o.i===st.i?8:6}" fill="${o.p.lab?'#f3ece6':o.p.col}" stroke="#120a17" stroke-width="2"/><text x="${lx}" y="${ly}" text-anchor="${anc}" class="ml">${esc(o.p.lab?'Il tuo giro':o.p.name)}</text></g>`});
+ if(mapT)s+=`<g><circle cx="${X(mapT.x)}" cy="${Y(mapT.y)}" r="14" fill="none" stroke="#f3ece6" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${X(mapT.x)}" cy="${Y(mapT.y)}" r="4" fill="#f3ece6"/></g>`;
+ svg.innerHTML=s;svg._inv={X0:X(-1),X1:X(1),Y0:Y(0),Y1:Y(1)};
+}
+const mro=new ResizeObserver(()=>drawMap());mro.observe($('emap'));
+$('emap').addEventListener('click',e=>{const d=e.target.closest('.mdot');if(d){select(+d.dataset.i);drawMap();return}
+ const r=$('emap').getBoundingClientRect(),v=$('emap')._inv;if(!v)return;const x=((e.clientX-r.left)-v.X0)/(v.X1-v.X0)*2-1,yy=(v.Y0-(e.clientY-r.top))/(v.Y0-v.Y1),y=Math.sign(yy)*yy*yy;
+ if(x<-1.05||x>1.05||y<-.05||y>1.05)return;mapT={x:Math.max(-1,Math.min(1,x)),y:Math.max(0,Math.min(1,y))};mseed++;renderMood()});
+$('mmore').addEventListener('click',()=>{if(!mapT)mapT={x:.5,y:.2};mseed++;renderMood()});
+function renderMood(){
+ drawMap();if(!mapT)return;mapRes=genMood(mapT.x,mapT.y);const t=st.tonic;
+ $('mres').innerHTML=`<p class="gh">Hai scelto un punto <b>${esc(mood(mapT.x,mapT.y))}</b>. ${mapT.x<-.2?'Parto da una tonica minore e uso prestiti scuri.':'Parto da una tonica maggiore.'} ${mapT.y>.5?'Più dominanti e accordi fuori tonalità aumentano la tensione.':'Pochi accordi di dominante tengono il giro stabile.'}</p><ol class="vlist">`+mapRes.map((b,j)=>{const abs=b.seq.map(([o,q])=>({pc:(o+t)%12,q}));return`<li><div class="vc">${chipsHTML(abs,t,b.minor)}</div><div class="sa"><button type="button" class="sm" data-mh="${j}">Ascolta</button><button type="button" class="sm on" data-ml="${j}">Porta nel laboratorio</button></div></li>`}).join('')+'</ol>';
+}
+$('mres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const j=+(b.dataset.mh??b.dataset.ml),r=mapRes[j];if(!r)return;const abs=r.seq.map(([o,q])=>({pc:(o+st.tonic)%12,q}));if(b.dataset.mh!=null)preview(abs);else toLab(abs,st.tonic)});
+
+/* ---------- 7. ponte tra tonalità ---------- */
+function fillKeys(){['bfrom','bto'].forEach((id,k)=>{const el=$(id),v=el.value||(k?'4|0':'0|0');el.innerHTML=[0,1].map(mi=>SH.map((_,pc)=>`<option value="${pc}|${mi}">${esc(keyLabel(pc,mi))}</option>`).join('')).join('');el.value=v})}
+const triads=(t,minor)=>(minor?[[0,'m'],[2,'dim'],[3,''],[5,'m'],[7,'m'],[8,''],[10,'']]:[[0,''],[2,'m'],[4,'m'],[5,''],[7,''],[9,'m'],[11,'dim']]).map(([o,q])=>({pc:(o+t)%12,q}));
+function bridges(a,am,b,bm){
+ const I=(t,m)=>({pc:t,q:m?'m':''}),V7=t=>({pc:(t+7)%12,q:'7'}),ii=(t,m)=>({pc:(t+2)%12,q:m?'m7b5':'m7'}),out=[],d=(b-a+12)%12;
+ const A=triads(a,am),B=triads(b,bm),piv=A.filter(x=>x.q!=='dim'&&B.some(y=>y.pc===x.pc&&y.q===x.q)&&!(x.pc===a));
+ if(piv.length){const pr=[(b+2)%12,(b+5)%12,(b+9)%12,(b+3)%12,(b+8)%12];piv.sort((x,y)=>(pr.indexOf(x.pc)+9)%9-(pr.indexOf(y.pc)+9)%9);const p=piv[0];
+  out.push({t:'Accordo perno',w:`${nameAbs(p.pc,p.q,a,am)} appartiene a entrambe le tonalità: lo senti ancora nella vecchia e lo reinterpreti nella nuova, poi la dominante conferma l'arrivo.`,c:[I(a,am),p,V7(b),I(b,bm)]})}
+ out.push({t:'ii–V verso la nuova tonica',w:'Il modo più diretto e jazzistico: prepari la nuova tonica con il suo ii e la sua dominante, senza bisogno di note comuni.',c:[I(a,am),ii(b,bm),V7(b),I(b,bm)]});
+ const chain=[I(b,bm)];let cur=b;for(let k=0;k<6;k++){cur=(cur+7)%12;chain.unshift({pc:cur,q:'7'});if(A.some(x=>x.pc===cur&&x.q!=='dim'))break}
+ if(chain.length>2&&chain.length<=7)out.push({t:'Catena di dominanti',w:`Una dominante dopo l'altra lungo il circolo delle quinte (${chain.length-1} passi): ogni accordo spinge verso il successivo fino alla nuova tonica.`,c:[I(a,am),...chain]});
+ if([1,2].includes(d))out.push({t:'Salto di semitono o di tono',w:'La modulazione «da ultimo ritornello»: la dominante della nuova tonalità arriva subito dopo la vecchia tonica e alza tutto di colpo.',c:[I(a,am),V7(b),I(b,bm)]});
+ if([3,4,8,9].includes(d))out.push({t:'Mediante cromatica',w:'Le due toniche sono a distanza di terza: puoi passare direttamente dall\'una all\'altra, con una nota comune che fa da ponte. Effetto cinematografico.',c:[I(a,am),{pc:b,q:''},I(b,bm)]});
+ if(d===0&&am!==bm)out.push({t:'Cambio di modo',w:'Stessa tonica, modo diverso: basta passare dal I al i (o viceversa), magari con il iv o il ♭VI come colore intermedio.',c:[I(a,am),{pc:(a+5)%12,q:bm?'m':''},I(b,bm)]});
+ return out;
+}
+let BR=[];
+function renderBridge(){const[a,am]=$('bfrom').value.split('|').map(Number),[b,bm]=$('bto').value.split('|').map(Number);
+ if(a===b&&am===bm){$('bres').innerHTML='<p class="empty">Scegli due tonalità diverse.</p>';BR=[];return}
+ BR=bridges(a,am,b,bm);const steps=Math.min((b-a+12)*7%12,(a-b+12)*7%12);
+ $('bres').innerHTML=`<p class="gh">Da ${esc(keyLabel(a,am))} a ${esc(keyLabel(b,bm))}: ${steps} ${steps===1?'passo':'passi'} sul circolo delle quinte${steps<=1?', tonalità vicine':steps>=5?', tonalità lontane':''}.</p><ol class="vlist">`+BR.map((r,j)=>`<li><b>${esc(r.t)}</b><div class="vc">${r.c.map((c,i)=>{const t=i===0?a:b,m=i===0?am:bm;return`<span class="vch" style="--c:${COL[kind(c.q)]}">${esc(nameAbs(c.pc,c.q,t,m))}</span>`}).join('<span class="arr">→</span>')}</div><p class="vw2">${esc(r.w)}</p><div class="sa"><button type="button" class="sm" data-bh="${j}">Ascolta</button><button type="button" class="sm on" data-bl="${j}">Mostra sulla ruota</button></div></li>`).join('')+'</ol>';
+}
+['bfrom','bto'].forEach(id=>$(id).addEventListener('change',renderBridge));
+$('bswap').addEventListener('click',()=>{const a=$('bfrom').value;$('bfrom').value=$('bto').value;$('bto').value=a;renderBridge()});
+$('bres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const j=+(b.dataset.bh??b.dataset.bl),r=BR[j];if(!r)return;if(b.dataset.bh!=null)preview(r.c);else{const[a]=$('bfrom').value.split('|').map(Number);toLab(r.c,a)}});
+
+/* ---------- 8. dalla tua melodia ---------- */
+let mel=[],melSrc='',recT=0;
+const KP={maj:[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],min:[6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17]};
+function detectKey(ns){const h=Array(12).fill(0);ns.forEach(n=>h[n.m%12]+=n.d);let best={r:-9};
+ for(let t=0;t<12;t++)for(const md of['maj','min']){const p=KP[md],x=h.map((_,i)=>h[(i+t)%12]),mx=x.reduce((a,b)=>a+b)/12,mp=p.reduce((a,b)=>a+b)/12;let num=0,dx=0,dp=0;for(let i=0;i<12;i++){num+=(x[i]-mx)*(p[i]-mp);dx+=(x[i]-mx)**2;dp+=(p[i]-mp)**2}const r=num/Math.sqrt(dx*dp||1);if(r>best.r)best={r,t,minor:md==='min'}}return best}
+function segs(ns,N){const t0=ns[0].t,t1=Math.max(...ns.map(n=>n.t+n.d)),L=(t1-t0)/N||1,S=Array.from({length:N},()=>[]);
+ ns.forEach(n=>{for(let k=0;k<N;k++){const a=t0+k*L,b=a+L,o=Math.min(b,n.t+n.d)-Math.max(a,n.t);if(o>0)S[k].push({pc:n.m%12,w:o/L,first:n.t>=a&&n.t<a+L*.25})}});return S}
+const HC={maj:[[0,''],[2,'m'],[4,'m'],[5,''],[7,''],[9,'m'],[7,'7'],[5,'m'],[10,''],[8,''],[2,'7'],[4,'7']],min:[[0,'m'],[5,'m'],[7,''],[7,'7'],[3,''],[8,''],[10,''],[2,'m7b5'],[5,''],[0,'']]};
+function fit(seg,c,t,minor){const tones=(Q[c.q]||Q['']).map(i=>(c.pc+i)%12),ks=keyset(t,minor);let s=0,W=0;
+ seg.forEach(n=>{W+=n.w;if(tones.includes(n.pc))s+=n.w*(n.first?1.3:1);else if(ks.includes(n.pc))s+=tones.some(x=>(x+1)%12===n.pc)?-.6*n.w:.15*n.w;else s-=.8*n.w});return W?s/W:0}
+function harmonize(ns,N){
+ const k=detectKey(ns),t=k.t,minor=k.minor,S=segs(ns,N),C=HC[minor?'min':'maj'].map(([o,q],i)=>({pc:(o+t)%12,q,o,bor:i>=(minor?7:6)}));
+ const em=S.map(sg=>C.map(c=>fit(sg,c,t,minor)+(c.bor?-.15:.1)));
+ const tr=(a,b)=>{let v=0;const d=(b.pc-a.pc+12)%12;if(d===5)v+=.25;if(a.o===7&&b.o===0)v+=.4;if(a.pc===b.pc&&a.q===b.q)v-=.2;return v};
+ let dp=em[0].map((v,j)=>v+(C[j].o===0?.25:0)),bk=[];
+ for(let i=1;i<N;i++){const nd=[],bi=[];C.forEach((c,j)=>{let best=-1e9,arg=0;C.forEach((p,h)=>{const v=dp[h]+tr(p,c);if(v>best){best=v;arg=h}});nd.push(best+em[i][j]+(i===N-1&&c.o===0?.3:0));bi.push(arg)});dp=nd;bk.push(bi)}
+ let j=dp.indexOf(Math.max(...dp));const path=[j];for(let i=bk.length-1;i>=0;i--){j=bk[i][j];path.unshift(j)}
+ const ch=path.map(j=>({pc:C[j].pc,q:C[j].q}));
+ const avg=list=>{const s2=segs(ns,list.length);return list.reduce((a,c,i)=>a+fit(s2[i],c,t,minor),0)/list.length};
+ const fam=P.filter(p=>!p.lab).map(p=>{const off=(minor?(t+3)%12:t);const list=p.ch.map(c=>{const x=parse(c);return{pc:(x.pc+off)%12,q:x.q}});return{p,sc:avg(list),list}}).sort((a,b)=>b.sc-a.sc).slice(0,3);
+ return{t,minor,conf:k.r,ch,fam,score:avg(ch)};
+}
+let HR=null;
+function renderMel(){
+ const n=mel.length;$('mcount').textContent=n?`${n} note${melSrc?' da '+melSrc:''}: ${mel.slice(0,16).map(x=>nn(x.m%12,false)).join(' ')}${n>16?' …':''}`:'Nessuna nota ancora.';
+ drawMelKbd();
+ if(n<3){$('hres').innerHTML='<p class="empty">Servono almeno 3 note per proporre gli accordi.</p>';HR=null;return}
+ HR=harmonize(mel,+$('hn').value);const t=HR.t,m=HR.minor;
+ $('hres').innerHTML=`<p class="gh">Tonalità stimata: <b>${esc(keyLabel(t,m))}</b>${HR.conf<.6?' (incerta: aggiungi altre note)':''}.</p>
+ <div class="vh"><b>Accordi proposti</b><span class="pc">${Math.round(Math.max(0,Math.min(1,(HR.score+.6)/1.6))*100)}% di note sugli accordi</span></div><div class="vc">${chipsHTML(HR.ch,t,m)}</div>
+ <div class="sa"><button type="button" class="sm" data-hp="me">Ascolta melodia e accordi</button><button type="button" class="sm on" data-hl="me">Porta nel laboratorio</button></div>
+ <h4 class="h4">Funziona anche su questi giri famosi</h4><ol class="vlist">${HR.fam.map((f,j)=>`<li><div class="vh"><b>${esc(f.p.name)}</b><span class="pc">${Math.round(Math.max(0,Math.min(1,(f.sc+.6)/1.6))*100)}%</span></div><div class="vc">${chipsHTML(f.list,t,m)}</div><div class="sa"><button type="button" class="sm" data-hp="${j}">Ascolta con la melodia</button><button type="button" class="sm on" data-hl="${j}">Porta nel laboratorio</button></div></li>`).join('')}</ol>`;
+}
+function playMel(chs){if(!mel.length||!initAudio())return;if(ac.state==='suspended')ac.resume();if(st.playing)stop();
+ const bd=60/st.bpm,dur=bd*4,T=chs.length*dur,t0=mel[0].t,span=Math.max(...mel.map(n=>n.t+n.d))-t0||1,k=T/span,now=ac.currentTime+.1;lastV=null;
+ chs.forEach((c,i)=>{voice(c).forEach(m=>note(m-12,now+i*dur,dur*.95,.4,st.ins==='pad'?'pad':'piano'));note(28+((c.pc-4+12)%12)+12,now+i*dur,dur*.95,.45,'piano')});
+ mel.forEach(n=>{let m=n.m;while(m<64)m+=12;while(m>84)m-=12;note(m,now+(n.t-t0)*k,Math.max(.12,n.d*k*.95),.75,'piano')});}
+$('hres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||!HR)return;const v=b.dataset.hp??b.dataset.hl,list=v==='me'?HR.ch:HR.fam[+v].list;if(b.dataset.hp!=null)playMel(list);else toLab(list,HR.t)});
+$('hn').addEventListener('change',renderMel);
+$('mclear').addEventListener('click',()=>{mel=[];melSrc='';renderMel()});
+$('mundo').addEventListener('click',()=>{mel.pop();renderMel()});
+function addNote(m,t,d){mel.push({m,t,d});if(mel.length>400)mel.shift()}
+function drawMelKbd(){const svg=$('mkbd'),W=svg.clientWidth||600,H=svg.clientHeight||120;const wk=[0,2,4,5,7,9,11],bk={1:0,3:1,6:3,8:4,10:5},oct=W<520?1:2,kw=W/(7*oct),used=new Set(mel.map(n=>n.m%12));let s='';
+ for(let o=0;o<oct;o++)wk.forEach((pc,i)=>{const x=(o*7+i)*kw;s+=`<rect class="key" data-m="${60+pc+12*o}" x="${x+1}" y="0" width="${kw-2}" height="${H}" rx="5" fill="${used.has(pc)?'#ffd0a8':'#f3ece6'}" stroke="#120a17"/><text x="${x+kw/2}" y="${H-12}" text-anchor="middle" class="kl" fill="#140a14">${esc(nn(pc,false))}</text>`});
+ for(let o=0;o<oct;o++)Object.entries(bk).forEach(([pc,i])=>{pc=+pc;const x=(o*7+i+1)*kw-kw*.31;s+=`<rect class="key" data-m="${60+pc+12*o}" x="${x}" y="0" width="${kw*.62}" height="${H*.6}" rx="4" fill="${used.has(pc)?'#c98a5a':'#2a1d2e'}" stroke="#120a17"/>`});svg.innerHTML=s}
+const mkro=new ResizeObserver(()=>drawMelKbd());mkro.observe($('mkbd'));
+$('mkbd').addEventListener('click',e=>{const r=e.target.closest('.key');if(!r)return;const m=+r.dataset.m;if(initAudio()){if(ac.state==='suspended')ac.resume();note(m,ac.currentTime+.02,.5,.8,'piano')}if(melSrc&&melSrc!=='tastiera'){mel=[];melSrc=''}melSrc='tastiera';addNote(m,mel.length?mel[mel.length-1].t+1:0,1);renderMel()});
+// MIDI keyboard
+let midiOn={},mstat=$('mstat');
+$('mmidi').addEventListener('click',()=>{if(!navigator.requestMIDIAccess){mstat.textContent='Questo browser non supporta le tastiere MIDI: prova Chrome o Edge.';return}
+ navigator.requestMIDIAccess().then(acc=>{const ins=[...acc.inputs.values()];if(!ins.length){mstat.textContent='Nessuna tastiera MIDI trovata: collegala e riprova.';return}
+  mel=[];melSrc='tastiera MIDI';renderMel();mstat.textContent='Collegata: '+ins.map(i=>i.name).join(', ')+'. Suona la melodia.';
+  ins.forEach(i=>i.onmidimessage=ev=>{const[s,n,v]=ev.data,c=s&0xf0,t=performance.now()/1000;if(c===0x90&&v>0){midiOn[n]=t;if(initAudio())note(n,ac.currentTime+.01,.4,v/127,'piano')}else if(c===0x80||(c===0x90&&v===0)){if(midiOn[n]!=null){addNote(n,midiOn[n],Math.max(.08,t-midiOn[n]));delete midiOn[n];clearTimeout(recT);recT=setTimeout(renderMel,250)}}})})
+ .catch(()=>{mstat.textContent='Il browser non ha concesso l\'accesso MIDI qui. Funziona sulla versione GitHub Pages in Chrome o Edge.'})});
+// file MIDI / audio
+function parseMidi(buf){const d=new DataView(buf);let p=0;const s4=()=>String.fromCharCode(d.getUint8(p),d.getUint8(p+1),d.getUint8(p+2),d.getUint8(p+3));if(s4()!=='MThd')throw 0;const ntr=d.getUint16(p+10),div=d.getUint16(p+12)||480;p+=8+d.getUint32(p+4);const out=[];
+ for(let k=0;k<ntr&&p<d.byteLength;k++){if(s4()!=='MTrk')break;const end=p+8+d.getUint32(p+4);p+=8;let t=0,rs=0;const on={};
+  const vl=()=>{let v=0,b;do{b=d.getUint8(p++);v=(v<<7)|(b&127)}while(b&128);return v};
+  while(p<end){t+=vl();let st0=d.getUint8(p);if(st0&128){p++;rs=st0}else st0=rs;const c=st0&0xf0,ch=st0&15;
+   if(st0===0xFF){p++;const l=vl();p+=l}else if(st0===0xF0||st0===0xF7){const l=vl();p+=l}
+   else if(c===0x90||c===0x80){const n=d.getUint8(p),v=d.getUint8(p+1);p+=2;if(ch===9)continue;if(c===0x90&&v>0)on[n]=t;else if(on[n]!=null){out.push({m:n,t:on[n]/div,d:Math.max(.05,(t-on[n])/div)});delete on[n]}}
+   else if(c===0xC0||c===0xD0)p+=1;else p+=2}
+  p=end}
+ out.sort((a,b)=>a.t-b.t);
+ // melodia: la nota più acuta in ogni istante
+ const melo=out.filter(n=>!out.some(o=>o!==n&&o.m>n.m&&o.t<=n.t+.06&&o.t+o.d>n.t+.05));return melo.length>=3?melo:out}
+function pitchTrack(x,sr){const N=2048,hop=1024,fr=[];
+ for(let i=0;i+N<x.length;i+=hop){let rms=0;for(let k=0;k<N;k++)rms+=x[i+k]**2;rms=Math.sqrt(rms/N);if(rms<.01){fr.push(null);continue}
+  const minL=Math.floor(sr/1100),maxL=Math.floor(sr/70);let best=0,bl=0;const c0=(()=>{let s=0;for(let k=0;k<N-maxL;k++)s+=x[i+k]*x[i+k];return s})();
+  const ac2=[];for(let L=minL;L<maxL;L++){let s=0;for(let k=0;k<N-maxL;k+=2)s+=x[i+k]*x[i+k+L];ac2.push(s);if(s>best)best=s}for(let j=1;j<ac2.length-1;j++){if(ac2[j]>=.9*best&&ac2[j]>=ac2[j-1]&&ac2[j]>=ac2[j+1]){bl=j+minL;best=ac2[j];break}}
+  fr.push(bl&&best/c0*2>.5?Math.round(69+12*Math.log2(sr/bl/440)):null)}
+ const ns=[],dt=hop/sr;let cur=null,cnt=0,st0=0;fr.push(null);
+ fr.forEach((m,i)=>{if(m===cur){cnt++;return}if(cur!=null&&cnt>=3)ns.push({m:cur,t:st0*dt,d:cnt*dt});cur=m;cnt=1;st0=i});
+ return ns}
+$('mfile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;mstat.textContent='Analizzo '+f.name+'…';
+ f.arrayBuffer().then(buf=>{if(/\.midi?$/i.test(f.name)){mel=parseMidi(buf);melSrc='file MIDI';mstat.textContent='Letto il file MIDI.';renderMel();return}
+  if(!initAudio())throw 0;return new Promise((res,rej)=>ac.decodeAudioData(buf,res,rej)).then(ab=>{const sr=ab.sampleRate,ch=ab.getChannelData(0),x=ch.subarray(0,Math.min(ch.length,sr*45));const ns=pitchTrack(x,sr);if(ns.length<3){mstat.textContent='Non ho trovato una melodia chiara: usa una registrazione di una sola voce o strumento.';return}mel=ns;melSrc='file audio';mstat.textContent=`Trovate ${ns.length} note nei primi ${Math.round(x.length/sr)} secondi.`;renderMel()})})
+ .catch(()=>{mstat.textContent='Non riesco a leggere questo file.'});e.target.value=''});
+// microfono
+let micS=null,micT=0;
+$('mmic').addEventListener('click',()=>{const b=$('mmic');if(micS){micS.getTracks().forEach(t=>t.stop());micS=null;clearInterval(micT);b.textContent='Canta nel microfono';finishMic();return}
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!initAudio()){mstat.textContent='Il microfono non è disponibile qui.';return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(s=>{micS=s;if(ac.state==='suspended')ac.resume();const src=ac.createMediaStreamSource(s),an=ac.createAnalyser();an.fftSize=2048;src.connect(an);const buf=new Float32Array(2048),chunks=[];
+  b.textContent='Ferma la registrazione';mstat.textContent='Sto ascoltando: canta la melodia, poi premi Ferma.';micT=setInterval(()=>{an.getFloatTimeDomainData(buf);chunks.push(buf.slice(1024))},1024/ac.sampleRate*1000);b._ch=chunks;b._sr=ac.sampleRate})
+ .catch(()=>{mstat.textContent='Il microfono non è permesso in questa vista: usa la versione GitHub Pages, oppure registra un file e caricalo.'})});
+function finishMic(){const b=$('mmic'),ch=b._ch||[];if(!ch.length)return;const x=new Float32Array(ch.length*1024);ch.forEach((c,i)=>x.set(c,i*1024));const ns=pitchTrack(x,b._sr);if(ns.length<3){mstat.textContent='Non ho sentito abbastanza note: riprova cantando più vicino al microfono.';return}mel=ns;melSrc='microfono';mstat.textContent=`Registrate ${ns.length} note.`;renderMel()}
+fillKeys();renderBridge();renderMel();
 
 /* ---------- 3D ---------- */
 let R=null;
