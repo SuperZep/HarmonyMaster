@@ -105,6 +105,7 @@ i.ct{background:var(--maj)}i.tn{background:var(--min)}i.av{background:#6e5a74}i.
 .vlist{list-style:none;padding:0;margin:12px 0 0}
 .rhrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.rhc{display:flex;flex-direction:column;gap:4px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;min-width:104px}.rhc b{font-size:16px}.rhc select{min-height:36px}.rhc .chk{font-size:13px}
 .chop .chn{font-size:15px;font-weight:600}.chop .chc{font-size:17px;margin:4px 0;letter-spacing:.02em}
+.vplay{display:inline-flex;align-items:center;gap:6px}.vplay svg{width:14px;height:14px}
 .vlist>li{padding:12px 0;border-top:1px solid var(--line)}
 .vh{display:flex;justify-content:space-between;gap:10px}
 .vc{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
@@ -578,7 +579,7 @@ function pump(){
   next+=dur;
  }
 }
-function stop(){clearInterval(pumpT);st.playing=false;st.step=-1;st.qkind=null;if(typeof rPh!=='undefined'&&rPh>=0){rPh=-1;if(VIEW==='comp')renderRoll()}const hadQ=st.queue;st.queue=null;st.onq=null;if(hadQ){const b=$('splay');if(b)b.textContent='Ascolta il brano';document.querySelectorAll('#stl .blk').forEach(b=>b.classList.remove('on'))}mark();btn()}
+function stop(){clearInterval(pumpT);if(typeof vplay!=='undefined'&&vplay>=0){vplay=-1;updVarBtns()}st.playing=false;st.step=-1;st.qkind=null;if(typeof rPh!=='undefined'&&rPh>=0){rPh=-1;if(VIEW==='comp')renderRoll()}const hadQ=st.queue;st.queue=null;st.onq=null;if(hadQ){const b=$('splay');if(b)b.textContent='Ascolta il brano';document.querySelectorAll('#stl .blk').forEach(b=>b.classList.remove('on'))}mark();btn()}
 function btn(){$('plab').textContent=st.playing&&(!st.queue||st.qkind==='sec')?'Ferma':VIEW==='comp'?'Ascolta la sezione':'Ascolta il giro';$('pico').setAttribute('d',st.playing?'M5 4h4v12H5zM11 4h4v12h-4z':'M5 3l12 7-12 7z')}
 function preview(list){
  if(!list.length||!initAudio())return;if(ac.state==='suspended')ac.resume();if(st.playing)stop();
@@ -791,8 +792,11 @@ function variants(){
 }
 const vname=c=>{const off=(st.tonic-P[st.i].base+12)%12,pc=(c.o+off)%12;return{pc,q:c.q,k:kind(c.q),name:nn(pc,spell(P[st.i],st.tonic,pc))+qn(c.q)}};
 let VAR=[];
+let vplay=-1;
+const vbtn=on=>`<svg viewBox="0 0 20 20" aria-hidden="true"><path d="${on?'M5 4h4v12H5zM11 4h4v12h-4z':'M5 3l12 7-12 7z'}" fill="currentColor"/></svg>${on?'Ferma':'Ascolta'}`;
+function updVarBtns(){document.querySelectorAll('#vlist [data-vh]').forEach(b=>{const on=+b.dataset.vh===vplay;b.innerHTML=vbtn(on);b.setAttribute('aria-pressed',on)})}
 function renderVars(){
- const box=$('vlist');if(!box)return;const p=P[st.i];
+ const box=$('vlist');if(!box)return;const p=P[st.i];if(vplay>=0&&st.playing)stop();
  const base=p.ch.map(c=>{const x=parse(c);return{o:x.pc,q:x.q}});
  $('vbase').textContent=base.length?`Originalità del giro attuale: ${originality(base,p.base,p.minor)}%. Le varianti cambiano gli accordi, non il numero di battute.`:'Aggiungi accordi al tuo giro per generare le varianti.';
  if(!VAR.length){box.innerHTML='';return}
@@ -800,11 +804,11 @@ function renderVars(){
  box.innerHTML=VAR.map((v,j)=>`<li><div class="vh"><b>${LV[v.lv]}</b><span class="pc">${v.orig}% originale</span></div><div class="bar"><i style="width:${v.orig}%;background:var(--dom)"></i></div>
  <div class="vc">${v.list.map(c=>{const n=vname(c);return`<span class="vch" style="--c:${COL[n.k]}">${esc(n.name)}<small>${esc(roman((c.o-p.base+12)%12,c.q))}</small></span>`}).join('')}</div>
  <ul class="vw">${v.why.map(w=>`<li>${esc(w)}</li>`).join('')||'<li>Nessuna modifica possibile a questo livello.</li>'}</ul>
- <div class="sa"><button type="button" class="sm" data-vh="${j}">Ascolta</button><button type="button" class="sm on" data-vl="${j}">Usa in questa sezione</button></div></li>`).join('');
+ <div class="sa"><button type="button" class="sm vplay" data-vh="${j}" aria-pressed="${vplay===j}">${vbtn(vplay===j)}</button><button type="button" class="sm on" data-vl="${j}">Usa in questa sezione</button></div></li>`).join('');
 }
-$('vgen').addEventListener('click',()=>{vseed++;VAR=variants();renderVars();$('vgen').textContent='Altre idee'});
+$('vgen').addEventListener('click',()=>{if(vplay>=0&&st.playing)stop();vseed++;VAR=variants();renderVars();$('vgen').textContent='Altre idee'});
 $('vlist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.vh!=null){preview(VAR[+b.dataset.vh].list.map(vname))}
+ if(b.dataset.vh!=null){const j=+b.dataset.vh,was=vplay===j&&st.playing;if(st.playing)stop();if(was)return;const p=P[st.i],bt=(p.beats||4)/4*BPB();const its=VAR[j].list.map(c=>({ch:vname(c),beats:bt,mel:[]}));playQueue(its,true,()=>{});vplay=j;updVarBtns();btn()}
  else if(b.dataset.vl!=null){const p=P[st.i],v=VAR[+b.dataset.vl];toLab(v.list.map(c=>({pc:(c.o-p.base+st.tonic+24)%12,q:c.q})),st.tonic,true)}});
 
 /* ---------- export MIDI ---------- */
