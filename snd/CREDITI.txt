@@ -1,0 +1,3 @@
+Campioni dalla raccolta tonejs-instruments (https://github.com/nbrosowsky/tonejs-instruments), pacchetti npm tonejs-instrument-*-mp3, licenza MIT.
+Tagliati, normalizzati e convertiti in mono da Ruota dei giri.
+Cartelle: gtr chitarra acustica, nyl chitarra classica, egt chitarra elettrica, org organo, hrp arpa, vln violino, cel violoncello, bas basso elettrico, cbs contrabbasso, flt flauto, sax sax, tpt tromba, cla clarinetto. Ogni file e' il numero MIDI della nota.
