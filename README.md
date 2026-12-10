@@ -34,6 +34,7 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 - Export del brano: MIDI, audio WAV, sigla in PDF e partitura per band in MusicXML (melodia, accordi, basso, batteria) da aprire con MuseScore, Sibelius, Finale o Dorico
 - «Importa partitura»: carica un MusicXML (.musicxml, .xml, .mxl) e lo trasforma in un brano con sezioni, accordi (dalle sigle o ricavati dalle note), melodia e testo
 - App installabile e utilizzabile offline (pulsante «Installa l'app» su Chrome ed Edge)
+- Tre temi di colore (Notte, Giorno, Jazz club) dall'icona della tavolozza in alto a destra
 - Barra di ascolto fissa in basso; annulla/ripeti (Ctrl+Z, Ctrl+Y), spazio per ascoltare, più brani salvati con un nome
 
 ## Struttura
