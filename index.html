@@ -258,7 +258,7 @@ footer p{max-width:90ch;margin:0 0 6px}
 <section class="songtop">
 <div class="gtop"><h2 class="vh2">Il brano</h2><span class="gt" id="ssum"></span></div>
 <div class="stl" id="stl"></div>
-<div class="sa"><button type="button" class="sm" id="sadd">Aggiungi sezione</button><button type="button" class="sm" id="sreset">Ricomincia dall'esempio</button><button type="button" class="sm" id="snew">Nuovo brano</button><label class="ctl" for="smeter">Metro <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (valzer)</option><option value="6/8">6/8</option></select></label><span class="exp"><span class="gt">Esporta</span><button class="sm" id="smid" type="button">MIDI</button><button class="sm" id="swav" type="button">Audio WAV</button><button class="sm" id="spdf" type="button">Sigla PDF</button></span></div>
+<div class="sa"><button type="button" class="sm" id="sadd">Aggiungi sezione</button><button type="button" class="sm" id="sreset">Ricomincia dall'esempio</button><button type="button" class="sm" id="snew">Nuovo brano</button><label class="ctl" for="smeter">Metro <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (valzer)</option><option value="6/8">6/8</option></select></label><span class="exp"><span class="gt">Esporta</span><button class="sm" id="smid" type="button">MIDI</button><button class="sm" id="swav" type="button">Audio WAV</button><button class="sm" id="spdf" type="button">Sigla PDF</button><button class="sm" id="sxml" type="button" title="MusicXML per MuseScore, Sibelius, Finale, Dorico">Partitura</button></span></div>
 </section>
 <div class="cgrid">
 <section class="cblock" aria-label="Sezione selezionata">
@@ -1309,6 +1309,76 @@ async function renderWav(items){
 $('swav').addEventListener('click',async()=>{const b=$('swav'),its=songItems();if(!its.length||b.disabled)return;b.disabled=true;const old=b.textContent;b.textContent='Registro…';$('smsg').textContent='Sto registrando il brano: può volerci fino a un minuto.';
  try{const w=await renderWav(its);saveZip(slug(curName)+'-'+st.bpm+'bpm-audio',[{name:slug(curName)+'.wav',data:w}],$('smsg'),'Fatto: nello zip c\'è il file WAV del brano.')}catch(e){$('smsg').textContent='Non riesco a registrare l\'audio in questo browser.'}
  b.disabled=false;b.textContent=old});
+/* ---------- partitura per band (MusicXML) ---------- */
+const FIFTHS=[0,-5,2,-3,4,-1,-6,1,-4,3,-2,5];
+const DPOS={k:['F',4],s:['C',5],h:['G',5,'x'],o:['G',5,'circle-x'],p:['D',4,'x'],r:['F',5,'x'],cr:['A',5,'x'],cl:['A',4],cs:['E',5],cp:['C',5,'x']};
+const DNAME={k:'Cassa',s:'Rullante',h:'Charleston',o:'Charleston aperto',p:'Charleston a pedale',r:'Ride',cr:'Crash',cl:'Cajón basso',cs:'Cajón slap',cp:'Battimani'};
+const HK={'':['major',''],m:['minor','m'],'7':['dominant','7'],m7:['minor-seventh','m7'],maj7:['major-seventh','maj7'],m7b5:['half-diminished','m7b5'],dim:['diminished','dim'],sus4:['suspended-fourth','sus4'],add9:['major','add9']};
+const DUR=[[16,'whole',0],[12,'half',1],[8,'half',0],[6,'quarter',1],[4,'quarter',0],[3,'eighth',1],[2,'eighth',0],[1,'16th',0]];
+function spellX(pc,fl){const S=fl?['C','D','D','E','E','F','G','G','A','A','B','B']:['C','C','D','D','E','F','F','G','G','A','A','B'],A=fl?[0,-1,0,-1,0,0,-1,0,-1,0,-1,0]:[0,1,0,1,0,0,1,0,1,0,1,0];return[S[pc],A[pc]]}
+function bandXml(items,title){
+ const G=4,bpb=BPB(),MB=bpb*G,sty=st.sty,swing=['swing','shuffle','doowop'].includes(sty);
+ const q=b=>{const w=Math.floor(b+1e-6);let f=b-w;if(swing){if(Math.abs(f-.67)<.04)f=.5;else if(Math.abs(f-.333)<.04)f=.25}return Math.round((w+f)*G)};
+ const C=[],B=[],D=[],ML=[],H=[],MK=[],KY=[];const saveV=lastV,ita=st.ita;lastV=null;st.ita=false;let t=0,lk=null;
+ items.forEach((it,k)=>{const s0=t,sc=song[it.sec],kt=sc?(skey+sc.k+12)%12:0;
+  if(kt!==lk){KY.push({u:Math.floor(q(s0)/MB)*MB,f:FIFTHS[kt]});lk=kt}
+  if(it.mark)MK.push({u:q(s0),name:it.mark});
+  if(!it.rest)H.push({u:q(s0),ch:it.ch});
+  (it.mel||[]).forEach(n=>ML.push({u:q(s0+n.o),e:q(s0+n.o+n.l),m:n.m}));
+  if(!it.rest)gen(it.ch,items[(k+1)%items.length].ch,it.beats,voice(it.ch),it).forEach(e=>{const u=q(s0+e.b);if(e.k==='d')D.push({u,ty:e.ty});else(e.k==='c'?C:B).push({u,e:q(s0+e.b+e.l),m:e.m})});
+  t+=it.beats});
+ lastV=saveV;st.ita=ita;
+ const total=Math.max(MB,Math.ceil(q(t)/MB)*MB),NM=total/MB;
+ const mono=(ev,key)=>{const g=new Map();ev.forEach(x=>{if(x.u>=total)return;let o=g.get(x.u);if(!o){o={u:x.u,e:x.e,ps:[]};g.set(x.u,o)}o.e=Math.max(o.e,x.e);const v=key?x[key]:x.m;if(!o.ps.includes(v))o.ps.push(v)});
+  const a=[...g.values()].sort((x,y)=>x.u-y.u);a.forEach((x,i)=>{const nx=a[i+1]?a[i+1].u:total;x.e=Math.min(Math.max(x.e,x.u+1),nx,total);if(a[i+1]&&nx-x.e<=1&&Math.floor(x.u/MB)===Math.floor(nx/MB))x.e=nx});return a};
+ const keyAt=u=>{let f=KY.length?KY[0].f:0;KY.forEach(k=>{if(k.u<=u)f=k.f});return f};
+ const harmAt=new Map();H.forEach(h=>{if(h.u<total)harmAt.set(h.u,h.ch)});
+ function pieces(stream,m0,m1,splits){const out=[];let cur=m0;
+  stream.forEach(x=>{if(x.e<=m0||x.u>=m1)return;const a=Math.max(x.u,m0),b=Math.min(x.e,m1);if(a>cur)out.push({u:cur,e:a,ps:null});out.push({u:a,e:b,ps:x.ps,ts:x.u<m0,tn:x.e>m1});cur=b});
+  if(cur<m1)out.push({u:cur,e:m1,ps:null});
+  const cut=[];out.forEach(p=>{let pts=splits.filter(s=>s>p.u&&s<p.e),a=p.u;pts.concat([p.e]).forEach((b,i,arr)=>{cut.push({u:a,e:b,ps:p.ps,ts:i===0?p.ts:!!p.ps,tn:i===arr.length-1?p.tn:!!p.ps});a=b})});
+  const fin=[];cut.forEach(p=>{let a=p.u;const parts=[];let left=p.e-p.u;while(left>0){const d=DUR.find(z=>z[0]<=left);parts.push(d);left-=d[0]}
+   parts.forEach((d,i)=>{fin.push({u:a,d,ps:p.ps,ts:i===0?p.ts:!!p.ps,tn:i===parts.length-1?p.tn:!!p.ps,full:!p.ps&&p.u===m0&&p.e===m1});a+=d[0]})});
+  return fin}
+ const harmXml=(ch,fl)=>{const[r,al]=spellX(ch.pc,fl),hk=HK[ch.q]||HK[''];return`<harmony><root><root-step>${r}</root-step>${al?`<root-alter>${al}</root-alter>`:''}</root><kind text="${hk[1]}">${hk[0]}</kind>${ch.q==='add9'?'<degree><degree-value>9</degree-value><degree-alter>0</degree-alter><degree-type>add</degree-type></degree>':''}</harmony>`};
+ function noteXml(p,staff,opt){if(p.full)return`<note><rest measure="yes"/><duration>${p.d[0]}</duration><voice>${staff}</voice>${opt.ns?`<staff>${staff}</staff>`:''}</note>`;
+  const[du,ty,dot]=p.d,tie=(p.ts?'<tie type="stop"/>':'')+(p.tn?'<tie type="start"/>':''),tied=(p.ts?'<tied type="stop"/>':'')+(p.tn?'<tied type="start"/>':''),tail=`<voice>${staff}</voice><type>${ty}</type>${dot?'<dot/>':''}`;
+  if(!p.ps)return`<note><rest/><duration>${du}</duration>${tail}${opt.ns?`<staff>${staff}</staff>`:''}</note>`;
+  const ps=opt.drum?p.ps:p.ps.slice().sort((a,b)=>a-b);
+  return ps.map((m,i)=>{let pit,extra='',inst='';if(opt.drum){const dp=DPOS[m]||DPOS.s;pit=`<unpitched><display-step>${dp[0]}</display-step><display-octave>${dp[1]}</display-octave></unpitched>`;inst=`<instrument id="P${opt.id}-I${m}"/>`;if(dp[2])extra=`<notehead>${dp[2]}</notehead>`}
+   else{const w=m+(opt.tr||0),[s,a]=spellX(((w%12)+12)%12,opt.fl);pit=`<pitch><step>${s}</step>${a?`<alter>${a}</alter>`:''}<octave>${Math.floor(w/12)-1}</octave></pitch>`}
+   return`<note>${i?'<chord/>':''}${pit}<duration>${du}</duration>${tie}${inst}${tail}${opt.drum?'<stem>up</stem>':''}${extra}${opt.ns?`<staff>${staff}</staff>`:''}${i===0&&p.b1?`<beam number="1">${p.b1}</beam>`+(p.b2?`<beam number="2">${p.b2}</beam>`:''):''}${tied?`<notations>${tied}</notations>`:''}</note>`}).join('')}
+ const TS=smeter==='6/8'?[6,8]:smeter==='3/4'?[3,4]:[4,4];
+ const parts=[];
+ if(ML.length)parts.push({name:'Melodia',abbr:'Mel.',prog:{flute:74,sax:66,violin:41,trumpet:57,clarinet:72,synth:81}[st.mel]||74,staves:[{s:mono(ML),clef:'<sign>G</sign><line>2</line>'}],harm:1});
+ const gt=GTR(st.ins),cn=INS[st.ins]||'Accordi',cp=({piano:1,soft:1,felt:1,ep:5,ep2:6,guitar:26,nylon:25,egtr:28,organ:17,harp:47,strings:49,harpsi:7,pad:90}[st.ins])||1;
+ if(gt)parts.push({name:cn,abbr:'Chit.',prog:cp,tr:12,oct:1,staves:[{s:mono(C),clef:'<sign>G</sign><line>2</line>'}],harm:!ML.length});
+ else parts.push({name:cn,abbr:'Acc.',prog:cp,staves:[{s:mono(C.filter(x=>x.m>=60)),clef:'<sign>G</sign><line>2</line>'},{s:mono(C.filter(x=>x.m<60)),clef:'<sign>F</sign><line>4</line>'}],harm:!ML.length});
+ if(B.length){const el=st.sty!=='barocco'&&st.sty!=='ballad'&&st.sty!=='none';parts.push({name:el?(bassId()==='cbs'?'Contrabbasso':'Basso elettrico'):'Basso',abbr:'Bs.',prog:el?(bassId()==='cbs'?33:34):1,tr:el?12:0,oct:el,staves:[{s:mono(B),clef:'<sign>F</sign><line>4</line>'}]})}
+ if(D.length){const dd=D.map(x=>({u:x.u,e:x.u+G,ty:x.ty}));parts.push({name:'Batteria',abbr:'Batt.',drum:1,types:[...new Set(D.map(x=>x.ty))],staves:[{s:mono(dd,'ty'),clef:'<sign>percussion</sign>'}]})}
+ let pl='<part-list>';parts.forEach((p,i)=>{const id=i+1;pl+=`<score-part id="P${id}"><part-name>${esc(p.name)}</part-name><part-abbreviation>${esc(p.abbr)}</part-abbreviation>`;
+  if(p.drum){p.types.forEach(ty=>pl+=`<score-instrument id="P${id}-I${ty}"><instrument-name>${DNAME[ty]||ty}</instrument-name></score-instrument>`);p.types.forEach(ty=>pl+=`<midi-instrument id="P${id}-I${ty}"><midi-channel>10</midi-channel><midi-unpitched>${(DMAP[ty]||38)+1}</midi-unpitched></midi-instrument>`)}
+  else pl+=`<score-instrument id="P${id}-I1"><instrument-name>${esc(p.name)}</instrument-name></score-instrument><midi-instrument id="P${id}-I1"><midi-channel>${i+1>=10?i+2:i+1}</midi-channel><midi-program>${p.prog}</midi-program></midi-instrument>`;
+  pl+='</score-part>'});pl+='</part-list>';
+ const body=parts.map((p,pi)=>{const id=pi+1,ns=p.staves.length>1;let x=`<part id="P${id}">`;
+  for(let mi=0;mi<NM;mi++){const m0=mi*MB,m1=m0+MB,fl=keyAt(m0)<0;x+=`<measure number="${mi+1}">`;
+   const kc=KY.find(k=>k.u===m0&&mi>0);
+   if(mi===0)x+=`<attributes><divisions>${G}</divisions>${p.drum?'':`<key><fifths>${keyAt(0)}</fifths></key>`}<time><beats>${TS[0]}</beats><beat-type>${TS[1]}</beat-type></time>${ns?'<staves>2</staves>':''}${p.staves.map((s,i)=>`<clef${ns?` number="${i+1}"`:''}>${s.clef}${p.oct?'<clef-octave-change>-1</clef-octave-change>':''}</clef>`).join('')}${p.tr?'<transpose><diatonic>0</diatonic><chromatic>0</chromatic><octave-change>-1</octave-change></transpose>':''}</attributes>`;
+   else if(kc&&!p.drum)x+=`<attributes><key><fifths>${kc.f}</fifths></key></attributes>`;
+   if(pi===0&&mi===0)x+=`<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>${st.bpm}</per-minute></metronome></direction-type><direction-type><words>${esc(STY[sty]||'')}${swing?' (crome swing)':''}</words></direction-type><sound tempo="${st.bpm}"/></direction>`;
+   if(pi===0)MK.filter(k=>k.u>=m0&&k.u<m1).forEach(k=>{x+=`<direction placement="above"><direction-type><rehearsal>${esc(k.name)}</rehearsal></direction-type>${k.u>m0?`<offset>${k.u-m0}</offset>`:''}</direction>`});
+   const hs=[...harmAt.keys()].filter(u=>u>=m0&&u<m1);
+   p.staves.forEach((sv,si)=>{if(si)x+=`<backup><duration>${MB}</duration></backup>`;
+    const ps=pieces(sv.s,m0,m1,p.harm&&si===0?hs:[]),BL=smeter==='6/8'?6:4;
+    let grp=[];const flush=()=>{if(grp.length>1)grp.forEach((pc,i)=>{pc.b1=i===0?'begin':i===grp.length-1?'end':'continue';if(pc.d[0]===1){const pv=grp[i-1],nx=grp[i+1],l=pv&&pv.d[0]===1,r=nx&&nx.d[0]===1;pc.b2=l&&r?'continue':r?'begin':l?'end':(i===0?'forward hook':'backward hook')}});grp=[]};
+    ps.forEach(pc=>{const ok=pc.ps&&pc.d[0]<4,last=grp[grp.length-1];if(ok&&last&&Math.floor(last.u/BL)===Math.floor(pc.u/BL)&&last.u+last.d[0]===pc.u)grp.push(pc);else{flush();if(ok)grp=[pc]}});flush();
+    ps.forEach(pc=>{if(p.harm&&si===0&&harmAt.has(pc.u)&&!pc.done){x+=harmXml(harmAt.get(pc.u),fl)}x+=noteXml(pc,si+1,{ns,fl,tr:p.tr,drum:p.drum,id})})});
+   x+='</measure>'}
+  return x+'</part>'}).join('');
+ return'<?xml version="1.0" encoding="UTF-8" standalone="no"?>\n<!DOCTYPE score-partwise PUBLIC "-//Recordare//DTD MusicXML 4.0 Partwise//EN" "http://www.musicxml.org/dtds/partwise.dtd">\n'+
+  `<score-partwise version="4.0"><work><work-title>${esc(title)}</work-title></work><identification><encoding><software>Ruota dei giri</software></encoding></identification>${pl}${body}</score-partwise>`;
+}
+$('sxml').addEventListener('click',()=>{const its=songItems();if(!its.length)return;try{const x=bandXml(its,curName);saveZip(slug(curName)+'-partitura',[{name:(slug(curName)||'brano')+'.musicxml',data:u8(x)}],$('smsg'),'Fatto: apri il file .musicxml dello zip con MuseScore, Sibelius, Finale o Dorico.')}catch(e){console.error(e);$('smsg').textContent='Non riesco a creare la partitura.'}});
 /* ---------- sigla in PDF ---------- */
 const WA={'–':0x96,'—':0x97,'‘':0x91,'’':0x92,'“':0x93,'”':0x94,'…':0x85,'•':0x95,'€':0x80};
 function pdfStr(s){s=s.replace(/♭/g,'b').replace(/♯/g,'#').replace(/𝄫/g,'bb').replace(/𝄪/g,'x');let o='';for(const ch of s){let c=ch.codePointAt(0);if(WA[ch])c=WA[ch];else if(c>255||(c>=0x80&&c<0xA0))c=63;const x=String.fromCharCode(c);o+=x==='('||x===')'||x==='\\'?'\\'+x:x}return'('+o+')'}
