@@ -340,7 +340,7 @@ footer p{max-width:90ch;margin:0 0 6px}
 </section>
 </main>
 <footer id="credits">
-<p>Gli accordi sono nella forma più comune del giro e trasposti nella tonalità scelta: molte canzoni lo usano solo nella strofa o nel ritornello, spesso in un'altra tonalità o con piccole varianti. I titoli aprono una ricerca su YouTube. Pianoforte, chitarre, organo, arpa, archi, basso, contrabbasso e strumenti della melodia sono campioni reali della raccolta tonejs-instruments (licenza MIT); clavicembalo, pad e batteria sono sintetizzati nel browser.</p>
+<p>Gli accordi sono nella forma più comune del giro e trasposti nella tonalità scelta: molte canzoni lo usano solo nella strofa o nel ritornello, spesso in un'altra tonalità o con piccole varianti. I titoli aprono una ricerca su YouTube. Pianoforte, chitarre, organo, arpa, archi, basso, contrabbasso e strumenti della melodia sono campioni reali della raccolta tonejs-instruments (licenza MIT); il pianoforte dolce e il piano felpato usano il Salamander Grand Piano di Alexander Holm (CC BY 3.0), i piani elettrici il soundfont FluidR3 GM (licenza MIT); clavicembalo, pad e batteria sono sintetizzati nel browser.</p>
 <p>Le voci segnate «da verificare» sono attribuzioni o trascrizioni incerte; il resto è controllato su fonti di storia della musica e trascrizioni diffuse.</p>
 </footer>
 <div class="transport" id="transport" role="region" aria-label="Ascolto e impostazioni">
@@ -429,9 +429,10 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 /* ---------- audio ---------- */
 Q.dim=[0,3,6];Q.sus4=[0,5,7];Q.add9=[0,4,7,14];
 const STY={pop:'Pop',doowop:"Doo-wop (12/8)",swing:'Swing jazz',shuffle:'Blues shuffle',rumba:'Rumba flamenca',barocco:'Barocco',rock:'Rock',ballad:'Ballata',disco:'Disco',none:'Solo accordi'};
-const INS={piano:'Pianoforte',guitar:'Chitarra acustica',nylon:'Chitarra classica',egtr:'Chitarra elettrica',organ:'Organo',harp:'Arpa',strings:'Archi',harpsi:'Clavicembalo',pad:'Pad'};
+const INS={piano:'Pianoforte',soft:'Pianoforte dolce',felt:'Piano felpato',ep:'Piano elettrico',ep2:'Piano elettrico brillante',guitar:'Chitarra acustica',nylon:'Chitarra classica',egtr:'Chitarra elettrica',organ:'Organo',harp:'Arpa',strings:'Archi',harpsi:'Clavicembalo',pad:'Pad'};
 const DEFINS={rumba:'nylon',rock:'egtr',barocco:'harpsi',none:'piano'};
 const MELS={flute:'Flauto',sax:'Sax',violin:'Violino',trumpet:'Tromba',clarinet:'Clarinetto',synth:'Synth'};
+const PNO=k=>k==='piano'||k==='soft'||k==='felt'||k==='ep'||k==='ep2';
 const GTR=k=>k==='guitar'||k==='nylon'||k==='egtr';
 const E8=(f)=>[0,.5,1,1.5,2,2.5,3,3.5].map(f),TRI=[0,.333,.667,1,1.333,1.667,2,2.333,2.667,3,3.333,3.667],SW=[0,.67,1,1.67,2,2.67,3,3.67];
 /* pattern: c=[beat,len,vel,kind] b=[beat,len,vel,deg] d=[beat,type,vel] */
@@ -455,10 +456,10 @@ function loadStat(){const el=$('lstat');if(!el)return;if(got<SAMP.length){el.tex
 SAMP.forEach(([f,m])=>{fetch('piano/'+f+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{raw[m]=b;decode(m)}).catch(()=>{}).finally(()=>{got++;loadStat()})});
 function decode(m){if(!ac||!raw[m]||pno[m])return;const b=raw[m];raw[m]=null;ac.decodeAudioData(b,x=>{pno[m]=x},()=>{})}
 /* strumenti campionati (tonejs-instruments, licenza MIT), caricati quando servono */
-const SS={"bas":[25,28,31,34,37,40,43,46,49,52,55,58,61],"cbs":[30,34,36,38,40,42,44,49,52,56,59],"cel":[36,39,43,46,49,52,55,58,61,64,67],"cla":[50,53,58,62,65,70,74,77,82,86,90],"egt":[40,45,48,51,54,57,60,63,66,69,72,75,78,81,84],"flt":[60,64,69,72,76,81,84,88,93,96],"gtr":[38,41,44,47,50,53,56,59,62,65,68,71,74],"hrp":[35,38,41,45,48,52,55,59,62,65,69,72,76,79,83,86,89],"nyl":[38,42,45,49,52,55,59,63,66,69,73,76,79,82],"org":[42,45,48,51,54,57,60,63,66,69,72,75,78,81,84],"sax":[53,56,59,62,65,68,71,74,77,80],"tpt":[48,53,57,63,65,67,74,77,81,84],"vln":[55,60,64,67,72,76,79,84,88,91,96]};
-const SN={gtr:'Chitarra acustica',nyl:'Chitarra classica',egt:'Chitarra elettrica',org:'Organo',hrp:'Arpa',vln:'Violino',cel:'Violoncello',bas:'Basso elettrico',cbs:'Contrabbasso',flt:'Flauto',sax:'Sax',tpt:'Tromba',cla:'Clarinetto'};
-const INSD={guitar:{id:'gtr',g:.5,r:.12,max:10},nylon:{id:'nyl',g:.6,r:.12,max:8},egtr:{id:'egt',g:.5,r:.1,max:8},organ:{id:'org',g:.4,a:.012,r:.07,max:6},harp:{id:'hrp',g:.6,r:.5,max:5},strings:{id:m=>m<60?'cel':'vln',g:.43,a:.09,r:.28,max:7}};
-const MELD={flute:{id:'flt',g:.9,a:.03,r:.12,max:6},sax:{id:'sax',g:.8,a:.015,r:.1,max:8},violin:{id:'vln',g:.8,a:.05,r:.15,max:6},trumpet:{id:'tpt',g:.75,a:.015,r:.1,max:6},clarinet:{id:'cla',g:.85,a:.02,r:.1,max:6}};
+const SS={"bas":[25,28,31,34,37,40,43,46,49,52,55,58,61],"cbs":[30,34,36,38,40,42,44,49,52,56,59],"cel":[36,39,43,46,49,52,55,58,61,64,67],"cla":[50,53,58,62,65,70,74,77,82,86,90],"egt":[40,45,48,51,54,57,60,63,66,69,72,75,78,81,84],"ep1":[24,27,30,33,36,39,42,45,48,51,54,57,60,63,66,69,72,75,78,81,84,87,90,93,96],"ep2":[24,27,30,33,36,39,42,45,48,51,54,57,60,63,66,69,72,75,78,81,84,87,90,93,96],"flt":[60,64,69,72,76,81,84,88,93,96],"gtr":[38,41,44,47,50,53,56,59,62,65,68,71,74],"hrp":[35,38,41,45,48,52,55,59,62,65,69,72,76,79,83,86,89],"nyl":[38,42,45,49,52,55,59,63,66,69,73,76,79,82],"org":[42,45,48,51,54,57,60,63,66,69,72,75,78,81,84],"pdl":[24,27,30,33,36,39,42,45,48,51,54,57,60,63,66,69,72,75,78,81,84,87,90,93,96],"sax":[53,56,59,62,65,68,71,74,77,80],"tpt":[48,53,57,63,65,67,74,77,81,84],"vln":[55,60,64,67,72,76,79,84,88,91,96]};
+const SN={gtr:'Chitarra acustica',nyl:'Chitarra classica',egt:'Chitarra elettrica',org:'Organo',pdl:'Pianoforte dolce',ep1:'Piano elettrico',ep2:'Piano elettrico brillante',hrp:'Arpa',vln:'Violino',cel:'Violoncello',bas:'Basso elettrico',cbs:'Contrabbasso',flt:'Flauto',sax:'Sax',tpt:'Tromba',cla:'Clarinetto'};
+const INSD={soft:{id:'pdl',g:0.81,r:.3,max:3},felt:{id:'pdl',g:0.98,a:.012,r:.35,max:3,lp:1300},ep:{id:'ep1',g:0.78,r:.2,max:3},ep2:{id:'ep2',g:0.65,r:.2,max:3},guitar:{id:'gtr',g:0.65,r:.12,max:10},nylon:{id:'nyl',g:0.78,r:.12,max:8},egtr:{id:'egt',g:0.65,r:.1,max:8},organ:{id:'org',g:0.52,a:.012,r:.07,max:6},harp:{id:'hrp',g:0.78,r:.5,max:5},strings:{id:m=>m<60?'cel':'vln',g:0.56,a:.09,r:.28,max:7}};
+const MELD={flute:{id:'flt',g:1.08,a:.03,r:.12,max:6},sax:{id:'sax',g:0.96,a:.015,r:.1,max:8},violin:{id:'vln',g:0.96,a:.05,r:.15,max:6},trumpet:{id:'tpt',g:0.9,a:.015,r:.1,max:6},clarinet:{id:'cla',g:1.02,a:.02,r:.1,max:6}};
 const sbank={},sraw={},sstat={};
 function loadSet(id){if(!SS[id]||sstat[id])return;sstat[id]={got:0,n:SS[id].length};sbank[id]={};sraw[id]={};loadStat();
  SS[id].forEach(m=>fetch('snd/'+id+'/'+m+'.mp3').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(b=>{sraw[id][m]=b;decS(id,m)}).catch(()=>{}).finally(()=>{sstat[id].got++;loadStat()}))}
@@ -469,7 +470,7 @@ function preloadCur(){needSets().forEach(loadSet)}
 function sampNote(id,m,t,len,v,dest,o){const bk=sbank[id];if(!bk)return false;let best=null,d=99;for(const k in bk){const dd=Math.abs(k-m);if(dd<d){d=dd;best=+k}}
  if(best===null||d>(o.max||7))return false;const s=ac.createBufferSource();s.buffer=bk[best];s.playbackRate.value=Math.pow(2,(m-best)/12);
  const g=ac.createGain(),a=o.a||.004,end=Math.min(t+len,t+s.buffer.duration/s.playbackRate.value);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.setValueAtTime(v,Math.max(t+a,end-.01));g.gain.setTargetAtTime(0,end,o.r||.1);
- s.connect(g);g.connect(dest);s.start(t);s.stop(end+(o.r||.1)*6);return true}
+ if(o.lp){const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=o.lp*(.75+.5*Math.min(1,v));f.Q.value=.3;s.connect(f);f.connect(g)}else s.connect(g);g.connect(dest);s.start(t);s.stop(end+(o.r||.1)*6);return true}
 function initAudio(){
  if(ac)return true;
  try{ac=new(window.AudioContext||window.webkitAudioContext)()}catch(e){return false}
@@ -549,17 +550,17 @@ function gen0(ch,nx,beats,vo,E){
  pat.c.forEach(([b,len,v,kd])=>{if(b>=beats)return;const l=Math.min(len,beats-b);
   if(kd&&kd[0]==='a')ev.push({k:'c',m:arp[(+kd.slice(1))%arp.length],b,l,v});
   else{const ns=kd==='u'?full.slice(-3).reverse():full;ns.forEach((m,i)=>ev.push({k:'c',m,b,l,v:v*(kd==='u'?.7:1),si:i}))}});
- const bi=sty==='barocco'?'harpsi':sty==='ballad'||sty==='none'?(st.ins==='pad'?'pad':'piano'):'bass';
+ const bi=sty==='barocco'?'harpsi':sty==='ballad'||sty==='none'?(st.ins==='pad'?'pad':PNO(st.ins)?st.ins:'piano'):'bass';
  pat.b.forEach(([b,len,v,dg])=>{if(b>=beats)return;const m=root+(dg==='R'&&bo?bo:degree(ch,nx,dg))+(bi==='bass'?0:12);ev.push({k:'b',m,b,l:Math.min(len,beats-b),v:v*(bi==='bass'?.9:bi==='harpsi'?.9:.8),bi})});
  pat.d.forEach(([b,ty,v])=>{if(b<beats)ev.push({k:'d',ty,b,v})});
  return ev;
 }
 function perform(ch,nx,t,bd,beats,o){if(o&&o.rest)return;
- const spread=GTR(st.ins)?.016:st.ins==='harpsi'||st.ins==='harp'?.014:st.ins==='piano'?.005:0;
+ const spread=GTR(st.ins)?.016:st.ins==='harpsi'||st.ins==='harp'?.014:PNO(st.ins)?.005:0;
  if(o&&o.mel)o.mel.forEach(n=>melNote(n.m,t+n.o*bd,n.l*bd*.95,.7));
  gen(ch,nx,beats,voice(ch),o).forEach(e=>{const tt=t+e.b*bd;
   if(e.k==='c')note(e.m,tt+(e.si||0)*spread,e.l*bd,e.v);
-  else if(e.k==='b'){if(e.bi==='bass'){const id=bassId();loadSet(id);if(!sampNote(id,e.m,tt,e.l*bd,e.v*.62,ins,{r:.05,a:.003,max:5}))pluck(e.m,tt,e.l*bd,e.v,'bass',ins)}else note(e.m,tt,e.l*bd,e.v,e.bi)}
+  else if(e.k==='b'){if(e.bi==='bass'){const id=bassId();loadSet(id);if(!sampNote(id,e.m,tt,e.l*bd,e.v*.78,ins,{r:.05,a:.003,max:5}))pluck(e.m,tt,e.l*bd,e.v,'bass',ins)}else note(e.m,tt,e.l*bd,e.v,e.bi)}
   else drum(e.ty,tt,e.v)});
 }
 let pumpT=0,next=0,si=-1;
@@ -830,7 +831,7 @@ function buildMidi(items,title){
   t+=beats*PQ});
  lastV=saveV;st.ita=ita;
  const us=Math.round(60e6/st.bpm),tempo=[{t:0,meta:0x51,data:[us>>16&255,us>>8&255,us&255]},{t:0,meta:0x58,data:smeter==='3/4'?[3,2,24,8]:smeter==='6/8'?[6,3,36,8]:[4,2,24,8]},...M];
- const prog={piano:0,guitar:25,nylon:24,egtr:27,organ:16,harp:46,strings:48,harpsi:6,pad:89}[st.ins]||0;
+ const prog={piano:0,soft:0,felt:0,ep:4,ep2:5,guitar:25,nylon:24,egtr:27,organ:16,harp:46,strings:48,harpsi:6,pad:89}[st.ins]||0;
  const tracks=[mtrk(tempo,title,0,null),mtrk(C,'Accordi',0,prog),mtrk(B,'Basso',1,st.sty==='barocco'?6:st.sty==='ballad'||st.sty==='none'?0:bassId()==='cbs'?32:33)];
  if(ML.length)tracks.push(mtrk(ML,'Melodia',2,{flute:73,sax:65,violin:40,trumpet:56,clarinet:71,synth:80}[st.mel]??73));
  if(D.length)tracks.push(mtrk(D,'Batteria',9,null));

@@ -1,3 +1,4 @@
 Campioni dalla raccolta tonejs-instruments (https://github.com/nbrosowsky/tonejs-instruments), pacchetti npm tonejs-instrument-*-mp3, licenza MIT.
-Tagliati, normalizzati e convertiti in mono da Ruota dei giri.
-Cartelle: gtr chitarra acustica, nyl chitarra classica, egt chitarra elettrica, org organo, hrp arpa, vln violino, cel violoncello, bas basso elettrico, cbs contrabbasso, flt flauto, sax sax, tpt tromba, cla clarinetto. Ogni file e' il numero MIDI della nota.
+pdl: Salamander Grand Piano V3 di Alexander Holm (CC BY 3.0), livello di dinamica 4, dal pacchetto npm @audio-samples/piano-mp3-velocity4 (MIT).
+ep1, ep2: soundfont FluidR3 GM (Frank Wen, licenza MIT), dal pacchetto npm soundfont-for-samplers.
+Tagliati, normalizzati e convertiti in mono da Ruota dei giri. Ogni file e' il numero MIDI della nota.
