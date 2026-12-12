@@ -1,0 +1,66 @@
+Dizionari usati dalla scheda Testo di Ruota dei giri
+=====================================================
+
+I file di questa cartella sono dati (nessun codice). Sono stati selezionati,
+filtrati e riformattati per l'app a partire dalle fonti qui sotto.
+
+it.json — parole italiane, sillabe e accento
+  Licenza: Creative Commons Attribuzione - Condividi allo stesso modo 4.0
+  (CC BY-SA 4.0), https://creativecommons.org/licenses/by-sa/4.0/
+  Fonti:
+  - FrequencyWords, lista italiana 2018 (Hermit Dave, da OpenSubtitles/OPUS),
+    https://github.com/hermitdave/FrequencyWords — CC BY-SA 4.0
+  - @langle/it (npm): pronuncia IPA, forme base e parti del discorso ricavate
+    da Wiktionary inglese e Wikizionario (contributori di Wiktionary), e
+    frequenze del Leipzig Corpora Collection — CC BY-SA 4.0 / CC BY 4.0
+
+it-sin.json — sinonimi italiani
+  Dizionario dei sinonimi italiano di LibreOffice (MyThes), © 2004-2020 Daniela
+  Volta, Giovanni Zuliani, Davide Prina, Andrea Pescetti, LibreItalia - Marina
+  Latini; con parte del thesaurus di Marcello Bianchetti (pubblico dominio).
+  Licenza: GNU GPL versione 3, https://www.gnu.org/licenses/gpl-3.0.html
+  Sorgente: https://github.com/LibreOffice/dictionaries (it_IT/th_it_IT_v2.dat)
+
+en.json — parole inglesi e pronuncia
+  - CMU Pronouncing Dictionary (Carnegie Mellon University), pacchetto npm
+    cmu-pronouncing-dictionary (licenza ISC, © Zeke Sikelianos e altri);
+    il dizionario CMU è distribuito con licenza di tipo BSD.
+  - Frequenze SUBTLEX-US, pacchetto npm subtlex-word-frequencies (ISC).
+  - Parole filtrate con l'elenco del lessico di @langle/en (Wiktionary),
+    CC BY-SA 4.0: per prudenza anche questo file è distribuito con CC BY-SA 4.0.
+
+en-sin.json — sinonimi inglesi
+  Thesaurus inglese di LibreOffice (th_en_US_v2), ricavato da WordNet.
+  Testo della licenza di WordNet, richiesto su tutte le copie:
+
+  WordNet Release 2.1
+  
+  This software and database is being provided to you, the LICENSEE, by  
+  Princeton University under the following license.  By obtaining, using  
+  and/or copying this software and database, you agree that you have  
+  read, understood, and will comply with these terms and conditions.:  
+    
+  Permission to use, copy, modify and distribute this software and  
+  database and its documentation for any purpose and without fee or  
+  royalty is hereby granted, provided that you agree to comply with  
+  the following copyright notice and statements, including the disclaimer,  
+  and that the same appear on ALL copies of the software, database and  
+  documentation, including modifications that you make for internal  
+  use or for distribution.  
+    
+  WordNet 2.1 Copyright 2005 by Princeton University.  All rights reserved.  
+    
+  THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND PRINCETON  
+  UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR  
+  IMPLIED.  BY WAY OF EXAMPLE, BUT NOT LIMITATION, PRINCETON  
+  UNIVERSITY MAKES NO REPRESENTATIONS OR WARRANTIES OF MERCHANT-  
+  ABILITY OR FITNESS FOR ANY PARTICULAR PURPOSE OR THAT THE USE  
+  OF THE LICENSED SOFTWARE, DATABASE OR DOCUMENTATION WILL NOT  
+  INFRINGE ANY THIRD PARTY PATENTS, COPYRIGHTS, TRADEMARKS OR  
+  OTHER RIGHTS.  
+    
+  The name of Princeton University or Princeton may not be used in  
+  advertising or publicity pertaining to distribution of the software  
+  and/or database.  Title to copyright in this software, database and  
+  any associated documentation shall at all times remain with  
+  Princeton University and LICENSEE agrees to preserve same.  

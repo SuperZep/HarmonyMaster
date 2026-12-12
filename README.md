@@ -42,6 +42,14 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 - Arrangiamento a strati per sezione: basso (note lunghe, pedale, walking, che scende), batteria dimezzata o assente, pad di archi, arpeggio, controcanto, stop prima del ritornello
 - Intro e finali pronti: cadenza perfetta, plagale, d'inganno, epica, piccarda, finale sospeso, sfumando, rallentando
 - Batteria campionata (kit MuseScore General, licenza MIT), groove dritto o swing e «suono umano»
+- Testi in italiano e in inglese, con dizionari di sillabe e accenti (37.000 parole italiane, 36.000 inglesi dal dizionario di pronuncia CMU) e di sinonimi
+- «Melodia dal testo»: mette i versi in musica con gli accenti sulle parti forti della battuta e la melodia sugli accordi
+- Melismi: tocca una sillaba sotto la griglia per tenerla su più note o per unire due note
+- Metrica dei versi (settenario, ottonario, endecasillabo…; in inglese giambi, trochei e metro della ballata) con consigli sul tempo e sulla lunghezza della frase
+- Cantabilità: vocali chiuse sugli acuti o sulle note lunghe, consonanti difficili sulle note veloci, respiri tra i versi
+- Rimario con rime per numero di sillabe, forme tronche, assonanze, rime interne, e sinonimi con lo stesso metro
+- «Tutto il brano»: dove compare il titolo, il gancio, i ritornelli uguali, il contrasto tra strofa e ritornello
+- Accordi e parole: le sigle sopra le sillabe, da copiare o in PDF; il testo va anche sotto le note nella partitura MusicXML
 - Barra di ascolto fissa in basso; annulla/ripeti (Ctrl+Z, Ctrl+Y), spazio per ascoltare, più brani salvati con un nome
 
 ## Struttura
