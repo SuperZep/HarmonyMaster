@@ -35,13 +35,20 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 - «Importa partitura»: carica un MusicXML (.musicxml, .xml, .mxl) e lo trasforma in un brano con sezioni, accordi (dalle sigle o ricavati dalle note), melodia e testo
 - App installabile e utilizzabile offline (pulsante «Installa l'app» su Chrome ed Edge)
 - Tre temi di colore (Notte, Giorno, Jazz club) dall'icona della tavolozza in alto a destra
+- Sviluppa il motivo: progressione, inversione, retrogrado, aumentazione, diminuzione, spostamento ritmico, domanda e risposta; «Costruisci la frase» le combina in automatico
+- Prosodia italiana: sillabe e accenti di ogni parola, controllo degli accenti sui tempi forti della melodia, versi piani/tronchi/sdruccioli, schema delle rime e ricerca di rime e assonanze
+- Curva del brano: nota più alta della melodia, energia e tensione armonica sezione per sezione, con il culmine e i consigli
+- Riarmonizza: la stessa melodia con quattro armonizzazioni (semplice, dominanti secondarie, prestiti, jazz)
+- Arrangiamento a strati per sezione: basso (note lunghe, pedale, walking, che scende), batteria dimezzata o assente, pad di archi, arpeggio, controcanto, stop prima del ritornello
+- Intro e finali pronti: cadenza perfetta, plagale, d'inganno, epica, piccarda, finale sospeso, sfumando, rallentando
+- Batteria campionata (kit MuseScore General, licenza MIT), groove dritto o swing e «suono umano»
 - Barra di ascolto fissa in basso; annulla/ripeti (Ctrl+Z, Ctrl+Y), spazio per ascoltare, più brani salvati con un nome
 
 ## Struttura
 
 - `index.html`: tutta l'app (HTML, CSS, JavaScript; Three.js r128 da cdnjs)
 - `piano/`: campioni di pianoforte (raccolta tonejs-instruments)
-- `snd/`: campioni degli altri strumenti (tonejs-instruments, licenza MIT)
+- `snd/`: campioni degli altri strumenti e della batteria (crediti e licenze in `snd/CREDITI.txt`)
 - `manifest.webmanifest`, `sw.js`, `icon-*.png`: app installabile e cache per l'uso offline
 
 ## In locale

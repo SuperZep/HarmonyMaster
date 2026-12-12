@@ -1,4 +1,5 @@
 Campioni dalla raccolta tonejs-instruments (https://github.com/nbrosowsky/tonejs-instruments), pacchetti npm tonejs-instrument-*-mp3, licenza MIT.
 pdl: Salamander Grand Piano V3 di Alexander Holm (CC BY 3.0), livello di dinamica 4, dal pacchetto npm @audio-samples/piano-mp3-velocity4 (MIT).
 ep1, ep2: soundfont FluidR3 GM (Frank Wen, licenza MIT), dal pacchetto npm soundfont-for-samplers.
+drm (batteria): kit Standard di MS Basic / MuseScore_General (S. Christian Collins e altri, da FluidR3 di Frank Wen; licenza MIT), dal pacchetto npm @jean-is/sounds. I file della batteria hanno il nome del colpo (k cassa, s rullante, h charleston...).
 Tagliati, normalizzati e convertiti in mono da Ruota dei giri. Ogni file e' il numero MIDI della nota.
