@@ -225,6 +225,52 @@ footer p{max-width:90ch;margin:0 0 6px}
 .rhl{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin:8px 0 0}.rhl b{margin-right:6px;font-size:13px;color:var(--mut)}
 .rw{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:3px 10px;font:13px Inter,sans-serif;cursor:pointer}.rw:hover{border-color:var(--maj)}
 .chips.sm3{gap:6px;margin:8px 0}
+
+/* ---- Componi in una schermata ---- */
+.menu{position:relative}.menu>summary{list-style:none;cursor:pointer}.menu>summary::-webkit-details-marker{display:none}.menu>summary::marker{content:''}
+.menu>summary.sm{display:inline-flex;align-items:center}
+.mpop{position:absolute;z-index:40;top:calc(100% + 6px);right:0;min-width:220px;display:flex;flex-direction:column;gap:6px;padding:10px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.mpop .sm{justify-content:flex-start;text-align:left;width:100%}.mpop select{width:100%}.mpop .ctl{flex-direction:column;align-items:stretch;gap:4px}.mpop .gt{margin:0;font-size:13px}
+.endm .mpop{left:0;right:auto;width:300px}.endm.rt .mpop{right:0;left:auto}
+.sthead{justify-content:flex-start;gap:6px 14px}.sthead .legend{margin:0;font-size:12px;gap:4px 12px}.stmenu{margin-left:auto;align-items:center}
+.strow{display:flex;gap:6px;align-items:flex-end;margin-top:6px}.stmain{flex:1;min-width:0}
+.curvebox{margin-right:56px;height:40px}.curvebox .curve{display:block;cursor:pointer}
+.stl{margin:4px 0 0}
+.endb{display:flex;flex-direction:column;justify-content:center;gap:2px;width:92px;min-height:60px;padding:6px 10px;box-sizing:border-box;border:1px dashed var(--line);border-radius:10px;color:var(--ink);font-size:13px}.endb span{color:var(--mut);font-size:12px}.endb:hover{border-color:var(--mut)}
+.cmsgw{font-size:13px;color:var(--mut);margin-top:6px}.cmsgw p{margin:0}.cmd summary{cursor:pointer;list-style:none}.cmd summary::marker{content:''}.cmd summary b{color:var(--dom);margin-left:4px}.cmd .cmsg{margin-top:4px}.cm1::before{content:'⚑ ';color:var(--dom)}
+.lane{display:block}.lane .lns{font:500 12px Inter,sans-serif;fill:var(--mut)}.lane .lns.st{font-weight:800;fill:var(--ink)}.lane .lns.bad{fill:var(--maj);font-weight:800}.lane .lnh{font:italic 12px Inter,sans-serif;fill:var(--mut)}
+.cgrid3{display:grid;gap:14px;margin-top:14px}
+.ccol{display:flex;flex-direction:column;gap:12px;min-width:0}
+.howto.pop{position:relative;margin:0}.howto.pop summary{font-size:0;min-height:24px;gap:0}.howto.pop summary::before{font-size:12px}.howto.pop[open]>p{position:absolute;z-index:35;top:28px;left:0;width:min(340px,80vw);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg2);box-shadow:0 12px 32px rgba(0,0,0,.3);color:var(--ink);font-size:13px}
+.gtop>h3+.howto.pop,.gtop>.seg+.howto.pop{margin-right:auto}
+#pvoc{padding:0;margin-top:8px}
+@media(min-width:1100px){.cgrid3{grid-template-columns:300px minmax(0,1fr) 380px;align-items:start}}
+body.compv .top{padding:8px max(2vw,14px);gap:6px 16px}body.compv h1{font-size:24px}body.compv .views button{min-height:36px;padding:0 14px;font-size:14px}body.compv .songbar select,body.compv .songbar input{min-height:36px}
+body.compv .songtop{padding:10px 14px;border-radius:14px}body.compv .songtop h2{font-size:18px}
+body.compv #vcomp{padding:4px max(1.4vw,12px) 0;max-width:1720px}
+body.compv .card{padding:12px 14px;border-radius:14px}body.compv .card+.card{margin-top:0}body.compv .h3s{font-size:15px}
+body.compv .ctools{padding:12px 14px;border-radius:14px;position:static;max-height:none}
+body.compv .ctools .tabs{gap:4px}body.compv .ctools .tabs [role=tab]{min-height:32px;padding:0 10px;font-size:12px}
+body.compv .chip{min-height:38px;min-width:52px;font-size:15px;padding:0 10px}body.compv #comp-chips .chips{gap:6px}
+body.compv .slist.one li{gap:6px}body.compv .slist select{min-height:34px;font-size:14px}body.compv .slist select[data-f="p"]{flex:1 1 100%}
+body.compv .rhrow{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px}body.compv .rhc{min-width:0;padding:6px}body.compv .rhc b{font-size:14px}body.compv .rhc select{min-height:30px;font-size:12px}
+body.compv .arrg{gap:6px 10px}body.compv .arrg select{min-height:32px;font-size:13px}
+body.compv .sm{min-height:34px}
+body.compv .transport{padding-block:6px;gap:6px 10px}body.compv .transport .play{min-height:40px}body.compv .transport select{min-height:34px;font-size:13px}body.compv .transport .ctl{font-size:13px}
+body.compv #smsg:not(:empty),body.compv #lstat:not(:empty),body.compv #midmsg:not(:empty){position:fixed;right:16px;bottom:calc(var(--trh,60px) + 10px);z-index:45;max-width:420px;padding:10px 14px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.3);color:var(--ink)}
+body.compv #lstat:not(:empty){bottom:calc(var(--trh,60px) + 64px)}
+html.fitc body{overflow:hidden}
+html.fitc #vcomp{display:flex;flex-direction:column;box-sizing:border-box;padding-bottom:0}
+html.fitc .songtop{flex:none}
+html.fitc .cgrid3{flex:1;min-height:0;align-items:stretch}
+html.fitc .ccol{overflow-y:auto;min-height:0;scrollbar-width:thin}html.fitc .ccol:not(.ctools){padding-right:2px}html.fitc body{padding-bottom:0!important}
+html.fitc .ctools{overflow-y:auto}
+body.compv .transport select{max-width:118px}body.compv .transport input[type=range]{width:76px;height:34px}body.compv .transport .play{padding-inline:12px 16px}body.compv .transport .ctl{gap:4px;white-space:nowrap}
+body.compv #pmelo>.gtop{gap:6px 8px;flex-wrap:wrap}body.compv #pmelo>.gtop .sa{gap:6px;flex-wrap:wrap}body.compv #pmelo .seg button{padding:0 9px;font-size:13px;min-height:32px}body.compv #rlen button{min-width:34px;padding:0 7px}body.compv #pmelo .ctl{font-size:13px}body.compv #mins{min-height:32px;font-size:13px;max-width:120px}body.compv #pmelo .sm{min-height:32px;padding:0 10px;font-size:13px}
+.ta{box-sizing:border-box;max-width:100%}body.compv .ctools .tabs [role=tab]{padding:0 7px;font-size:12px}body.compv .ctools .tabs{gap:3px}
+.ls{display:none}body.compv #pmelo .lf,body.compv .transport .hl{display:none}body.compv #pmelo .ls{display:inline}
+@media(max-width:1400px){body.compv .transport select{max-width:100px}body.compv .transport .play{font-size:15px}}
+@media(max-width:700px){.strow{flex-wrap:wrap}.stmain{flex:1 1 100%;order:-1}.strow>.endm{flex:1}.strow .endb{width:100%;min-height:44px;flex-direction:row;align-items:center;gap:8px}.endm.rt .mpop,.endm .mpop{width:min(300px,86vw)}.curvebox{margin-right:0}}
 </style>
 </head>
 <body>
@@ -280,15 +326,19 @@ footer p{max-width:90ch;margin:0 0 6px}
 </main>
 <main class="view comp" id="vcomp" aria-label="Componi" hidden>
 <section class="songtop">
-<div class="gtop"><h2 class="vh2">Il brano</h2><span class="gt" id="ssum"></span></div>
-<div class="stl" id="stl"></div>
-<div class="sa"><button type="button" class="sm" id="sadd">Aggiungi sezione</button><button type="button" class="sm" id="sreset">Ricomincia dall'esempio</button><button type="button" class="sm" id="snew">Nuovo brano</button><button type="button" class="sm" id="simp" title="MusicXML da MuseScore, Sibelius, Finale, Dorico">Importa partitura</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden><label class="ctl" for="smeter">Metro <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (valzer)</option><option value="6/8">6/8</option></select></label><span class="exp"><span class="gt">Esporta</span><button class="sm" id="smid" type="button">MIDI</button><button class="sm" id="swav" type="button">Audio WAV</button><button class="sm" id="spdf" type="button">Sigla PDF</button><button class="sm" id="sxml" type="button" title="MusicXML per MuseScore, Sibelius, Finale, Dorico">Partitura</button></span></div>
-<div class="curvew"><div class="gtop"><h3 class="h3s">Curva del brano</h3><span class="gt">Tocca una sezione per aprirla.</span></div><div class="scroll"><svg id="curve" class="curve" role="img" aria-label="Curva del brano: altezza della melodia, energia e tensione armonica sezione per sezione"></svg></div><div class="legend" id="curvelg"></div><ul class="cmsg" id="curvemsg"></ul></div>
-<div class="endrow"><label class="ctl" for="inty">Intro <select id="inty"></select></label><button type="button" class="sm" id="intgo">Metti l'intro</button><label class="ctl" for="ency">Finale <select id="ency"></select></label><button type="button" class="sm" id="engo">Metti il finale</button></div>
-<p class="gt" id="enwhy"></p>
+<div class="gtop sthead"><h2 class="vh2">Il brano</h2><span class="gt" id="ssum"></span><div class="legend" id="curvelg"></div>
+<div class="sa stmenu"><label class="ctl" for="smeter">Metro <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (valzer)</option><option value="6/8">6/8</option></select></label>
+<details class="menu" id="mbrano"><summary class="sm">Brano ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Aggiungi sezione</button><button type="button" class="sm" id="snew">Nuovo brano</button><button type="button" class="sm" id="sreset">Ricomincia dall'esempio</button><button type="button" class="sm" id="simp" title="MusicXML da MuseScore, Sibelius, Finale, Dorico">Importa partitura</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden></div></details>
+<details class="menu" id="mexp"><summary class="sm">Esporta ▾</summary><div class="mpop"><button class="sm" id="smid" type="button">MIDI</button><button class="sm" id="swav" type="button">Audio WAV</button><button class="sm" id="spdf" type="button">Sigla PDF</button><button class="sm" id="sxml" type="button" title="MusicXML per MuseScore, Sibelius, Finale, Dorico">Partitura</button></div></details></div></div>
+<div class="strow">
+<details class="menu endm" id="mintro"><summary class="endb"><b>Intro</b><span>scegli ▾</span></summary><div class="mpop"><label class="ctl" for="inty">Intro <select id="inty"></select></label><button type="button" class="sm" id="intgo">Metti l'intro</button></div></details>
+<div class="stmain"><div class="curvebox"><svg id="curve" class="curve" role="img" aria-label="Curva del brano: altezza della melodia, energia e tensione armonica sezione per sezione"></svg></div><div class="stl" id="stl"></div></div>
+<details class="menu endm rt" id="mfin"><summary class="endb"><b>Finale</b><span>scegli ▾</span></summary><div class="mpop"><label class="ctl" for="ency">Finale <select id="ency"></select></label><p class="gt" id="enwhy"></p><button type="button" class="sm" id="engo">Metti il finale</button></div></details>
+</div>
+<div id="curvemsg" class="cmsgw"></div>
 </section>
-<div class="cgrid">
-<section class="cblock" aria-label="Sezione selezionata">
+<div class="cgrid3">
+<section class="ccol cleft" aria-label="Sezione selezionata">
 <ol class="slist one" id="slist"></ol>
 <div class="card modbox" id="modbox" hidden></div>
 <div class="slot" id="comp-chips"></div>
@@ -302,12 +352,43 @@ footer p{max-width:90ch;margin:0 0 6px}
 <p class="hint2">Chi suona in questa sezione. Aggiungere uno strato alla volta, sezione dopo sezione, fa crescere il brano senza alzare il volume; uno «stop» prima del ritornello lo fa esplodere.</p>
 <div class="arrg" id="arrg"></div>
 </div>
-<div class="card" id="pchor">
+</section>
+<section class="ccol cmid" aria-label="Foglio di lavoro">
+<div class="card" id="pmelo">
+<div class="gtop"><div class="seg sm2" id="cvseg" role="group" aria-label="Vista"><button type="button" class="on" data-v="mel" aria-pressed="true">Melodia<span class="lf"> e testo</span></button><button type="button" data-v="voc" aria-pressed="false">Pentagramma</button></div><div class="sa"><div class="seg sm2" id="rlen" role="group" aria-label="Durata della nota"><button type="button" data-l=".5" title="croma"><span class="lf">croma</span><span class="ls">1/8</span></button><button type="button" data-l="1" class="on" title="semiminima"><span class="lf">semiminima</span><span class="ls">1/4</span></button><button type="button" data-l="2" title="minima"><span class="lf">minima</span><span class="ls">1/2</span></button><button type="button" data-l="4" title="semibreve"><span class="lf">semibreve</span><span class="ls">1</span></button></div><label class="ctl" for="mins"><span class="lf">Strumento</span><span class="ls" aria-hidden="true">♪</span> <select id="mins"></select></label><button type="button" class="sm on" id="rgen"><span class="lf">Proponi una </span>melodia</button><button type="button" class="sm" id="motopen">Motivo</button><button type="button" class="sm" id="rclr">Cancella</button></div></div>
+<p class="hint2">Tocca la griglia per mettere una nota, toccala di nuovo per toglierla; la melodia è una voce sola, quindi una nota nuova sostituisce quelle che si sovrappongono. Le righe color corallo sotto ogni accordo sono le sue note sicure; le righe scure sono note fuori scala, da usare solo di passaggio. La melodia si ripete a ogni giro della sezione, cambia tonalità con lei e finisce nel MIDI su una traccia a parte.</p>
+<div class="scroll rollw"><svg id="roll" class="roll" role="img" aria-label="Griglia della melodia: tempo da sinistra a destra, altezza dal basso in alto"></svg><svg id="lane" class="lane" role="img" aria-label="Sillabe del testo sotto le note"></svg></div>
+<p class="gt" id="rinfo"></p>
+</div>
+<div id="pvoc" class="card" hidden>
+<p class="hint2">Il giro scelto sul pentagramma, con le voci che si muovono il meno possibile da un accordo all'altro. Scegli i rivolti per far camminare il basso.</p>
+<div class="sa mrow"><label class="ctl" for="vmode">Rivolti <select id="vmode"><option value="auto">Automatici: basso per grado</option><option value="root">Tutti in fondamentale</option><option value="hand">Scegli a mano</option></select></label><button type="button" class="sm" id="vplay">Ascolta le voci</button><label class="ctl chk" for="vuse"><input type="checkbox" id="vuse"> Usa questi rivolti nell'ascolto e nel MIDI</label></div>
+<div class="scroll staffw"><svg id="staff" class="staff" role="img" aria-label="Pentagramma con gli accordi del giro"></svg></div>
+<p class="gt" id="vbass"></p>
+<div class="sa" id="vctl"></div>
+</div>
+</section>
+<aside class="info ctools ccol">
+<div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-p="pidee">Idee</button><button type="button" role="tab" aria-selected="false" data-p="plyrc">Testo</button><button type="button" role="tab" aria-selected="false" data-p="pgd">Note</button><button type="button" role="tab" aria-selected="false" data-p="pmot">Motivo</button><button type="button" role="tab" aria-selected="false" data-p="pmel">Ingresso</button><button type="button" role="tab" aria-selected="false" data-p="pbr">Tonalità</button><button type="button" role="tab" aria-selected="false" data-p="ptlab">Accordi</button></div>
+<div id="pidee" role="tabpanel">
+<div class="seg sm2" id="iseg" role="group" aria-label="Idee"><button type="button" class="on" data-s="pvar" aria-pressed="true">Varianti</button><button type="button" data-s="prm" aria-pressed="false">Riarmonizza</button><button type="button" data-s="pchor" aria-pressed="false">Ritornello</button></div>
+<div id="pvar">
+<p class="era" id="vbase"></p>
+<button type="button" class="sm on" id="vgen">Genera 3 varianti</button>
+<ol class="vlist" id="vlist"></ol>
+</div>
+<div id="prm" hidden>
+<p class="hint2">Tengo la melodia della sezione e cambio gli accordi sotto, con lo stesso ritmo armonico. Quattro modi di armonizzare la stessa melodia: ascoltali a confronto e usa quello che ti piace.</p>
+<button type="button" class="sm on" id="rmgo">Riarmonizza la sezione</button>
+<ol class="vlist" id="rmlist"></ol>
+</div>
+<div id="pchor" hidden>
 <div class="gtop"><h3 class="h3s" id="chh">Proponi il ritornello</h3><button type="button" class="sm on" id="chgo">Proponi</button></div>
 <p class="hint2">Guardo l'umore della sezione selezionata sulla mappa delle emozioni e cerco giri che le facciano da contrasto: uno più luminoso, uno con più tensione, e lo stesso giro più in alto. Ascoltali e aggiungi quello che ti piace subito dopo la sezione; se la sezione ha una melodia, ne propongo una anche per la nuova, in un registro più alto.</p>
 <ol class="vlist" id="chlist"></ol>
 </div>
-<div class="card" id="plyrc">
+</div>
+<div id="plyrc" role="tabpanel" hidden>
 <div class="gtop"><h3 class="h3s">Testo della sezione</h3></div>
 <p class="hint2">Una riga per verso. Conto le sillabe come si cantano, unendo le vocali tra una parola e l'altra (sinalefe), e le confronto con le battute della sezione e con le note della melodia. Il conteggio è automatico e può sbagliare su qualche iato o dittongo.</p>
 <textarea id="lyr" class="ta" rows="4" placeholder="Es.: Nel blu dipinto di blu" aria-label="Testo della sezione"></textarea>
@@ -316,39 +397,17 @@ footer p{max-width:90ch;margin:0 0 6px}
 <div class="sa mrow"><label class="ctl" for="rhw">Rime per <input id="rhw" class="tin" maxlength="30" placeholder="es. cuore" autocomplete="off"></label><button type="button" class="sm" id="rhgo">Cerca</button></div>
 <div id="rhout"></div>
 </div>
-<div class="card" id="pmelo">
-<div class="gtop"><h3 class="h3s">Melodia della sezione</h3><div class="sa"><div class="seg sm2" id="rlen" role="group" aria-label="Durata della nota"><button type="button" data-l=".5">croma</button><button type="button" data-l="1" class="on">semiminima</button><button type="button" data-l="2">minima</button><button type="button" data-l="4">semibreve</button></div><label class="ctl" for="mins">Strumento <select id="mins"></select></label><button type="button" class="sm" id="rgen">Proponi una melodia</button><button type="button" class="sm" id="rclr">Cancella</button></div></div>
-<p class="hint2">Tocca la griglia per mettere una nota, toccala di nuovo per toglierla; la melodia è una voce sola, quindi una nota nuova sostituisce quelle che si sovrappongono. Le righe color corallo sotto ogni accordo sono le sue note sicure; le righe scure sono note fuori scala, da usare solo di passaggio. La melodia si ripete a ogni giro della sezione, cambia tonalità con lei e finisce nel MIDI su una traccia a parte.</p>
-<div class="scroll rollw"><svg id="roll" class="roll" role="img" aria-label="Griglia della melodia: tempo da sinistra a destra, altezza dal basso in alto"></svg></div>
-<p class="gt" id="rinfo"></p>
-</div>
-<div class="card" id="pmot">
-<div class="gtop"><h3 class="h3s">Sviluppa il motivo</h3><button type="button" class="sm on" id="motfr">Costruisci la frase</button></div>
-<p class="hint2">Il motivo sono le prime battute della melodia qui sopra. Ti propongo le trasformazioni che i compositori usano per costruire una frase coerente invece di tante idee slegate: ascoltale e mettile dove vuoi. «Costruisci la frase» le combina in automatico: motivo, progressione, motivo, domanda… e alla fine la risposta.</p>
-<div class="sa mrow"><label class="ctl" for="motlen">Motivo <select id="motlen"><option value="1">1 battuta</option><option value="2" selected>2 battute</option></select></label><label class="ctl" for="motat">Metti dalla battuta <select id="motat"></select></label><label class="ctl chk"><input type="checkbox" id="motfit" checked> adatta agli accordi</label></div>
-<ol class="vlist" id="motlist"></ol>
-</div>
-<div id="pvoc" class="card">
-<p class="hint2">Il giro scelto sul pentagramma, con le voci che si muovono il meno possibile da un accordo all'altro. Scegli i rivolti per far camminare il basso.</p>
-<div class="sa mrow"><label class="ctl" for="vmode">Rivolti <select id="vmode"><option value="auto">Automatici: basso per grado</option><option value="root">Tutti in fondamentale</option><option value="hand">Scegli a mano</option></select></label><button type="button" class="sm" id="vplay">Ascolta le voci</button><label class="ctl chk" for="vuse"><input type="checkbox" id="vuse"> Usa questi rivolti nell'ascolto e nel MIDI</label></div>
-<div class="scroll staffw"><svg id="staff" class="staff" role="img" aria-label="Pentagramma con gli accordi del giro"></svg></div>
-<p class="gt" id="vbass"></p>
-<div class="sa" id="vctl"></div>
-</div>
-</section>
-<aside class="info ctools">
-<div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-p="pvar">Varianti</button><button type="button" role="tab" aria-selected="false" data-p="ptlab">Accordi a mano</button><button type="button" role="tab" aria-selected="false" data-p="pgd">Melodia</button><button type="button" role="tab" aria-selected="false" data-p="pmel">Dalla tua melodia</button><button type="button" role="tab" aria-selected="false" data-p="prm">Riarmonizza</button><button type="button" role="tab" aria-selected="false" data-p="pbr">Cambio di tonalità</button></div>
-<div id="pvar" role="tabpanel">
-<p class="era" id="vbase"></p>
-<button type="button" class="sm on" id="vgen">Genera 3 varianti</button>
-<ol class="vlist" id="vlist"></ol>
-</div>
-<div id="ptlab" role="tabpanel" hidden><div class="slot" id="comp-lab"></div><div id="labcta"><p class="era">Questa sezione usa un giro della ruota. Per cambiare, togliere o aggiungere accordi, rendila personalizzata: resta solo in questa sezione.</p><button type="button" class="sm on" id="mkcustom">Personalizza gli accordi</button></div></div>
 <div id="pgd" role="tabpanel" hidden>
 <div class="gtop"><span class="gt">Le note da usare sopra ogni accordo.</span><button type="button" class="sm" id="gscale">Ascolta accordo e scala</button></div>
 <div id="gtext"></div>
 <svg id="kbd" class="kbd" role="img" aria-label="Tastiera con le note consigliate per la melodia"></svg>
 <p class="hint2">Tocca un accordo per vederne le note, oppure avvia l'ascolto e la guida seguirà il giro. Tocca un tasto per sentirlo; il cerchio indica le note guida (terza e settima).</p>
+</div>
+<div id="pmot" role="tabpanel" hidden>
+<div class="gtop"><h3 class="h3s">Sviluppa il motivo</h3><button type="button" class="sm on" id="motfr">Costruisci la frase</button></div>
+<p class="hint2">Il motivo sono le prime battute della melodia qui sopra. Ti propongo le trasformazioni che i compositori usano per costruire una frase coerente invece di tante idee slegate: ascoltale e mettile dove vuoi. «Costruisci la frase» le combina in automatico: motivo, progressione, motivo, domanda… e alla fine la risposta.</p>
+<div class="sa mrow"><label class="ctl" for="motlen">Motivo <select id="motlen"><option value="1">1 battuta</option><option value="2" selected>2 battute</option></select></label><label class="ctl" for="motat">Metti dalla battuta <select id="motat"></select></label><label class="ctl chk"><input type="checkbox" id="motfit" checked> adatta agli accordi</label></div>
+<ol class="vlist" id="motlist"></ol>
 </div>
 <div id="pmel" role="tabpanel" hidden>
 <p class="hint2">Inserisci una melodia: suonala sulla tastiera qui sotto o con una tastiera MIDI, cantala nel microfono, oppure carica un file MIDI o audio con una sola voce. Ti propongo gli accordi e i giri famosi che le stanno sotto.</p>
@@ -358,20 +417,15 @@ footer p{max-width:90ch;margin:0 0 6px}
 <div class="sa mrow"><span id="mcount" class="lstat"></span><button type="button" class="sm" id="mundo">Togli l'ultima</button><button type="button" class="sm" id="mclear">Cancella</button><label class="ctl" for="hn">Accordi <select id="hn"><option>2</option><option selected>4</option><option>8</option></select></label></div>
 <div id="hres"></div>
 </div>
-<div id="prm" role="tabpanel" hidden>
-<p class="hint2">Tengo la melodia della sezione e cambio gli accordi sotto, con lo stesso ritmo armonico. Quattro modi di armonizzare la stessa melodia: ascoltali a confronto e usa quello che ti piace.</p>
-<button type="button" class="sm on" id="rmgo">Riarmonizza la sezione</button>
-<ol class="vlist" id="rmlist"></ol>
-</div>
 <div id="pbr" role="tabpanel" hidden>
 <p class="hint2">Scegli da quale tonalità parti e dove vuoi arrivare: ti propongo i modi classici per modulare, da ascoltare o da mostrare sulla ruota.</p>
 <div class="brow"><label class="ctl" for="bfrom">Da <select id="bfrom"></select></label><button type="button" class="sm" id="bswap" aria-label="Scambia le tonalità">⇄</button><label class="ctl" for="bto">A <select id="bto"></select></label></div>
 <div id="bres"></div>
 </div>
+<div id="ptlab" role="tabpanel" hidden><div class="slot" id="comp-lab"></div><div id="labcta"><p class="era">Questa sezione usa un giro della ruota. Per cambiare, togliere o aggiungere accordi, rendila personalizzata: resta solo in questa sezione.</p><button type="button" class="sm on" id="mkcustom">Personalizza gli accordi</button></div></div>
 </aside>
 </div>
-</main>
-<main class="view all" id="vall" aria-label="Allena e analizza" hidden>
+</main><main class="view all" id="vall" aria-label="Allena e analizza" hidden>
 <section id="pquiz" class="card" aria-labelledby="hquiz"><h2 class="vh2" id="hquiz">Allenamento d'ascolto</h2>
 <div class="sa mrow"><label class="ctl" for="qmode">Indovina <select id="qmode"><option value="giri">il giro</option><option value="accordi">l'accordo</option></select></label><label class="ctl" for="qlvl">Livello <select id="qlvl"><option value="1">Facile</option><option value="2">Medio</option><option value="3">Difficile</option></select></label><button type="button" class="sm on" id="qnew">Nuova domanda</button><button type="button" class="sm" id="qagain">Riascolta</button></div>
 <p class="gh" id="qprompt"></p>
@@ -399,7 +453,7 @@ footer p{max-width:90ch;margin:0 0 6px}
 <label class="ctl" for="sty">Stile <select id="sty"></select></label>
 <label class="ctl" for="snd">Suono <select id="snd"></select></label>
 <label class="ctl" for="feel">Groove <select id="feel"><option value="0">dritto</option><option value="0.5">swing leggero</option><option value="1">swing pieno</option></select></label>
-<label class="ctl chk" title="Piccole differenze di tempo e di forza tra le note, come quando suona una persona"><input type="checkbox" id="hum" checked> suono umano</label>
+<label class="ctl chk" title="Piccole differenze di tempo e di forza tra le note, come quando suona una persona"><input type="checkbox" id="hum" checked> <span class="hl">suono </span>umano</label>
 </div>
 <button class="tog" id="mid" type="button">MIDI del giro</button>
 
@@ -1238,7 +1292,7 @@ function setView(v){
  $(v==='comp'?'comp-chips':'esp-chips').append($('chips'));$(v==='comp'?'comp-lab':'esp-lab').append($('lab'));
  $('splay').hidden=v!=='comp';$('mid').hidden=v!=='esp';$('play').hidden=v==='all';$('credits').hidden=v!=='esp';$('songbar').hidden=v!=='comp';
  if(v==='comp')selSec(ssel);else{$('lab').hidden=!P[st.i].lab;if(st.i===LAB)renderLab()}
- btn();updUse();window.scrollTo(0,0);
+ btn();updUse();window.scrollTo(0,0);document.body.classList.toggle('compv',v==='comp');if(typeof fitComp==='function')requestAnimationFrame(fitComp);
 }
 $('views').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
 $('stl').addEventListener('click',e=>{const b=e.target.closest('.blk');if(!b)return;if(b.id==='sadd2')addSec();else selSec(+b.dataset.s)});
@@ -1272,7 +1326,7 @@ document.addEventListener('keydown',e=>{const t=e.target,typing=t.closest&&t.clo
  if(e.key===' '&&!t.closest('button,a,#fig')){if(VIEW==='comp')$('splay').click();else if(VIEW==='esp')$('play').click();e.preventDefault()}});
 /* spiegazioni a richiesta */
 document.querySelectorAll('.hint2').forEach(p=>{const d=document.createElement('details');d.className='howto';d.innerHTML='<summary>Come funziona</summary>';p.replaceWith(d);d.append(p)});
-const tro=new ResizeObserver(()=>{document.body.style.paddingBottom=($('transport').offsetHeight+12)+'px'});tro.observe($('transport'));
+const tro=new ResizeObserver(()=>{document.body.style.paddingBottom=($('transport').offsetHeight+12)+'px';document.documentElement.style.setProperty('--trh',$('transport').offsetHeight+'px')});tro.observe($('transport'));
 if(!LIB[curName])LIB[curName]={song:JSON.parse(JSON.stringify(song)),skey};renderLib();snap();$('songbar').hidden=true;$('splay').hidden=true;$('lab').hidden=true;
 
 /* ---------- melodia della sezione ---------- */
@@ -1292,9 +1346,9 @@ function renderRoll(){
  (sc.m||[]).forEach(n=>{if(n.d<RLO||n.d>RHI||n.b>=L)return;s+=`<rect x="${RLX+n.b*RCW+1.5}" y="${y(n.d)+1.5}" width="${Math.max(6,Math.min(n.l,L-n.b)*RCW-3)}" height="${RH-3}" rx="3" fill="${cv('note')}" stroke="${cv('maj')}"/>`});
  if(rPh>=0)s+=`<line x1="${RLX+rPh*RCW}" x2="${RLX+rPh*RCW}" y1="${RTY}" y2="${H-4}" stroke="${cv('maj')}" stroke-width="2"/>`;
  svg.innerHTML=s;
- if(typeof renderLyr==='function')renderLyr();const n=(sc.m||[]).length;$('rinfo').textContent=n?`${n} note su ${L/bpb>=1?Math.round(L/bpb*10)/10+' battute':L+' tempi'}, ripetute ${sc.r===1?'una volta':sc.r+' volte'} nella sezione.`:'Nessuna nota: tocca la griglia oppure «Proponi una melodia».';
+ if(typeof renderLyr==='function')renderLyr();if(V20){renderLane();fitRoll()}const n=(sc.m||[]).length;$('rinfo').textContent=n?`${n} note su ${L/bpb>=1?Math.round(L/bpb*10)/10+' battute':L+' tempi'}, ripetute ${sc.r===1?'una volta':sc.r+' volte'} nella sezione.`:'Nessuna nota: tocca la griglia oppure «Proponi una melodia».';
 }
-$('roll').addEventListener('click',e=>{const sc=song[ssel];if(!sc)return;const{t,L}=secOne(sc),r=$('roll').getBoundingClientRect(),x=e.clientX-r.left,yy=e.clientY-r.top;
+$('roll').addEventListener('click',e=>{const sc=song[ssel];if(!sc)return;const{t,L}=secOne(sc),r=$('roll').getBoundingClientRect(),rf=r.width/(+$('roll').getAttribute('width')||r.width)||1,x=(e.clientX-r.left)/rf,yy=(e.clientY-r.top)/rf;
  if(x<RLX||yy<RTY)return;const b=Math.floor((x-RLX)/RCW*2)/2,d=RHI-Math.floor((yy-RTY)/RH);if(b<0||b>=L||d<RLO||d>RHI)return;
  const m=(sc.m||[]).slice(),hit=m.findIndex(n=>n.d===d&&b>=n.b&&b<n.b+n.l);
  if(hit>=0)m.splice(hit,1);else{const l=Math.min(rLen,L-b);for(let i=m.length-1;i>=0;i--){const n=m[i];if(n.b<b+l&&n.b+n.l>b){if(n.b<b)n.l=b-n.b;else m.splice(i,1)}}m.push({b,l,d});m.sort((a,c)=>a.b-c.b);if(initAudio()){if(ac.state==='suspended')ac.resume();melNote(60+t+d,ac.currentTime+.02,.35,.8)}}
@@ -1625,7 +1679,7 @@ function sylLine(l){const ws=l.split(/[\s\-–—]+/).filter(x=>/[a-zàèéìí�
  return{n,s:n-sin}}
 function renderLyr(){const sc=song[ssel];if(!sc)return;const ta=$('lyr');if(document.activeElement!==ta)ta.value=sc.ly||'';
  const lines=(ta.value||'').split('\n').map(x=>x.trim()).filter(Boolean),{L,bpb}=secOne(sc),bars=Math.max(1,Math.round(L/bpb)),out=$('lyrout');
- if(V20)renderPros(sc,lines);
+ if(V20){renderPros(sc,lines);renderLane()}
  if(!lines.length){out.innerHTML='<p class="empty">Scrivi una riga per verso: conto le sillabe e le confronto con le battute e con la melodia.</p>';return}
  const cnt=lines.map(sylLine),tot=cnt.reduce((a,c)=>a+c.s,0),per=tot/sc.r,notes=(sc.m||[]).length,spb=per/bars;
  let msg=`${lines.length} ${lines.length===1?'verso':'versi'}, ${tot} sillabe cantate in tutto: circa ${Math.round(per)} per ogni giro di ${bars} ${bars===1?'battuta':'battute'} (${spb.toFixed(1)} a battuta a ${st.bpm} bpm). `;
@@ -1838,23 +1892,24 @@ function renderRhymes(){const q=$('rhw').value,out=$('rhout');if(!q.trim()){out.
  out.innerHTML=`<p class="gt">«${esc(q.trim())}» è ${ENDN[Math.min(3,r.k.end)]}: rima in «-${esc(r.k.key)}».</p>`+(sec('Rime',r.per)+sec('Assonanze',r.ass)+sec('Quasi rime',r.near)||'<p class="empty">Non ho rime per questa parola nel mio vocabolario di canzone: prova un sinonimo.</p>')+'<p class="hint2">Tocca una parola per aggiungerla alla fine del testo.</p>'}
 /* ---------- curva del brano ---------- */
 function curveData(){const bpb=BPB();let acc=0;return song.map((sc,i)=>{const b=secItems(sc,i).reduce((a,x)=>a+x.beats/bpb,0),m=sc.m||[],pk=m.length?Math.max(...m.map(n=>n.d))+sc.k:null,ten=secEmo(sc).y,e=sc.e||2;const o={i,n:sc.n,x0:acc,w:b,pk,ten,e};acc+=b;return o})}
-function renderCurve(){const svg=$('curve');if(!svg)return;const D=curveData(),tot=D.reduce((a,x)=>a+x.w,0)||1,W=Math.max(320,svg.parentNode.clientWidth||700),H=150,PT=14,PB=26,X=x=>x/tot*(W-8)+4,hy=v=>PT+(1-v)*(H-PT-PB);
+function renderCurve(){const svg=$('curve');if(!svg)return;const D=curveData(),tot=D.reduce((a,x)=>a+x.w,0)||1,W=Math.max(200,svg.parentNode.clientWidth||700),H=40,PT=6,PB=4,X=x=>x/tot*W,hy=v=>PT+(1-v)*(H-PT-PB);
  const pks=D.filter(d=>d.pk!=null).map(d=>d.pk),pmn=pks.length?Math.min(...pks)-2:0,pmx=pks.length?Math.max(...pks)+2:1,np=v=>(v-pmn)/Math.max(1,pmx-pmn);
  const tmn=Math.min(...D.map(d=>d.ten)),tmx=Math.max(...D.map(d=>d.ten));D.forEach(d=>{d.pn=d.pk==null?null:np(d.pk);d.en=(d.e-1)/2;d.tn=tmx-tmn>.05?.1+.8*(d.ten-tmn)/(tmx-tmn):.3;d.sc=(d.pn==null?d.en:d.pn)*.45+d.en*.35+d.tn*.2});
- let s='';D.forEach((d,k)=>{s+=`<rect x="${X(d.x0)}" y="${PT-6}" width="${Math.max(1,X(d.x0+d.w)-X(d.x0)-2)}" height="${H-PT-PB+10}" rx="6" fill="${d.i===ssel?cv('glow'):'transparent'}" stroke="${cv('line')}" data-s="${d.i}" class="cseg"/>`;s+=`<text x="${(X(d.x0)+X(d.x0+d.w))/2}" y="${H-8}" text-anchor="middle" class="cnl">${esc(d.n.replace('Pre-ritornello','Pre-rit.'))}</text>`});
- const line=(key,col,dash)=>{let p='',open=false;D.forEach(d=>{const v=d[key];if(v==null){open=false;return}const y=hy(v);p+=(open?'L':'M')+X(d.x0)+' '+y+'L'+X(d.x0+d.w)+' '+y;open=true});return p?`<path d="${p}" fill="none" stroke="${col}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"${dash?' stroke-dasharray="2 5"':''} pointer-events="none"/>`:''};
+ let s='';D.forEach(d=>{s+=`<rect x="${X(d.x0)}" y="0" width="${Math.max(1,X(d.x0+d.w)-X(d.x0)-3)}" height="${H}" rx="5" fill="${d.i===ssel?cv('glow'):'transparent'}" data-s="${d.i}" class="cseg"><title>${esc(d.n)}</title></rect>`});
+ const line=(key,col,dash)=>{let p='',open=false;D.forEach(d=>{const v=d[key];if(v==null){open=false;return}const y=hy(v);p+=(open?'L':'M')+(X(d.x0)+1)+' '+y+'L'+(X(d.x0+d.w)-2)+' '+y;open=true});return p?`<path d="${p}" fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"${dash?' stroke-dasharray="2 4"':''} pointer-events="none"/>`:''};
  s+=line('tn',cv('dom'),1)+line('en',cv('min'))+line('pn',cv('maj'));
- const ci=D.reduce((a,d)=>d.sc>=a.sc-1e-9?d:a,D[0]);if(ci)s+=`<text x="${(X(ci.x0)+X(ci.x0+ci.w))/2}" y="${PT+2}" text-anchor="middle" class="cst" pointer-events="none">★</text>`;
+ const ci=D.reduce((a,d)=>d.sc>=a.sc-1e-9?d:a,D[0]);if(ci)s+=`<text x="${(X(ci.x0)+X(ci.x0+ci.w))/2}" y="${H-3}" text-anchor="middle" class="cst" pointer-events="none">★</text>`;
  svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
- $('curvelg').innerHTML=`<span><i style="background:var(--maj)"></i>nota più alta della melodia</span><span><i style="background:var(--min)"></i>energia</span><span><i class="dash" style="background:var(--dom)"></i>tensione armonica</span><span>★ culmine</span>`;
- const tips=[];if(!pks.length)tips.push('Scrivi o proponi le melodie delle sezioni per vedere anche la curva della melodia.');
+ $('curvelg').innerHTML=`<span><i style="background:var(--maj)"></i>melodia</span><span><i style="background:var(--min)"></i>energia</span><span><i class="dash" style="background:var(--dom)"></i>tensione</span><span>★ culmine</span>`;
+ const tips=[];
  D.forEach(d=>{if(d.n!=='Ritornello')return;const v=D.slice(0,d.i).reverse().find(x=>x.n==='Strofa');if(!v)return;
   if(d.pk!=null&&v.pk!=null&&d.pk<=v.pk)tips.push(`Il ritornello (sezione ${d.i+1}) non sale più in alto della strofa che lo precede: di solito il ritornello è la parte più alta. Prova «Proponi una melodia» oppure alza di una terza le note lunghe.`);
   if(d.e<=v.e)tips.push(`Il ritornello (sezione ${d.i+1}) ha la stessa energia della strofa: alzala, oppure aggiungi uno strato nell'arrangiamento.`)});
  if(D.length>2&&D.every(d=>d.e===D[0].e))tips.push('Tutte le sezioni hanno la stessa energia: il brano rischia di restare piatto. Alterna sezioni leggere e piene.');
  const br=D.filter(d=>d.n==='Ponte'),chs=D.filter(d=>d.n==='Ritornello');if(br.length&&chs.length){const ct=chs.reduce((a,d)=>a+d.ten,0)/chs.length;br.forEach(b=>{if(Math.abs(b.ten-ct)<.08)tips.push(`Il ponte (sezione ${b.i+1}) ha la stessa tensione dei ritornelli: un ponte funziona quando porta altrove, con accordi più tesi o una tonalità vicina.`)})}
  if(ci&&D.length>=4){const f=Math.round((ci.x0+ci.w/2)/tot*100);tips.push(f<45?`Il punto più intenso (★, ${ci.n}) arriva presto, al ${f}% del brano: di solito funziona meglio tra i due terzi e i tre quarti, per avere un crescendo da ascoltare.`:f>92?`Il culmine (★) arriva proprio alla fine: va bene per un finale trionfale; se vuoi un finale che respira, abbassa l'energia dell'ultima sezione.`:`Il culmine (★, ${ci.n}) cade al ${f}% del brano: è una posizione classica.`)}
- $('curvemsg').innerHTML=tips.map(t=>`<li>${esc(t)}</li>`).join('')}
+ if(!pks.length)tips.push('Scrivi o proponi le melodie delle sezioni per vedere anche la curva della melodia.');
+ const box=$('curvemsg');if(!tips.length){box.innerHTML='';return}box.innerHTML=tips.length===1?`<p class="cm1">${esc(tips[0])}</p>`:`<details class="cmd"><summary><span class="cm1">${esc(tips[0])}</span> <b>+${tips.length-1}</b></summary><ul class="cmsg">${tips.slice(1).map(t=>`<li>${esc(t)}</li>`).join('')}</ul></details>`}
 $('curve').addEventListener('click',e=>{const r=e.target.closest('[data-s]');if(r)selSec(+r.dataset.s)});
 const cro=new ResizeObserver(()=>{if(VIEW==='comp')renderCurve()});cro.observe($('curve').parentNode);
 /* ---------- riarmonizza la melodia ---------- */
@@ -1940,6 +1995,24 @@ function melChanged(){renderMot();if(!$('prm').hidden)renderRm()}
 $('rhgo').addEventListener('click',renderRhymes);$('rhw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();renderRhymes()}});
 $('rhout').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;const ta=$('lyr'),sc=song[ssel];if(!sc)return;ta.value=ta.value.replace(/\s*$/,'')+' '+b.dataset.w;ta.dispatchEvent(new Event('input'))});
 renderEnd();V20=true;
+function renderLane(){const svg=$('lane'),sc=song[ssel];if(!svg||!sc)return;const{L}=secOne(sc),W=RLX+L*RCW+8,H=24;svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+ const lines=(sc.ly||'').split('\n').map(x=>x.trim()).filter(Boolean),notes=(sc.m||[]).slice().sort((a,c)=>a.b-c.b);if(!lines.length||!notes.length){svg.innerHTML=`<text x="${RLX}" y="16" class="lnh">${lines.length?'Scrivi le note: le sillabe del testo si mettono sotto.':'Il testo della sezione (scheda Testo) compare qui, una sillaba sotto ogni nota.'}</text>`;return}
+ const{res}=prosody(sc,lines),syl=res.flatMap(r=>r.syl);let o='';notes.forEach((n,i)=>{const y=syl[i];if(!y||n.b>=L)return;const t=y.t.replace('_','‿'),nx=i+1<notes.length?Math.min(notes[i+1].b,L):L,av=(nx-n.b)*RCW-3,ew=t.length*6.6,fit=ew>av&&av>4?` textLength="${Math.max(av,t.length*3.2).toFixed(1)}" lengthAdjust="spacingAndGlyphs"`:'';o+=`<text x="${RLX+n.b*RCW+2}" y="16" class="lns${y.st?' st':''}${y.bad?' bad':''}"${fit}>${esc(t)}</text>`});
+ const extra=syl.length-notes.length*sc.r;if(syl.length>notes.length&&sc.r===1&&extra>0)o+=`<text x="${W-6}" y="16" text-anchor="end" class="lnh">+${extra}</text>`;svg.innerHTML=o}
+function fitRoll(){const rl=$('roll'),ln=$('lane'),w=document.querySelector('#pmelo .rollw'),mid=document.querySelector('.cmid');if(!rl||!w||!mid)return;const W=+rl.getAttribute('width')||0,H=+rl.getAttribute('height')||0;
+ if(!document.documentElement.classList.contains('fitc')||!W||w.hidden||!w.offsetParent){rl.style.width=rl.style.height=ln.style.width=ln.style.height='';return}
+ const mt=mid.getBoundingClientRect().top,top=w.getBoundingClientRect().top-mt+mid.scrollTop,info=$('rinfo').offsetHeight||22,aH=mid.clientHeight-top-info-24-34,aW=w.clientWidth-4,f=Math.max(.6,Math.min(1.5,aW/W,aH/H));
+ rl.style.width=W*f+'px';rl.style.height=H*f+'px';const lw=+ln.getAttribute('width')||W;ln.style.width=lw*f+'px';ln.style.height=24*f+'px'}
+function fitComp(){const v=$('vcomp');if(!v)return;const wide=matchMedia('(min-width:1100px) and (min-height:620px)').matches&&VIEW==='comp';document.documentElement.classList.toggle('fitc',wide);if(!wide){v.style.height='';return}
+ const top=v.getBoundingClientRect().top+scrollY,tr=$('transport').offsetHeight;v.style.height=Math.max(420,innerHeight-top-tr)+'px';fitRoll()}
+addEventListener('resize',()=>fitComp());new ResizeObserver(()=>fitComp()).observe($('transport'));
+document.addEventListener('click',e=>{document.querySelectorAll('details.menu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});const b=e.target.closest('.mpop button');if(b){const d=b.closest('details.menu');if(d&&b.id!=='bswap')setTimeout(()=>d.open=false,0)}});
+$('iseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#iseg button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);$(x.dataset.s).hidden=!on});if(b.dataset.s==='prm')renderRm()});
+$('cvseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const voc=b.dataset.v==='voc';document.querySelectorAll('#cvseg button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('pvoc').hidden=!voc;['roll','lane'].forEach(id=>$(id).parentNode.hidden=voc);$('rinfo').hidden=voc;$('rlen').hidden=voc;$('rclr').hidden=voc;if(voc){setInv();drawStaff()}else fitRoll()});
+$('pvoc').remove;document.querySelector('#pmelo').append($('pvoc'));$('pvoc').classList.remove('card');
+$('motopen').addEventListener('click',()=>openTab('pmot'));
+document.querySelectorAll('.howto').forEach(d=>{const g=d.previousElementSibling;if(g&&g.classList.contains('gtop')){const h=g.querySelector('h3,h2,.seg');if(h){d.classList.add('pop');h.after(d)}}});
+
 renderSong();renderQuiz();
 
 /* ---------- 3D ---------- */
