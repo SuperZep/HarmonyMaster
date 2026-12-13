@@ -20,9 +20,9 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 
 ## Come è organizzata
 
-- **Esplora**: ruota 3D, mappa delle emozioni o Tonnetz 3D (rete di Eulero e Riemann, piana o arrotolata a toro, con le mosse P, R, L), storia e canzoni del giro, pulsante «Usa nel brano»
+- **Esplora**: ruota 3D, mappa delle emozioni, Tonnetz 3D (rete di Eulero e Riemann, piana o arrotolata a toro, con le mosse P, R, L) o ruota dei modi (dal lidio al locrio, con nota caratteristica, giro tipico ed esempi), storia e canzoni del giro, pulsante «Usa nel brano»
 - **Componi**: tutto in una schermata (da 1100×620 in su): in alto il brano a blocchi con la curva, l'intro e il finale; sotto tre colonne: la sezione scelta (accordi, ritmo armonico, arrangiamento), la melodia con le sillabe del testo sotto le note (o il pentagramma) e gli strumenti a schede (Idee, Testo, Note, Motivo, Ingresso, Tonalità, Accordi). I comandi del brano e gli export sono nei menu «Brano» ed «Esporta»
-- **Allena e analizza**: allenamento d'ascolto, analisi degli accordi di una canzone, armonia a quattro voci (soprano, contralto, tenore e basso con correttore delle regole classiche e soluzione proposta) e temperamenti storici (pitagorico, naturale, mesotonico, Werckmeister III, Vallotti)
+- **Allena e analizza**: sfida del giorno con diario, allenamento d'ascolto, analisi degli accordi di una canzone, armonia a quattro voci e basso continuo (correttore delle regole classiche e realizzazione proposta), contrappunto di specie alla Fux (dalla prima alla quinta specie), analisi d'autore (Bach, Beethoven, Beatles, «Autumn Leaves», Cohen), armonia jazz (estensioni, scale, sostituzioni) e temperamenti storici (pitagorico, naturale, mesotonico, Werckmeister III, Vallotti)
 - **Guida** (pulsante «?» in alto a destra): «Come si usa», in breve, e «Storie di armonia», una linea del tempo da Pitagora ai giorni nostri con aneddoti e un pulsante per ascoltare il giro di cui si parla
 - Melodia per ogni sezione (griglia con le note sicure, «Proponi una melodia», traccia a parte nel MIDI)
 - Energia per sezione (leggera, media, piena) con piatto all'ingresso e stacco di batteria tra le sezioni
