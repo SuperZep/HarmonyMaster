@@ -280,6 +280,17 @@ body.compv #pmelo>.gtop{gap:6px 8px;flex-wrap:wrap}body.compv #pmelo>.gtop .sa{g
 #lanepop{position:fixed;z-index:60;display:flex;flex-direction:column;gap:4px;padding:10px;border-radius:12px;background:var(--bg2);border:1px solid var(--line);box-shadow:0 12px 32px rgba(0,0,0,.35);min-width:220px}
 #lanepop[hidden]{display:none}#lanepop p{margin:0 0 4px;font-size:12px;color:var(--mut)}#lanepop button{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:7px 10px;font:13px Inter,sans-serif;cursor:pointer}#lanepop button.on{border-color:var(--maj)}#lanepop button:disabled{opacity:.4;cursor:default}
 #rhw{flex:1;min-width:120px}
+#guide{width:min(780px,94vw);max-height:88vh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+#guide[open]{display:flex;flex-direction:column}#guide::backdrop{background:rgba(5,3,8,.55);backdrop-filter:blur(3px)}
+.gdh{display:flex;align-items:center;gap:12px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}.gdh h2{margin:0;font-size:20px}.gdh .seg{margin-right:auto}
+.gdb{overflow:auto;padding:16px 22px 22px;line-height:1.55}.glead{margin:0 0 12px;color:var(--ink)}
+.gsec{border-top:1px solid var(--line);padding:4px 0}.gsec summary{cursor:pointer;font-weight:700;padding:9px 0;font-size:15.5px}.gsec ul{margin:0 0 10px;padding-left:20px;display:grid;gap:6px;font-size:14.5px}
+.gtip{margin:14px 0 0;padding:10px 14px;border-radius:12px;background:color-mix(in srgb,var(--maj) 14%,transparent);font-size:14px}
+.gtl{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line);display:grid;gap:14px}.gtl li{position:relative}.gtl li::before{content:'';position:absolute;left:-25px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--maj)}
+.gy{font-size:12px;font-weight:700;color:var(--maj);text-transform:uppercase;letter-spacing:.04em}.gtl h4{margin:2px 0 4px;font-size:16px}.gtl p{margin:0;font-size:14.5px;color:var(--ink)}
+.gtry{margin-left:6px;border:1px solid var(--maj);background:transparent;color:var(--maj);border-radius:999px;padding:2px 10px;font:600 12.5px Inter,sans-serif;cursor:pointer}
+.helpb{min-width:44px;font-weight:800;font-size:17px}
+@media(max-width:600px){#guide{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.gdb{padding:12px 16px 20px}}
 </style>
 </head>
 <body>
@@ -287,7 +298,7 @@ body.compv #pmelo>.gtop{gap:6px 8px;flex-wrap:wrap}body.compv #pmelo>.gtop .sa{g
 <h1>Ruota dei giri</h1>
 <nav class="views" id="views" aria-label="Spazi dell'app"><button type="button" data-v="esp" aria-current="page">Esplora</button><button type="button" data-v="comp">Componi</button><button type="button" data-v="all">Allena e analizza</button></nav>
 <div class="songbar" id="songbar"><input id="sname" class="sname" aria-label="Nome del brano" maxlength="40"><select id="slib" aria-label="I miei brani"></select><button type="button" class="sm" id="sshare">Condividi</button><button type="button" class="sm ic" id="sdel" aria-label="Elimina questo brano" title="Elimina questo brano">✕</button><button type="button" class="sm ic" id="hundo" aria-label="Annulla" title="Annulla (Ctrl+Z)">↶</button><button type="button" class="sm ic" id="hredo" aria-label="Ripeti" title="Ripeti (Ctrl+Y)">↷</button></div>
-<div class="htools"><button class="tog" id="inst" type="button" hidden>Installa l'app</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Nomi delle note">Do Re Mi</button><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colori dell'app" title="Colori dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
+<div class="htools"><button class="tog" id="inst" type="button" hidden>Installa l'app</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guida" title="Guida e storie di armonia">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Nomi delle note">Do Re Mi</button><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colori dell'app" title="Colori dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
 <main class="app view" id="vesp" aria-label="Esplora">
 <section aria-label="Ruota dei giri">
@@ -457,6 +468,77 @@ body.compv #pmelo>.gtop{gap:6px 8px;flex-wrap:wrap}body.compv #pmelo>.gtop .sa{g
 <p>Gli accordi sono nella forma più comune del giro e trasposti nella tonalità scelta: molte canzoni lo usano solo nella strofa o nel ritornello, spesso in un'altra tonalità o con piccole varianti. I titoli aprono una ricerca su YouTube. Pianoforte, chitarre, organo, arpa, archi, basso, contrabbasso e strumenti della melodia sono campioni reali della raccolta tonejs-instruments (licenza MIT); il pianoforte dolce e il piano felpato usano il Salamander Grand Piano di Alexander Holm (CC BY 3.0), i piani elettrici il soundfont FluidR3 GM (licenza MIT); clavicembalo, pad e batteria sono sintetizzati nel browser.</p>
 <p>Le voci segnate «da verificare» sono attribuzioni o trascrizioni incerte; il resto è controllato su fonti di storia della musica e trascrizioni diffuse.</p>
 </footer>
+<dialog id="guide" aria-labelledby="gtit">
+<div class="gdh"><h2 id="gtit">Guida</h2><div class="seg sm2" id="gseg" role="tablist" aria-label="Sezioni della guida"><button type="button" class="on" role="tab" aria-selected="true" data-g="guse">Come si usa</button><button type="button" role="tab" aria-selected="false" data-g="gstory">Storie di armonia</button></div><button type="button" class="sm ic" id="gclose" aria-label="Chiudi la guida">✕</button></div>
+<div class="gdb">
+<div id="guse" role="tabpanel">
+<p class="glead">Ruota dei giri ti aiuta a trovare gli accordi, a costruire un brano e a scriverne melodia e testo. È divisa in tre spazi, che scegli in alto: <b>Esplora</b>, <b>Componi</b> e <b>Allena e analizza</b>. Ogni riquadro ha una <b>ⓘ</b> con la spiegazione dettagliata.</p>
+<details class="gsec" open><summary>1. Esplora: scegli un giro</summary><ul>
+<li><b>Ruota 3D</b>: trascina per farla girare, tocca un disco per sceglierlo e ascoltarlo. Con le frecce ← → passi al giro vicino.</li>
+<li><b>Mappa delle emozioni</b>: i giri sono disposti da scuri a luminosi e da calmi a tesi. Tocca un punto vuoto per avere un giro con quel carattere.</li>
+<li>A destra trovi la <b>storia</b> del giro, i consigli <b>per chi compone</b> e le <b>canzoni famose</b> (il titolo apre YouTube).</li>
+<li><b>Il tuo giro</b>: componi un giro con gli accordi che vuoi; l'app ti dice a quali giri famosi somiglia.</li>
+<li><b>Usa nel brano</b> porta il giro scelto in Componi.</li></ul></details>
+<details class="gsec"><summary>2. La barra di ascolto, in basso</summary><ul>
+<li><b>Ascolta</b> (o la barra spaziatrice) fa suonare il giro, la sezione o il brano.</li>
+<li>Scegli <b>tonalità</b>, <b>tempo</b>, <b>stile</b> ritmico (pop, swing, rock, ballata…), <b>suono</b> (pianoforti, chitarre, archi…) e <b>groove</b> dritto o swing. «<b>umano</b>» aggiunge le piccole imprecisioni di chi suona davvero.</li>
+<li>«MIDI del giro» scarica il giro da aprire nel tuo programma musicale.</li></ul></details>
+<details class="gsec"><summary>3. Componi: il brano</summary><ul>
+<li>In alto ogni <b>blocco</b> è una sezione (strofa, ritornello, ponte…): toccalo per lavorarci, usa <b>+</b> per aggiungerne. La larghezza è la durata.</li>
+<li>La linea sopra i blocchi è la <b>curva del brano</b>: altezza della melodia, energia e tensione, con la ★ sul culmine.</li>
+<li><b>Intro</b> e <b>Finale</b>, ai lati, aggiungono un inizio e una chiusa pronti.</li>
+<li><b>Brano ▾</b>: aggiungi una sezione, crea un brano nuovo, ricomincia dall'esempio o importa una partitura MusicXML. <b>Esporta ▾</b>: MIDI, audio WAV, sigla in PDF, partitura per band (MusicXML) e accordi e parole.</li>
+<li>I brani si salvano da soli in questo browser; li ritrovi in «I miei brani». <b>Condividi</b> crea un link con tutto il brano. ↶ ↷ o Ctrl+Z / Ctrl+Y annullano e ripetono.</li></ul></details>
+<details class="gsec"><summary>4. Componi: le tre colonne</summary><ul>
+<li><b>A sinistra, la sezione</b>: nome, giro, ripetizioni, energia e tonalità; i suoi accordi; il <b>ritmo armonico</b> (quanto dura ogni accordo, anticipi, pausa finale); l'<b>arrangiamento</b> (basso, batteria, archi, arpeggio, controcanto).</li>
+<li><b>Al centro, la melodia</b>: tocca la griglia per mettere o togliere una nota, scegli la durata (1/8 è la croma, 1 la semibreve). <b>Proponi</b> ne inventa una a ogni clic, <b>Motivo</b> la sviluppa, <b>Cancella</b> la toglie. Sotto le note compaiono le sillabe del testo. <b>Pentagramma</b> mostra gli accordi con le voci e i rivolti.</li>
+<li><b>A destra, gli strumenti</b>: <b>Idee</b> (varianti meno scontate, riarmonizzazioni, un ritornello o un ponte di contrasto), <b>Testo</b>, <b>Note</b> (le note sicure sopra ogni accordo), <b>Motivo</b>, <b>Ingresso</b> (suona o canta una melodia e l'app trova gli accordi), <b>Tonalità</b> (come passare a un'altra tonalità), <b>Accordi</b> (un giro con accordi a scelta).</li>
+<li>Durante «Ascolta il brano» il pannello segue la sezione che suona.</li></ul></details>
+<details class="gsec"><summary>5. Scrivere il testo</summary><ul>
+<li>Nella scheda <b>Testo</b> scegli la lingua (italiano o inglese) e scrivi una riga per verso.</li>
+<li>L'app conta le sillabe, segna gli accenti, riconosce il verso (settenario, endecasillabo…) e lo schema delle rime. Ti avvisa se un accento cade su un tempo debole o se una sillaba è scomoda da cantare.</li>
+<li><b>Melodia dal testo</b> mette i versi in musica. Tocca una sillaba sotto la griglia per tenerla su più note (melisma).</li>
+<li><b>Rime</b> e <b>Sinonimi</b> cercano parole, anche con lo stesso numero di sillabe e lo stesso accento. Tocca una parola del testo per cercarla.</li>
+<li><b>Tutto il brano</b> controlla titolo, gancio e ritornelli, e prepara accordi e parole da copiare o stampare.</li></ul></details>
+<details class="gsec"><summary>6. Allena e analizza</summary><ul>
+<li><b>Allenamento d'ascolto</b>: ascolta e indovina il giro o l'accordo, in tre livelli.</li>
+<li><b>Analizza una canzone</b>: scrivi gli accordi (C Am F G oppure Do Lam Fa Sol). L'app trova tonalità, gradi, accordi presi in prestito e giri famosi nascosti.</li></ul></details>
+<details class="gsec"><summary>7. Su misura</summary><ul>
+<li><b>Do Re Mi</b>, in alto, passa ai nomi C D E e viceversa. La <b>tavolozza</b> cambia i colori: Notte, Giorno, Jazz club.</li>
+<li>Dal sito su GitHub Pages, con Chrome o Edge, puoi <b>installare l'app</b> e usarla anche offline. Microfono e tastiere MIDI funzionano solo lì, non nell'anteprima dentro Claude.</li></ul></details>
+<p class="gtip">Un percorso per cominciare: scegli un giro in Esplora → «Usa nel brano» → in Componi aggiungi un ritornello con «Idee → Ritornello» → scrivi due versi in «Testo» → «Melodia dal testo» → «Ascolta il brano».</p>
+</div>
+<div id="gstory" role="tabpanel" hidden>
+<p class="glead">Mille anni di accordi in venti storie. Dove c'è «Prova», un tocco ti porta al giro nell'app. Le leggende sono dichiarate come tali.</p>
+<ol class="gtl">
+<li><span class="gy">VI sec. a.C.</span><h4>Pitagora e i martelli del fabbro</h4><p>La leggenda racconta che Pitagora, passando davanti a una bottega, sentì martelli che suonavano bene insieme e, pesandoli, scoprì rapporti semplici: 2:1 per l'ottava, 3:2 per la quinta, 4:3 per la quarta. La fisica dei martelli non funziona così, ma i rapporti sono veri: i pitagorici li misurarono sulle corde, e sono ancora la base della consonanza.</p></li>
+<li><span class="gy">circa 1025</span><h4>Do, re, mi: un inno a San Giovanni</h4><p>Guido d'Arezzo, per insegnare ai cantori a leggere la musica, usò l'inno «Ut queant laxis»: ogni verso comincia una nota più in alto, con le sillabe Ut, Re, Mi, Fa, Sol, La. Il Si arrivò dopo, dalle iniziali di «Sancte Iohannes». Nel Seicento Ut divenne Do, più comodo da cantare.</p></li>
+<li><span class="gy">1198</span><h4>Quattro voci a Notre-Dame</h4><p>A Parigi Perotino scrive «Viderunt omnes» a quattro voci, e il vescovo stabilisce di eseguirlo nelle feste solenni. Per la prima volta più melodie diverse suonano insieme in modo scritto e calcolato: nasce l'idea che le note sovrapposte debbano «andare d'accordo».</p></li>
+<li><span class="gy">Medioevo</span><h4>Il diavolo nella musica</h4><p>Il tritono (Fa–Si) era chiamato «diabolus in musica» perché instabile e difficile da intonare. Che la Chiesa lo vietasse è una leggenda. Oggi è il cuore della settima di dominante (in Sol7 ci sono Si e Fa) e il riff di «Black Sabbath» (1970) è costruito proprio su un tritono.</p></li>
+
+<li><span class="gy">1562</span><h4>Palestrina «salva» la polifonia</h4><p>Si racconta che al Concilio di Trento si volesse vietare la musica a più voci perché non si capivano le parole, e che la «Missa Papae Marcelli» di Palestrina abbia fatto cambiare idea ai cardinali. Gli storici la considerano in buona parte una leggenda, ma quella messa resta un modello di testo chiaro dentro un tessuto ricco.</p></li>
+<li><span class="gy">1584</span><h4>Dodici semitoni uguali, calcolati in Cina</h4><p>Il principe Zhu Zaiyu calcolò con grande precisione come dividere l'ottava in dodici semitoni identici, il temperamento equabile, più o meno quando in Europa ci arrivava Simon Stevin. È il sistema che permette di suonare in tutte le tonalità con lo stesso strumento.</p></li>
+<li><span class="gy">1600</span><h4>Monteverdi contro il canonico Artusi</h4><p>Giovanni Maria Artusi pubblicò un attacco ai madrigali di Monteverdi per le loro dissonanze «sbagliate». Monteverdi rispose nel Quinto libro dei madrigali (1605): esiste una «seconda pratica», in cui è la parola a comandare l'armonia. Due anni dopo arrivò l'«Orfeo», una delle prime opere della storia.</p></li>
+<li><span class="gy">fine Seicento</span><h4>Il basso che tutti conoscono</h4><p>Il Canone di Pachelbel fu dimenticato per secoli e tornò famoso solo nel 1968, con un'incisione di Jean-François Paillard. Il suo basso di otto note è diventato la base di decine di canzoni pop, tanto che il comico Rob Paravonian ci ha costruito un monologo da violoncellista costretto a suonarlo all'infinito. <button type="button" class="gtry" data-go="pachelbel">Prova il giro</button></p></li>
+<li><span class="gy">1705</span><h4>Bach, 400 chilometri a piedi</h4><p>A vent'anni Bach chiese un mese di permesso per andare ad ascoltare l'organista Buxtehude a Lubecca: ci andò a piedi, circa 400 km, e tornò dopo quasi quattro mesi, tra le proteste dei suoi superiori. Nel 1722 completò «Il clavicembalo ben temperato»: preludi e fughe in tutte le 24 tonalità. In tedesco B è il Si bemolle e H il Si: il suo nome è una melodia, Si♭–La–Do–Si.</p></li>
+<li><span class="gy">1722</span><h4>Rameau inventa la fondamentale</h4><p>Nel «Trattato dell'armonia» Jean-Philippe Rameau spiega che ogni accordo ha una nota di base, la fondamentale, anche quando è rivoltato, e che gli accordi si muovono secondo regole. L'idea dietro i gradi I, IV, V che vedi in questa app viene da lì; i numeri romani arriveranno circa un secolo dopo.</p></li>
+<li><span class="gy">1770</span><h4>Mozart ruba il Miserere</h4><p>A quattordici anni Mozart ascoltò nella Cappella Sistina il Miserere di Allegri, la cui partitura non doveva uscire dal Vaticano, e lo trascrisse a memoria la sera stessa; lo racconta il padre in una lettera. Dopo la sua morte uscì a suo nome un «gioco dei dadi» per comporre minuetti tirando i dadi: l'attribuzione è incerta, ma l'idea è la bisnonna del pulsante «Proponi».</p></li>
+<li><span class="gy">1824</span><h4>Beethoven non sente gli applausi</h4><p>Alla prima della Nona Sinfonia Beethoven, ormai sordo, stava sul palco accanto al direttore. Alla fine continuava a guardare la partitura, finché la contralto Caroline Unger lo fece voltare verso il pubblico in piedi: molti sventolavano i cappelli perché lui potesse vedere l'applauso.</p></li>
+<li><span class="gy">Ottocento</span><h4>Rossini e i maccheroni</h4><p>In una lettera attribuita a Rossini, il compositore consiglia di scrivere l'ouverture la sera prima della prima, e racconta di aver scritto quella dell'«Otello» chiuso in una stanza dall'impresario, con un piatto di maccheroni e la promessa di non uscire finché non avesse finito. Vera o no, Rossini era famoso per la velocità con cui componeva.</p></li>
+<li><span class="gy">1865</span><h4>L'accordo di Tristano</h4><p>Wagner apre «Tristano e Isotta» con un accordo (Fa–Si–Re♯–Sol♯) che non si risolve come ci si aspetta, e tiene il desiderio sospeso per ore. Per molti è l'inizio dell'armonia moderna; gli studiosi discutono ancora su come analizzarlo.</p></li>
+<li><span class="gy">fine Ottocento</span><h4>Debussy e «il mio piacere»</h4><p>Al Conservatorio di Parigi il giovane Debussy suonava accordi paralleli e scale strane. Si racconta che a chi gli chiedeva quale regola seguisse rispondesse: «Il mio piacere». Le sue armonie, libere dalle cadenze, hanno aperto la strada al jazz e alla musica da film.</p></li>
+<li><span class="gy">1903</span><h4>W. C. Handy e il coltello sulla chitarra</h4><p>Aspettando un treno a Tutwiler, nel Mississippi, Handy sentì un uomo che suonava la chitarra facendo scivolare un coltello sulle corde e ripeteva tre volte lo stesso verso. La chiamò «la musica più strana che avessi mai sentito». Da quelle forme nacquero le sue canzoni sul blues in 12 battute. <button type="button" class="gtry" data-go="blues">Prova il giro</button></p></li>
+<li><span class="gy">1913</span><h4>La Sagra della primavera</h4><p>Alla prima del balletto di Stravinskij a Parigi il pubblico rise, fischiò e litigò così forte che i ballerini non sentivano l'orchestra. Accordi sovrapposti e ritmi irregolari: un anno dopo, nei concerti, era già un trionfo.</p></li>
+<li><span class="gy">1951</span><h4>Schoenberg e il numero 13</h4><p>Schoenberg inventò la dodecafonia, dove le dodici note valgono tutte allo stesso modo. Aveva il terrore del numero 13: intitolò l'opera «Moses und Aron» con una «a» sola per non avere tredici lettere. Morì venerdì 13 luglio 1951.</p></li>
+<li><span class="gy">1958</span><h4>Volare, fino in America</h4><p>«Nel blu dipinto di blu» di Domenico Modugno e Franco Migliacci vinse Sanremo, arrivò prima nella classifica americana e vinse i primi Grammy come disco e canzone dell'anno. Migliacci raccontava di averla immaginata guardando quadri di Chagall. Prova a scrivere «Nel blu dipinto di blu» nella scheda Testo: è un verso tronco, con l'accento sull'ultima sillaba.</p></li>
+<li><span class="gy">1959</span><h4>I passi da gigante di Coltrane</h4><p>In «Giant Steps» John Coltrane fa saltare gli accordi tra tre tonalità lontane una terza maggiore. Erano così difficili che nel disco il pianista Tommy Flanagan improvvisa con evidente fatica. Quei «cambi Coltrane» sono ancora un esame per ogni jazzista. <button type="button" class="gtry" data-go="turnaround">Prova il turnaround jazz</button></p></li>
+<li><span class="gy">1965</span><h4>Uova strapazzate</h4><p>Paul McCartney si svegliò con la melodia di «Yesterday» già in testa e per settimane chiese a tutti se l'avesse copiata da qualcuno. Finché non trovò le parole la cantava come «Scrambled eggs, oh my baby how I love your legs».</p></li>
+<li><span class="gy">1984</span><h4>Hallelujah spiega i suoi accordi</h4><p>Leonard Cohen canta «it goes like this, the fourth, the fifth, the minor fall, the major lift», e intanto la musica fa proprio quello: quarto grado, quinto, un accordo minore e la risalita. Si dice che abbia scritto decine di strofe prima di sceglierne poche.</p></li>
+<li><span class="gy">2009</span><h4>Quattro accordi per tutte</h4><p>Il gruppo comico australiano The Axis of Awesome ha cantato in pochi minuti decine di successi con gli stessi quattro accordi, I–V–vi–IV. È il giro che in questa app chiamiamo l'asse del pop. <button type="button" class="gtry" data-go="asse">Prova il giro</button></p></li>
+</ol>
+</div>
+</div>
+</dialog>
 <div id="lanepop" role="menu" hidden></div>
 <div class="transport" id="transport" role="region" aria-label="Ascolto e impostazioni">
 <button class="play" id="play" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="pico" d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span id="plab">Ascolta il giro</span></button>
@@ -2239,6 +2321,14 @@ $('lanepop').addEventListener('click',e=>{const b=e.target.closest('button');if(
  $('lanepop').hidden=true;saveSong();renderSong();renderRoll();if(V20)melChanged()});
 document.addEventListener('click',e=>{const p=$('lanepop');if(p&&!p.hidden&&!p.contains(e.target))p.hidden=true});
 var V25=true;window.RDG={get song(){return song},songItems,bandXml:(a,b)=>bandXml(a,b),chordLyrPdf,chordLyrText,lyrAlign,melFromLyr};
+
+/* ---------- guida ---------- */
+function openGuide(tab){const d=$('guide');if(tab)setGTab(tab);if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}try{localStorage.setItem('ruota.guide','1')}catch(e){}}
+function setGTab(t){document.querySelectorAll('#gseg button').forEach(b=>{const on=b.dataset.g===t;b.classList.toggle('on',on);b.setAttribute('aria-selected',on)});$('guse').hidden=t!=='guse';$('gstory').hidden=t!=='gstory';$('guide').querySelector('.gdb').scrollTop=0}
+$('helpb').addEventListener('click',()=>openGuide());$('gclose').addEventListener('click',()=>$('guide').close?$('guide').close():$('guide').removeAttribute('open'));
+$('gseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setGTab(b.dataset.g)});
+$('guide').addEventListener('click',e=>{if(e.target===$('guide')){$('guide').close();return}const b=e.target.closest('[data-go]');if(!b)return;const i=P.findIndex(p=>p.id===b.dataset.go);if(i<0)return;$('guide').close();setView('esp');select(i);if(!st.playing)play()});
+try{if(!localStorage.getItem('ruota.guide'))setTimeout(()=>alert2('Prima volta qui? Tocca «?» in alto per la guida e qualche storia di armonia.'),1500)}catch(e){}
 
 renderSong();renderQuiz();
 
