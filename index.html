@@ -129,6 +129,12 @@ i.ct{background:var(--maj)}i.tn{background:var(--min)}i.av{background:var(--av)}
 .emap{display:block;width:100%;height:clamp(400px,62vh,480px);margin:8px 0;cursor:crosshair}
 .emap text{stroke:none;font:500 13px Inter,sans-serif;fill:var(--ink)}.emap .mlb{fill:var(--bg);opacity:.82}.emap .mdot.on text{font-weight:700}
 .emap .ax{fill:var(--mut)}.mdot{cursor:pointer}
+.emap .mw{fill:var(--ink);opacity:.22;font-style:italic;font-weight:600;pointer-events:none}.emap .mls{font-size:12px;fill:var(--mut)}
+.emap .mst{fill:#f5c84b;stroke:var(--bg);stroke-width:1.5}.mstar,.msec{cursor:pointer}.mstar.on .mst{fill:#ffe08a}
+.emap .mjp{fill:none;stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4;opacity:.75}.emap .msb{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}.emap .msn{font:700 11px Inter,sans-serif;fill:var(--ink)}
+.emap .mpath{fill:none;stroke-width:2;opacity:.55}.emap .mcr{fill:none;stroke:var(--ink);stroke-width:2.5}#mcur{transition:transform .35s ease}
+.mopts{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:8px;font-size:14px}.mopts select{min-height:40px;font-size:15px}.mlab{display:flex;align-items:center;gap:6px;color:var(--mut)}.mchk{display:flex;align-items:center;gap:6px;min-height:40px;cursor:pointer}.mchk input{width:18px;height:18px;accent-color:var(--maj)}
+.mnow{min-height:1.4em;margin:0;font-size:14px;color:var(--ink)}.minfo{border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;background:var(--bg)}.minfo p{margin:0 0 6px}.mtxt{margin:6px 0;line-height:1.6}.mtxt small{color:var(--mut)}.msn2{display:inline-block;min-width:18px;height:18px;border-radius:9px;border:1.5px solid var(--ink);font:700 11px/15px Inter,sans-serif;text-align:center}.mrw{margin:2px 0 4px;font-style:italic}
 .brow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
 .arr{color:var(--mut);align-self:center}
 .vw2{font-size:14px;color:var(--mut);margin:0 0 8px}
@@ -418,8 +424,13 @@ summary{min-height:44px;min-width:44px}
 <div class="fail" id="fail">La grafica 3D non è disponibile su questo dispositivo: puoi comunque scegliere e ascoltare i giri qui sotto.</div>
 </div>
 <div id="pmap" hidden>
-<p class="hint2">Ogni giro della ruota è un punto: a sinistra i più scuri, a destra i più luminosi, in alto i più tesi. Tocca un punto vuoto per ricevere un giro con quel carattere, nella tonalità scelta sopra; tocca un punto colorato per aprire quel giro.</p>
+<p class="hint2">Ogni giro della ruota è un punto colorato, le stelle ★ sono canzoni famose, i numeri sono le sezioni del tuo brano. Tocca un punto vuoto per ricevere un giro nuovo con quel carattere; tocca un punto o una stella per aprirli. Mentre il giro suona, un cerchio segue accordo per accordo dove si trova la musica.</p>
+<div class="mopts" id="mopts"><label class="mlab">Assi <select id="maxes" aria-label="Assi della mappa"></select></label><label class="mchk"><input type="checkbox" data-k="b"> Il mio brano</label><label class="mchk"><input type="checkbox" data-k="f"> Canzoni famose</label><label class="mchk"><input type="checkbox" data-k="w"> Parole</label></div>
 <svg id="emap" class="emap" role="img" aria-label="Mappa delle emozioni dei giri di accordi"></svg>
+<p class="mnow" id="mnow" aria-live="polite"></p>
+<div id="minfo" class="minfo" hidden></div>
+<p class="gh mtxt" id="mnear" hidden></p>
+<p class="gh mtxt" id="mjour" hidden></p>
 <div class="sa"><button type="button" class="sm" id="mmore">Altre proposte</button></div>
 <div id="mres"></div>
 </div>
@@ -645,7 +656,7 @@ summary{min-height:44px;min-width:44px}
 <p class="glead">Ruota dei giri ti aiuta a trovare gli accordi, a costruire un brano e a scriverne melodia e testo. È divisa in tre spazi, che scegli in alto: <b>Esplora</b>, <b>Componi</b> e <b>Allena e analizza</b>. Ogni riquadro ha una <b>ⓘ</b> con la spiegazione dettagliata.</p>
 <details class="gsec" open><summary>1. Esplora: scegli un giro</summary><ul>
 <li><b>Ruota 3D</b>: trascina per farla girare, tocca un disco per sceglierlo e ascoltarlo. Con le frecce ← → passi al giro vicino.</li>
-<li><b>Mappa delle emozioni</b>: i giri sono disposti da scuri a luminosi e da calmi a tesi. Tocca un punto vuoto per avere un giro con quel carattere.</li>
+<li><b>Mappa delle emozioni</b>: i giri sono disposti da scuri a luminosi e da calmi a tesi; con «Assi» puoi guardarli anche per <b>energia</b> o <b>sorpresa</b>. Le parole sullo sfondo (nostalgico, epico, sognante…) dicono che aria si respira in ogni zona. Tocca un punto vuoto per avere tre giri nuovi con quel carattere. Le <b>stelle</b> sono canzoni famose: sotto la mappa leggi a quali somiglia il tuo giro. I <b>numeri</b> sono le sezioni del tuo brano, unite da frecce: è il viaggio emotivo da strofa a ritornello a ponte. Mentre il giro suona, un cerchio segue accordo per accordo quanto è teso o luminoso il momento.</li>
 <li><b>Tonnetz</b>: la rete in cui ogni triangolo è un accordo. Il giro scelto diventa un percorso luminoso; tocca i triangoli o usa le mosse P, R, L per inventare passaggi «da colonna sonora». «Toro» arrotola la rete in una ciambella.</li>
 <li><b>Modi</b>: i sette modi in ordine di luce, dal lidio al locrio, con la nota caratteristica, il giro tipico e dove sentirli.</li>
 <li>A destra trovi la <b>storia</b> del giro, i consigli <b>per chi compone</b> e le <b>canzoni famose</b> (il titolo apre YouTube).</li>
@@ -1081,7 +1092,7 @@ syncLab();
 function renderTon(){const p=P[st.i];$('ton').innerHTML=SH.map((_,pc)=>`<option value="${pc}"${pc===st.tonic?' selected':''}>${esc(nn(pc,flats(p,pc)))}${p.minor?' minore':' maggiore'}</option>`).join('')}
 function renderSel(){if($('mins'))$('mins').innerHTML=Object.entries(MELS).map(([k,v])=>`<option value="${k}"${k===st.mel?' selected':''}>${v}</option>`).join('');$('sty').innerHTML=Object.entries(STY).map(([k,v])=>`<option value="${k}"${k===st.sty?' selected':''}>${v}</option>`).join('');$('snd').innerHTML=Object.entries(INS).map(([k,v])=>`<option value="${k}"${k===st.ins?' selected':''}>${v}</option>`).join('')}
 function renderChips(){const cs=chords(),p=P[st.i];$('chips').innerHTML=cs.length?cs.map((c,k)=>`<button type="button" class="chip" data-k="${k}" style="--c:${COL[c.k]}">${esc(c.name)}<small>${esc(p.num[k])}</small></button>`).join(''):'<p class="empty">Nessun accordo: costruisci il tuo giro nel laboratorio.</p>';mark()}
-function mark(){document.querySelectorAll('#chips .chip').forEach((b,k)=>b.classList.toggle('on',k===st.step));if(st.step>=0)st.g=st.step;if(R)R.pulse();if(typeof renderGuide==='function')renderGuide()}
+function mark(){document.querySelectorAll('#chips .chip').forEach((b,k)=>b.classList.toggle('on',k===st.step));if(st.step>=0)st.g=st.step;if(R)R.pulse();if(typeof renderGuide==='function')renderGuide();if(typeof mapCur==='function')try{mapCur()}catch(e){}}
 function renderInfo(){
  const p=P[st.i];if(typeof setInv==='function'){setInv();if(VIEW==='comp')drawStaff()}if(typeof drawMap==='function'&&$('emap'))try{drawMap()}catch(e){}VAR=[];if($('vgen'))$('vgen').textContent='Genera 3 varianti';renderVars();$('famous').hidden=!!p.lab;$('lab').hidden=!p.lab;updUse();if(typeof updLabPanel==='function')updLabPanel();if(p.lab){renderLab();return}
  $('iname').textContent=p.name;$('inum').textContent=p.num.join(' – ');$('inum').style.color=p.col;$('iera').textContent=p.era+(p.beats?` · un accordo ogni ${p.beats} tempi`:'');
@@ -1310,45 +1321,135 @@ function mood(x,y){const h=y>.5,d=x<-.15,b=x>.15;return h?(d?'drammatico e inqui
 const POOL={maj:[[0,''],[2,'m'],[4,'m'],[5,''],[7,''],[9,'m'],[7,'7'],[0,'maj7'],[5,'maj7'],[2,'m7'],[9,'m7'],[5,'m'],[3,''],[8,''],[10,''],[2,'7'],[4,'7'],[9,'7'],[0,'add9'],[7,'sus4'],[11,'m7b5'],[1,'maj7']],
  min:[[0,'m'],[0,'m7'],[5,'m'],[5,'m7'],[7,''],[7,'7'],[3,''],[3,'maj7'],[8,''],[8,'maj7'],[10,''],[10,'7'],[2,'m7b5'],[5,''],[1,'maj7'],[11,'dim']]};
 let mapT=null,mapRes=[],mseed=3;
+/* v32: mappa ricca (assi, brano, stelle, parole, cursore) */
+function energy(l){if(!l.length)return 0;const MV=[0,.8,.9,.55,.55,.7,1,.8,.55,.55,.9,.8];let m=0;
+ for(let i=0;i<l.length;i++){const a=l[i][0],b=l[(i+1)%l.length][0];m+=MV[(b-a+12)%12]}m/=l.length;
+ const n=l.length,dist=new Set(l.map(c=>c[0]+'|'+c[1])).size/n,maj=l.filter(c=>cls(c[1])==='maj'&&c[1]!=='maj7').length/n,soft=l.filter(c=>/^(maj7|m7|add9)$/.test(c[1])).length/n,dom=l.filter(c=>c[1]==='7').length/n;
+ const E=.5*m+.2*dist+.25*maj+.1*dom-.18*soft;return Math.max(0,Math.min(1,(E-.2)/.75))}
+function surprise(l,mi){if(!l.length)return 0;const ks=keyset(0,mi);let S=0;
+ l.forEach(([r,q],i)=>{const ns=(Q[q]||Q['']).map(x=>(r+x)%12),out=ns.filter(x=>!ks.includes(x)).length;S+=Math.min(1,out*.45);if(!ks.includes(r))S+=.35;
+  const pr=l[(i-1+l.length)%l.length][0],mv=(r-pr+12)%12;if(mv===6||mv===1||mv===11)S+=.3;else if([3,4,8,9].includes(mv))S+=.08;if(q==='dim'||q==='m7b5')S+=.15});
+ return Math.max(0,Math.min(1,Math.sqrt(S/l.length/1.2)))}
+const MAX={luce:{lo:'più scuro',hi:'più luminoso',w:['malinconico','agrodolce','luminoso'],v:(l,mi)=>(emo(l,mi).x+1)/2},
+ tens:{lo:'più stabile',hi:'più teso',w:['calmo','in movimento','teso'],v:(l,mi)=>Math.sqrt(emo(l,mi).y)},
+ ener:{lo:'più calmo',hi:'più energico',w:['raccolto','mosso','energico'],v:(l)=>energy(l)},
+ sorp:{lo:'prevedibile',hi:'sorprendente',w:['prevedibile','con qualche sorpresa','sorprendente'],v:(l,mi)=>surprise(l,mi)}};
+const MAXP=[['luce','tens','Luce e tensione'],['luce','ener','Luce ed energia'],['luce','sorp','Luce e sorpresa'],['sorp','tens','Sorpresa e tensione']];
+const MWORDS=[
+ [['inquieto',.13,.9],['drammatico',.22,.7],['sospeso',.5,.93],['epico',.78,.86],['euforico',.88,.68],['misterioso',.3,.5],['speranzoso',.72,.55],['sognante',.66,.33],['malinconico',.16,.22],['nostalgico',.44,.1],['sereno',.87,.14]],
+ [['aggressivo',.14,.9],['inquieto',.27,.66],['epico',.62,.86],['festoso',.87,.7],['malinconico',.16,.14],['nostalgico',.42,.32],['sognante',.66,.3],['sereno',.87,.12]],
+ [['misterioso',.14,.9],['inquieto',.3,.66],['magico',.82,.9],['sognante',.72,.6],['malinconico',.16,.16],['nostalgico',.45,.3],['rassicurante',.82,.12]],
+ [['incalzante',.14,.88],['inquieto',.84,.9],['misterioso',.68,.64],['rassicurante',.14,.12],['nostalgico',.42,.32],['sognante',.85,.18]]];
+/* canzoni famose come stelle: gradi verificati sugli accordi più noti (strofa o giro principale) */
+const FAM=[
+ ['Let It Be','The Beatles',1970,0,[[0,''],[7,''],[9,'m'],[5,'']]],
+ ['Stand by Me','Ben E. King',1961,0,[[0,''],[9,'m'],[5,''],[7,'']]],
+ ['Hallelujah','Leonard Cohen',1984,0,[[0,''],[9,'m'],[0,''],[9,'m'],[5,''],[7,''],[0,''],[7,'']]],
+ ['Knockin\' on Heaven\'s Door','Bob Dylan',1973,0,[[0,''],[7,''],[2,'m'],[0,''],[7,''],[5,'']]],
+ ['Sweet Home Alabama','Lynyrd Skynyrd',1974,0,[[7,''],[5,''],[0,'']]],
+ ['Imagine','John Lennon',1971,0,[[0,''],[0,'maj7'],[5,''],[5,'']]],
+ ['Viva la Vida','Coldplay',2008,0,[[5,''],[7,''],[0,''],[9,'m']]],
+ ['Creep','Radiohead',1992,0,[[0,''],[4,''],[5,''],[5,'m']]],
+ ['Hit the Road Jack','Ray Charles',1961,1,[[0,'m'],[10,''],[8,''],[7,'7']]],
+ ['Hotel California','Eagles',1976,1,[[0,'m'],[7,'7'],[10,''],[5,''],[8,''],[3,''],[5,'m'],[7,'7']]],
+ ['Zombie','The Cranberries',1994,1,[[0,'m'],[8,''],[3,''],[10,'']]],
+ ['Mad World','Tears for Fears',1982,1,[[0,'m'],[3,''],[10,''],[5,'']]],
+ ['Smells Like Teen Spirit','Nirvana',1991,1,[[0,'m'],[5,''],[3,''],[8,'']]],
+ ['Eleanor Rigby','The Beatles',1966,1,[[0,'m'],[0,'m'],[8,''],[0,'m']]],
+ ['Autumn Leaves','Joseph Kosma',1945,1,[[5,'m7'],[10,'7'],[3,'maj7'],[8,'maj7'],[2,'m7b5'],[7,'7'],[0,'m'],[0,'m']]],
+ ['Fly Me to the Moon','Bart Howard',1954,1,[[0,'m7'],[5,'m7'],[10,'7'],[3,'maj7'],[8,'maj7'],[2,'m7b5'],[7,'7'],[0,'m']]]];
+let MST={a:0,b:1,f:1,w:1};try{Object.assign(MST,JSON.parse(localStorage.getItem('ruota.map')||'{}'))}catch(e){}
+const saveMST=()=>{try{localStorage.setItem('ruota.map',JSON.stringify(MST))}catch(e){}};
+const mAx=()=>MAXP[MST.a]||MAXP[0];
+const mPt=(l,mi)=>{const[a,b]=mAx();return{x:MAX[a].v(l,mi),y:MAX[b].v(l,mi)}};
+const mWord=(k,u)=>MAX[k].w[u<.36?0:u>.64?2:1];
+function moodOf(ux,uy){const[a,b]=mAx(),i=ux<.36?0:ux>.64?2:1,j=uy<.36?0:uy>.64?2:1,wa=MAX[a].w[i],wb=MAX[b].w[j];if(i===1&&j===1)return wa+', '+wb;return wa+(i===0&&j===2&&a==='luce'?' ma ':' e ')+wb}
+const giroRel=p=>p.lab?lab:relOf(p),giroMin=p=>p.lab?labMinor():!!p.minor;
+function secRel(sc){const p=P.find(x=>x.id===sc.p);if(!p)return null;if(p.lab){const l=sc.c||lab;return{l,mi:!!(l.length&&l[0][0]===0&&cls(l[0][1])==='min')}}return{l:relOf(p),mi:!!p.minor}}
+function chordPt(l,mi,k){const n=l.length,w=[l[(k-1+n)%n],l[k]],a=mPt(l,mi),b=mPt(w,mi);return{x:.35*a.x+.65*b.x,y:.35*a.y+.65*b.y}}
+let mapPlay=false,mapSel=null;
+function mapGeo(){const svg=$('emap'),W=svg.clientWidth,H=svg.clientHeight,m={l:16,r:16,t:34,b:34};return{W,H,m,X:u=>m.l+u*(W-m.l-m.r),Y:u=>H-m.b-u*(H-m.t-m.b)}}
+function drawMap(){
+ const svg=$('emap');const g=mapGeo(),{W,H,m,X,Y}=g;if(!W||!H)return;const[ka,kb]=mAx(),A=MAX[ka],B=MAX[kb];const narrow=W<440;
+ let s=`<defs><linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="${cv('em1')}"/><stop offset="1" stop-color="${cv('em2')}"/></linearGradient><marker id="marr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${cv('ink')}"/></marker></defs><rect x="${X(0)}" y="${Y(1)}" width="${X(1)-X(0)}" height="${Y(0)-Y(1)}" rx="12" fill="url(#eg)"/>`;
+ s+=`<line x1="${X(.5)}" x2="${X(.5)}" y1="${Y(1)}" y2="${Y(0)}" stroke="${cv('line')}"/><line x1="${X(0)}" x2="${X(1)}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="${cv('line')}"/>`;
+ if(MST.w){const fs=narrow?14:17;s+=(MWORDS[MST.a]||[]).map(([w,x,y])=>`<text x="${Math.max(X(0)+4,Math.min(X(1)-4,X(x)))}" y="${Y(y)+5}" text-anchor="${x<.25?'start':x>.75?'end':'middle'}" class="mw" style="font-size:${fs}px">${esc(w)}</text>`).join('')}
+ s+=`<text x="${X(0)}" y="${H-8}" class="ax">← ${esc(A.lo)}</text><text x="${X(1)}" y="${H-8}" text-anchor="end" class="ax">${esc(A.hi)} →</text><text x="${X(0)}" y="18" class="ax">↑ ${esc(B.hi)}${narrow?' · ↓ '+esc(B.lo):''}</text>${narrow?'':`<text x="${X(.5)}" y="${H-8}" text-anchor="middle" class="ax">↓ ${esc(B.lo)}</text>`}`;
+ const pts=P.map((p,i)=>{if(p.lab&&!lab.length)return null;const e=mPt(giroRel(p),giroMin(p));return{i,p,ux:e.x,uy:e.y,x:X(e.x),y:Y(e.y)}}).filter(Boolean);
+ const mc=drawMap.c||(drawMap.c=document.createElement('canvas').getContext('2d'));
+ const placed=[];
+ /* stelle */
+ const stars=MST.f?FAM.map((f,j)=>{const e=mPt(f[4],!!f[3]);return{j,f,ux:e.x,uy:e.y,x:X(e.x),y:Y(e.y)}}):[];
+ /* brano */
+ let jour=[];if(MST.b&&typeof song!=='undefined'&&song.length){const seen={};song.forEach((sc,k)=>{const r=secRel(sc);if(!r||!r.l.length)return;const e=mPt(r.l,r.mi),key=Math.round(e.x*200)+'|'+Math.round(e.y*200);let o=seen[key];if(!o){o=seen[key]={x:X(e.x),y:Y(e.y),ux:e.x,uy:e.y,ks:[]};}o.ks.push(k);jour.push({k,o,sc})});}
+ pts.sort((a,b)=>(b.i===st.i)-(a.i===st.i));const all=[...pts,...new Set(jour.map(j=>j.o)),...stars],done=[];
+ all.forEach(o=>{const x0=o.x,y0=o.y;for(let k=0;k<40&&done.some(q=>Math.hypot(q.x-o.x,q.y-o.y)<13);k++){const a=k*2.4,r=11+2.2*k;o.x=Math.max(X(0)+6,Math.min(X(1)-6,x0+r*Math.cos(a)));o.y=Math.max(Y(1)+6,Math.min(Y(0)-6,y0+r*Math.sin(a)))}done.push(o)});
+ const obst=all.map(o=>({x:o.x,y:o.y}));
+ const lo=m.t+12,hi=H-m.b-4;
+ function place(o,name,fw,fs,force){mc.font=fw+' '+fs+'px Inter,sans-serif';const lw=Math.ceil(mc.measureText(name).width)+2;
+  let anc0=o.x>W*.62?'end':'start';if(anc0==='start'&&o.x+10+lw>W-4)anc0='end';if(anc0==='end'&&o.x-10-lw<4)anc0='start';
+  const geo=a=>{const L=a==='end'?o.x-10:o.x+10,Aa=a==='end'?L-lw:L;return[L,Aa,Aa+lw]};const ok=a=>{const q=geo(a);return q[1]>=2&&q[2]<=W-2};
+  for(const d of [4,-12,20,-28,36,-44,52,-60])for(const a of [anc0,anc0==='end'?'start':'end']){if(a!==anc0&&!ok(a))continue;const q=geo(a),y=Math.max(lo,Math.min(hi,o.y+d));
+   if(!placed.some(p=>Math.abs(p.y-y)<17&&!(q[2]+4<p.x1||q[1]-4>p.x2))&&!obst.some(p=>(p.x!==o.x||p.y!==o.y)&&p.x>q[1]-9&&p.x<q[2]+9&&p.y>y-22&&p.y<y+14)){placed.push({y,x1:q[1],x2:q[2]});return{ly:y,anc:a,lx:q[0],x1:q[1],x2:q[2],lw}}}
+  if(force){const q=geo(anc0),y=Math.max(lo,Math.min(hi,o.y+4));placed.push({y,x1:q[1],x2:q[2]});return{ly:y,anc:anc0,lx:q[0],x1:q[1],x2:q[2],lw}}return null}
+ const lbl=(L,o,name,col,cls2)=>`${Math.abs(L.ly-4-o.y)>6?`<line x1="${o.x}" y1="${o.y}" x2="${L.anc==='end'?L.x2:L.x1}" y2="${L.ly-4}" stroke="${col}" stroke-width="1" opacity=".7"/>`:''}<rect class="mlb" x="${L.x1-3}" y="${L.ly-13}" width="${L.lw+6}" height="18" rx="5"/><text x="${L.lx}" y="${L.ly}" text-anchor="${L.anc}" class="${cls2}">${esc(name)}</text>`;
+ pts.sort((a,b)=>(b.i===st.i)-(a.i===st.i));let dots='',labs='';
+ pts.forEach(o=>{const sel=o.i===st.i,name=o.p.lab?'Il tuo giro':o.p.name,col=o.p.lab?cv('ink'):o.p.col;
+  dots+=`<g class="mdot${sel?' on':''}" data-i="${o.i}"><circle cx="${o.x}" cy="${o.y}" r="14" fill="transparent"/><circle cx="${o.x}" cy="${o.y}" r="${sel?8:6}" fill="${col}" stroke="${cv('bg')}" stroke-width="2"/><title>${esc(name)}</title></g>`;
+  const L=place(o,name,sel?'700':'500',13,sel);if(L)labs+=`<g class="mdot${sel?' on':''}" data-i="${o.i}">${lbl(L,o,name,col,'ml')}</g>`});
+ /* stella più vicina al giro scelto */
+ const cur=pts.find(o=>o.i===st.i);let near=[];if(cur&&stars.length)near=stars.map(o=>({o,d:Math.hypot(o.ux-cur.ux,o.uy-cur.uy)})).sort((a,b)=>a.d-b.d);
+ const starP=(x,y,r)=>{let d='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*.45:r;d+=(k?'L':'M')+(x+rr*Math.cos(a)).toFixed(1)+' '+(y+rr*Math.sin(a)).toFixed(1)}return d+'Z'};
+ let sdots='',slabs='';const nearJ=near.length?near[0].o.j:-1;
+ stars.slice().sort((a,b)=>(b.j===nearJ)-(a.j===nearJ)).forEach(o=>{const on=mapSel&&mapSel.t==='f'&&mapSel.j===o.j;
+  sdots+=`<g class="mstar${on?' on':''}" data-f="${o.j}"><circle cx="${o.x}" cy="${o.y}" r="13" fill="transparent"/><path d="${starP(o.x,o.y,on?9:7)}" class="mst"/><title>${esc(o.f[0]+' · '+o.f[1])}</title></g>`;
+  if(W>=600||o.j===nearJ||on){const L=place(o,o.f[0],'500',12,o.j===nearJ||on);if(L)slabs+=`<g class="mstar" data-f="${o.j}">${lbl(L,o,o.f[0],cv('mut'),'mls')}</g>`}});
+ /* viaggio del brano */
+ let js='';if(jour.length){let path='';for(let k=1;k<jour.length;k++){const a=jour[k-1].o,b=jour[k].o;if(a===b)continue;const dx=b.x-a.x,dy=b.y-a.y,len=Math.hypot(dx,dy)||1,cx=(a.x+b.x)/2-dy/len*18,cy=(a.y+b.y)/2+dx/len*18,sh=11/len,ex=b.x-(b.x-cx)*sh*1.4,ey=b.y-(b.y-cy)*sh*1.4;path+=`<path d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}Q${cx.toFixed(1)} ${cy.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}" class="mjp" marker-end="url(#marr)"/>`}
+  const uniq=[...new Set(jour.map(j=>j.o))];js=path+uniq.map(o=>{const t=o.ks.map(k=>k+1).join(','),short=o.ks.length>2?(o.ks[0]+1)+'…':t,w=Math.max(18,8+short.length*7);return`<g class="msec" data-s="${o.ks[0]}"><rect x="${o.x-w/2}" y="${o.y-9}" width="${w}" height="18" rx="9" class="msb"/><text x="${o.x}" y="${o.y+4}" text-anchor="middle" class="msn">${esc(short)}</text><title>${esc(o.ks.map(k=>(k+1)+' '+song[k].n).join(' · '))}</title></g>`}).join('')}
+ /* percorso del giro mentre suona */
+ let pp='';mapPlay=!!(st.playing&&!st.qkind&&!st.queue&&cur);if(mapPlay){const p=cur.p,l=giroRel(p),mi=giroMin(p),cp=l.map((_,k)=>chordPt(l,mi,k));pp=`<polyline points="${cp.concat([cp[0]]).map(q=>X(q.x).toFixed(1)+','+Y(q.y).toFixed(1)).join(' ')}" class="mpath" stroke="${p.lab?cv('ink'):p.col}"/>`+cp.map(q=>`<circle cx="${X(q.x)}" cy="${Y(q.y)}" r="3" fill="${p.lab?cv('ink'):p.col}" opacity=".8"/>`).join('')+`<g id="mcur" style="transform:translate(${X(cp[0].x)}px,${Y(cp[0].y)}px)"><circle r="13" class="mcr"/><circle r="5" fill="${cv('ink')}"/></g>`}
+ s+=pp+js+sdots+dots+slabs+labs;
+ if(mapT)s+=`<g><circle cx="${X(mapT.x)}" cy="${Y(mapT.y)}" r="14" fill="none" stroke="${cv('ink')}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${X(mapT.x)}" cy="${Y(mapT.y)}" r="4" fill="${cv('ink')}"/></g>`;
+ svg.innerHTML=s;svg._inv={X0:X(0),X1:X(1),Y0:Y(0),Y1:Y(1)};
+ /* testi sotto la mappa */
+ const nb=$('mnear');if(nb){if(near.length&&cur){const a=near[0].o.f,b=near[1]&&near[1].o.f;nb.innerHTML=`${esc(cur.p.lab?'Il tuo giro':cur.p.name)} è <b>${esc(moodOf(cur.ux,cur.uy))}</b>. Tra le canzoni famose è vicino a <button type="button" class="lnk" data-f="${near[0].o.j}">${esc(a[0])}</button>${b?` e a <button type="button" class="lnk" data-f="${near[1].o.j}">${esc(b[0])}</button>`:''}.`;nb.hidden=false}else if(cur){nb.innerHTML=`${esc(cur.p.lab?'Il tuo giro':cur.p.name)} è <b>${esc(moodOf(cur.ux,cur.uy))}</b>.`;nb.hidden=false}else nb.hidden=true}
+ const jb=$('mjour');if(jb){if(jour.length){jb.innerHTML=`<b>Il viaggio del tuo brano</b>${song.length>1?'':' (aggiungi sezioni in Componi per vederlo muoversi)'}: `+jour.map((j,n)=>{const md=moodOf(j.o.ux,j.o.uy),pv=n?moodOf(jour[n-1].o.ux,jour[n-1].o.uy):'';return`<button type="button" class="lnk" data-s="${j.k}"><span class="msn2">${j.k+1}</span> ${esc(j.sc.n)}</button>${md!==pv?` <small>${esc(md)}</small>`:''}`}).join(' → ');jb.hidden=false}else jb.hidden=true}
+ if(mapSel)mapInfo();
+}
+function mapCur(){const pm=$('pmap');if(!pm||pm.hidden)return;const want=!!(st.playing&&!st.qkind&&!st.queue);if(want!==mapPlay||(want&&!$('mcur'))){drawMap()}if(!want){const nw=$('mnow');if(nw)nw.textContent='';return}const c=$('mcur');if(!c||st.step<0)return;const p=P[st.i],l=giroRel(p);if(!l[st.step])return;const q=chordPt(l,giroMin(p),st.step),{X,Y}=mapGeo();c.style.transform=`translate(${X(q.x)}px,${Y(q.y)}px)`;
+ const nw=$('mnow');if(nw){const cs=chords();nw.textContent=cs[st.step]?`Ora: ${cs[st.step].name}, ${moodOf(q.x,q.y)}`:''}}
+function mapInfo(){const el=$('minfo');if(!el)return;if(!mapSel){el.hidden=true;el.innerHTML='';return}el.hidden=false;
+ if(mapSel.t==='f'){const f=FAM[mapSel.j],mi=!!f[3],e=mPt(f[4],mi);el.innerHTML=`<p><b>★ ${esc(f[0])}</b> · ${esc(f[1])}, ${f[2]}<br><span class="gh">${esc(f[4].map(([r,q])=>roman(r,q)).join('–'))} ${mi?'(in minore)':''} · ${esc(moodOf(e.x,e.y))}</span></p><div class="sa"><button type="button" class="sm" data-mfa="h">Ascolta</button><button type="button" class="sm on" data-mfa="l">Prova come Il tuo giro</button><button type="button" class="sm" data-mfa="x">Chiudi</button></div>`}
+ else{const k=mapSel.s,sc=song[k];if(!sc){mapSel=null;mapInfo();return}const r=secRel(sc),e=mPt(r.l,r.mi);el.innerHTML=`<p><b>${k+1}. ${esc(sc.n)}</b> · ${esc(moodOf(e.x,e.y))}</p><div class="sa"><button type="button" class="sm on" data-mfa="c">Apri in Componi</button><button type="button" class="sm" data-mfa="x">Chiudi</button></div>`}}
+$('minfo').addEventListener('click',e=>{const b=e.target.closest('[data-mfa]');if(!b||!mapSel)return;const a=b.dataset.mfa;
+ if(a==='x'){mapSel=null;mapInfo();drawMap();return}
+ if(a==='c'){const k=mapSel.s;mapSel=null;mapInfo();setView('comp');selSec(k);return}
+ const f=FAM[mapSel.j],t=st.tonic,abs=f[4].map(([o,q])=>({pc:(o+t)%12,q}));if(a==='h')preview(abs);else toLab(abs,t)});
+const mro=new ResizeObserver(()=>drawMap());mro.observe($('emap'));
+$('emap').addEventListener('click',e=>{const d=e.target.closest('.mdot');if(d){mapSel=null;mapInfo();select(+d.dataset.i);drawMap();return}
+ const sf=e.target.closest('.mstar');if(sf){mapSel={t:'f',j:+sf.dataset.f};drawMap();mapInfo();$('minfo').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ const ss=e.target.closest('.msec');if(ss){mapSel={t:'s',s:+ss.dataset.s};mapInfo();$('minfo').scrollIntoView({block:'nearest',behavior:'smooth'});return}
+ const r=$('emap').getBoundingClientRect(),v=$('emap')._inv;if(!v)return;const x=((e.clientX-r.left)-v.X0)/(v.X1-v.X0),y=(v.Y0-(e.clientY-r.top))/(v.Y0-v.Y1);
+ if(x<-.03||x>1.03||y<-.03||y>1.03)return;mapT={x:Math.max(0,Math.min(1,x)),y:Math.max(0,Math.min(1,y))};mseed++;renderMood()});
+$('mmore').addEventListener('click',()=>{if(!mapT)mapT={x:.75,y:.45};mseed++;renderMood()});
+$('maxes').innerHTML=MAXP.map((p,k)=>`<option value="${k}">${esc(p[2])}</option>`).join('');$('maxes').value=MST.a;
+$('maxes').addEventListener('change',e=>{MST.a=+e.target.value;saveMST();mapT=null;$('mres').innerHTML='';drawMap()});
+document.querySelectorAll('#mopts input[data-k]').forEach(c=>{c.checked=!!MST[c.dataset.k];c.addEventListener('change',()=>{MST[c.dataset.k]=c.checked?1:0;saveMST();if(!c.checked&&mapSel&&((c.dataset.k==='f'&&mapSel.t==='f')||(c.dataset.k==='b'&&mapSel.t==='s'))){mapSel=null;mapInfo()}drawMap()})});
+['mnear','mjour'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.f!=null){if(!MST.f)return;mapSel={t:'f',j:+b.dataset.f}}else mapSel={t:'s',s:+b.dataset.s};drawMap();mapInfo();$('minfo').scrollIntoView({block:'nearest',behavior:'smooth'})}));
 function genMood(tx,ty){
- const minor=tx<-.2,pool=POOL[minor?'min':'maj'];let s=mseed*104729;const r=()=>(s=s*16807%2147483647)/2147483647;const best=[];
- for(let n=0;n<5000;n++){const seq=[minor?[0,'m']:[0,'']];for(let i=1;i<4;i++)seq.push(pool[Math.floor(r()*pool.length)]);
-  const e=emo(seq,minor);let sc=(e.x-tx)**2+(e.y-ty)**2;
+ const[ka]=mAx(),useL=ka==='luce';let s=mseed*104729;const r=()=>(s=s*16807%2147483647)/2147483647;const best=[];
+ for(let n=0;n<5000;n++){const minor=useL?tx<.4:(n%2===1),pool=POOL[minor?'min':'maj'];const seq=[minor?[0,'m']:[0,'']];for(let i=1;i<4;i++)seq.push(pool[Math.floor(r()*pool.length)]);
+  const e=mPt(seq,minor);let sc=(e.x-tx)**2+(e.y-ty)**2;
   for(let i=1;i<4;i++)if(seq[i][0]===seq[i-1][0]&&seq[i][1]===seq[i-1][1])sc+=1;
   if(new Set(seq.map(c=>c.join())).size<4)sc+=.15;if(![7,5,10,2,11,8,1].includes(seq[3][0]))sc+=.06;
-  const key=seq.map(c=>c.join()).join('|');if(best.some(b=>b.key===key))continue;best.push({seq,sc,key,e});best.sort((a,b)=>a.sc-b.sc);if(best.length>3)best.pop()}
- return best.map(b=>({...b,minor}));
+  const key=seq.map(c=>c.join()).join('|');if(best.some(b=>b.key===key))continue;best.push({seq,sc,key,e,minor});best.sort((a,b)=>a.sc-b.sc);if(best.length>3)best.pop()}
+ return best;
 }
-function drawMap(){
- const svg=$('emap'),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const m={l:16,r:16,t:34,b:34},X=x=>m.l+(x+1)/2*(W-m.l-m.r),Y=y=>H-m.b-Math.sqrt(Math.max(0,y))*(H-m.t-m.b);
- let s=`<rect x="${X(-1)}" y="${Y(1)}" width="${X(1)-X(-1)}" height="${Y(0)-Y(1)}" rx="12" fill="url(#eg)"/><defs><linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="${cv('em1')}"/><stop offset="1" stop-color="${cv('em2')}"/></linearGradient></defs>`;
- s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${Y(1)}" y2="${Y(0)}" stroke="${cv('line')}"/><line x1="${X(-1)}" x2="${X(1)}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="${cv('line')}"/>`;
- s+=`<text x="${X(-1)}" y="${H-8}" class="ax">← più scuro</text><text x="${X(1)}" y="${H-8}" text-anchor="end" class="ax">più luminoso →</text><text x="${X(-1)}" y="18" class="ax">↑ più teso${W<440?' · ↓ più stabile':''}</text>${W<440?'':`<text x="${X(0)}" y="${H-8}" text-anchor="middle" class="ax">↓ più stabile</text>`}`;
- const placed=[],pts=P.map((p,i)=>{if(p.lab&&!lab.length)return null;const e=p.lab?emo(lab,labMinor()):emo(relOf(p),p.minor);return{i,p,x:X(e.x),y:Y(e.y)}}).filter(Boolean);
- const mc=drawMap.c||(drawMap.c=document.createElement('canvas').getContext('2d'));mc.font='500 13px Inter,sans-serif';
- pts.sort((a,b)=>(b.i===st.i)-(a.i===st.i));let dots='',labs='';
- pts.forEach(o=>{const sel=o.i===st.i,name=o.p.lab?'Il tuo giro':o.p.name;mc.font=(sel?'700':'500')+' 13px Inter,sans-serif';const lw=Math.ceil(mc.measureText(name).width)+2;
-  let anc0=o.x>W*.62?'end':'start';if(anc0==='start'&&o.x+10+lw>W-4)anc0='end';if(anc0==='end'&&o.x-10-lw<4)anc0='start';
-  const lo=m.t+12,hi=H-m.b-4;let ly=null,anc=anc0,lx,x1,x2;
-  const geo=a=>{const L=a==='end'?o.x-10:o.x+10,A=a==='end'?L-lw:L;return[L,A,A+lw]};
-  const ok=a=>{const g=geo(a);return g[1]>=2&&g[2]<=W-2};
-  outer:for(const d of [4,-12,20,-28,36,-44,52,-60]){for(const a of [anc0,anc0==='end'?'start':'end']){if(a!==anc0&&!ok(a))continue;const g=geo(a),y=Math.max(lo,Math.min(hi,o.y+d));if(!placed.some(q=>Math.abs(q.y-y)<17&&!(g[2]+4<q.x1||g[1]-4>q.x2))&&!pts.some(q=>q!==o&&q.x>g[1]-9&&q.x<g[2]+9&&q.y>y-22&&q.y<y+14)){ly=y;anc=a;break outer}}}
-  if(ly===null&&sel)ly=Math.max(lo,Math.min(hi,o.y+4));[lx,x1,x2]=geo(anc);
-  dots+=`<g class="mdot${sel?' on':''}" data-i="${o.i}"><circle cx="${o.x}" cy="${o.y}" r="14" fill="transparent"/><circle cx="${o.x}" cy="${o.y}" r="${sel?8:6}" fill="${o.p.lab?cv('ink'):o.p.col}" stroke="${cv('bg')}" stroke-width="2"/><title>${esc(name)}</title></g>`;
-  if(ly===null)return;placed.push({y:ly,x1,x2});
-  labs+=`<g class="mdot${sel?' on':''}" data-i="${o.i}">${Math.abs(ly-4-o.y)>6?`<line x1="${o.x}" y1="${o.y}" x2="${anc==='end'?x2:x1}" y2="${ly-4}" stroke="${o.p.lab?cv('ink'):o.p.col}" stroke-width="1" opacity=".7"/>`:''}<rect class="mlb" x="${x1-3}" y="${ly-13}" width="${lw+6}" height="18" rx="5"/><text x="${lx}" y="${ly}" text-anchor="${anc}" class="ml">${esc(name)}</text></g>`});
- s+=dots+labs;
- if(mapT)s+=`<g><circle cx="${X(mapT.x)}" cy="${Y(mapT.y)}" r="14" fill="none" stroke="${cv('ink')}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${X(mapT.x)}" cy="${Y(mapT.y)}" r="4" fill="${cv('ink')}"/></g>`;
- svg.innerHTML=s;svg._inv={X0:X(-1),X1:X(1),Y0:Y(0),Y1:Y(1)};
-}
-const mro=new ResizeObserver(()=>drawMap());mro.observe($('emap'));
-$('emap').addEventListener('click',e=>{const d=e.target.closest('.mdot');if(d){select(+d.dataset.i);drawMap();return}
- const r=$('emap').getBoundingClientRect(),v=$('emap')._inv;if(!v)return;const x=((e.clientX-r.left)-v.X0)/(v.X1-v.X0)*2-1,yy=(v.Y0-(e.clientY-r.top))/(v.Y0-v.Y1),y=Math.sign(yy)*yy*yy;
- if(x<-1.05||x>1.05||y<-.05||y>1.05)return;mapT={x:Math.max(-1,Math.min(1,x)),y:Math.max(0,Math.min(1,y))};mseed++;renderMood()});
-$('mmore').addEventListener('click',()=>{if(!mapT)mapT={x:.5,y:.2};mseed++;renderMood()});
+window.RDGM={P,MAXP,MST,mPt,giroRel,giroMin,FAM,drawMap,play:()=>play(),stop:()=>stop()};
 function renderMood(){
  drawMap();if(!mapT)return;mapRes=genMood(mapT.x,mapT.y);const t=st.tonic;
- $('mres').innerHTML=`<p class="gh">Hai scelto un punto <b>${esc(mood(mapT.x,mapT.y))}</b>. ${mapT.x<-.2?'Parto da una tonica minore e uso prestiti scuri.':'Parto da una tonica maggiore.'} ${mapT.y>.5?'Più dominanti e accordi fuori tonalità aumentano la tensione.':'Pochi accordi di dominante tengono il giro stabile.'}</p><ol class="vlist">`+mapRes.map((b,j)=>{const abs=b.seq.map(([o,q])=>({pc:(o+t)%12,q}));return`<li><div class="vc">${chipsHTML(abs,t,b.minor)}</div><div class="sa"><button type="button" class="sm" data-mh="${j}">Ascolta</button><button type="button" class="sm on" data-ml="${j}">Aggiungi al brano</button></div></li>`}).join('')+'</ol>';
+ $('mres').innerHTML=`<p class="gh">Hai scelto un punto <b>${esc(moodOf(mapT.x,mapT.y))}</b>. Ecco tre giri nuovi che stanno lì, nella tonalità scelta in basso.</p><ol class="vlist">`+mapRes.map((b,j)=>{const abs=b.seq.map(([o,q])=>({pc:(o+t)%12,q}));return`<li><div class="vc">${chipsHTML(abs,t,b.minor)}</div><p class="gh mrw">${esc(moodOf(b.e.x,b.e.y))}</p><div class="sa"><button type="button" class="sm" data-mh="${j}">Ascolta</button><button type="button" class="sm on" data-ml="${j}">Aggiungi al brano</button></div></li>`}).join('')+'</ol>';
 }
 $('mres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const j=+(b.dataset.mh??b.dataset.ml),r=mapRes[j];if(!r)return;const abs=r.seq.map(([o,q])=>({pc:(o+st.tonic)%12,q}));if(b.dataset.mh!=null)preview(abs);else toLab(abs,st.tonic)});
 
