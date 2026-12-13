@@ -316,6 +316,33 @@ body.compv #pmelo>.gtop{gap:6px 8px;flex-wrap:wrap}body.compv #pmelo>.gtop .sa{g
 .aul{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:6px;max-height:460px;overflow:auto}.aui{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;padding:6px 8px;border-radius:10px;cursor:pointer;font-size:14.5px;line-height:1.4}.aui.on{background:var(--line)}.aui .vch small{white-space:nowrap}
 .jzl{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:10px}.jzl li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start}.jzc{min-width:92px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 10px;border-radius:12px;border:2px solid var(--c);background:transparent;color:var(--ink);cursor:pointer;font:15px Inter,sans-serif}.jzc small{color:var(--mut);font-size:12px}.jzl .gt{margin:2px 0}.jzs{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
 .sgcard{background:linear-gradient(135deg,var(--em1),var(--bg2) 60%)}.sggrid{display:grid;gap:16px}@media(min-width:760px){.sggrid{grid-template-columns:1.4fr 1fr}}.sgd{margin:0;color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.06em}.sgt{font:800 22px Syne,Inter,sans-serif;margin:2px 0 4px}.sgok{color:var(--min)}.sgl{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:4px;font-size:14px;color:var(--mut)}.sgl span{color:var(--min);display:inline-block;width:14px}
+#wiz{width:min(880px,94vw);max-height:90vh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+#wiz[open]{display:flex;flex-direction:column}#wiz::backdrop{background:rgba(5,3,8,.55);backdrop-filter:blur(3px)}#wiz .gdh{flex-wrap:nowrap}#wiz .gdh h2{margin-right:auto;font-size:clamp(17px,4.6vw,20px)}
+.wzf{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line)}.wzf .chk{margin-right:auto}
+.wzg{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
+.wzc{display:flex;flex-direction:column;gap:4px;text-align:left;padding:12px 14px;border-radius:14px;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--bg);color:var(--ink);cursor:pointer;font:14px Inter,sans-serif}
+.wzc:hover,.wzc:focus-visible{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.wzc b{font-size:16px}.wzc span{font-size:13.5px;line-height:1.35}.wzc small{color:var(--mut);font-size:12px}
+.wzs{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
+.wzs li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:14px;border:1px solid var(--line);border-left:4px solid var(--c);background:var(--bg)}.wzs li:hover{border-color:var(--c)}.wzs li.wznone{border-left-color:var(--line)}
+.wzpick{flex:1;text-align:left;background:none;border:0;color:var(--ink);cursor:pointer;font:14px Inter,sans-serif;padding:2px}
+.wzpick b{font-size:16px}.wza{color:var(--mut);font-size:13px}.wzw{display:block;margin-top:3px;font-size:13.5px;line-height:1.4}.wzpl{flex:none;white-space:nowrap}
+.wzset,.rmset{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}.wzset span,.rmset span{padding:3px 10px;border-radius:999px;background:var(--r2);border:1px solid var(--line);font-size:13px}
+.wzr{margin:4px 0 12px;padding-left:22px;display:grid;gap:4px;font-size:14px}.wzr span{color:var(--mut)}
+.wzwhere{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:grid;gap:6px;margin:0}.wzwhere legend{padding:0 6px;color:var(--mut);font-size:13px}
+.rmchips{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}.rmch{display:inline-flex;flex-direction:column;align-items:center;padding:3px 9px;border-radius:9px;background:var(--r2);border:1px solid var(--line);font:600 14px Inter,sans-serif}.rmch small{font-weight:500;font-size:11px;color:var(--mut)}
+.coach{border-left:4px solid var(--c,var(--maj));padding:10px 12px;margin-bottom:10px}
+.coach .chd{display:flex;gap:8px;align-items:flex-start}.cht{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}.cst{font-size:11px;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;font-weight:700}.cht b{font-size:16px}
+.coach.min .cbd{display:none}
+.ctip{margin:8px 0 6px;font-size:13.5px;line-height:1.45}.rmst{display:block;margin-top:6px}
+.cref{margin:0 0 6px;padding:7px 10px;border-radius:10px;background:color-mix(in srgb,var(--c,var(--maj)) 14%,transparent);font-size:13.5px;line-height:1.4}
+.cact,.cnav{margin-top:6px}.cnav{justify-content:space-between}
+.rmopts{list-style:none;margin:6px 0;padding:0;display:grid;gap:8px}.rmopts li{padding:7px 9px;border:1px solid var(--line);border-radius:10px}.rml{font-size:12.5px;color:var(--mut);font-weight:600}.rml em{color:var(--min);font-style:normal;margin-left:4px}
+.rmform{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.rmfb{padding:3px 8px;border-radius:7px;font-size:12.5px;background:var(--r2);border:1px solid var(--line)}.rmfb.rc{background:color-mix(in srgb,var(--maj) 25%,var(--r2))}.rmfb.rb,.rmfb.rs{background:color-mix(in srgb,var(--dom) 22%,var(--r2))}.rmfb.rp{background:color-mix(in srgb,var(--min) 18%,var(--r2))}
+.clist{margin-top:8px;font-size:13.5px}.clist summary{cursor:pointer;color:var(--mut)}.rmlist{list-style:none;margin:6px 0;padding:0;display:grid;gap:2px}.rmlist button{display:flex;gap:8px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:4px 6px;border-radius:8px;cursor:pointer;font:13.5px Inter,sans-serif}.rmlist button.cur{background:var(--r2);font-weight:700}.rmlist button.ok{color:var(--mut)}.rmn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);font-size:11px;flex:none}.rmlist .ok .rmn{background:var(--min);color:var(--on);border-color:var(--min)}
+.rmok{color:var(--min)}.rmb.on{border-color:var(--maj);color:var(--maj)}
+.rmflash{outline:2px solid var(--maj);outline-offset:3px}
+@media(max-width:600px){#wiz{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.wzg{grid-template-columns:1fr 1fr}.wzs li{flex-wrap:wrap}.wzc{padding:10px}}
 .helpb{min-width:44px;font-weight:800;font-size:17px}
 @media(max-width:600px){#guide{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.gdb{padding:12px 16px 20px}}
 </style>
@@ -384,7 +411,7 @@ body.compv #pmelo>.gtop{gap:6px 8px;flex-wrap:wrap}body.compv #pmelo>.gtop .sa{g
 <main class="view comp" id="vcomp" aria-label="Componi" hidden>
 <section class="songtop">
 <div class="gtop sthead"><h2 class="vh2">Il brano</h2><span class="gt" id="ssum"></span><div class="legend" id="curvelg"></div>
-<div class="sa stmenu"><label class="ctl" for="smeter">Metro <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (valzer)</option><option value="6/8">6/8</option></select></label>
+<div class="sa stmenu"><button type="button" class="sm rmb" id="rmb" title="Un percorso passo passo, a partire da uno stile e da un brano modello">Percorso guidato</button><label class="ctl" for="smeter">Metro <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (valzer)</option><option value="6/8">6/8</option></select></label>
 <details class="menu" id="mbrano"><summary class="sm">Brano ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Aggiungi sezione</button><button type="button" class="sm" id="snew">Nuovo brano</button><button type="button" class="sm" id="sreset">Ricomincia dall'esempio</button><button type="button" class="sm" id="simp" title="MusicXML da MuseScore, Sibelius, Finale, Dorico">Importa partitura</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden></div></details>
 <details class="menu" id="mexp"><summary class="sm">Esporta ▾</summary><div class="mpop"><button class="sm" id="smid" type="button">MIDI</button><button class="sm" id="swav" type="button">Audio WAV</button><button class="sm" id="spdf" type="button">Sigla PDF</button><button class="sm" id="sacc" type="button">Accordi e parole</button><button class="sm" id="sxml" type="button" title="MusicXML per MuseScore, Sibelius, Finale, Dorico">Partitura</button></div></details></div></div>
 <div class="strow">
@@ -426,6 +453,17 @@ body.compv #pmelo>.gtop{gap:6px 8px;flex-wrap:wrap}body.compv #pmelo>.gtop .sa{g
 </div>
 </section>
 <aside class="info ctools ccol">
+<section class="card coach" id="coach" hidden aria-label="Percorso guidato">
+<div class="chd"><div class="cht"><span class="cst" id="cstep"></span><b id="ctit"></b></div><button type="button" class="sm ic" id="cmin" aria-expanded="true">▴</button></div>
+<div class="cbd">
+<p class="ctip" id="ctip"></p>
+<p class="cref" id="cref" hidden></p>
+<div id="cextra"></div>
+<div class="sa cact"><button type="button" class="sm on" id="cdo"></button><button type="button" class="sm" id="cgo"></button></div>
+<div class="sa cnav"><button type="button" class="sm" id="cprev" aria-label="Passo precedente">‹</button><button type="button" class="sm" id="cnext"></button></div>
+<details class="clist"><summary id="clsum"></summary><ol id="clist" class="rmlist"></ol><div class="sa"><button type="button" class="sm" id="cnew">Cambia stile o brano</button><button type="button" class="sm" id="cquit">Nascondi il percorso</button></div></details>
+</div>
+</section>
 <div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-p="pidee">Idee</button><button type="button" role="tab" aria-selected="false" data-p="plyrc">Testo</button><button type="button" role="tab" aria-selected="false" data-p="pgd">Note</button><button type="button" role="tab" aria-selected="false" data-p="pmot">Motivo</button><button type="button" role="tab" aria-selected="false" data-p="pmel">Ingresso</button><button type="button" role="tab" aria-selected="false" data-p="pbr">Tonalità</button><button type="button" role="tab" aria-selected="false" data-p="ptlab">Accordi</button></div>
 <div id="pidee" role="tabpanel">
 <div class="seg sm2" id="iseg" role="group" aria-label="Idee"><button type="button" class="on" data-s="pvar" aria-pressed="true">Varianti</button><button type="button" data-s="prm" aria-pressed="false">Riarmonizza</button><button type="button" data-s="pchor" aria-pressed="false">Ritornello</button></div>
@@ -563,6 +601,7 @@ body.compv #pmelo>.gtop{gap:6px 8px;flex-wrap:wrap}body.compv #pmelo>.gtop .sa{g
 <li>Scegli <b>tonalità</b>, <b>tempo</b>, <b>stile</b> ritmico (pop, swing, rock, ballata…), <b>suono</b> (pianoforti, chitarre, archi…) e <b>groove</b> dritto o swing. «<b>umano</b>» aggiunge le piccole imprecisioni di chi suona davvero.</li>
 <li>«MIDI del giro» scarica il giro da aprire nel tuo programma musicale.</li></ul></details>
 <details class="gsec"><summary>3. Componi: il brano</summary><ul>
+<li><b>Percorso guidato</b>: quando apri Componi ti chiedo lo stile (pop, rock, ballata, cantautori, jazz, blues, funk, soul, bossa nova, colonna sonora, folk, hip hop) e il brano famoso più vicino a quello che vuoi scrivere. Imposto tonalità, tempo e suoni e ti accompagno in dieci passi, dal giro della strofa all'export, con consigli su misura e il pulsante «Fallo per me». Lo riapri dal pulsante <b>Percorso</b> accanto a Metro.</li>
 <li>In alto ogni <b>blocco</b> è una sezione (strofa, ritornello, ponte…): toccalo per lavorarci, usa <b>+</b> per aggiungerne. La larghezza è la durata.</li>
 <li>La linea sopra i blocchi è la <b>curva del brano</b>: altezza della melodia, energia e tensione, con la ★ sul culmine.</li>
 <li><b>Intro</b> e <b>Finale</b>, ai lati, aggiungono un inizio e una chiusa pronti.</li>
@@ -627,6 +666,7 @@ body.compv #pmelo>.gtop{gap:6px 8px;flex-wrap:wrap}body.compv #pmelo>.gtop .sa{g
 </div>
 </div>
 </dialog>
+<dialog id="wiz" aria-labelledby="wztit"><div class="gdh"><h2 id="wztit">In che stile vuoi comporre?</h2><button type="button" class="sm ic" id="wzx" aria-label="Chiudi">✕</button></div><div class="gdb" id="wzb"></div><div class="wzf" id="wzf"></div></dialog>
 <div id="lanepop" role="menu" hidden></div>
 <div class="transport" id="transport" role="region" aria-label="Ascolto e impostazioni">
 <button class="play" id="play" type="button"><svg viewBox="0 0 20 20" aria-hidden="true"><path id="pico" d="M5 3l12 7-12 7z" fill="currentColor"/></svg><span id="plab">Ascolta il giro</span></button>
@@ -717,9 +757,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---------- audio ---------- */
 Q.dim=[0,3,6];Q.sus4=[0,5,7];Q.add9=[0,4,7,14];
-const STY={pop:'Pop',doowop:"Doo-wop (12/8)",swing:'Swing jazz',shuffle:'Blues shuffle',rumba:'Rumba flamenca',barocco:'Barocco',rock:'Rock',ballad:'Ballata',disco:'Disco',none:'Solo accordi'};
+const STY={pop:'Pop',doowop:"Doo-wop (12/8)",swing:'Swing jazz',shuffle:'Blues shuffle',rumba:'Rumba flamenca',barocco:'Barocco',rock:'Rock',ballad:'Ballata',disco:'Disco',bossa:'Bossa nova',funk:'Funk',hiphop:'Hip hop',none:'Solo accordi'};
 const INS={piano:'Pianoforte',soft:'Pianoforte dolce',felt:'Piano felpato',ep:'Piano elettrico',ep2:'Piano elettrico brillante',guitar:'Chitarra acustica',nylon:'Chitarra classica',egtr:'Chitarra elettrica',organ:'Organo',harp:'Arpa',strings:'Archi',harpsi:'Clavicembalo',pad:'Pad'};
-const DEFINS={rumba:'nylon',rock:'egtr',barocco:'harpsi',none:'piano'};
+const DEFINS={rumba:'nylon',rock:'egtr',barocco:'harpsi',none:'piano',bossa:'nylon',funk:'ep',hiphop:'ep'};
 const MELS={flute:'Flauto',sax:'Sax',violin:'Violino',trumpet:'Tromba',clarinet:'Clarinetto',synth:'Synth'};
 const PNO=k=>k==='piano'||k==='soft'||k==='felt'||k==='ep'||k==='ep2';
 const GTR=k=>k==='guitar'||k==='nylon'||k==='egtr';
@@ -736,6 +776,9 @@ barocco:{c:[[0,.5,.6,'a1'],[.5,.5,.45,'a2'],[1,.5,.5,'a3'],[1.5,.5,.45,'a4'],[2,
 rock:{c:E8((b,i)=>[b,.42,i%2?.5:.72]),b:E8((b,i)=>[b,.42,i%2?.7:.85,'R']),d:[[0,'k',1],[1,'s',.9],[1.75,'k',.5],[2,'k',.9],[2.5,'k',.6],[3,'s',.9],...E8((b,i)=>[b,'h',i%2?.25:.4])]},
 ballad:{c:[[0,1.6,.55,'a0'],[.5,1.4,.4,'a1'],[1,1.4,.45,'a2'],[1.5,1.2,.4,'a3'],[2,1.6,.5,'a1'],[2.5,1.2,.4,'a2'],[3,1,.45,'a3'],[3.5,.6,.38,'a4']],b:[[0,3.9,.75,'R']],d:[[0,'k',.6],[2,'s',.4],[2.5,'k',.35],[0,'h',.18],[1,'h',.18],[2,'h',.18],[3,'h',.18]]},
 disco:{c:[[.5,.25,.6],[1.5,.25,.6],[2.5,.25,.6],[3.5,.25,.6]],b:E8((b,i)=>[b,.35,i%2?.7:.85,i%2?'8':'R']),d:[[0,'k',1],[1,'k',1],[2,'k',1],[3,'k',1],[1,'s',.8],[3,'s',.8],[.5,'o',.35],[1.5,'o',.35],[2.5,'o',.35],[3.5,'o',.35]]},
+bossa:{c:[[0,.4,.5],[1.5,.4,.55],[2.5,.35,.48],[3,.35,.42],[3.5,.3,.45]],b:[[0,1.4,.85,'R'],[1.5,.45,.62,'5'],[2,1.4,.8,'5'],[3.5,.45,.62,'R']],d:[[0,'k',.45],[1.5,'k',.3],[2,'k',.4],[3.5,'k',.3],[0,'rm',.5],[1.5,'rm',.42],[3,'rm',.48],...E8((b,i)=>[b,'h',i%2?.12:.2])]},
+funk:{c:[[0,.2,.62],[.75,.15,.42],[1.5,.2,.55],[2.25,.15,.42],[2.75,.2,.5],[3.5,.2,.55]],b:[[0,.4,.95,'R'],[.75,.2,.65,'R'],[1.5,.3,.75,'8'],[2,.3,.8,'b7'],[2.75,.2,.68,'5'],[3.5,.3,.8,'R']],d:[[0,'k',1],[.75,'k',.6],[2.5,'k',.85],[1,'s',.9],[3,'s',.9],[2.75,'s',.22],[1.75,'s',.18],...[0,.25,.5,.75,1,1.25,1.5,1.75,2,2.25,2.5,2.75,3,3.25,3.5,3.75].map((b,i)=>[b,'h',i%4===0?.34:i%2?.14:.24])]},
+hiphop:{c:[[0,1.9,.5],[2,1.4,.42],[3.5,.45,.38]],b:[[0,.9,.92,'R'],[1.75,.25,.6,'R'],[2.5,.9,.82,'R']],d:[[0,'k',1],[1.75,'k',.55],[2.5,'k',.85],[1,'s',.95],[3,'s',.95],...E8((b,i)=>[b,'h',i%2?.18:.32])]},
 none:{c:[[0,3.9,.7]],b:[[0,3.9,.8,'R']],d:[]}
 };
 let ac=null,bus=null,ins=null,drb=null,rev=null,noise=null;
@@ -1194,7 +1237,7 @@ function toLab(abs,tonic,replace){
  saveSong();setView('comp');selSec(ssel);openTab('ptlab');
 }
 const chipsHTML=(list,t,minor)=>list.map(c=>{const r=(c.pc-t+12)%12;return`<span class="vch" style="--c:${COL[kind(c.q)]}">${esc(nameAbs(c.pc,c.q,t,minor))}<small>${esc(roman(r,c.q))}</small></span>`}).join('');
-function openTab(id){document.querySelectorAll('#tabs [role=tab]').forEach(x=>{const on=x.dataset.p===id;x.setAttribute('aria-selected',on);$(x.dataset.p).hidden=!on});if(id==='pgd')renderGuide();if(id==='pmel')try{drawMelKbd()}catch(e){}if(id==='prm'&&V20)renderRm()}
+function openTab(id){document.querySelectorAll('#tabs [role=tab]').forEach(x=>{const on=x.dataset.p===id;x.setAttribute('aria-selected',on);$(x.dataset.p).hidden=!on});if(id==='pgd')renderGuide();if(id==='pmel')try{drawMelKbd()}catch(e){}if(id==='prm'&&V20)renderRm();if(RMREADY)rmTab(id)}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)openTab(b.dataset.p)});
 
 /* ---------- 5. mappa delle emozioni ---------- */
@@ -1447,7 +1490,7 @@ function renderSong(){
  $('stl').innerHTML=song.map((s,i)=>{const p=P.find(x=>x.id===s.p),b=secItems(s,i).reduce((a,x)=>a+x.beats/BPB(),0);return`<button type="button" class="blk${i===ssel?' sel':''}" data-s="${i}" style="flex:${b} 1 0;--c:${p.col}" aria-pressed="${i===ssel}"><b>${esc(s.n)}</b><span>${s.pre?'<i class="pre" title="Con passaggio di tonalità">↪</i> ':''}${s.ly?'<i class="pre" title="Con testo">✎</i> ':''}<i class="en" aria-label="energia ${s.e||2} su 3">${'●'.repeat(s.e||2)}${'○'.repeat(3-(s.e||2))}</i>${s.m&&s.m.length?' ♪':''} ${esc(p.lab?'Personalizzato':p.name)} ×${s.r}${s.k?' · '+esc(KOFF.find(z=>z[0]===s.k)?.[1]||''):''}</span></button>`}).join('')+(song.length<16?'<button type="button" class="blk add" id="sadd2" aria-label="Aggiungi sezione">+</button>':'');
 if(ssel>=song.length)ssel=song.length-1;
  $('slist').innerHTML=song.map((s,i)=>i!==ssel?'':`<li data-s="${i}"><select data-f="n" aria-label="Sezione">${SECN.map(n=>`<option${n===s.n?' selected':''}>${n}</option>`).join('')}</select><select data-f="p" aria-label="Giro">${P.map(p=>`<option value="${p.id}"${p.id===s.p?' selected':''}>${esc(p.lab?'Accordi personalizzati':p.name)}</option>`).join('')}</select><select data-f="r" aria-label="Ripetizioni">${[1,2,3,4].map(r=>`<option value="${r}"${r===s.r?' selected':''}>×${r}</option>`).join('')}</select><select data-f="e" aria-label="Energia della sezione">${[[1,'leggera'],[2,'media'],[3,'piena']].map(([v,l])=>`<option value="${v}"${v===(s.e||2)?' selected':''}>energia ${l}</option>`).join('')}</select><select data-f="k" aria-label="Tonalità della sezione">${KOFF.map(([v,l])=>`<option value="${v}"${v===s.k?' selected':''}>${l}</option>`).join('')}</select><span class="sa"><button type="button" class="sm" data-a="u" aria-label="Sposta su"${i?'':' disabled'}>↑</button><button type="button" class="sm" data-a="d" aria-label="Sposta giù"${i<song.length-1?'':' disabled'}>↓</button><button type="button" class="sm" data-a="c" aria-label="Duplica sezione" title="Duplica">⧉</button><button type="button" class="sm" data-a="x" aria-label="Togli sezione" title="Togli">✕</button></span></li>`).join('');
- if(V20)renderCurve();
+ if(V20)renderCurve();if(RMREADY)rmTick();
 }
 $('slist').addEventListener('change',e=>{const li=e.target.closest('li'),f=e.target.dataset.f;if(!li||!f)return;const s=song[+li.dataset.s];if(f==='p'&&e.target.value==='laboratorio'&&!s.c)s.c=curRel(s);s[f]=f==='n'||f==='p'?e.target.value:+e.target.value;saveSong();selSec(ssel)});
 $('slist').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.closest('li').dataset.s,a=b.dataset.a;if(a==='x'){if(song.length>1){song.splice(i,1);ssel=Math.min(i,song.length-1)}}else if(a==='c'){if(song.length<16){song.splice(i+1,0,JSON.parse(JSON.stringify(song[i])));ssel=i+1}}else{const j=a==='u'?i-1:i+1;[song[i],song[j]]=[song[j],song[i]];ssel=j}saveSong();selSec(ssel)});
@@ -2181,7 +2224,7 @@ function fitRoll(){const rl=$('roll'),ln=$('lane'),w=document.querySelector('#pm
  if(!document.documentElement.classList.contains('fitc')||!W||w.hidden||!w.offsetParent){rl.style.width=rl.style.height=ln.style.width=ln.style.height='';return}
  const mt=mid.getBoundingClientRect().top,top=w.getBoundingClientRect().top-mt+mid.scrollTop,info=$('rinfo').offsetHeight||22,aH=mid.clientHeight-top-info-24-34,aW=w.clientWidth-4,f=Math.max(.6,Math.min(1.5,aW/W,aH/H));
  rl.style.width=W*f+'px';rl.style.height=H*f+'px';const lw=+ln.getAttribute('width')||W;ln.style.width=lw*f+'px';ln.style.height=24*f+'px'}
-function fitComp(){const v=$('vcomp');if(!v)return;const wide=matchMedia('(min-width:1100px) and (min-height:620px)').matches&&VIEW==='comp';document.documentElement.classList.toggle('fitc',wide);if(!wide){v.style.height='';return}
+function fitComp(){const v=$('vcomp');if(!v)return;const wide=matchMedia('(min-width:1100px) and (min-height:620px)').matches&&VIEW==='comp';document.documentElement.classList.toggle('fitc',wide);if(RMREADY)rmPlace();if(!wide){v.style.height='';return}
  const top=v.getBoundingClientRect().top+scrollY,tr=$('transport').offsetHeight;v.style.height=Math.max(420,innerHeight-top-tr)+'px';fitRoll()}
 addEventListener('resize',()=>fitComp());new ResizeObserver(()=>fitComp()).observe($('transport'));
 document.addEventListener('click',e=>{document.querySelectorAll('details.menu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});const b=e.target.closest('.mpop button');if(b){const d=b.closest('details.menu');if(d&&b.id!=='bswap')setTimeout(()=>d.open=false,0)}});
@@ -2409,7 +2452,7 @@ $('lanepop').addEventListener('click',e=>{const b=e.target.closest('button');if(
  if(b.dataset.a==='syl')delete n.x;else if(b.dataset.a==='mel')n.x=1;else{const ns=sc.m.slice().sort((a,c)=>a.b-c.b),k=ns.indexOf(n),pv=ns[k-1];if(pv){pv.l=Math.round((n.b+n.l-pv.b)*1000)/1000;sc.m.splice(sc.m.indexOf(n),1)}}
  $('lanepop').hidden=true;saveSong();renderSong();renderRoll();if(V20)melChanged()});
 document.addEventListener('click',e=>{const p=$('lanepop');if(p&&!p.hidden&&!p.contains(e.target))p.hidden=true});
-var V25=true;window.RDG={get song(){return song},songItems,bandXml:(a,b)=>bandXml(a,b),chordLyrPdf,chordLyrText,lyrAlign,melFromLyr};
+var V25=true;window.RDG={get song(){return song},get cur(){return curName},get skey(){return skey},get smeter(){return smeter},st,stop,setView,keyLabel,P,songItems,bandXml:(a,b)=>bandXml(a,b),chordLyrPdf,chordLyrText,lyrAlign,melFromLyr};
 
 /* ---------- guida ---------- */
 function openGuide(tab){const d=$('guide');if(tab)setGTab(tab);if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}try{localStorage.setItem('ruota.guide','1')}catch(e){}}
@@ -2954,6 +2997,425 @@ $('sgacc').addEventListener('click',function(){var day=sgDay(),ch=SG.cur;newSong
 $('sgoth').addEventListener('click',function(){SG.off++;sgRender()});
 $('sgchk').addEventListener('click',function(){var day=sgDay(),ch=SG.cur,ok=false;try{ok=!!ch.c()}catch(e){ok=false}var L=SG.log[day]||{id:ch.id};L.id=ch.id;if(!L.song)L.song=curName;if(ok){L.ok=true;$('sgmsg').textContent='Ce l\'hai fatta! Sfida completata con il brano aperto, «'+curName+'».'}else $('sgmsg').textContent='Non ancora: il brano aperto («'+curName+'») non rispetta la regola. Rileggila e riprova.';SG.log[day]=L;sgSave();sgRender()});
 sgRender();
+
+var RMREADY=false;
+/* ---------- v29: percorso guidato in Componi ---------- */
+var RMSTY=[
+{id:'pop',n:'Pop',d:'Quattro accordi, un ritornello che resta in testa.',col:'#ff6b5b',sty:'pop',ins:'piano',bpm:104,t:0,mel:'synth',
+ g:'P:asse',c:'P:malinconico',p:'M:IV IV V V',b:'M:vi iii IV V',cn:'Ritornello',
+ alt:['P:malinconico','P:anni50','P:creep'],
+ form:[['Strofa','v'],['Pre-ritornello','p'],['Ritornello','c'],['Strofa','v'],['Pre-ritornello','p'],['Ritornello','c'],['Ponte','b'],['Ritornello','c']],
+ intro:'tail',end:'fade',
+ tips:{giro:'Nel pop bastano quattro accordi della stessa scala: il carattere lo danno melodia, suono e produzione, non la complessità.',
+ strut:'Strofa, pre-ritornello, ritornello, due volte; poi un ponte e l\'ultimo ritornello. Il primo ritornello dovrebbe arrivare entro un minuto.',
+ rit:'Spesso il ritornello parte dal IV o dal vi invece che dalla tonica: sembra una porta che si apre. Dagli energia piena e mettici il titolo.',
+ mel:'Strofa nel registro medio-basso, frasi brevi e quasi parlate; tieni le note più alte per il ritornello.',
+ hook:'Un motivo di due battute ripetuto due o tre volte, con una piccola variazione alla fine: è la formula di quasi tutti i ritornelli pop.',
+ testo:'Il titolo va nel ritornello, nella prima o nell\'ultima riga. Nella strofa racconta con immagini concrete, nel ritornello di\' il sentimento.',
+ arr:'Strofa con pochi strumenti, pre-ritornello che sale, ritornello pieno; uno stop di una battuta prima del ritornello funziona sempre.',
+ ends:'Intro breve con gli ultimi accordi del ritornello, finale che sfuma ripetendo il ritornello: il classico del disco pop.'},
+ songs:[
+ {n:'Billie Jean',a:'Michael Jackson',y:1982,g:'m:i ii bIII ii',v:1,t:6,bpm:117,ins:'ep',w:'Un giro minore che gira su sé stesso sopra un basso ostinato: il fascino sta nel groove e nella voce, gli accordi cambiano poco.',x:{arr:'Il basso ripete lo stesso disegno per tutto il brano: in Arrangiamento prova il basso «pedale sulla tonica» nella strofa per avvicinarti a quell\'effetto ipnotico.'}},
+ {n:'Shape of You',a:'Ed Sheeran',y:2017,g:'m:i iv bVI bVII',c:'=',v:1,t:1,bpm:96,ins:'ep',w:'Quattro accordi minori in loop e un riff ritmico: strofa e ritornello usano lo stesso giro, a cambiare sono melodia ed energia.',x:{rit:'Come in Shape of You puoi tenere lo stesso giro anche nel ritornello: alza l\'energia e la melodia, e il ritornello si sente lo stesso.'}},
+ {n:'Blinding Lights',a:'The Weeknd',y:2019,g:'m:i v bVII IV',c:'=',v:1,t:5,bpm:160,sty:'disco',ins:'ep2',w:'Un loop di quattro accordi in un tempo veloce, con synth e batteria anni \'80: nostalgia che corre.',x:{arr:'Batteria dritta e piena fin dall\'inizio: qui l\'energia resta costante e il contrasto lo fa la melodia.'}},
+ {n:'Someone Like You',a:'Adele',y:2011,g:'P:asse',v:1,t:9,bpm:68,sty:'ballad',ins:'soft',w:'Pianoforte arpeggiato e l\'asse del pop (I–V–vi–IV): tutta l\'emozione è nella voce che sale nel ritornello.',x:{arr:'Solo pianoforte arpeggiato, senza batteria: in Arrangiamento scegli «niente batteria» e lascia crescere solo la voce.'}},
+ {n:'Viva la Vida',a:'Coldplay',y:2008,g:'M:IV V I vi',c:'=',v:1,t:8,bpm:138,ins:'strings',w:'Archi ribattuti e quattro accordi che girano senza fermarsi sulla tonica (IV–V–I–vi): il brano sembra marciare in avanti.',x:{arr:'Gli archi suonano accordi ribattuti per tutto il brano; nel ritornello aggiungi il pad e il controcanto per farlo diventare un inno.'}}]},
+{id:'rock',n:'Rock',d:'Riff di chitarra, energia, ritornelli da cantare in coro.',col:'#ffb36b',sty:'rock',ins:'egtr',bpm:120,t:4,
+ g:'P:misolidio',c:'P:treaccordi',b:'M:vi IV V V',cn:'Ritornello',
+ alt:['P:treaccordi','m:i bVI bVII i','P:asse'],
+ form:[['Strofa','v'],['Ritornello','c'],['Strofa','v'],['Ritornello','c'],['Assolo','s'],['Ritornello','c']],
+ intro:'verse',end:'mod',
+ tips:{giro:'Il rock ama gli accordi presi in prestito: il ♭VII (misolidio) e il ♭III danno grinta. Spesso tutto nasce da un riff di chitarra e gli accordi gli vanno dietro.',
+ strut:'Strofa e ritornello alternati, poi un assolo di chitarra sul giro della strofa e l\'ultimo ritornello. Forma semplice, energia alta.',
+ rit:'Il ritornello rock usa spesso i tre accordi I, IV e V: facili da cantare in coro, con batteria piena e chitarre aperte.',
+ mel:'Melodie corte con le note della pentatonica, ripetute; spesso la voce raddoppia il riff o gli risponde.',
+ hook:'Cerca un riff di una o due battute e fallo tornare tra una frase e l\'altra: in molti pezzi rock è il riff, più della voce, a farsi ricordare.',
+ testo:'Parole dirette, poche sillabe per battuta, vocali aperte (a, o) sulle note lunghe da gridare.',
+ arr:'Basso e cassa insieme sugli ottavi; nella strofa batteria dimezzata, nel ritornello piena; uno stop di tutta la band prima dell\'ultimo ritornello.',
+ ends:'Intro sul giro della strofa senza voce; finale grandioso con ♭VI–♭VII–I.'},
+ songs:[
+ {n:'Smoke on the Water',a:'Deep Purple',y:1972,g:'m:i bIII IV bIII',v:1,t:7,bpm:112,w:'Tutto nasce da un riff di quattro battute in accordi di quarta: un\'idea semplicissima ripetuta con convinzione.',x:{hook:'Il riff è il vero ritornello: tre note che salgono, si fermano e scendono. Costruisci un motivo di tre o quattro note e ripetilo.'}},
+ {n:'Back in Black',a:'AC/DC',y:1980,g:'P:misolidio',v:1,t:4,bpm:94,w:'Riff in Mi con accordi presi dal modo misolidio: pochi accordi e tanto spazio tra le note.',x:{mel:'Lascia molte pause: qui riff e voce si alternano, raramente si sovrappongono.'}},
+ {n:'Sweet Child O\' Mine',a:'Guns N\' Roses',y:1987,g:'P:misolidio',v:1,t:2,bpm:125,w:'Un arpeggio di chitarra che diventa il marchio del pezzo, sopra il giro misolidio I–♭VII–IV–I.',x:{ends:'L\'intro è l\'arpeggio di chitarra da solo: scegli come intro «Il giro della strofa, senza batteria».'}},
+ {n:'Smells Like Teen Spirit',a:'Nirvana',y:1991,g:'m:i iv bIII bVI',c:'=',v:1,t:5,bpm:117,w:'Quattro power chord sempre uguali e il contrasto piano-forte: strofa quasi sussurrata, ritornello che esplode.',x:{arr:'Strofa a energia leggera con la batteria dimezzata, ritornello a energia piena: il contrasto piano-forte è il pezzo.'}},
+ {n:'Wonderwall',a:'Oasis',y:1995,g:'M:vi I V II7',c:'P:malinconico',v:1,t:9,bpm:87,sty:'pop',ins:'guitar',w:'Chitarra acustica strimpellata con accordi che lasciano suonare le corde a vuoto, e un ritmo continuo a sedicesimi.',x:{giro:'Gli accordi tengono le stesse note in cima mentre il basso cambia: guardalo nella vista Pentagramma.'}}]},
+{id:'ballata',n:'Ballata',d:'Lenta, intima, pianoforte o chitarra e voce.',col:'#ff7fd0',sty:'ballad',ins:'soft',bpm:72,t:0,
+ g:'P:asse',c:'M:IV I V vi',b:'M:ii V iii vi',cn:'Ritornello',
+ alt:['P:anni50','P:pachelbel','P:creep'],
+ form:[['Strofa','v'],['Strofa','v'],['Ritornello','c'],['Strofa','v'],['Ritornello','c'],['Ponte','b'],['Ritornello','c']],
+ intro:'hold',end:'plag',
+ tips:{giro:'Accordi che cambiano lentamente, uno per battuta o anche ogni due. I rivolti (vista Pentagramma) fanno scendere il basso per grado e rendono il giro morbido.',
+ strut:'Due strofe prima del primo ritornello, per raccontare con calma; il ponte porta l\'emozione più forte prima dell\'ultimo ritornello.',
+ rit:'Il ritornello si alza: accordi che partono dal IV, melodia più alta e note più lunghe. Nell\'ultimo giro puoi salire di un tono (Tonalità della sezione +2).',
+ mel:'Note lunghe, frasi che respirano, pause tra un verso e l\'altro. I salti ampi tienili per i punti di massima emozione.',
+ hook:'Un salto verso l\'alto (una sesta, un\'ottava) seguito da una discesa per grado: è il gesto classico del ritornello di una ballata.',
+ testo:'Parole semplici e sincere, una sola immagine per strofa; vocali aperte sulle note alte e lunghe.',
+ arr:'Comincia solo con pianoforte o chitarra; il pad di archi entra nel secondo ritornello; la batteria, se c\'è, leggera e tardi.',
+ ends:'Intro con l\'accordo di tonica tenuto, finale rallentato con la cadenza plagale (IV–iv–I), l\'«Amen» delle ballate.'},
+ songs:[
+ {n:'Let It Be',a:'The Beatles',y:1970,g:'P:asse',v:1,t:0,bpm:72,ins:'piano',w:'Pianoforte e voce sull\'asse del pop (I–V–vi–IV) e la cadenza IV–I alla fine delle frasi: semplice come un inno.',x:{rit:'Il ritornello ripete il titolo quattro volte su una melodia che scende: semplice come una preghiera.'}},
+ {n:'Imagine',a:'John Lennon',y:1971,g:'M:I Imaj7 IV IV',v:1,t:0,bpm:76,ins:'piano',w:'Due accordi alternati al pianoforte nella strofa (I–IV): la semplicità lascia tutto lo spazio alle parole.',x:{testo:'Il titolo apre il brano ed è un invito: una parola chiave ripetuta all\'inizio dei versi tiene insieme il testo.'}},
+ {n:'Hallelujah',a:'Leonard Cohen',y:1984,g:'M:I vi I vi IV V I V',v:1,t:0,bpm:84,meter:'6/8',ins:'nylon',w:'In 6/8, con un testo che descrive i propri accordi («the fourth, the fifth, the minor fall, the major lift»).',x:{testo:'Il ritornello è una sola parola ripetuta: un titolo forte può bastare da solo.'}},
+ {n:'Perfect',a:'Ed Sheeran',y:2017,g:'P:anni50',v:1,t:8,bpm:95,meter:'6/8',ins:'guitar',w:'Un lento in 6/8 sul giro I–vi–IV–V, il passo del ballo di coppia.',x:{car:'È in 6/8: due pulsazioni da tre crome, il passo del lento da ballare. L\'ho impostato così.'}},
+ {n:'Your Song',a:'Elton John',y:1970,g:'M:I IV V iii vi IV V V',t:3,bpm:64,ins:'piano',w:'Pianoforte con il basso che scende per grado sotto gli accordi: i rivolti rendono il giro morbido e cantabile.',x:{giro:'Fai scendere il basso per grado: nella vista Pentagramma scegli i rivolti automatici («basso per grado»).'}}]},
+{id:'canta',n:'Cantautori italiani',d:'La parola prima di tutto: racconto, melodia, poesia.',col:'#ffd36b',sty:'ballad',ins:'guitar',bpm:80,t:7,
+ g:'M:I vi ii V',c:'M:IV V iii vi',b:'M:vi iii IV V',cn:'Ritornello',
+ alt:['P:anni50','P:andalusa','P:creep'],
+ form:[['Strofa','v'],['Ritornello','c'],['Strofa','v'],['Ritornello','c'],['Ponte','b'],['Ritornello','c']],
+ intro:'verse',end:'perf',
+ tips:{giro:'Il cantautore segue le parole: accordi semplici, con qualche colore in più (un minore inatteso, un basso che scende).',
+ strut:'Strofe lunghe che raccontano e un ritornello che apre; spesso le strofe sono più dei ritornelli.',
+ rit:'Il ritornello allarga la melodia e cambia colore: se la strofa è in minore prova il relativo maggiore, e viceversa.',
+ mel:'La parola viene prima: leggi il verso ad alta voce, segna gli accenti e lascia che decidano il ritmo. «Melodia dal testo» nella scheda Testo lo fa per te.',
+ hook:'Il gancio della canzone d\'autore è spesso una frase del testo che torna, cantata sempre sulla stessa melodia.',
+ testo:'In italiano gli accenti contano: sillabe toniche sui tempi forti, parole tronche (città, perché) a fine verso per chiudere le frasi. La scheda Testo ti segnala gli accenti fuori posto.',
+ arr:'Chitarra o pianoforte in primo piano; archi o fiati solo dove il testo ha bisogno d\'aria. Meno strumenti, parole che si capiscono.',
+ ends:'Intro con il giro della strofa, finale con la cadenza perfetta: chiude come l\'ultima riga di un racconto.'},
+ songs:[
+ {n:'Emozioni',a:'Lucio Battisti',y:1970,t:4,bpm:76,w:'Strofe fatte di immagini quotidiane che crescono piano fino alla domanda finale: prima il racconto, poi l\'apertura.',x:{testo:'Il testo è un elenco di immagini («Seguir con gli occhi un airone sopra il fiume…») che porta alla domanda: costruisci la strofa così, immagine dopo immagine.'}},
+ {n:'Caruso',a:'Lucio Dalla',y:1986,g:'m:i iv V7 i',t:9,bpm:70,ins:'piano',w:'In minore, una strofa raccontata sottovoce e un ritornello lirico che si apre come un\'aria d\'opera.',x:{rit:'Il ritornello sale di registro e diventa lirico: proponi la melodia del ritornello più in alto di quella della strofa.'}},
+ {n:'Il cielo in una stanza',a:'Gino Paoli (cantata da Mina)',y:1960,g:'P:anni50',t:5,bpm:70,ins:'soft',w:'Una melodia che sale lentamente e si allarga, come la stanza del testo: canzone d\'autore che diventa sogno.',x:{mel:'Note lunghe e legate, frasi che salgono piano: una melodia da cantare senza fretta.'}},
+ {n:'La donna cannone',a:'Francesco De Gregori',y:1983,t:0,bpm:72,ins:'piano',w:'Pianoforte e archi, una melodia che cresce strofa dopo strofa fino al volo finale.',x:{arr:'Pianoforte all\'inizio, poi archi che entrano a poco a poco: pad nella seconda strofa, controcanto nell\'ultimo ritornello.'}},
+ {n:'Azzurro',a:'Adriano Celentano (musica di Paolo Conte)',y:1968,t:0,bpm:118,sty:'pop',ins:'piano',w:'Un passo leggero da marcetta e una melodia che si canta al primo ascolto.',x:{hook:'La parola del titolo, su note lunghe all\'inizio del ritornello, resta in testa subito.'}}]},
+{id:'jazz',n:'Jazz',d:'Accordi di settima, ii–V–I, swing e improvvisazione.',col:'#c9a7ff',sty:'swing',ins:'piano',bpm:120,t:5,mel:'sax',
+ g:'P:turnaround',c:'M:III7 VI7 II7 V7',cn:'Ponte',
+ alt:['P:ii-v-i','P:quinte','M:Imaj7 vi7 ii7 V7'],
+ form:[['Strofa','v'],['Strofa','v'],['Ponte','c'],['Strofa','v'],['Assolo','s'],['Strofa','v']],
+ intro:'dom',end:'perf',
+ tips:{giro:'Pensa per ii–V–I: ogni accordo di settima vuole andare a quello una quinta sotto. La scheda Armonia jazz, in Allena, ti mostra sostituzioni e voicing.',
+ strut:'La forma AABA: tema (A) due volte, ponte (B), tema; poi gli assoli sulla stessa forma e il tema che torna alla fine. Qui le A sono le «Strofe».',
+ rit:'Il ponte va in un\'altra zona armonica, spesso con una catena di dominanti (III7–VI7–II7–V7) che riporta a casa.',
+ mel:'Le note guida (terze e settime) sui tempi forti; le altre le collegano con cromatismi. La scheda Note ti mostra quali sono.',
+ hook:'Nel jazz il tema è spesso un motivo breve trasportato su ogni accordo: prova la progressione nella scheda Motivo.',
+ testo:'Molti standard sono nati come canzoni con le parole: frasi colloquiali, rime interne, giochi di parole. Se scrivi uno strumentale, salta pure questo passo.',
+ arr:'Contrabbasso walking e batteria swing; nelle A puoi usare il basso a note lunghe, nel ponte il walking.',
+ ends:'Intro sull\'accordo di dominante, finale con ii–V–I e un accordo di tonica lungo.'},
+ songs:[
+ {n:'Autumn Leaves',a:'Joseph Kosma',y:1945,g:'m:iv7 bVII7 bIIImaj7 bVImaj7 iiø V7 i i',v:1,t:7,bpm:120,w:'Una catena di ii–V–I, prima verso il maggiore relativo e poi verso il minore: il miglior esercizio per imparare il jazz.',x:{giro:'Lo trovi anche in Allena, Analisi d\'autore, accordo per accordo.'}},
+ {n:'Take Five',a:'Dave Brubeck Quartet (di Paul Desmond)',y:1959,g:'m:i v7 i v7',v:1,t:3,bpm:160,w:'In 5/4, con un vamp di due accordi minori che gira sotto il tema e l\'assolo.',x:{car:'Take Five è in 5/4, un metro che questa app non gestisce: ho usato il 4/4. Tieni l\'idea del vamp di due accordi.'}},
+ {n:'Fly Me to the Moon',a:'Bart Howard (resa celebre da Frank Sinatra)',y:1954,g:'M:vi7 ii7 V7 Imaj7 IVmaj7 viiø III7 vi7',v:1,t:0,bpm:120,w:'Scende lungo il circolo delle quinte: ogni accordo tira verso il successivo come gli anelli di una catena.',x:{giro:'Ogni accordo scende di una quinta verso il successivo: in Esplora trovi il giro «Circolo delle quinte».'}},
+ {n:'All the Things You Are',a:'Jerome Kern',y:1939,g:'M:vi7 ii7 V7 Imaj7 IVmaj7 VII7 IIImaj7 IIImaj7',v:1,t:8,bpm:132,w:'Il tema cambia tonalità di continuo, salendo per terze: un viaggio tenuto insieme dai ii–V.',x:{rit:'Il ponte cambia tonalità di colpo e torna con un ii–V: prova la scheda Tonalità per costruire il passaggio.'}},
+ {n:'Summertime',a:'George Gershwin',y:1935,g:'m:i iv i V7',t:9,bpm:70,w:'Una ninna nanna in minore, lenta, quasi un blues: accordi che dondolano sotto una melodia pentatonica.',x:{mel:'Melodia con le note della pentatonica minore, che scende lenta come una ninna nanna.'}}]},
+{id:'blues',n:'Blues',d:'Dodici battute, accordi di settima, domanda e risposta.',col:'#6fb6ff',sty:'shuffle',ins:'egtr',bpm:100,t:4,mel:'sax',
+ g:'P:blues',c:'=',cn:'Assolo',
+ alt:['m:i7 i7 i7 i7 iv7 iv7 i7 i7 bVI7 V7 i7 i7','M:I7 IV7 I7 I7 IV7 IV7 I7 I7 V7 IV7 I7 V7'],
+ form:[['Strofa','v'],['Strofa','v'],['Assolo','c'],['Strofa','v']],
+ intro:'dom',end:'perf',
+ tips:{giro:'Il blues di 12 battute: quattro di I, due di IV, due di I, poi V–IV–I–V. Tutti accordi di settima di dominante: è questo che dà il colore blues.',
+ strut:'Il blues è una serie di giri da 12 battute: due o tre cantati, uno di assolo, l\'ultimo cantato.',
+ rit:'L\'assolo gira sugli stessi 12 accordi: alza l\'energia e lascia che lo strumento risponda alla voce.',
+ mel:'Domanda, domanda, risposta: il primo verso si canta due volte (battute 1–4 e 5–8), il terzo risponde (9–12). Usa la pentatonica minore anche sugli accordi maggiori.',
+ hook:'Il riff del blues è corto e ripetuto; tra le frasi della voce lascia spazio allo strumento che risponde.',
+ testo:'Strofa AAB: un verso, lo stesso verso ripetuto, un verso che chiude con la rima. Racconta un problema concreto.',
+ arr:'Basso walking o shuffle, batteria in shuffle; uno stop di tutta la band alla fine di un giro fa entrare la voce da sola.',
+ ends:'Intro sull\'accordo di dominante, come un turnaround; finale con la cadenza perfetta.'},
+ songs:[
+ {n:'Sweet Home Chicago',a:'Robert Johnson',y:1936,g:'P:blues',v:1,t:4,bpm:100,w:'Il blues di 12 battute in shuffle, con gli accordi di settima: la forma da cui è nato mezzo rock.',x:{arr:'Shuffle: crome lunga-corta. Lo stile Blues shuffle lo fa da solo, con il contrabbasso.'}},
+ {n:'The Thrill Is Gone',a:'B.B. King',y:1969,g:'m:i7 i7 i7 i7 iv7 iv7 i7 i7 bVI7 V7 i7 i7',v:1,t:11,bpm:90,sty:'pop',w:'Blues minore lento: i–iv–i, poi ♭VI7–V7 alla fine del giro, con gli archi sullo sfondo.',x:{arr:'Accendi il pad di archi: entra come un tappeto sotto la chitarra.'}},
+ {n:'Hound Dog',a:'Elvis Presley (di Leiber e Stoller)',y:1956,g:'P:blues',v:1,t:0,bpm:160,sty:'rock',w:'Lo stesso blues di 12 battute, veloce e scatenato: è la nascita del rock\'n\'roll.',x:{arr:'Batteria piena e veloce dall\'inizio: qui il blues corre come il rock\'n\'roll.'}},
+ {n:'Johnny B. Goode',a:'Chuck Berry',y:1958,g:'P:blues',v:1,t:10,bpm:160,sty:'rock',w:'Il blues di 12 battute diventa rock\'n\'roll: chitarra in doppie corde e batteria dritta.',x:{ends:'L\'intro è la chitarra da sola: scegli come intro «Il giro della strofa, senza batteria».'}},
+ {n:'Pride and Joy',a:'Stevie Ray Vaughan',y:1983,g:'P:blues',v:1,t:4,bpm:125,w:'Shuffle texano: blues di 12 battute in Mi con il basso che cammina e la chitarra che riempie ogni pausa.',x:{arr:'In Arrangiamento scegli il basso walking: cammina su ogni battito come nel Texas shuffle.'}}]},
+{id:'funk',n:'Funk e disco',d:'Groove prima di tutto: uno o due accordi, basso e chitarra ritmica.',col:'#ff9a6b',sty:'funk',ins:'ep',bpm:108,t:2,mel:'trumpet',
+ g:'m:i7 IV7 i7 IV7',c:'m:iv7 bVII7 i7 i7',b:'m:bVImaj7 bVII7 i7 i7',cn:'Ritornello',
+ alt:['m:i7 i7 bVII7 IV7','M:I7 IV7 I7 IV7','m:i bIII v IV'],
+ form:[['Strofa','v'],['Ritornello','c'],['Strofa','v'],['Ritornello','c'],['Ponte','b'],['Ritornello','c']],
+ intro:'verse',end:'fade',
+ tips:{giro:'Uno o due accordi bastano: settime minori (modo dorico) e accordi di nona. Il movimento lo danno basso, chitarra e batteria.',
+ strut:'Strofa e ritornello si distinguono più per l\'arrangiamento che per gli accordi; il ponte (break) toglie quasi tutto e lascia il groove.',
+ rit:'Nel ritornello cambia un solo accordo o sposta il basso: anche un IV al posto del i basta a far sentire il ritornello.',
+ mel:'Frasi corte e ritmiche, molte pause, note ripetute: la voce suona come uno strumento a percussione.',
+ hook:'Il gancio può essere una frase di due parole ripetuta (anche da un coro) o un riff di fiati.',
+ testo:'Poche parole, molto ritmo: rime piene sulle sillabe accentate, frasi da ballare più che da capire.',
+ arr:'Anticipa gli accordi di una croma (scheda Ritmo armonico), basso che scende per gradi; per la disco, cassa in quattro (stile Disco).',
+ ends:'Intro con il groove senza voce; finale che sfuma, come sui dischi da ballo.'},
+ songs:[
+ {n:'Superstition',a:'Stevie Wonder',y:1972,g:'m:i7 i7 i7 i7',v:1,t:3,bpm:100,w:'Un riff di clavinet sopra un solo accordo minore: il funk vive di ritmo, non di cambi d\'accordo.',x:{giro:'Un solo accordo per tutta la strofa: il riff fa da melodia. Puoi tenere il giro così e lavorare sul ritmo.'}},
+ {n:'Le Freak',a:'Chic',y:1978,g:'m:i7 IV7 i7 IV7',t:9,bpm:120,sty:'disco',ins:'egtr',w:'Chitarra ritmica pulita, basso che salta e cassa in quattro: due accordi in loop.',x:{arr:'Chitarra pulita con accordi corti e basso che salta d\'ottava: lo stile Disco fa proprio questo.'}},
+ {n:'Stayin\' Alive',a:'Bee Gees',y:1977,g:'m:i7 i7 i7 bVII',v:1,t:5,bpm:104,sty:'disco',w:'Cassa in quattro, chitarra a sedicesimi e voci in falsetto sopra un groove minore che quasi non cambia.',x:{mel:'Il falsetto: una melodia alta e leggera sopra un groove pesante. Proponi la melodia nel registro alto.'}},
+ {n:'Uptown Funk',a:'Mark Ronson e Bruno Mars',y:2014,g:'m:i7 IV7 i7 IV7',v:1,t:2,bpm:115,w:'Due accordi in loop, fiati secchi e tanti stop: il groove dipende anche da quello che non suoni.',x:{arr:'Gli stop sono metà del pezzo: in Arrangiamento metti «stop» alla fine delle strofe.'}},
+ {n:'Get Lucky',a:'Daft Punk con Pharrell Williams e Nile Rodgers',y:2013,g:'m:i bIII v IV',c:'=',v:1,t:11,bpm:116,sty:'disco',ins:'egtr',w:'Quattro accordi che girano dall\'inizio alla fine, con la chitarra di Nile Rodgers sopra la cassa in quattro.',x:{strut:'Lo stesso giro dall\'inizio alla fine: strofa e ritornello si distinguono solo per melodia e arrangiamento.'}}]},
+{id:'soul',n:'R&B e soul',d:'Voce al centro, gospel, accordi caldi.',col:'#ff5a7a',sty:'pop',ins:'organ',bpm:96,t:0,mel:'sax',
+ g:'P:anni50',c:'M:IV V iii vi',b:'M:ii7 iii7 IV V7',cn:'Ritornello',
+ alt:['P:asse','M:Imaj7 vi7 ii7 V7','M:IV I IV V'],
+ form:[['Strofa','v'],['Ritornello','c'],['Strofa','v'],['Ritornello','c'],['Ponte','b'],['Ritornello','c']],
+ intro:'verse',end:'plag',
+ tips:{giro:'Il soul viene dal gospel: accordi semplici ma pieni, la cadenza plagale (IV–I), qualche settima per scaldare.',
+ strut:'Strofa e ritornello, un ponte che sale, poi il finale in cui la voce improvvisa sopra il ritornello ripetuto.',
+ rit:'Il ritornello è spesso una risposta: il solista canta, il coro risponde con il titolo.',
+ mel:'Una melodia semplice da abbellire: note di passaggio, più note su una sillaba (melismi), ritardi sul tempo.',
+ hook:'Un titolo corto ripetuto dal coro; intorno, il solista varia liberamente.',
+ testo:'Parole di tutti i giorni, sentimenti diretti; lascia spazio alle vocali lunghe dei melismi.',
+ arr:'Organo o piano elettrico, basso pieno, batteria rilassata; pad di archi nel ponte.',
+ ends:'Finale con la cadenza plagale (IV–iv–I), da gospel.'},
+ songs:[
+ {n:'Respect',a:'Aretha Franklin (di Otis Redding)',y:1967,g:'M:I7 IV7 I7 IV7',t:0,bpm:115,sty:'funk',w:'Un groove su pochi accordi, fiati che rispondono alla voce e un break in cui la band si ferma.',x:{arr:'I fiati rispondono alla voce e c\'è un break in cui la band si ferma: prova «stop» alla fine di una sezione.'}},
+ {n:'Stand by Me',a:'Ben E. King',y:1961,g:'P:anni50',v:1,t:9,bpm:118,ins:'guitar',w:'Il giro anni \'50 (I–vi–IV–V) sopra un riff di basso che non cambia mai.',x:{arr:'Il riff di basso è il marchio del pezzo: basso in primo piano nella strofa, archi (pad) che entrano più avanti.'}},
+ {n:'Let\'s Stay Together',a:'Al Green',y:1971,g:'M:Imaj7 iii7 vi7 V7',t:5,bpm:102,ins:'ep',w:'Accordi di settima morbidi, batteria leggera e voce in falsetto: soul elegante.',x:{mel:'Melodia morbida con tanti abbellimenti: canta piano e lascia respirare gli accordi.'}},
+ {n:'No One',a:'Alicia Keys',y:2007,g:'P:asse',c:'=',v:1,t:4,bpm:90,ins:'piano',w:'L\'asse del pop al pianoforte e una voce gospel che cresce ritornello dopo ritornello.',x:{rit:'Il ritornello alza il registro e la voce si fa gospel: stesso giro, più energia e note più alte.'}},
+ {n:'Ain\'t No Sunshine',a:'Bill Withers',y:1971,g:'m:i v7 bVII i',v:1,t:9,bpm:78,ins:'guitar',w:'In minore, brevissima, con una frase ripetuta come un mantra al centro della canzone.',x:{strut:'Dura poco più di due minuti: anche un brano piccolo funziona. Due strofe e un ponte possono bastare.'}}]},
+{id:'bossa',n:'Bossa nova',d:'Accordi di settima e nona, chitarra classica, voce sottovoce.',col:'#3fd3c6',sty:'bossa',ins:'nylon',bpm:120,t:5,mel:'flute',
+ g:'M:Imaj7 II7 ii7 V7',c:'M:IVmaj7 bVII7 iii7 VI7',cn:'Ponte',
+ alt:['M:ii7 V7 Imaj7 vi7','m:i7 iv7 V7 i7','M:Imaj7 vi7 ii7 V7'],
+ form:[['Strofa','v'],['Strofa','v'],['Ponte','c'],['Strofa','v'],['Assolo','s'],['Strofa','v']],
+ intro:'hold',end:'sosp',
+ tips:{giro:'Accordi di settima maggiore e minore, spesso di nona; il basso si muove poco e l\'armonia scivola per mezzi toni.',
+ strut:'Forma AABA di 32 battute: tema, tema, parte B in un\'altra zona armonica, tema. Qui le A sono le «Strofe».',
+ rit:'Il ponte (la parte B) va lontano e torna con una catena di ii–V.',
+ mel:'Melodia calma, quasi parlata, con note lunghe sulle tensioni (nona, settima maggiore): sembrano stonate e invece sono il colore.',
+ hook:'La bossa ama le note ripetute su accordi che cambiano: la stessa nota diventa via via tonica, nona, settima.',
+ testo:'Sottovoce e intimo: frasi lunghe, rime morbide, parole che si cantano piano.',
+ arr:'Chitarra classica, basso su fondamentale e quinta, batteria leggera con il bordo del rullante. Niente piatti forti.',
+ ends:'Intro con l\'accordo di tonica tenuto, finale sospeso su un accordo che non chiude del tutto.'},
+ songs:[
+ {n:'Garota de Ipanema',a:'Antônio Carlos Jobim e Vinícius de Moraes',y:1962,g:'M:Imaj7 II7 ii7 bII7',v:1,t:5,bpm:120,w:'Accordi di settima che scivolano di mezzo tono (Imaj7–II7–ii7–♭II7) e un ponte che va lontano.',x:{rit:'Il ponte sale di mezzo tono e torna con una catena di dominanti: usa la scheda Tonalità per costruire il passaggio.'}},
+ {n:'Corcovado',a:'Antônio Carlos Jobim',y:1960,t:0,bpm:100,w:'Accordi che scendono piano sotto una melodia quasi parlata, cantata sottovoce: l\'intimità è il suono della bossa.',x:{arr:'Sottovoce: energia leggera in tutte le sezioni, batteria solo con il bordo del rullante o niente batteria.'}},
+ {n:'Desafinado',a:'Antônio Carlos Jobim e Newton Mendonça',y:1959,g:'M:Imaj7 II7 ii7 V7',v:1,t:5,bpm:125,w:'Una canzone che scherza sulle note «stonate»: la melodia cade su tensioni che sembrano sbagliate e sono il colore.',x:{mel:'Metti note lunghe sulle tensioni: la scheda Note ti mostra le tensioni di ogni accordo.'}},
+ {n:'Chega de Saudade',a:'Jobim e de Moraes (con João Gilberto)',y:1958,g:'m:i7 iv7 V7 i7',t:2,bpm:120,w:'Considerata la prima bossa nova: una parte in minore, una in maggiore, e la chitarra di João Gilberto.',x:{strut:'Prima parte in minore e seconda in maggiore: puoi fare il ponte nel maggiore della stessa tonica.'}},
+ {n:'Wave',a:'Antônio Carlos Jobim',y:1967,t:2,bpm:110,w:'Basso che scende per mezzi toni sotto accordi ricchi e una melodia lunga e calma.',x:{giro:'Fai camminare il basso per mezzi toni: nella vista Pentagramma scegli i rivolti a mano.'}}]},
+{id:'film',n:'Colonna sonora',d:'Temi strumentali, orchestra, emozione per immagini.',col:'#ffd0a8',sty:'none',ins:'strings',bpm:76,t:2,mel:'violin',
+ g:'m:i bVI bIII bVII',c:'m:bVI bVII i i',b:'m:iv bVI bVII V',cn:'Ritornello',skip:['testo'],
+ alt:['P:pachelbel','m:i v bVII IV','M:I III IV iv'],
+ form:[['Strofa','v'],['Ritornello','c'],['Ponte','b'],['Ritornello','c']],
+ intro:'hold',end:'mod',
+ tips:{giro:'La musica da film ama gli accordi presi dal modo minore (♭VI, ♭VII) e i passaggi tra triadi vicine: prova il Tonnetz in Esplora.',
+ strut:'Un tema (A) presentato piano, poi ripreso pieno; una parte di contrasto (B) e il ritorno del tema con tutta l\'orchestra. Qui il tema pieno è il «Ritornello».',
+ rit:'Il tema pieno: stessa melodia, più strumenti, un registro più alto. È il momento del pad di archi e del controcanto.',
+ mel:'Un tema lungo e cantabile, che sale lentamente; deve funzionare suonato da un solo strumento.',
+ hook:'Il motivo del tema torna in forme diverse (più lento, più alto, in minore): è il leitmotiv. Usa la scheda Motivo per trasformarlo.',
+ testo:'La colonna sonora di solito non ha parole: puoi saltare questo passo.',
+ arr:'Comincia con pochi strumenti e aggiungi strati sezione dopo sezione: arpeggio d\'arpa, pad di archi, controcanto del violoncello.',
+ ends:'Intro con un accordo tenuto, finale epico ♭VI–♭VII–I, rallentando.'},
+ songs:[
+ {n:'Nuovo Cinema Paradiso',a:'Ennio e Andrea Morricone',y:1988,g:'M:I iii IV I ii V I I',t:2,bpm:70,ins:'soft',w:'Archi e pianoforte, una melodia lunga e tenera che sale e si scioglie in cadenze morbide.',x:{arr:'Archi e pianoforte: pad nel tema pieno, controcanto del violoncello nel finale.'}},
+ {n:'C\'era una volta il West',a:'Ennio Morricone',y:1968,g:'M:I IV I V',t:0,bpm:66,w:'Una melodia larghissima affidata alla voce senza parole di Edda Dell\'Orso, sopra un\'orchestra che cresce.',x:{mel:'Note lunghe e grandi salti: prova come strumento della melodia il violino, al posto della voce senza parole.'}},
+ {n:'Time (Inception)',a:'Hans Zimmer',y:2010,g:'m:i v bVII IV',c:'=',v:1,t:9,bpm:60,w:'Quattro accordi ripetuti che crescono strato dopo strato fino al culmine: l\'arrangiamento è la composizione.',x:{arr:'Lo stesso giro con uno strato in più ogni volta: arpeggio, poi pad, poi controcanto, poi batteria. Fai lo stesso sezione dopo sezione.'}},
+ {n:'Il tema di Hedwig',a:'John Williams',y:2001,g:'m:i iv bVI V',t:4,bpm:120,meter:'3/4',ins:'harp',mel:'flute',w:'Celesta, cromatismi e un tempo ternario: un valzer misterioso, da fiaba.',x:{car:'È in 3/8, un valzer veloce: l\'ho impostato in 3/4, con arpa e flauto al posto della celesta.'}},
+ {n:'La vita è bella',a:'Nicola Piovani',y:1997,g:'M:I vi ii V',t:7,bpm:100,ins:'piano',mel:'clarinet',w:'Un tema semplice, quasi una filastrocca, che passa da uno strumento all\'altro; ha vinto l\'Oscar per la colonna sonora.',x:{mel:'Poche note, ripetute, che chiunque può fischiettare: tieni la melodia semplice.'}}]},
+{id:'folk',n:'Folk e country',d:'Chitarra acustica, tre accordi e una storia da raccontare.',col:'#9fd36b',sty:'pop',ins:'guitar',bpm:100,t:7,mel:'flute',
+ g:'P:treaccordi',c:'M:IV I V I',b:'M:vi IV I V',cn:'Ritornello',
+ alt:['P:asse','M:I IV I V','m:i bIII bVII i'],
+ form:[['Strofa','v'],['Ritornello','c'],['Strofa','v'],['Ritornello','c'],['Strofa','v'],['Ritornello','c']],
+ intro:'verse',end:'perf',
+ tips:{giro:'Tre accordi, I, IV e V, sulla chitarra acustica: il folk vive di racconto e di melodie da cantare insieme.',
+ strut:'Molte strofe che raccontano una storia e un ritornello breve che torna uguale; a volte il ritornello è una sola frase.',
+ rit:'Il ritornello folk è corto, pensato per essere cantato da tutti: stessi accordi in un altro ordine, o il IV per aprire.',
+ mel:'Melodia dentro un\'ottava, per grado, che si impara al secondo ascolto. La pentatonica maggiore suona subito «folk».',
+ hook:'La frase del titolo, alla fine di ogni strofa o nel ritornello: la gente la canta con te.',
+ testo:'Racconta una storia in ordine: chi, dove, cosa succede. Una strofa per scena, dettagli concreti.',
+ arr:'Chitarra acustica arpeggiata o strimpellata e basso semplice; batteria leggera o assente nelle strofe.',
+ ends:'Intro con il giro della strofa, finale con la cadenza perfetta.'},
+ songs:[
+ {n:'Blowin\' in the Wind',a:'Bob Dylan',y:1963,g:'P:treaccordi',v:1,t:2,bpm:88,w:'Tre accordi (I–IV–V) e una domanda in ogni verso: la risposta è sempre la stessa frase.',x:{hook:'Il titolo arriva in fondo a ogni strofa e fa da ritornello: una sola frase ripetuta.'}},
+ {n:'The Boxer',a:'Simon & Garfunkel',y:1969,t:0,bpm:100,w:'Chitarra fingerpicking, strofe lunghe e un ritornello senza parole («lie-la-lie») che chiunque può cantare.',x:{hook:'Il ritornello non ha parole: anche sillabe senza senso possono fare da gancio.'}},
+ {n:'Take Me Home, Country Roads',a:'John Denver',y:1971,g:'M:I vi V IV',c:'P:asse',v:1,t:9,bpm:82,w:'Strofa raccontata e ritornello sull\'asse del pop (I–V–vi–IV), che con la chitarra acustica suona country.',x:{rit:'Il ritornello parte dal titolo sull\'asse del pop: lo stesso giro di tanto pop, qui con la chitarra acustica.'}},
+ {n:'Jolene',a:'Dolly Parton',y:1973,g:'m:i bIII bVII i',v:1,t:1,bpm:110,w:'In minore, con un arpeggio veloce di chitarra e un nome ripetuto come una supplica.',x:{testo:'Il nome del titolo, ripetuto, apre il ritornello: un nome è un titolo perfetto.'}},
+ {n:'Fast Car',a:'Tracy Chapman',y:1988,g:'M:IVmaj7 I vi V',c:'=',v:1,t:9,bpm:104,w:'Un arpeggio di chitarra che gira per tutto il brano e un racconto in prima persona.',x:{arr:'L\'arpeggio gira uguale dall\'inizio alla fine: in Arrangiamento accendi l\'arpeggio in tutte le sezioni.'}}]},
+{id:'hiphop',n:'Hip hop',d:'Un loop, un beat, le parole al centro.',col:'#9d93b8',sty:'hiphop',ins:'ep',bpm:90,t:9,sw:.5,
+ g:'m:i7 i7 bVImaj7 bVII',c:'m:bVImaj7 bVII i7 i7',cn:'Ritornello',vr:4,
+ alt:['m:i7 bVImaj7 i7 bVImaj7','m:i7 iv7 i7 iv7','m:i7 bVII bVImaj7 V7'],
+ form:[['Strofa','v'],['Ritornello','c'],['Strofa','v'],['Ritornello','c'],['Strofa','v'],['Ritornello','c']],
+ intro:'verse',end:'fade',
+ tips:{giro:'Un loop di due o quattro accordi che non cambia per tutto il brano: accordi minori di settima e di nona suonano soul e jazz.',
+ strut:'Strofe lunghe di rap (16 battute) e un ritornello cantato, l\'hook, ripetuti tre volte.',
+ rit:'L\'hook è cantato, non rappato: melodia semplice, sullo stesso loop o con un accordo diverso per farlo spiccare.',
+ mel:'Il flow: dove cadono le sillabe. Segna nella griglia il ritmo delle sillabe anche su una nota sola; cambia ritmo ogni quattro battute per non annoiare.',
+ hook:'Una frase cantata di due battute, ripetuta: deve restare in testa anche senza il beat.',
+ testo:'Rime interne e multisillabiche (più sillabe che rimano), immagini precise; la scheda Testo cerca le rime per te.',
+ arr:'Beat lento con lo swing leggero (Groove nelle Impostazioni), basso profondo, piano elettrico; togli la batteria nell\'ultima battuta prima dell\'hook.',
+ ends:'Intro con il loop senza batteria, finale che sfuma.'},
+ songs:[
+ {n:'Lose Yourself',a:'Eminem',y:2002,g:'m:i i bVI bVII',t:2,bpm:86,ins:'egtr',w:'Un riff di chitarra che cresce, strofe fitte e un ritornello cantato; il primo rap a vincere l\'Oscar per la miglior canzone.',x:{arr:'L\'energia cresce strofa dopo strofa: leggera nella prima, piena nell\'ultima.'}},
+ {n:'Juicy',a:'The Notorious B.I.G.',y:1994,t:0,bpm:96,w:'Un loop preso da un brano soul («Juicy Fruit» dei Mtume): accordi morbidi, beat lento, un racconto autobiografico.',x:{giro:'Accordi morbidi da soul: prova accordi di settima maggiore e minore con il piano elettrico.'}},
+ {n:'Gangsta\'s Paradise',a:'Coolio',y:1995,g:'m:i bVI V i',t:0,bpm:80,ins:'strings',w:'Un loop in minore ripreso da «Pastime Paradise» di Stevie Wonder, con un coro quasi da chiesa.',x:{arr:'Il ritornello è un coro solenne: pad di archi e controcanto nel ritornello.'}},
+ {n:'Stan',a:'Eminem con Dido',y:2000,t:5,bpm:80,w:'Il ritornello è un campione di «Thank You» di Dido: una voce dolce contro strofe sempre più tese.',x:{rit:'L\'hook dolce contrasta con le strofe tese: per una volta il ritornello può avere meno energia della strofa.'}},
+ {n:'Alright',a:'Kendrick Lamar',y:2015,t:5,bpm:110,ins:'ep',w:'Jazz e hip hop insieme: accordi di settima, fiati e un ritornello cantato come un coro.',x:{giro:'Accordi di settima jazz sotto il beat: prova accordi m7 e maj7 con il piano elettrico.'}}]}
+];
+var RMSTEP=[
+ {id:'car',t:'Il carattere',s:'tonalità, tempo, groove e suono',why:'Tonalità, tempo, groove e suono decidono l\'atmosfera prima ancora delle note. Li ho impostati come il modello: puoi cambiarli in «Impostazioni», nella barra in basso.'},
+ {id:'giro',t:'Il giro della strofa',s:'gli accordi della strofa',why:'La strofa racconta: le serve un giro che scorra e lasci spazio alla voce. Ascolta le proposte e usa quella che ti somiglia di più.'},
+ {id:'strut',t:'La struttura',s:'la forma del brano',why:'La forma è la mappa del brano: dice a chi ascolta dove si trova e quando arriva il momento forte. Parti da una forma collaudata, poi cambiala se serve.'},
+ {id:'rit',t:'Il ritornello',s:'la sezione di contrasto',why:'Il ritornello deve sembrare un posto nuovo: accordi diversi, oppure gli stessi con più energia e note più alte.'},
+ {id:'mel',t:'La melodia della strofa',s:'la linea che si canta',why:'Comincia dal ritmo: canticchia sugli accordi e segna dove cadono le sillabe; poi scegli le altezze tra le note sicure, le righe color corallo della griglia.'},
+ {id:'hook',t:'Il gancio',s:'il motivo che resta in testa',why:'Il gancio è il motivo che resta in testa: corto, ripetuto, nel punto più alto del brano. Sviluppalo con la scheda Motivo.'},
+ {id:'testo',t:'Il testo',s:'le parole, sillaba per sillaba',why:'Scrivi un verso per riga nella scheda Testo: ti dico quante sillabe ha, dove cadono gli accenti, le rime e come sta sulla melodia.'},
+ {id:'arr',t:'Arrangiamento ed energia',s:'chi suona e quando',why:'Un brano cresce togliendo e aggiungendo strumenti, non alzando il volume: strofe più vuote, ritornelli pieni, uno stop prima del momento forte.'},
+ {id:'ends',t:'Intro e finale',s:'come comincia e come finisce',why:'L\'intro prepara il terreno in poche battute; il finale fa capire che il brano è finito, con una cadenza o sfumando.'},
+ {id:'fin',t:'Ascolta ed esporta',s:'rifinisci e salva',why:'Ascolta tutto il brano dall\'inizio come chi lo sente per la prima volta: dove ti annoi, taglia; dove vorresti di più, ripeti. Poi esporta MIDI, audio o partitura dal menu Esporta.'}
+];
+var RMAP={},RMASKED={},WZ={st:0,s:null,i:-1,pl:-1,bpm0:null},RMV=null,RMOK={};
+try{var _rm=JSON.parse(localStorage.getItem('ruota.rm'));if(_rm&&typeof _rm==='object')RMAP=_rm}catch(e){}
+function rmSave(){try{localStorage.setItem('ruota.rm',JSON.stringify(RMAP))}catch(e){}}
+function rmStyle(id){return RMSTY.find(function(x){return x.id===id})}
+function rmCur(){var r=RMAP[curName];return r&&r.s&&!r.off?r:null}
+function rmCfg(r){var s=rmStyle(r.s),g=r.i>=0?s.songs[r.i]:null,o={};['sty','ins','bpm','sw','meter','t','mel'].forEach(function(k){o[k]=g&&g[k]!=null?g[k]:s[k]});o.meter=o.meter||'4/4';o.sw=o.sw||0;o.g=g&&g.g||s.g;o.c=g&&g.c?(g.c==='='?o.g:g.c):(s.c==='='?o.g:s.c);o.s=s;o.song=g;return o}
+var RMDEG={I:0,II:2,III:4,IV:5,V:7,VI:9,VII:11};
+function rmSpec(sp){if(sp.slice(0,2)==='P:'){var p=P.find(function(x){return x.id===sp.slice(2)});return{p:p.id,list:p.ch.map(function(c){var x=parse(c);return[x.pc,x.q]}),mi:!!p.minor}}
+ var mi=sp[0]==='m',list=sp.slice(2).trim().split(/\s+/).map(function(tok){var m=/^([b#♭♯]?)(VII|VI|IV|V|III|II|I|vii|vi|iv|v|iii|ii|i)(maj7|m7b5|ø|°|7)?$/.exec(tok);if(!m)return[0,''];var up=m[2]===m[2].toUpperCase(),d=RMDEG[m[2].toUpperCase()]+(/[b♭]/.test(m[1])?-1:/[#♯]/.test(m[1])?1:0),sf=m[3]||'',q=up?(sf==='7'?'7':sf==='maj7'?'maj7':sf==='ø'||sf==='m7b5'?'m7b5':''):(sf==='ø'||sf==='°'||sf==='m7b5'?'m7b5':sf==='7'?'m7':'m');return[((d+(mi?9:0))%12+12)%12,q]});
+ return{p:'laboratorio',list:list,mi:mi}}
+function rmReps(n,role,s){if(role==='v'&&s&&s.vr&&n<=4)return s.vr;return n<=2?4:n<=4?2:1}
+function rmSecFrom(sp,name,role,e,s){var x=rmSpec(sp),sc={n:name,p:x.p,r:rmReps(x.list.length,role,s),k:0,e:e};if(x.p==='laboratorio')sc.c=x.list.map(function(c){return c.slice()});return sc}
+function rmSetProg(sc,sp,role,s){var x=rmSpec(sp);sc.p=x.p;if(x.p==='laboratorio')sc.c=x.list.map(function(c){return c.slice()});else delete sc.c;delete sc.rh;delete sc.an;sc.r=rmReps(x.list.length,role||'v',s)}
+function rmSame(a,b){return JSON.stringify(curRel(a))===JSON.stringify(curRel(b))&&(a.k||0)===(b.k||0)}
+function rmSk(o){return rmSpec(o.g).mi?(o.t+3)%12:o.t}
+function rmChordNames(sp,sk){var x=rmSpec(sp),t=x.mi?(sk+9)%12:sk;return x.list.map(function(c){var pc=(sk+c[0])%12;return{n:nameAbs(pc,c[1],t,x.mi),r:roman((pc-t+12)%12,c[1])}})}
+function rmChipHTML(sp,sk){return rmChordNames(sp,sk).map(function(c){return'<span class="rmch">'+esc(c.n)+'<small>'+esc(c.r)+'</small></span>'}).join('')}
+function rmItems(sp,sk,times){var x=rmSpec(sp),t=x.mi?(sk+9)%12:sk,its=[],bpb=smeter==='4/4'?4:3;for(var k=0;k<(times||2);k++)x.list.forEach(function(c){var pc=(sk+c[0])%12;its.push({ch:mkCh(pc,c[1],t,x.mi),beats:bpb})});return its}
+var RMPL=null;
+function rmPlay(sp,sk,sty,bpm,key){if(st.playing&&RMPL===key){stop();RMPL=null;rmPlBtns();return}if(st.playing)stop();if(bpm){if(WZ.bpm0==null)WZ.bpm0=st.bpm;st.bpm=bpm}RMPL=key;playQueue(rmItems(sp,sk,2),false,null,sty);rmPlBtns();clearTimeout(rmPlay.tm);(function chk(){rmPlay.tm=setTimeout(function(){if(!st.playing||st.queue==null){RMPL=null;rmPlBtns()}else chk()},400)})()}
+function rmPlBtns(){document.querySelectorAll('[data-rmpl]').forEach(function(b){var on=st.playing&&RMPL===b.dataset.rmpl;b.textContent=on?'⏸ Ferma':'▶ '+(b.dataset.lab||'Ascolta');b.setAttribute('aria-pressed',on)})}
+function rmKeyLabel(sp,t){return keyLabel(t,rmSpec(sp).mi)}
+/* finestra di ingresso */
+function wzOpen(st0){var d=$('wiz');WZ.st=st0||0;if(WZ.st===0){WZ.s=null;WZ.i=-1}wzRender();if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}RMASKED[curName]=1}
+function wzClose(){var d=$('wiz');if(RMPL&&st.playing){stop();RMPL=null}if(WZ.bpm0!=null){st.bpm=WZ.bpm0;WZ.bpm0=null;$('bpm').value=st.bpm;$('bpmv').textContent=st.bpm+' bpm'}if(d.open){if(d.close)d.close();else d.removeAttribute('open')}}
+function wzRender(){var b=$('wzb'),f=$('wzf'),h=$('wztit');
+ if(WZ.st===0){h.textContent='In che stile vuoi comporre?';
+  b.innerHTML='<p class="glead">Scegli uno stile: ti preparo tonalità, tempo, groove e suoni, e ti accompagno passo dopo passo fino al brano finito.</p><div class="wzg">'+RMSTY.map(function(s){return'<button type="button" class="wzc" data-s="'+s.id+'" style="--c:'+s.col+'"><b>'+esc(s.n)+'</b><span>'+esc(s.d)+'</span><small>'+esc(s.songs.slice(0,3).map(function(x){return x.n}).join(' · '))+'…</small></button>'}).join('')+'</div>';
+  f.innerHTML='<label class="ctl chk"><input type="checkbox" id="wzno"'+(localStorage.getItem('ruota.rmask')==='0'?' checked':'')+'> Non chiedermelo quando apro Componi</label><button type="button" class="sm" id="wzskip">Componi libero</button>';return}
+ var s=rmStyle(WZ.s);
+ if(WZ.st===1){h.textContent=s.n+': quale brano si avvicina di più?';
+  b.innerHTML='<p class="glead">Quale di questi brani somiglia di più a quello che vuoi creare? Ne prendo il carattere (tempo, suono, tipo di giro, forma) e i consigli lungo la strada; il brano sarà tuo.</p><ol class="wzs">'+s.songs.map(function(g,i){var sp=g.g||s.g;return'<li style="--c:'+s.col+'"><button type="button" class="wzpick" data-i="'+i+'"><b>'+esc(g.n)+'</b> <span class="wza">'+esc(g.a)+', '+g.y+'</span><span class="wzw">'+esc(g.w)+'</span></button><button type="button" class="sm wzpl" data-rmpl="w'+i+'" data-lab="'+(g.g&&g.v?'Il giro':'Un giro così')+'" data-i="'+i+'">▶ '+(g.g&&g.v?'Il giro':'Un giro così')+'</button></li>'}).join('')+'<li class="wznone"><button type="button" class="wzpick" data-i="-1"><b>Nessuno in particolare</b> <span class="wzw">Solo lo stile '+esc(s.n.toLowerCase())+', con le sue impostazioni tipiche.</span></button></li></ol><p class="gt">«Il giro» è ispirato agli accordi del brano; «Un giro così» è una proposta nello stesso spirito. Non riproduco i brani originali.</p>';
+  f.innerHTML='<button type="button" class="sm" id="wzback">‹ Stili</button>';rmPlBtns();return}
+ var r={s:WZ.s,i:WZ.i},o=rmCfg(r),g=o.song,ttl=g?'Ispirato a '+g.n:'Il mio brano '+s.n.toLowerCase();
+ h.textContent='Il tuo percorso';
+ var has=song.length>1||song.some(function(x){return x.m&&x.m.length||x.ly});
+ b.innerHTML='<p class="glead"><b>'+esc(s.n)+'</b>'+(g?', alla maniera di <b>'+esc(g.n)+'</b>':'')+'. Parto da queste impostazioni:</p><p class="wzset"><span>'+esc(rmKeyLabel(o.g,o.t))+'</span><span>'+o.bpm+' bpm</span><span>'+o.meter+'</span><span>groove '+esc(STY[o.sty])+'</span><span>'+esc(INS[o.ins]||'')+'</span>'+(o.mel?'<span>melodia: '+esc(MELS[o.mel])+'</span>':'')+'</p><div class="rmchips">'+rmChipHTML(o.g,rmSk(o))+'</div><p class="glead">Poi ti accompagno in '+rmSteps(s).length+' passi. A ogni passo ti do un consiglio su misura; dove serve c\'è «Fallo per me», e tutto si può annullare.</p><ol class="wzr">'+rmSteps(s).map(function(x){return'<li><b>'+esc(rmTitle(x,s))+'</b> <span>'+esc(x.s)+'</span></li>'}).join('')+'</ol>'+
+  '<fieldset class="wzwhere"><legend>Dove</legend><label class="ctl chk"><input type="radio" name="wzw" value="new" checked> In un brano nuovo, «'+esc(rmNewName(ttl))+'»</label><label class="ctl chk"><input type="radio" name="wzw" value="cur"> Nel brano aperto, «'+esc(curName)+'»'+(has?' (tengo le sue sezioni)':'')+'</label></fieldset>';
+ f.innerHTML='<button type="button" class="sm" id="wzback">‹ Brani</button><button type="button" class="sm on" id="wzgo">Inizia il percorso</button>'}
+function rmNewName(t){var n=t.slice(0,37),k=2,x=n;while(LIB[x])x=n.slice(0,36)+' '+k++;return x}
+function rmSteps(s){return RMSTEP.filter(function(x){return!(s.skip||[]).includes(x.id)})}
+function rmTitle(x,s){if(x.id==='rit')return s.cn==='Ponte'?'Il ponte (la parte B)':s.cn==='Assolo'?'L\'assolo':'Il ritornello';if(x.id==='hook')return s.cn==='Ritornello'?(s.id==='hiphop'?'L\'hook':'Il gancio del ritornello'):s.cn==='Ponte'?'La melodia del ponte':'Il riff dell\'assolo';if(x.id==='mel'&&s.id==='hiphop')return'Il flow della strofa';return x.t}
+$('wzb').addEventListener('click',function(e){var c=e.target.closest('.wzc');if(c){WZ.s=c.dataset.s;WZ.st=1;wzRender();$('wzb').scrollTop=0;return}
+ var pl=e.target.closest('.wzpl');if(pl){var s=rmStyle(WZ.s),g=s.songs[+pl.dataset.i],o=rmCfg({s:WZ.s,i:+pl.dataset.i});rmPlay(o.g,rmSk(o),o.sty,o.bpm,pl.dataset.rmpl);return}
+ var pk=e.target.closest('.wzpick');if(pk){WZ.i=+pk.dataset.i;WZ.st=2;if(RMPL&&st.playing){stop();RMPL=null}wzRender();$('wzb').scrollTop=0}});
+$('wzf').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.id==='wzskip'){RMAP[curName]=RMAP[curName]&&RMAP[curName].s?RMAP[curName]:{skip:1};rmSave();wzClose();rmRender();return}
+ if(b.id==='wzback'){WZ.st=Math.max(0,WZ.st-1);if(RMPL&&st.playing){stop();RMPL=null}wzRender();return}
+ if(b.id==='wzgo'){var w=document.querySelector('input[name=wzw]:checked');rmStart(WZ.s,WZ.i,!w||w.value==='new')}});
+$('wzf').addEventListener('change',function(e){if(e.target.id==='wzno'){try{localStorage.setItem('ruota.rmask',e.target.checked?'0':'1')}catch(x){}}});
+$('wzx').addEventListener('click',wzClose);
+$('wiz').addEventListener('cancel',function(e){e.preventDefault();wzClose()});
+function rmApply(o){if(st.playing)stop();st.sty=o.sty;st.ins=o.ins;if(o.mel)st.mel=o.mel;st.bpm=o.bpm;st.sw=o.sw||0;WZ.bpm0=null;renderSel();$('bpm').value=st.bpm;$('bpmv').textContent=st.bpm+' bpm';$('feel').value=String(st.sw);saveFeel();try{localStorage.setItem('ruota.snd',JSON.stringify({i:st.ins,l:st.mel}))}catch(x){}if(ac)preloadCur()}
+function rmStart(sid,i,isNew){var s=rmStyle(sid),o=rmCfg({s:sid,i:i}),g=o.song,ttl=g?'Ispirato a '+g.n:'Il mio brano '+s.n.toLowerCase(),x=rmSpec(o.g),sk=x.mi?(o.t+3)%12:o.t;
+ wzClose();rmApply(o);
+ if(isNew){libSave();curName=rmNewName(ttl);song=[rmSecFrom(o.g,'Strofa','v',1,s)];skey=sk;smeter=o.meter;ssel=0;H.a=[];H.i=-1;restoring=true;saveSong();restoring=false;snap();libSave()}
+ else{skey=sk;if(smeter!==o.meter){smeter=o.meter;song.forEach(function(z){delete z.rh;delete z.an})}if(!song.some(function(z){return z.n==='Strofa'}))song.unshift(rmSecFrom(o.g,'Strofa','v',1,s));saveSong()}
+ var v0=song.find(function(z){return z.n==='Strofa'});
+ RMAP[curName]={s:sid,i:i,d:{car:1},g0:JSON.stringify(curRel(v0)),v:'giro',min:0};RMOK={};rmSave();RMASKED[curName]=1;
+ if(VIEW!=='comp')setView('comp');else selSec(ssel);
+ rmOk();rmRender();alert2('Percorso pronto: segui i consigli nel riquadro «Percorso».');var c=$('coach');if(c)c.scrollIntoView({block:'nearest'})}
+/* stato dei passi */
+function rmFirst(n){return song.findIndex(function(z){return z.n===n})}
+function rmDone(r,id){var s=rmStyle(r.s),d=r.d||{};if(d[id])return true;var vi=rmFirst('Strofa'),v=song[vi],ci=rmFirst(s.cn),c=song[ci];
+ switch(id){
+ case'car':return true;
+ case'giro':return!!v&&r.g0&&JSON.stringify(curRel(v))!==r.g0;
+ case'strut':return song.filter(function(z){return z.n!=='Intro'&&z.n!=='Outro'}).length>=Math.min(4,s.form.length)&&ci>=0;
+ case'rit':return!!c&&!!v&&(s.cn==='Assolo'||!rmSame(c,v)||(c.e||2)>(v.e||2));
+ case'mel':return!!v&&!!(v.m&&v.m.length);
+ case'hook':return!!c&&!!(c.m&&c.m.length);
+ case'testo':return song.some(function(z){return z.ly&&z.ly.trim()});
+ case'arr':var es=song.map(function(z){return z.e||2});return song.some(function(z){return z.a&&Object.keys(z.a).length})&&Math.max.apply(null,es)>Math.min.apply(null,es);
+ case'ends':return song[0].n==='Intro'&&song[song.length-1].n==='Outro';
+ case'fin':return false}return false}
+function rmOk(){var r=rmCur();if(!r)return;RMOK={};rmSteps(rmStyle(r.s)).forEach(function(x){RMOK[x.id]=rmDone(r,x.id)})}
+function rmNextId(r){var s=rmStyle(r.s),L=rmSteps(s);for(var k=0;k<L.length;k++)if(!rmDone(r,L[k].id))return L[k].id;return L[L.length-1].id}
+function rmTick(){
+ var r=rmCur();if(!r){rmRender();return}var s=rmStyle(r.s),L=rmSteps(s),newly=null;
+ L.forEach(function(x){var ok=rmDone(r,x.id);if(ok&&RMOK[x.id]===false&&!newly)newly=x;RMOK[x.id]=ok});
+ if(newly){var nx=rmNextId(r);if(r.v===newly.id||!RMV)r.v=nx;rmSave();var nt=L.find(function(x){return x.id===nx});alert2('✓ '+rmTitle(newly,s)+(nt&&!rmDone(r,nx)?'. Prossimo passo: '+rmTitle(nt,s).toLowerCase()+'.':'.'))}
+ rmRender()}
+/* il riquadro che accompagna */
+function rmRender(){var c=$('coach'),pb=$('rmb');if(!c)return;var r=rmCur();rmPlace();
+ if(!r){c.hidden=true;pb.textContent=RMAP[curName]&&RMAP[curName].off?'Riprendi il percorso':'Percorso guidato';pb.classList.remove('on');return}
+ var s=rmStyle(r.s),L=rmSteps(s),o=rmCfg(r),g=o.song,n=L.filter(function(x){return rmDone(r,x.id)}).length;
+ if(!r.v||!L.some(function(x){return x.id===r.v}))r.v=rmNextId(r);
+ var x=L.find(function(z){return z.id===r.v}),k=L.indexOf(x),ok=rmDone(r,x.id);
+ pb.textContent='Percorso '+n+'/'+L.length;pb.classList.add('on');c.hidden=false;c.style.setProperty('--c',s.col);c.classList.toggle('min',!!r.min);
+ $('cstep').textContent=s.n+(g?' · '+g.n:'')+' · passo '+(k+1)+' di '+L.length;
+ $('ctit').innerHTML=(ok?'<span class="rmok" aria-label="fatto">✓</span> ':'')+esc(rmTitle(x,s));
+ $('cmin').textContent=r.min?'▾':'▴';$('cmin').setAttribute('aria-label',r.min?'Apri il percorso':'Riduci il percorso');$('cmin').setAttribute('aria-expanded',!r.min);
+ var tip=s.tips[x.id],ref=g&&g.x&&g.x[x.id];
+ $('ctip').innerHTML=esc(x.why)+(tip?'<span class="rmst"><b>'+esc(s.n)+':</b> '+esc(tip)+'</span>':'');
+ $('cref').hidden=!ref;if(ref)$('cref').innerHTML='<b>Come in «'+esc(g.n)+'»</b>: '+esc(ref);
+ $('cextra').innerHTML=rmExtra(r,x,s,o);
+ var dl={car:'Rimetti le impostazioni',giro:'Usa il primo',strut:'Crea la struttura',rit:'Proponi il '+(s.cn==='Assolo'?'giro dell\'assolo':s.cn.toLowerCase()),mel:'Proponi la melodia',hook:'Proponi la melodia',testo:'',arr:'Arrangia il brano',ends:'Metti intro e finale',fin:'Ascolta il brano'}[x.id];
+ $('cdo').hidden=!dl;$('cdo').textContent=dl||'';$('cdo').classList.toggle('on',!ok);
+ $('cgo').hidden=x.id==='car'&&false;$('cgo').textContent={car:'Apri Impostazioni',giro:'Mostra gli accordi',strut:'Mostra il brano',rit:'Vai alla sezione',mel:'Vai alla melodia',hook:'Vai al Motivo',testo:'Vai al Testo',arr:'Vai all\'arrangiamento',ends:'Scegli l\'intro',fin:'Apri Esporta'}[x.id];
+ $('cnext').textContent=k===L.length-1?(ok?'Percorso completato':'Fatto, ho finito'):(ok?'Passo successivo ›':'Fatto, avanti ›');$('cnext').disabled=k===L.length-1&&ok;
+ $('cprev').disabled=k===0;
+ $('clsum').textContent='Tutto il percorso · '+n+' di '+L.length+' fatti';
+ $('clist').innerHTML=L.map(function(z,j){var d=rmDone(r,z.id);return'<li><button type="button" data-rv="'+z.id+'" class="'+(z.id===x.id?'cur ':'')+(d?'ok':'')+'"><span class="rmn">'+(d?'✓':j+1)+'</span>'+esc(rmTitle(z,s))+'</button></li>'}).join('');
+ rmPlBtns()}
+function rmExtra(r,x,s,o){var vi=rmFirst('Strofa'),t=o.t;
+ if(x.id==='car')return'<p class="rmset"><span>'+esc(keyLabel(t,rmSpec(o.g).mi))+'</span><span>'+o.bpm+' bpm</span><span>'+smeter+'</span><span>'+esc(STY[o.sty])+'</span><span>'+esc(INS[o.ins]||'')+'</span></p>';
+ if(x.id==='giro'){var opts=[],seen={};[o.g,s.g].concat(s.alt).forEach(function(sp){if(!seen[sp]&&opts.length<4){seen[sp]=1;opts.push(sp)}});var v=song[vi],cur=v?JSON.stringify(curRel(v)):'';
+  return'<ol class="rmopts">'+opts.map(function(sp,j){var lab=j===0&&o.song&&o.song.g?(o.song.v?'Ispirato a «'+o.song.n+'»':'Proposta per «'+o.song.n+'»'):sp.slice(0,2)==='P:'?P.find(function(p){return p.id===sp.slice(2)}).name:'Tipico dello stile',inuse=cur===JSON.stringify(rmSpec(sp).list);return'<li><span class="rml">'+esc(lab)+(inuse?' <em>in uso</em>':'')+'</span><div class="rmchips">'+rmChipHTML(sp,skey)+'</div><div class="sa"><button type="button" class="sm" data-rmpl="g'+j+'" data-lab="Ascolta" data-sp="'+esc(sp)+'">▶ Ascolta</button><button type="button" class="sm'+(inuse?'':' on')+'" data-use="'+esc(sp)+'">'+(inuse?'Va bene questo':'Usa nella strofa')+'</button></div></li>'}).join('')+'</ol>'}
+ if(x.id==='strut')return'<p class="rmform">'+s.form.map(function(f){return'<span class="rmfb r'+f[1]+'">'+esc(f[0])+'</span>'}).join('')+'</p><p class="gt">«Crea la struttura» tiene le sezioni che hai già (con melodia e testo) e aggiunge quelle che mancano. Intro e finale arrivano più avanti.</p>';
+ if(x.id==='rit'){var sp=o.c;return'<p class="gt">'+(s.cn==='Assolo'?'L\'assolo usa lo stesso giro della strofa, con più energia.':'Proposta per il '+esc(s.cn.toLowerCase())+':')+'</p>'+(s.cn==='Assolo'?'':'<div class="rmchips">'+rmChipHTML(sp,skey)+'</div><div class="sa"><button type="button" class="sm" data-rmpl="c0" data-lab="Ascolta" data-sp="'+esc(sp)+'">▶ Ascolta</button></div>')+'<p class="gt">Altre idee: scheda Idee → Ritornello, con giri scelti per fare contrasto.</p>'}
+ if(x.id==='ends'){var it=INTRO.find(function(z){return z[0]===s.intro}),en=ENDS.find(function(z){return z[0]===s.end});return'<p class="gt">Per lo stile '+esc(s.n.toLowerCase())+' ti propongo: intro «'+esc(it?it[1]:'')+'» e finale «'+esc(en?en[1]:'')+'». Puoi sceglierne altri dai menu Intro e Finale ai lati del brano.</p>'}
+ if(x.id==='fin')return'<p class="gt">Ultimi controlli: la curva sopra i blocchi sale verso il ritornello? Ogni sezione ha un motivo per esserci? Il titolo si sente?</p>';
+ return''}
+function rmPlace(){var c=$('coach');if(!c)return;var wide=document.documentElement.classList.contains('fitc');var host=wide?document.querySelector('#vcomp .ctools'):null;if(host){if(host.firstElementChild!==c)host.prepend(c)}else{var tp=document.querySelector('#vcomp .songtop');if(tp&&tp.nextElementSibling!==c)tp.after(c)}}
+function rmGo(id){var r=rmCur();if(!r)return;var s=rmStyle(r.s),ci=rmFirst(s.cn),vi=rmFirst('Strofa');
+ if(id==='car'){var ts=$('tset'),tm=$('tmore');if(tm&&tm.getAttribute('aria-expanded')!=='true')tm.click();$('bpm').focus();return}
+ if(id==='giro'){if(vi>=0)selSec(vi);var ch=$('comp-chips');if(ch)ch.scrollIntoView({block:'nearest'});return}
+ if(id==='strut'){var tl=$('stl');tl.scrollIntoView({block:'nearest'});tl.classList.add('rmflash');setTimeout(function(){tl.classList.remove('rmflash')},1400);return}
+ if(id==='rit'){if(ci>=0)selSec(ci);openTab('pidee');var bb=document.querySelector('#iseg [data-s=pchor]');if(bb)bb.click();return}
+ if(id==='mel'){if(vi>=0)selSec(vi);var mb=document.querySelector('#cvseg [data-v=mel]');if(mb)mb.click();openTab('pgd');return}
+ if(id==='hook'){if(ci>=0)selSec(ci);openTab('pmot');return}
+ if(id==='testo'){if(vi>=0)selSec(vi);openTab('plyrc');setTimeout(function(){$('lyr').focus()},50);return}
+ if(id==='arr'){var pa=$('parr');pa.scrollIntoView({block:'nearest'});pa.classList.add('rmflash');setTimeout(function(){pa.classList.remove('rmflash')},1400);return}
+ if(id==='ends'){$('inty').value=s.intro;setTimeout(function(){$('mintro').open=true},0);return}
+ if(id==='fin'){setTimeout(function(){$('mexp').open=true},0);return}}
+function rmDo(id){var r=rmCur();if(!r)return;var s=rmStyle(r.s),o=rmCfg(r);if(st.playing&&id!=='fin')stop();
+ if(id==='car'){rmApply(o);var x=rmSpec(o.g),sk=x.mi?(o.t+3)%12:o.t;if(skey!==sk){skey=sk}if(smeter!==o.meter){smeter=o.meter;song.forEach(function(z){delete z.rh;delete z.an})}saveSong();selSec(ssel);alert2('Impostazioni dello stile '+s.n.toLowerCase()+' rimesse.');return}
+ if(id==='giro'){rmUse(o.g);return}
+ if(id==='strut'){rmForm(r,s,o);return}
+ if(id==='rit'){rmRit(r,s,o);return}
+ if(id==='mel'||id==='hook'){var i=id==='mel'?rmFirst('Strofa'):rmFirst(s.cn);if(i<0){if(id==='hook'){rmRit(r,s,o);i=rmFirst(s.cn)}if(i<0)return}selSec(i);var mb=document.querySelector('#cvseg [data-v=mel]');if(mb)mb.click();var sc=song[i];if(id==='hook'){var vv=song[rmFirst('Strofa')],avg=function(m){return m&&m.length?m.reduce(function(u,n){return u+n.d},0)/m.length:-99},va=avg(vv&&vv.m),best=null,bs=-1e9;for(var tr=0;tr<14;tr++){var cand=genMel(sc,1),a=avg(cand),sco=a-(a>va+2?0:20);if(sco>bs){bs=sco;best=cand}}sc.m=best}else sc.m=genMel(sc,0);saveSong();renderSong();renderRoll();if(V20)melChanged();if(typeof playSec==='function')playSec();return}
+ if(id==='arr'){song.forEach(function(z,j){if(z.n==='Intro'||z.n==='Outro')return;var role=(s.form.find(function(f){return f[0]===z.n})||[,'v'])[1];if(!z.e||z.e===2)z.e=role==='c'?3:role==='s'?3:role==='p'||role==='b'?2:(song.slice(0,j).some(function(y){return y.n===z.n})?2:1)});saveSong();$('arrall').click();return}
+ if(id==='ends'){$('inty').value=s.intro;$('intgo').click();$('ency').value=s.end;renderEnd();$('engo').click();return}
+ if(id==='fin'){$('splay').click();return}}
+function rmUse(sp){var r=rmCur();if(!r)return;var s=rmStyle(r.s),vi=rmFirst('Strofa');if(st.playing)stop();
+ if(vi<0){song.unshift(rmSecFrom(sp,'Strofa','v',1,s));vi=0}
+ var old=JSON.stringify(curRel(song[vi])),inuse=old===JSON.stringify(rmSpec(sp).list);
+ if(!inuse)song.forEach(function(z){if((z.n==='Strofa'||z.n==='Assolo'||z.n==='Intro'&&z.p!=='laboratorio')&&JSON.stringify(curRel(z))===old)rmSetProg(z,sp,'v',s)});
+ r.d=r.d||{};r.d.giro=1;rmSave();saveSong();selSec(vi)}
+function rmForm(r,s,o){if(st.playing)stop();var v=song[rmFirst('Strofa')],intro=song[0].n==='Intro'?song[0]:null,out=song[song.length-1].n==='Outro'?song[song.length-1]:null,cnt={},res=[],ex={};
+ song.forEach(function(z){if(z===intro||z===out)return;(ex[z.n]=ex[z.n]||[]).push(z)});
+ s.form.forEach(function(f){var nm=f[0],role=f[1],k=cnt[nm]=(cnt[nm]||0)+1,old=(ex[nm]||[])[k-1];
+  if(old){res.push(old);return}
+  var sc;if(role==='v'||role==='s'){sc=JSON.parse(JSON.stringify(v||rmSecFrom(o.g,'Strofa','v',1,s)));sc.n=nm;delete sc.m;delete sc.ly;delete sc.a;delete sc.pre;sc.e=role==='s'?3:k>1?2:1;if(role==='s')delete sc.ly}
+  else{var first=res.find(function(z){return z.n===nm});if(first){sc=JSON.parse(JSON.stringify(first));delete sc.pre}else sc=rmSecFrom(role==='c'?o.c:role==='p'?(s.p||o.g):(s.b||o.c),nm,role,role==='c'?3:2,s)}
+  res.push(sc)});
+ song=(intro?[intro]:[]).concat(res.slice(0,16-(intro?1:0)-(out?1:0))).concat(out?[out]:[]);ssel=intro?1:0;saveSong();selSec(ssel);alert2('Struttura creata: '+res.length+' sezioni. Toccane una per lavorarci.')}
+function rmRit(r,s,o){if(st.playing)stop();var vi=rmFirst('Strofa'),ci=rmFirst(s.cn),v=song[vi];
+ if(ci<0){var at=vi+1;while(song[at]&&(song[at].n==='Strofa'||song[at].n==='Pre-ritornello'))at++;if(song.length>=16){alert2('Il brano ha già 16 sezioni.');return}
+  var sc=s.cn==='Assolo'?JSON.parse(JSON.stringify(v)):rmSecFrom(o.c,s.cn,'c',3,s);sc.n=s.cn;sc.e=3;delete sc.m;delete sc.ly;delete sc.pre;song.splice(at,0,sc);ci=at}
+ else song.forEach(function(z){if(z.n!==s.cn)return;if(s.cn!=='Assolo'&&(!v||rmSame(z,v)))rmSetProg(z,o.c,'c',s);if((z.e||2)<=(v&&v.e||2))z.e=Math.min(3,(v&&v.e||2)+1)});
+ saveSong();selSec(ci)}
+$('coach').addEventListener('click',function(e){var r=rmCur();if(!r)return;var b=e.target.closest('button');if(!b)return;var s=rmStyle(r.s),L=rmSteps(s),k=L.findIndex(function(x){return x.id===r.v});
+ if(b.dataset.rmpl){rmPlay(b.dataset.sp,skey,null,null,b.dataset.rmpl);return}
+ if(b.dataset.use){rmUse(b.dataset.use);return}
+ if(b.dataset.rv){r.v=b.dataset.rv;RMV=1;rmSave();rmRender();rmGo(r.v);return}
+ if(b.id==='cmin'){r.min=r.min?0:1;rmSave();rmRender();if(typeof fitComp==='function')requestAnimationFrame(fitComp);return}
+ if(b.id==='cdo'){rmDo(r.v);return}
+ if(b.id==='cgo'){rmGo(r.v);return}
+ if(b.id==='cprev'){if(k>0){r.v=L[k-1].id;RMV=1;rmSave();rmRender()}return}
+ if(b.id==='cnext'){r.d=r.d||{};if(!rmDone(r,r.v)){r.d[r.v]=1;RMOK[r.v]=true}if(k<L.length-1){r.v=L[k+1].id;RMV=1}rmSave();rmRender();if(k===L.length-1)alert2('Complimenti: il brano ha fatto tutto il percorso. Ora è tuo: cambialo quanto vuoi.');return}
+ if(b.id==='cquit'){r.off=1;rmSave();rmRender();alert2('Percorso nascosto: lo riprendi dal pulsante «Riprendi il percorso» in alto.');return}
+ if(b.id==='cnew'){wzOpen(0);return}});
+$('rmb').addEventListener('click',function(){var R0=RMAP[curName];if(R0&&R0.s&&R0.off){R0.off=0;R0.min=0;rmSave();rmRender();var c=$('coach');if(c)c.scrollIntoView({block:'nearest'});return}var r=rmCur();if(r){r.min=0;rmSave();rmRender();var c2=$('coach');if(c2)c2.scrollIntoView({block:'nearest'});return}wzOpen(0)});
+['mexp'].forEach(function(id){$(id).addEventListener('click',function(e){var r=rmCur();if(r&&e.target.closest('.mpop button')){r.d=r.d||{};r.d.fin=1;rmSave();setTimeout(rmTick,50)}})});
+var RMTAB={plyrc:'testo',pmot:'hook',pgd:'mel'};
+function rmTab(id){var r=rmCur();if(!r||!RMTAB[id])return;var s=rmStyle(r.s);if(!rmSteps(s).some(function(x){return x.id===RMTAB[id]}))return;if(r.v!==RMTAB[id]){r.v=RMTAB[id];rmSave();rmRender()}}
+function rmAsk(){if(VIEW!=='comp'||RMASKED[curName]||/^Sfida /.test(curName))return;if(localStorage.getItem('ruota.rmask')==='0')return;var r=RMAP[curName];if(r&&(r.s||r.skip))return;setTimeout(function(){if(VIEW==='comp'&&!$('wiz').open&&!($('guide')&&$('guide').open))wzOpen(0)},250)}
+$('snew').addEventListener('click',function(){RMASKED[curName]=0;delete RMASKED[curName];setTimeout(rmAsk,30)});
+addEventListener('resize',function(){rmPlace()});
+var rmNm0=null;$('sname').addEventListener('focus',function(){rmNm0=curName});
+$('sname').addEventListener('change',function(){if(rmNm0&&rmNm0!==curName&&RMAP[rmNm0]&&!RMAP[curName]){RMAP[curName]=RMAP[rmNm0];delete RMAP[rmNm0];rmSave()}rmNm0=curName;rmRender()});
+$('views').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.v==='comp')rmAsk()});
+rmOk();RMREADY=true;
 
 renderSong();renderQuiz();
 
