@@ -126,8 +126,8 @@ i.ct{background:var(--maj)}i.tn{background:var(--min)}i.av{background:var(--av)}
 .tabs [role=tab]{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink);font:500 14px Inter,sans-serif;cursor:pointer}
 .tabs [role=tab][aria-selected=true]{background:var(--ink);color:var(--bg)}
 .tabs [role=tab]:focus-visible,.file:focus-within{outline:3px solid var(--min);outline-offset:2px}
-.emap{display:block;width:100%;height:400px;margin:8px 0;cursor:crosshair}
-.emap text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;font:500 13px Inter,sans-serif;fill:var(--ink)}
+.emap{display:block;width:100%;height:clamp(400px,62vh,480px);margin:8px 0;cursor:crosshair}
+.emap text{stroke:none;font:500 13px Inter,sans-serif;fill:var(--ink)}.emap .mlb{fill:var(--bg);opacity:.82}.emap .mdot.on text{font-weight:700}
 .emap .ax{fill:var(--mut)}.mdot{cursor:pointer}
 .brow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:8px 0}
 .arr{color:var(--mut);align-self:center}
@@ -1323,11 +1323,21 @@ function drawMap(){
  const svg=$('emap'),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;const m={l:16,r:16,t:34,b:34},X=x=>m.l+(x+1)/2*(W-m.l-m.r),Y=y=>H-m.b-Math.sqrt(Math.max(0,y))*(H-m.t-m.b);
  let s=`<rect x="${X(-1)}" y="${Y(1)}" width="${X(1)-X(-1)}" height="${Y(0)-Y(1)}" rx="12" fill="url(#eg)"/><defs><linearGradient id="eg" x1="0" x2="1"><stop offset="0" stop-color="${cv('em1')}"/><stop offset="1" stop-color="${cv('em2')}"/></linearGradient></defs>`;
  s+=`<line x1="${X(0)}" x2="${X(0)}" y1="${Y(1)}" y2="${Y(0)}" stroke="${cv('line')}"/><line x1="${X(-1)}" x2="${X(1)}" y1="${Y(.5)}" y2="${Y(.5)}" stroke="${cv('line')}"/>`;
- s+=`<text x="${X(-1)}" y="${H-8}" class="ax">← più scuro</text><text x="${X(1)}" y="${H-8}" text-anchor="end" class="ax">più luminoso →</text><text x="${X(-1)}" y="18" class="ax">↑ più teso</text><text x="${X(0)}" y="${H-8}" text-anchor="middle" class="ax">↓ più stabile</text>`;
+ s+=`<text x="${X(-1)}" y="${H-8}" class="ax">← più scuro</text><text x="${X(1)}" y="${H-8}" text-anchor="end" class="ax">più luminoso →</text><text x="${X(-1)}" y="18" class="ax">↑ più teso${W<440?' · ↓ più stabile':''}</text>${W<440?'':`<text x="${X(0)}" y="${H-8}" text-anchor="middle" class="ax">↓ più stabile</text>`}`;
  const placed=[],pts=P.map((p,i)=>{if(p.lab&&!lab.length)return null;const e=p.lab?emo(lab,labMinor()):emo(relOf(p),p.minor);return{i,p,x:X(e.x),y:Y(e.y)}}).filter(Boolean);
- pts.forEach(o=>{let ly=o.y-10,lw=o.p.name.length*7.2,anc=o.x>W*.7?'end':'start',lx=anc==='end'?o.x-8:o.x+8;const y0=ly,lo=m.t+14,hi=H-m.b-4;for(let k=0;k<9;k++){ly=Math.max(lo,Math.min(hi,y0+(k%2?1:-1)*Math.ceil(k/2)*17*(k?1:0)));const hit=placed.some(q=>Math.abs(q.y-ly)<16&&!(lx+lw<q.x1||lx-(anc==='end'?lw:0)>q.x2));if(!hit)break}
-  const x1=anc==='end'?lx-lw:lx,x2=anc==='end'?lx:lx+lw;placed.push({y:ly,x1,x2});
-  s+=`<g class="mdot" data-i="${o.i}"><circle cx="${o.x}" cy="${o.y}" r="${o.i===st.i?8:6}" fill="${o.p.lab?cv('ink'):o.p.col}" stroke="${cv('bg')}" stroke-width="2"/><text x="${lx}" y="${ly}" text-anchor="${anc}" class="ml">${esc(o.p.lab?'Il tuo giro':o.p.name)}</text></g>`});
+ const mc=drawMap.c||(drawMap.c=document.createElement('canvas').getContext('2d'));mc.font='500 13px Inter,sans-serif';
+ pts.sort((a,b)=>(b.i===st.i)-(a.i===st.i));let dots='',labs='';
+ pts.forEach(o=>{const sel=o.i===st.i,name=o.p.lab?'Il tuo giro':o.p.name;mc.font=(sel?'700':'500')+' 13px Inter,sans-serif';const lw=Math.ceil(mc.measureText(name).width)+2;
+  let anc0=o.x>W*.62?'end':'start';if(anc0==='start'&&o.x+10+lw>W-4)anc0='end';if(anc0==='end'&&o.x-10-lw<4)anc0='start';
+  const lo=m.t+12,hi=H-m.b-4;let ly=null,anc=anc0,lx,x1,x2;
+  const geo=a=>{const L=a==='end'?o.x-10:o.x+10,A=a==='end'?L-lw:L;return[L,A,A+lw]};
+  const ok=a=>{const g=geo(a);return g[1]>=2&&g[2]<=W-2};
+  outer:for(const d of [4,-12,20,-28,36,-44,52,-60]){for(const a of [anc0,anc0==='end'?'start':'end']){if(a!==anc0&&!ok(a))continue;const g=geo(a),y=Math.max(lo,Math.min(hi,o.y+d));if(!placed.some(q=>Math.abs(q.y-y)<17&&!(g[2]+4<q.x1||g[1]-4>q.x2))&&!pts.some(q=>q!==o&&q.x>g[1]-9&&q.x<g[2]+9&&q.y>y-22&&q.y<y+14)){ly=y;anc=a;break outer}}}
+  if(ly===null&&sel)ly=Math.max(lo,Math.min(hi,o.y+4));[lx,x1,x2]=geo(anc);
+  dots+=`<g class="mdot${sel?' on':''}" data-i="${o.i}"><circle cx="${o.x}" cy="${o.y}" r="14" fill="transparent"/><circle cx="${o.x}" cy="${o.y}" r="${sel?8:6}" fill="${o.p.lab?cv('ink'):o.p.col}" stroke="${cv('bg')}" stroke-width="2"/><title>${esc(name)}</title></g>`;
+  if(ly===null)return;placed.push({y:ly,x1,x2});
+  labs+=`<g class="mdot${sel?' on':''}" data-i="${o.i}">${Math.abs(ly-4-o.y)>6?`<line x1="${o.x}" y1="${o.y}" x2="${anc==='end'?x2:x1}" y2="${ly-4}" stroke="${o.p.lab?cv('ink'):o.p.col}" stroke-width="1" opacity=".7"/>`:''}<rect class="mlb" x="${x1-3}" y="${ly-13}" width="${lw+6}" height="18" rx="5"/><text x="${lx}" y="${ly}" text-anchor="${anc}" class="ml">${esc(name)}</text></g>`});
+ s+=dots+labs;
  if(mapT)s+=`<g><circle cx="${X(mapT.x)}" cy="${Y(mapT.y)}" r="14" fill="none" stroke="${cv('ink')}" stroke-width="2" stroke-dasharray="4 3"/><circle cx="${X(mapT.x)}" cy="${Y(mapT.y)}" r="4" fill="${cv('ink')}"/></g>`;
  svg.innerHTML=s;svg._inv={X0:X(-1),X1:X(1),Y0:Y(0),Y1:Y(1)};
 }
