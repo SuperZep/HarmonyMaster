@@ -871,12 +871,14 @@ const bassId=()=>['swing','shuffle','doowop'].includes((st.queue&&st.qsty)||st.s
 function needSets(){const a=['bas','cbs'],d=INSD[st.ins],md=MELD[st.mel];if(d)typeof d.id==='function'?a.push('cel','vln'):a.push(d.id);if(md)a.push(md.id);if(typeof song!=='undefined'&&song.some(x=>x.a&&(x.a.pad||x.a.cm||x.a.arp)))a.push('cel','vln','hrp');return[...new Set(a)]}
 function preloadCur(){needSets().forEach(loadSet);loadDrums()}
 /* v33: i campioni vanno scaricati E decodificati prima di suonare, altrimenti le prime battute escono col suono di ripiego (sintetizzato) */
-function sndProg(){const ids=needSets();let a=pdone,n=SAMP.length;ids.forEach(id=>{const s=sstat[id];n+=SS[id].length;if(s)a+=s.done});a+=ddone;n+=DRS.length;return[Math.min(a,n),n]}
-function sndReady(){const[a,n]=sndProg();return a>=n}
-let sndW=null;
-function sndWait(fn){if(!initAudio())return false;if(ac.state==='suspended')ac.resume();preloadCur();if(sndReady()){sndW=null;return false}
- const first=!sndW;sndW={fn,t0:sndW?sndW.t0:Date.now()};if(!first)return true;
- const el=$('lstat'),tick=()=>{const w=sndW;if(!w)return;const[a,n]=sndProg();if(a>=n||Date.now()-w.t0>12000){sndW=null;loadStat();w.fn();return}
+function insIds(){const d=INSD[st.ins];return d?(typeof d.id==='function'?['cel','vln']:[d.id]):[]}
+/* v35: chi suona solo il pianoforte (quattro voci, jazz…) aspetta solo il pianoforte; scaduta l'attesa si suona comunque col suono di ripiego */
+function sndProg(ids){const all=!ids;ids=ids||needSets();let a=pdone,n=SAMP.length;ids.forEach(id=>{loadSet(id);const s=sstat[id];n+=SS[id].length;if(s)a+=s.done});if(all){a+=ddone;n+=DRS.length}return[Math.min(a,n),n]}
+function sndReady(ids){const[a,n]=sndProg(ids);return a>=n}
+let sndW=null,sndSkip=false;
+function sndWait(fn,ids){if(sndSkip)return false;if(!initAudio())return false;if(ac.state==='suspended')ac.resume();preloadCur();if(sndReady(ids)){sndW=null;return false}
+ const first=!sndW;sndW={fn,ids,t0:Date.now()};if(!first)return true;
+ const el=$('lstat'),tick=()=>{const w=sndW;if(!w)return;const[a,n]=sndProg(w.ids);if(a>=n||Date.now()-w.t0>8000){sndW=null;loadStat();sndSkip=true;try{w.fn()}finally{sndSkip=false}return}
   if(el)el.textContent=`Carico i suoni: ${Math.round(a*100/n)}%`;setTimeout(tick,120)};tick();return true}
 function sndCancel(){sndW=null;loadStat()}
 function sampNote(id,m,t,len,v,dest,o){const bk=sbank[id];if(!bk)return false;let best=null,d=99;for(const k in bk){const dd=Math.abs(k-m);if(dd<d){d=dd;best=+k}}
@@ -1024,7 +1026,7 @@ function pump(){
 function stop(){clearInterval(pumpT);sndCancel();if(typeof vplay!=='undefined'&&vplay>=0){vplay=-1;updVarBtns()}st.playing=false;st.step=-1;st.qkind=null;if(typeof rPh!=='undefined'&&rPh>=0){rPh=-1;if(VIEW==='comp')renderRoll()}const hadQ=st.queue;st.queue=null;st.onq=null;if(hadQ){const b=$('splay');if(b)b.textContent=TL('Ascolta il brano','Brano intero');document.querySelectorAll('#stl .blk').forEach(b=>b.classList.remove('on'))}mark();btn()}
 function btn(){$('plab').textContent=st.playing&&(!st.queue||st.qkind==='sec')?'Ferma':VIEW==='comp'?TL('Ascolta la sezione','Sezione'):'Ascolta il giro';$('pico').setAttribute('d',st.playing?'M5 4h4v12H5zM11 4h4v12h-4z':'M5 3l12 7-12 7z')}
 function preview(list){
- if(!list.length||!initAudio()||sndWait(()=>preview(list)))return;if(ac.state==='suspended')ac.resume();if(st.playing)stop();
+ if(!list.length||!initAudio()||sndWait(()=>preview(list),insIds()))return;if(ac.state==='suspended')ac.resume();if(st.playing)stop();
  const bd=60/st.bpm,dur=bd*2;let t=ac.currentTime+.08;lastV=null;
  list.forEach(ch=>{voice(ch).forEach((m,i)=>note(m,t+i*.006,dur*.95,.6));note(28+((ch.pc-4+12)%12)+12,t,dur*.95,.6,st.ins==='pad'?'pad':'piano');t+=dur});
 }
@@ -1532,7 +1534,7 @@ function renderMel(){
  <div class="sa"><button type="button" class="sm" data-hp="me">Ascolta melodia e accordi</button><button type="button" class="sm on" data-hl="me">Aggiungi al brano</button></div>
  <h4 class="h4">Funziona anche su questi giri famosi</h4><ol class="vlist">${HR.fam.map((f,j)=>`<li><div class="vh"><b>${esc(f.p.name)}</b><span class="pc">${Math.round(Math.max(0,Math.min(1,(f.sc+.6)/1.6))*100)}%</span></div><div class="vc">${chipsHTML(f.list,t,m)}</div><div class="sa"><button type="button" class="sm" data-hp="${j}">Ascolta con la melodia</button><button type="button" class="sm on" data-hl="${j}">Aggiungi al brano</button></div></li>`).join('')}</ol>`;
 }
-function playMel(chs){if(!mel.length||!initAudio()||sndWait(()=>playMel(chs)))return;if(ac.state==='suspended')ac.resume();if(st.playing)stop();
+function playMel(chs){if(!mel.length||!initAudio()||sndWait(()=>playMel(chs),insIds()))return;if(ac.state==='suspended')ac.resume();if(st.playing)stop();
  const bd=60/st.bpm,dur=bd*4,T=chs.length*dur,t0=mel[0].t,span=Math.max(...mel.map(n=>n.t+n.d))-t0||1,k=T/span,now=ac.currentTime+.1;lastV=null;
  chs.forEach((c,i)=>{voice(c).forEach(m=>note(m-12,now+i*dur,dur*.95,.4,st.ins==='pad'?'pad':'piano'));note(28+((c.pc-4+12)%12)+12,now+i*dur,dur*.95,.45,'piano')});
  mel.forEach(n=>{let m=n.m;while(m<64)m+=12;while(m>84)m-=12;note(m,now+(n.t-t0)*k,Math.max(.12,n.d*k*.95),.75,'piano')});}
@@ -2812,7 +2814,7 @@ function sxRender(){var svg=$('sxsvg');if(!svg)return;var cs=SX.cs,n=cs.length;
  try{localStorage.setItem('ruota.satb',JSON.stringify({src:SX.src,txt:$('sxtxt').value,V:SX.V,n:cs.map(function(c){return c.pc+c.q}).join(',')}))}catch(err){}}
 function sxStep(dir){var k=SX.sel.k,v=SX.sel.v,c=SX.cs[k];if(!c)return;if(SX.bc&&v===3){alert2('Nel basso continuo il basso è dato: scrivi soprano, contralto e tenore.');return}var tn=sxTones(c),m=SX.V[k][v]+dir;while(tn.indexOf(((m%12)+12)%12)<0)m+=dir;if(m<28||m>90)return;SX.V[k][v]=m;sxRender();sxHear(k)}
 function sxHear(k){if(!initAudio())return;if(ac.state==='suspended')ac.resume();var t=ac.currentTime+.03;SX.V[k].forEach(function(m,i){note(m,t,1,i===SX.sel.v?.62:.42,'piano')})}
-function sxPlayAll(){if(!SX.cs.length||!initAudio()||sndWait(sxPlayAll))return;if(ac.state==='suspended')ac.resume();if(st.playing)stop();var bd=Math.max(.7,60/st.bpm*2),t=ac.currentTime+.08;
+function sxPlayAll(){if(!SX.cs.length||!initAudio()||sndWait(sxPlayAll,[]))return;if(ac.state==='suspended')ac.resume();if(st.playing)stop();var bd=Math.max(.7,60/st.bpm*2),t=ac.currentTime+.08;
  SX.V.forEach(function(v,k){v.forEach(function(m,i){note(m,t,bd*.96,i===0?.55:.42,'piano')});setTimeout(function(){SX.play=k;sxRender()},(t-ac.currentTime)*1000);t+=bd});setTimeout(function(){SX.play=-1;sxRender()},(t-ac.currentTime)*1000)}
 $('sxsrc').addEventListener('change',function(){if($('sxsrc').value==='txt'||$('sxsrc').value==='bctxt'){$('sxtxt').hidden=false;$('sxkey').hidden=$('sxsrc').value!=='bctxt';$('sxtxt').hidden=false;$('sxtxt').focus();if(!$('sxtxt').value)return}sxLoad()});
 $('sxtxt').addEventListener('change',sxLoad);
@@ -3023,7 +3025,7 @@ function cpRender(){var svg=$('cpsvg');if(!svg)return;var cf=cpCF(),L=cf.length,
  document.querySelectorAll('#cppat button').forEach(function(x){var on=b&&x.dataset.p===b.p;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
 function cpHear(m,k){if(!initAudio())return;if(ac.state==='suspended')ac.resume();var t=ac.currentTime+.03;note(m,t,.9,.55,'piano');note(cpCF()[k],t,.9,.4,'organ')}
 function cpStep(dir){var b=CP.bars[CP.sel.k];if(!b)return;var m=b.n[CP.sel.i],pool=cpPool(CP.sel.k,cpCF().length).filter(function(x){return WHITE.indexOf(x%12)>=0}),cand=pool.filter(function(x){return dir>0?x>m:x<m});if(!cand.length)return;b.n[CP.sel.i]=dir>0?cand[0]:cand[cand.length-1];cpRender();cpHear(b.n[CP.sel.i],CP.sel.k)}
-function cpPlay(){if(!initAudio()||sndWait(cpPlay))return;if(ac.state==='suspended')ac.resume();if(st.playing)stop();var q=Math.max(.32,60/(st.bpm*1.4)),t=ac.currentTime+.1,cf=cpCF(),E=cpEvents(CP.bars,cf,0);
+function cpPlay(){if(!initAudio()||sndWait(cpPlay,['org']))return;if(ac.state==='suspended')ac.resume();if(st.playing)stop();var q=Math.max(.32,60/(st.bpm*1.4)),t=ac.currentTime+.1,cf=cpCF(),E=cpEvents(CP.bars,cf,0);
  cf.forEach(function(m,k){note(m,t+k*4*q,4*q*.98,.42,'organ')});E.forEach(function(e,j){if(e.held)return;var len=e.d;var nx=E[j+1];if(nx&&nx.held)len+=nx.d;note(e.p,t+(e.k*4+e.on)*q,len*q*.96,.55,'piano')})}
 $('cpcf').innerHTML=Object.keys(CPF).map(function(k){return'<option value="'+k+'">'+esc(CPF[k].n)+'</option>'}).join('');
 $('cpsp').innerHTML=[1,2,3,4,5].map(function(k){return'<option value="'+k+'">'+esc(CPN[k])+'</option>'}).join('');
@@ -3262,7 +3264,7 @@ function jzSubs(cs,i,key){var c=cs[i],nx=cs[i+1],pv=cs[i-1],f=jzFn(c,nx,key),S=[
  if(nx&&c.pc===key.t&&(nx.pc-key.t+12)%12===2)S.push({l:'Diminuito di passaggio: '+nn((key.t+1)%12,false)+'°7',seq:[[(key.t+1)%12,'dim7',null],[nx.pc,nx.q,'m9']],d:'Tra I e ii un diminuito sul ♯I fa salire il basso per semitoni.'});
  return S}
 function jzVoice(pc,e,q,prevU){var iv=e&&JV[e]?JV[e]:(SXQX[q]||Q[q]||Q['']).slice(1).concat([12]);var b=36+pc;if(b>47)b-=12;var best=null;for(var o=-12;o<=12;o+=12){var u=iv.map(function(x){return 48+pc+x+o}).sort(function(a,c){return a-c});if(u[0]<50||u[u.length-1]>79)continue;var c=prevU?u.reduce(function(a,m,i){return a+Math.abs(m-prevU[Math.min(i,prevU.length-1)])},0):Math.abs(u[0]-57);if(!best||c<best.c)best={u:u,c:c}}if(!best)best={u:iv.map(function(x){return 48+pc+x})};return{b:b,u:best.u}}
-function jzPlaySeq(seq){if(!initAudio()||sndWait(()=>jzPlaySeq(seq)))return;if(ac.state==='suspended')ac.resume();if(st.playing)stop();var t=ac.currentTime+.05,d=60/st.bpm*2,pu=null;seq.forEach(function(x){var v=jzVoice(x[0],x[2],x[1],pu);pu=v.u;note(v.b,t,d*.95,.5,'piano');v.u.forEach(function(m){note(m,t+.012,d*.95,.36,'piano')});t+=d})}
+function jzPlaySeq(seq){if(!initAudio()||sndWait(()=>jzPlaySeq(seq),[]))return;if(ac.state==='suspended')ac.resume();if(st.playing)stop();var t=ac.currentTime+.05,d=60/st.bpm*2,pu=null;seq.forEach(function(x){var v=jzVoice(x[0],x[2],x[1],pu);pu=v.u;note(v.b,t,d*.95,.5,'piano');v.u.forEach(function(m){note(m,t+.012,d*.95,.36,'piano')});t+=d})}
 function jzRender(){var cs=JZ.cs,key=JZ.key;if(cs.length<1){$('jzres').innerHTML='<p class="empty">Nessun accordo.</p>';return}
  $('jzres').innerHTML='<p class="gh">Tonalità: <b>'+esc(keyLabel(key.t,!!key.mi))+'</b>. Tocca un accordo per sentirlo con le estensioni; tocca una sostituzione per provarla.</p><ol class="jzl">'+cs.map(function(c,i){var f=jzFn(c,cs[i+1],key),sc=JSC[f.s],r=(c.pc-key.t+12)%12,notes=sc[1].map(function(x){return nn((c.pc+x)%12,spell({minor:!!key.mi},key.t,(c.pc+x)%12))});var av=sc[2]>=0?nn((c.pc+sc[2])%12,spell({minor:!!key.mi},key.t,(c.pc+sc[2])%12)):'';
   var S=jzSubs(cs,i,key);return'<li><button type="button" class="jzc" data-i="'+i+'" style="--c:'+COL[kind(c.q)]+'"><b>'+esc(nn(c.pc,spell({minor:!!key.mi},key.t,c.pc))+f.e)+'</b><small>'+esc(roman(r,c.q))+'</small></button><div><p class="gt">'+esc(f.f.charAt(0).toUpperCase()+f.f.slice(1))+'.</p><p class="gt">Scala: <b>'+esc(nn(c.pc,spell({minor:!!key.mi},key.t,c.pc))+' '+sc[0])+'</b> ('+esc(notes.join(' '))+')'+(av?', nota da evitare sulla melodia: '+esc(av):'')+(f.alt?'. Più tensione: scala '+esc(JSC[f.alt][0]):'')+'.</p>'+(S.length?'<div class="jzs">'+S.map(function(x,j){return'<button type="button" class="sm" data-i="'+i+'" data-j="'+j+'" title="'+esc(x.d)+'">'+esc(x.l)+'</button>'}).join('')+'</div>':'')+'</div></li>'}).join('')+'</ol>'}
