@@ -411,11 +411,49 @@ summary{min-height:44px;min-width:44px}
 .vrib{display:inline-flex;align-items:center;vertical-align:middle;position:relative;top:-.12em;height:26px;margin-left:14px;padding:0 16px 0 10px;font:800 14px/1 system-ui,sans-serif;letter-spacing:.04em;color:#fff;background:linear-gradient(100deg,#ff5f6d 0%,#ff9f43 45%,#7d5bff 100%);clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%);border-radius:4px 0 0 4px;text-shadow:0 1px 1px rgba(0,0,0,.35);white-space:nowrap;user-select:none}
 body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 @media(max-width:700px),(max-height:500px) and (max-width:1000px){.top h1,body.compv .top h1{position:relative;padding-bottom:19px}.vrib,body.compv .vrib{position:absolute;left:0;bottom:0;top:auto;margin:0;height:17px;font-size:11px;padding:0 12px 0 7px}}
+/* v38: voci animate, prestiti, partitura, prima e dopo */
+#iseg{flex-wrap:wrap;row-gap:4px;max-width:100%}
+#scored,#cmpd{width:min(900px,94vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+#scored[open],#cmpd[open]{display:flex;flex-direction:column}#scored::backdrop,#cmpd::backdrop{background:rgba(5,3,8,.55);backdrop-filter:blur(3px)}
+#scored .gdh h2,#cmpd .gdh h2{margin-right:auto}#cmsel{max-width:min(320px,60vw)}
+.scmsg{margin:0;padding:0 18px;min-height:0}.scmsg:empty{display:none}.scmsg{padding-top:8px}
+#scb{background:color-mix(in srgb,var(--bg) 70%,#777)}.scnote{max-width:820px;margin:0 auto 12px}
+.spage{display:block;width:100%;max-width:820px;height:auto;margin:0 auto 18px;background:#fff;border-radius:4px;box-shadow:0 8px 30px rgba(0,0,0,.35)}
+#scpr{display:none}
+@media print{html.printing body>*{display:none!important}html.printing #scpr{display:block!important}html.printing #scpr .spage{width:100%;max-width:none;margin:0;box-shadow:none;border-radius:0;page-break-after:always;break-after:page}@page{size:A4;margin:0}}
+.vlw{margin-top:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px}.vlsvg{display:block}
+.vlsvg .cn{font:800 13px Syne,Inter,sans-serif;fill:var(--ink)}.vlsvg .rn{font:500 12px Inter,sans-serif;fill:var(--mut)}
+.vlgr{stroke:var(--line);stroke-dasharray:2 5}.vlo{font:500 10px Inter,sans-serif;fill:var(--mut)}
+.vlcol{fill:transparent;cursor:pointer}.vlcol:hover{fill:color-mix(in srgb,var(--ink) 4%,transparent)}.vlcol.on{fill:color-mix(in srgb,var(--ink) 8%,transparent);stroke:var(--line)}
+.vlln{fill:none;stroke-width:3;opacity:.75;stroke-linecap:round;pointer-events:none}.vlln.e{stroke:#ff3b3b!important;stroke-width:5;opacity:1}.vlln.w{stroke:#ffb000!important;stroke-width:4;opacity:.95;stroke-dasharray:7 5}
+.vlnd{fill:var(--bg2);stroke-width:2.5;pointer-events:none}.vlnt{font:700 8.5px Inter,sans-serif;fill:var(--ink);pointer-events:none}
+.vlball{opacity:0;pointer-events:none;stroke:#fff;stroke-width:2;filter:drop-shadow(0 0 6px rgba(255,255,255,.6))}
+.vlfl{stroke-width:9;stroke-linecap:round;opacity:.85;pointer-events:none;animation:vlp .45s ease-in-out 4 alternate}.vlfl.e{stroke:#ff3b3b}.vlfl.w{stroke:#ffb000}
+@keyframes vlp{from{opacity:.25}to{opacity:.95}}
+.vltag rect{fill:#e0302a}.vltag.w rect{fill:#b37800}.vltag text{font:700 12px Inter,sans-serif;fill:#fff}
+@media(prefers-reduced-motion:reduce){.vlfl{animation:none}}
+.vlleg{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px;font-size:13px;color:var(--mut)}.vlleg i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.vlbad{color:#ff6b5b}.vlok{color:var(--min)}
+.vll .sxi{padding:0}.vlgo{all:unset;box-sizing:border-box;display:block;width:100%;padding:8px 10px 8px 12px;cursor:pointer;font-size:14.5px;line-height:1.4}.vlgo:focus-visible{outline:2px solid var(--maj);border-radius:8px}
+.brorig{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 6px}.brorig .gt{width:100%}
+.brh{margin:16px 0 2px;font:800 15px Syne,Inter,sans-serif}.brl{font-weight:800}.brw{margin:8px 0;font-size:14px;line-height:1.45;color:var(--ink)}
+.vch.brnew{outline:2px dashed var(--c);outline-offset:2px}
+.cmform{margin:8px 0 18px}.cmrow{margin:0 0 30px}.cmlab{display:flex;gap:8px;align-items:baseline;margin-bottom:5px;font-size:14px}.cmlab span{color:var(--mut)}
+.cmbw{position:relative}.cmbar{display:flex;gap:3px;height:46px}
+.cmb{min-width:0;overflow:hidden;border-radius:8px;padding:4px 6px;display:flex;flex-direction:column;justify-content:space-between;font-size:11.5px;line-height:1.15;color:#14080f;background:#c9c1c7}
+.cmb b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cmb i{font-style:normal;font-size:9px;letter-spacing:1px;opacity:.7}
+.cmb.rv{background:#3fd3c6}.cmb.rp{background:#ffd0a8}.cmb.rc{background:#ff6b5b}.cmb.rb{background:#c9a7ff}.cmb.rs{background:#ffb347}.cmb.ri{background:#9d93b8}
+.cmmk{position:absolute;top:-4px;bottom:-22px;border-left:2px solid var(--ink);pointer-events:none}.cmmk span{position:absolute;bottom:0;left:4px;white-space:nowrap;font-size:11.5px;color:var(--ink)}
+.cmt{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}.cmt th,.cmt td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}.cmt thead th{color:var(--mut);font-weight:600}
+.cmab{display:grid;gap:8px;margin:6px 0 16px}.cmabr{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.cmabr .rmchips{display:flex;flex-wrap:wrap;gap:4px}
+.cmadv{list-style:none;padding:0;margin:6px 0 4px;display:grid;gap:8px}.cmadv li{padding:8px 12px;border-radius:10px;background:var(--bg);border-left:4px solid var(--line);font-size:14.5px;line-height:1.45}.cmadv li.w{border-left-color:#ffb347}.cmadv li.ok{border-left-color:var(--min)}.cmadv li .sm{margin-left:6px}
+@media(max-width:700px),(max-height:500px) and (max-width:1000px){#scored,#cmpd{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.cmabr{grid-template-columns:minmax(0,1fr)}#cmpd .gdh{flex-wrap:wrap}#cmpd .gdh .ctl{order:3;width:100%}#cmsel{max-width:none;width:100%}#scored .gdh .sa{order:3;width:100%}}
 </style>
 </head>
 <body>
 <header class="top">
-<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v1.0</span></h1>
+<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v2.0</span></h1>
 <nav class="views" id="views" aria-label="Spazi dell'app"><button type="button" data-v="esp" aria-current="page">Esplora</button><button type="button" data-v="comp">Componi</button><button type="button" data-v="all">Allena e analizza</button></nav>
 <div class="songbar" id="songbar"><input id="sname" class="sname" aria-label="Nome del brano" maxlength="40"><select id="slib" aria-label="I miei brani"></select><button type="button" class="sm" id="sshare">Condividi</button><button type="button" class="sm ic" id="sdel" aria-label="Elimina questo brano" title="Elimina questo brano">✕</button><button type="button" class="sm ic" id="hundo" aria-label="Annulla" title="Annulla (Ctrl+Z)">↶</button><button type="button" class="sm ic" id="hredo" aria-label="Ripeti" title="Ripeti (Ctrl+Y)">↷</button></div>
 <div class="htools"><button class="tog" id="inst" type="button" hidden>Installa l'app</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guida" title="Guida e storie di armonia">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Nomi delle note">Do Re Mi</button><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colori dell'app" title="Colori dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
@@ -482,9 +520,9 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 <main class="view comp" id="vcomp" aria-label="Componi" hidden>
 <section class="songtop">
 <div class="gtop sthead"><h2 class="vh2">Il brano</h2><span class="gt" id="ssum"></span><div class="legend" id="curvelg"></div>
-<div class="sa stmenu"><button type="button" class="sm rmb" id="rmb" title="Un percorso passo passo, a partire da uno stile e da un brano modello">Percorso guidato</button><label class="ctl" for="smeter">Metro <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (valzer)</option><option value="6/8">6/8</option></select></label>
+<div class="sa stmenu"><button type="button" class="sm rmb" id="rmb" title="Un percorso passo passo, a partire da uno stile e da un brano modello">Percorso guidato</button><button type="button" class="sm" id="cmpb" title="Il tuo brano accanto a un brano modello: forma, tempi, energia, ascolto a confronto">Prima e dopo</button><label class="ctl" for="smeter">Metro <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (valzer)</option><option value="6/8">6/8</option></select></label>
 <details class="menu" id="mbrano"><summary class="sm">Brano ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Aggiungi sezione</button><button type="button" class="sm" id="snew">Nuovo brano</button><button type="button" class="sm" id="sreset">Ricomincia dall'esempio</button><button type="button" class="sm" id="simp" title="MusicXML da MuseScore, Sibelius, Finale, Dorico">Importa partitura</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden></div></details>
-<details class="menu" id="mexp"><summary class="sm">Esporta ▾</summary><div class="mpop"><button class="sm" id="smid" type="button">MIDI</button><button class="sm" id="swav" type="button">Audio WAV</button><button class="sm" id="spdf" type="button">Sigla PDF</button><button class="sm" id="sacc" type="button">Accordi e parole</button><button class="sm" id="sxml" type="button" title="MusicXML per MuseScore, Sibelius, Finale, Dorico">Partitura</button></div></details></div></div>
+<details class="menu" id="mexp"><summary class="sm">Esporta ▾</summary><div class="mpop"><button class="sm" id="smid" type="button">MIDI</button><button class="sm" id="swav" type="button">Audio WAV</button><button class="sm" id="spdf" type="button">Sigla PDF</button><button class="sm" id="sacc" type="button">Accordi e parole</button><button class="sm" id="spdfs" type="button" title="Melodia, sigle e testo impaginati, da stampare o salvare in PDF">Partitura PDF</button><button class="sm" id="sxml" type="button" title="MusicXML per MuseScore, Sibelius, Finale, Dorico">Partitura MusicXML</button></div></details></div></div>
 <div class="strow">
 <details class="menu endm" id="mintro"><summary class="endb"><b>Intro</b><span>scegli ▾</span></summary><div class="mpop"><label class="ctl" for="inty">Intro <select id="inty"></select></label><button type="button" class="sm" id="intgo">Metti l'intro</button></div></details>
 <div class="stmain"><div class="curvebox"><svg id="curve" class="curve" role="img" aria-label="Curva del brano: altezza della melodia, energia e tensione armonica sezione per sezione"></svg></div><div class="stl" id="stl"></div></div>
@@ -510,7 +548,7 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 </section>
 <section class="ccol cmid" aria-label="Foglio di lavoro">
 <div class="card" id="pmelo">
-<div class="gtop"><div class="seg sm2" id="cvseg" role="group" aria-label="Vista"><button type="button" class="on" data-v="mel" aria-pressed="true">Melodia<span class="lf"> e testo</span></button><button type="button" data-v="voc" aria-pressed="false">Pentagramma</button></div><div class="sa"><div class="seg sm2" id="rlen" role="group" aria-label="Durata della nota"><button type="button" data-l=".5" title="croma"><span class="lf">croma</span><span class="ls">1/8</span></button><button type="button" data-l="1" class="on" title="semiminima"><span class="lf">semiminima</span><span class="ls">1/4</span></button><button type="button" data-l="2" title="minima"><span class="lf">minima</span><span class="ls">1/2</span></button><button type="button" data-l="4" title="semibreve"><span class="lf">semibreve</span><span class="ls">1</span></button></div><label class="ctl" for="mins"><span class="lf">Strumento</span><span class="ls" aria-hidden="true">♪</span> <select id="mins"></select></label><button type="button" class="sm on" id="rgen" title="Proponi una melodia (ogni clic una nuova)">Proponi<span class="lf"> una melodia</span></button><button type="button" class="sm" id="motopen">Motivo</button><button type="button" class="sm" id="rclr">Cancella</button></div></div>
+<div class="gtop"><div class="seg sm2" id="cvseg" role="group" aria-label="Vista"><button type="button" class="on" data-v="mel" aria-pressed="true">Melodia<span class="lf"> e testo</span></button><button type="button" data-v="voc" aria-pressed="false">Pentagramma</button><button type="button" data-v="vl" aria-pressed="false" title="Le quattro voci che si muovono da un accordo all'altro, con gli avvisi su quinte e ottave parallele">Voci</button></div><div class="sa"><div class="seg sm2" id="rlen" role="group" aria-label="Durata della nota"><button type="button" data-l=".5" title="croma"><span class="lf">croma</span><span class="ls">1/8</span></button><button type="button" data-l="1" class="on" title="semiminima"><span class="lf">semiminima</span><span class="ls">1/4</span></button><button type="button" data-l="2" title="minima"><span class="lf">minima</span><span class="ls">1/2</span></button><button type="button" data-l="4" title="semibreve"><span class="lf">semibreve</span><span class="ls">1</span></button></div><label class="ctl" for="mins"><span class="lf">Strumento</span><span class="ls" aria-hidden="true">♪</span> <select id="mins"></select></label><button type="button" class="sm on" id="rgen" title="Proponi una melodia (ogni clic una nuova)">Proponi<span class="lf"> una melodia</span></button><button type="button" class="sm" id="motopen">Motivo</button><button type="button" class="sm" id="rclr">Cancella</button></div></div>
 <p class="hint2">Tocca la griglia per mettere una nota, toccala di nuovo per toglierla; la melodia è una voce sola, quindi una nota nuova sostituisce quelle che si sovrappongono. Le righe color corallo sotto ogni accordo sono le sue note sicure; le righe scure sono note fuori scala, da usare solo di passaggio. La melodia si ripete a ogni giro della sezione, cambia tonalità con lei e finisce nel MIDI su una traccia a parte.</p>
 <div class="scroll rollw"><svg id="roll" class="roll" role="img" aria-label="Griglia della melodia: tempo da sinistra a destra, altezza dal basso in alto"></svg><svg id="lane" class="lane" role="img" aria-label="Sillabe del testo sotto le note"></svg></div>
 <p class="gt" id="rinfo"></p>
@@ -521,6 +559,13 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 <div class="scroll staffw"><svg id="staff" class="staff" role="img" aria-label="Pentagramma con gli accordi del giro"></svg></div>
 <p class="gt" id="vbass"></p>
 <div class="sa" id="vctl"></div>
+</div>
+<div id="pvl" hidden>
+<p class="hint2">Le quattro voci della sezione (soprano, contralto, tenore e basso) accordo per accordo, dal grave all'acuto. «Anima» le fa muovere e suonare: quando due voci si spostano insieme in quinte o in ottave parallele la loro linea si accende di rosso, perché si fondono e l'armonia perde una parte. Confronta gli accordi «a blocchi», come li suona chi comincia, con la condotta corretta. Tocca un accordo per sentire solo quel passaggio.</p>
+<div class="sa mrow"><div class="seg sm2" id="vlseg" role="group" aria-label="Quali voci"><button type="button" data-m="draft" class="on" aria-pressed="true">A blocchi</button><button type="button" data-m="solve" aria-pressed="false">Condotta corretta</button></div><button type="button" class="sm on" id="vlplay" aria-pressed="false">▶ Anima le voci</button><button type="button" class="sm" id="vlsatb" title="Apre la sezione nell'esercizio a quattro voci di Allena, dove puoi spostare ogni nota">Correggi a mano</button></div>
+<div class="vlleg" id="vllegend"></div>
+<div class="scroll vlw"><svg id="vlsvg" class="vlsvg" role="img" aria-label="Le quattro voci della sezione: altezza dal basso in alto, accordi da sinistra a destra"></svg></div>
+<div id="vlres" aria-live="polite"></div>
 </div>
 </section>
 <aside class="info ctools ccol">
@@ -537,7 +582,7 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 </section>
 <div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-p="pidee">Idee</button><button type="button" role="tab" aria-selected="false" data-p="plyrc">Testo</button><button type="button" role="tab" aria-selected="false" data-p="pgd">Note</button><button type="button" role="tab" aria-selected="false" data-p="pmot">Motivo</button><button type="button" role="tab" aria-selected="false" data-p="pmel">Ingresso</button><button type="button" role="tab" aria-selected="false" data-p="pbr">Tonalità</button><button type="button" role="tab" aria-selected="false" data-p="ptlab">Accordi</button></div>
 <div id="pidee" role="tabpanel">
-<div class="seg sm2" id="iseg" role="group" aria-label="Idee"><button type="button" class="on" data-s="pvar" aria-pressed="true">Varianti</button><button type="button" data-s="prm" aria-pressed="false">Riarmonizza</button><button type="button" data-s="pchor" aria-pressed="false">Ritornello</button><button type="button" data-s="pmodo" aria-pressed="false">Modo</button></div>
+<div class="seg sm2" id="iseg" role="group" aria-label="Idee"><button type="button" class="on" data-s="pvar" aria-pressed="true">Varianti</button><button type="button" data-s="prm" aria-pressed="false">Riarmonizza</button><button type="button" data-s="pchor" aria-pressed="false">Ritornello</button><button type="button" data-s="pmodo" aria-pressed="false">Modo</button><button type="button" data-s="pbor" aria-pressed="false">Prestiti</button></div>
 <div id="pvar">
 <p class="era" id="vbase"></p>
 <button type="button" class="sm on" id="vgen">Genera 3 varianti</button>
@@ -556,6 +601,12 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 <div id="pmodo" hidden>
 <div class="gtop"><h3 class="h3s">Il colore del brano: quale modo?</h3></div>
 <div id="modout"></div>
+</div>
+<div id="pbor" hidden>
+<div class="gtop"><h3 class="h3s">Colori presi in prestito</h3></div>
+<p class="hint2">Accordi che non appartengono alla scala ma che i compositori «prendono in prestito» per colorare un giro: dominanti secondarie, accordi del modo parallelo, la sesta napoletana. Ognuno cambia un solo accordo della sezione: ascolta prima e dopo, poi usalo se ti piace. Annulla riporta tutto com'era.</p>
+<div class="brorig" id="brorig"></div>
+<div id="brlist"></div>
 </div>
 </div>
 <div id="plyrc" role="tabpanel" hidden>
@@ -680,12 +731,13 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 <li>In alto ogni <b>blocco</b> è una sezione (strofa, ritornello, ponte…): toccalo per lavorarci, usa <b>+</b> per aggiungerne. La larghezza è la durata.</li>
 <li>La linea sopra i blocchi è la <b>curva del brano</b>: altezza della melodia, energia e tensione, con la ★ sul culmine.</li>
 <li><b>Intro</b> e <b>Finale</b>, ai lati, aggiungono un inizio e una chiusa pronti.</li>
-<li><b>Brano ▾</b>: aggiungi una sezione, crea un brano nuovo, ricomincia dall'esempio o importa una partitura MusicXML. <b>Esporta ▾</b>: MIDI, audio WAV, sigla in PDF, partitura per band (MusicXML) e accordi e parole.</li>
+<li><b>Brano ▾</b>: aggiungi una sezione, crea un brano nuovo, ricomincia dall'esempio o importa una partitura MusicXML. <b>Esporta ▾</b>: MIDI, audio WAV, sigla in PDF, <b>partitura in PDF</b> (melodia con sigle e testo, impaginata come uno spartito: anteprima, PDF e stampa), partitura per band in MusicXML e accordi e parole.</li>
+<li><b>Prima e dopo</b>: il tuo brano accanto a uno dei brani modello del percorso guidato. Confronta forma, durata, tempo, quando arriva il ritornello, energia e melodia; ascolta la tua strofa e quella del modello una dopo l'altra e leggi cosa cambiare.</li>
 <li>I brani si salvano da soli in questo browser; li ritrovi in «I miei brani». <b>Condividi</b> crea un link con tutto il brano. ↶ ↷ o Ctrl+Z / Ctrl+Y annullano e ripetono.</li></ul></details>
 <details class="gsec"><summary>4. Componi: le tre colonne</summary><ul>
 <li><b>A sinistra, la sezione</b>: nome, giro, ripetizioni, energia e tonalità; i suoi accordi; il <b>ritmo armonico</b> (quanto dura ogni accordo, anticipi, pausa finale); l'<b>arrangiamento</b> (basso, batteria, archi, arpeggio, controcanto).</li>
-<li><b>Al centro, la melodia</b>: tocca la griglia per mettere o togliere una nota, scegli la durata (1/8 è la croma, 1 la semibreve). <b>Proponi</b> ne inventa una a ogni clic, <b>Motivo</b> la sviluppa, <b>Cancella</b> la toglie. Sotto le note compaiono le sillabe del testo. <b>Pentagramma</b> mostra gli accordi con le voci e i rivolti.</li>
-<li><b>A destra, gli strumenti</b>: <b>Idee</b> (varianti meno scontate, riarmonizzazioni, un ritornello o un ponte di contrasto, e <b>Modo</b>: ti dico in che modo è ogni sezione e quale colore provare, guardando i tuoi accordi, la melodia, l'energia, il ruolo della sezione e lo stile scelto nel percorso guidato; «Rendi…» trasforma accordi e melodia, «Ascolta» te lo fa sentire prima), <b>Testo</b>, <b>Note</b> (le note sicure sopra ogni accordo e, con ◆, la nota di colore del modo, segnata anche nella griglia della melodia), <b>Motivo</b>, <b>Ingresso</b> (suona o canta una melodia e l'app trova gli accordi), <b>Tonalità</b> (come passare a un'altra tonalità), <b>Accordi</b> (un giro con accordi a scelta).</li>
+<li><b>Al centro, la melodia</b>: tocca la griglia per mettere o togliere una nota, scegli la durata (1/8 è la croma, 1 la semibreve). <b>Proponi</b> ne inventa una a ogni clic, <b>Motivo</b> la sviluppa, <b>Cancella</b> la toglie. Sotto le note compaiono le sillabe del testo. <b>Pentagramma</b> mostra gli accordi con le voci e i rivolti. <b>Voci</b> anima soprano, contralto, tenore e basso da un accordo all'altro e accende di rosso le quinte e le ottave parallele; confronta gli accordi a blocchi con la condotta corretta.</li>
+<li><b>A destra, gli strumenti</b>: <b>Idee</b> (varianti meno scontate, riarmonizzazioni, un ritornello o un ponte di contrasto, <b>Prestiti</b>: dominanti secondarie, accordi del modo parallelo e sesta napoletana proposti sugli accordi della sezione, con la spiegazione e l'ascolto prima e dopo; e <b>Modo</b>: ti dico in che modo è ogni sezione e quale colore provare, guardando i tuoi accordi, la melodia, l'energia, il ruolo della sezione e lo stile scelto nel percorso guidato; «Rendi…» trasforma accordi e melodia, «Ascolta» te lo fa sentire prima), <b>Testo</b>, <b>Note</b> (le note sicure sopra ogni accordo e, con ◆, la nota di colore del modo, segnata anche nella griglia della melodia), <b>Motivo</b>, <b>Ingresso</b> (suona o canta una melodia e l'app trova gli accordi), <b>Tonalità</b> (come passare a un'altra tonalità), <b>Accordi</b> (un giro con accordi a scelta).</li>
 <li>Durante «Ascolta il brano» il pannello segue la sezione che suona.</li></ul></details>
 <details class="gsec"><summary>5. Scrivere il testo</summary><ul>
 <li>Nella scheda <b>Testo</b> scegli la lingua (italiano o inglese) e scrivi una riga per verso.</li>
@@ -741,6 +793,8 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 </div>
 </div>
 </dialog>
+<dialog id="scored" aria-labelledby="sctit"><div class="gdh"><h2 id="sctit">Partitura</h2><div class="sa"><button type="button" class="sm on" id="scpdf">Scarica PDF</button><button type="button" class="sm" id="scxml">MusicXML</button><button type="button" class="sm" id="scprint">Stampa</button></div><button type="button" class="sm ic" id="scx" aria-label="Chiudi">✕</button></div><p class="lstat scmsg" id="scmsg" aria-live="polite"></p><div class="gdb" id="scb"></div></dialog>
+<dialog id="cmpd" aria-labelledby="cmtit"><div class="gdh"><h2 id="cmtit">Prima e dopo</h2><label class="ctl" for="cmsel">Modello <select id="cmsel"></select></label><button type="button" class="sm ic" id="cmx" aria-label="Chiudi">✕</button></div><div class="gdb" id="cmb"></div></dialog>
 <dialog id="wiz" aria-labelledby="wztit"><div class="gdh"><h2 id="wztit">In che stile vuoi comporre?</h2><button type="button" class="sm ic" id="wzx" aria-label="Chiudi">✕</button></div><div class="gdb" id="wzb"></div><div class="wzf" id="wzf"></div></dialog>
 <div id="lanepop" role="menu" hidden></div>
 <div class="transport" id="transport" role="region" aria-label="Ascolto e impostazioni">
@@ -1704,6 +1758,7 @@ function selSec(i){
  renderSong();updLabPanel();rPh=-1;renderRoll();renderLyr();renderMod();renderRh();renderChor();
  if(V20){renderArr();renderMot();if(!$('prm').hidden)renderRm()}
  if(typeof renderModo==='function'&&MDREADY)renderModo();
+ if(V38){renderBor();if(!$('pvl').hidden){vlStop();renderVL()}}
 }
 function updLabPanel(){const custom=VIEW==='comp'&&song[ssel]&&song[ssel].p==='laboratorio';$('labcta').hidden=!!custom;if(VIEW==='comp')$('lab').hidden=!custom;if(custom)renderLab()}
 function updUse(){const sc=song[ssel];$('userep').textContent=sc?`Al posto di «${sc.n}» (sezione ${ssel+1})`:'';$('userep').hidden=!sc}
@@ -2428,8 +2483,9 @@ function fitComp(){const v=$('vcomp');if(!v)return;const wide=matchMedia('(min-w
  const top=v.getBoundingClientRect().top+scrollY,tr=$('transport').offsetHeight;v.style.height=Math.max(420,innerHeight-top-tr)+'px';fitRoll()}
 addEventListener('resize',()=>fitComp());new ResizeObserver(()=>fitComp()).observe($('transport'));
 document.addEventListener('click',e=>{document.querySelectorAll('details.menu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});const b=e.target.closest('.mpop button');if(b){const d=b.closest('details.menu');if(d&&b.id!=='bswap')setTimeout(()=>d.open=false,0)}});
-$('iseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#iseg button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);$(x.dataset.s).hidden=!on});if(b.dataset.s==='prm')renderRm();if(b.dataset.s==='pmodo')renderModo()});
-$('cvseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const voc=b.dataset.v==='voc';document.querySelectorAll('#cvseg button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('pvoc').hidden=!voc;['roll','lane'].forEach(id=>$(id).parentNode.hidden=voc);$('rinfo').hidden=voc;$('rlen').hidden=voc;$('rclr').hidden=voc;if(voc){setInv();drawStaff()}else fitRoll()});
+$('iseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#iseg button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);$(x.dataset.s).hidden=!on});if(b.dataset.s==='prm')renderRm();if(b.dataset.s==='pmodo')renderModo();if(b.dataset.s==='pbor'&&V38)renderBor()});
+$('cvseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v,voc=v==='voc',vl=v==='vl',mel=v==='mel';document.querySelectorAll('#cvseg button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('pvoc').hidden=!voc;$('pvl').hidden=!vl;if(!vl&&typeof vlStop==='function'&&V38)vlStop();['roll','lane'].forEach(id=>$(id).parentNode.hidden=!mel);$('rinfo').hidden=!mel;$('rlen').hidden=!mel;$('rclr').hidden=!mel;const hp=$('pmelo').querySelector(':scope > .hint2');if(hp)hp.hidden=!mel;if(voc){setInv();drawStaff()}else if(vl)renderVL();else fitRoll()});
+$('pvl').remove;document.querySelector('#pmelo').append($('pvl'));
 $('pvoc').remove;document.querySelector('#pmelo').append($('pvoc'));$('pvoc').classList.remove('card');
 $('motopen').addEventListener('click',()=>openTab('pmot'));
 document.querySelectorAll('.howto').forEach(d=>{const g=d.previousElementSibling;if(g&&g.classList.contains('gtop')){const h=g.querySelector('h3,h2,.seg');if(h){d.classList.add('pop');h.after(d)}}});
@@ -3832,6 +3888,327 @@ function scene3d(){
  function theme(){const b=new T.Color(cv('bg'));ren.setClearColor(b,1);sc.fog.color.copy(b);floor.material.color.set(cv('g3'));ring.material.color.set(cv('maj'));choose(sel)}
  return{choose,notes,pulse,theme};
 }
+/* ===== v38 (app v2.0) ===== */
+var EGLY={"gClef":"m 541 598 b 550 625 539 615 541 616 b 824 1174 706 770 824 953 b 730 1509 824 1299 789 1423 b 655 1581 708 1541 671 1581 b 562 1512 635 1581 590 1544 b 420 1064 455 1394 420 1214 b 441 828 420 981 431 887 b 428 793 444 811 445 808 b 0 125 220 622 0 416 b 524 -363 0 -125 171 -363 b 624 -354 557 -363 595 -360 b 645 -367 639 -351 642 -350 b 684 -657 662 -464 684 -589 b 455 -896 684 -870 540 -896 b 340 -854 377 -896 340 -873 b 386 -829 340 -844 353 -840 b 482 -694 431 -816 482 -778 b 344 -547 482 -615 432 -547 b 190 -713 248 -547 190 -624 b 464 -948 190 -806 246 -948 b 747 -660 560 -948 747 -904 b 706 -351 747 -577 721 -441 b 724 -327 703 -334 704 -336 b 966 16 870 -269 966 -147 b 619 363 966 200 831 363 b 577 389 582 363 582 363 z m 677 1358 b 763 1240 724 1358 763 1319 b 513 851 763 1080 626 950 b 494 863 503 842 497 844 b 485 995 488 900 485 949 b 677 1358 485 1220 589 1358 z m 520 377 b 498 343 524 350 524 351 b 289 63 372 300 289 186 b 455 -192 289 -66 357 -158 b 494 -200 467 -196 484 -200 b 511 -184 505 -200 511 -193 b 490 -166 511 -174 500 -170 b 386 -12 429 -140 386 -78 b 530 157 386 71 442 132 b 559 145 553 163 556 161 l 631 -284 b 611 -304 634 -300 632 -300 b 530 -311 588 -308 559 -311 b 115 29 278 -311 115 -171 b 249 363 115 114 130 228 b 469 567 336 459 402 513 b 490 562 484 579 487 577 z m 619 148 b 635 168 616 166 618 170 b 848 -66 752 158 848 60 b 713 -271 848 -157 793 -230 b 690 -262 696 -279 693 -279 z","accidentalSharp":"m 341 170 b 359 194 351 174 359 186 l 359 297 b 348 308 359 304 354 308 b 341 307 346 308 344 308 b 305 294 341 307 312 295 b 285 312 295 294 285 301 l 285 488 b 265 504 285 497 276 504 b 242 488 251 504 242 497 l 242 301 b 223 259 240 287 236 268 b 132 223 206 249 157 229 b 115 252 120 223 115 240 l 115 425 b 95 441 115 433 105 441 b 72 425 81 441 72 433 l 72 230 b 55 192 72 210 63 196 b 17 176 46 187 17 176 b 0 153 7 173 0 161 l 0 50 b 13 37 0 42 4 37 l 16 39 b 50 53 17 39 39 48 l 52 55 b 72 29 63 55 72 40 l 72 -114 b 56 -147 72 -130 65 -143 b 17 -163 48 -150 17 -163 b 0 -186 7 -166 0 -177 l 0 -288 b 13 -301 0 -297 4 -301 l 16 -300 b 50 -287 17 -300 37 -291 b 55 -285 52 -285 53 -285 b 72 -308 65 -285 72 -301 l 72 -485 b 91 -501 72 -494 81 -501 b 115 -485 105 -501 115 -494 l 115 -285 b 130 -253 115 -266 122 -256 l 217 -217 b 219 -217 217 -217 219 -217 l 222 -216 b 242 -242 235 -216 242 -233 l 242 -422 b 261 -438 242 -431 251 -438 b 285 -422 276 -438 285 -431 l 285 -217 b 301 -184 285 -206 291 -189 b 341 -168 311 -180 341 -168 b 359 -144 351 -164 359 -153 l 359 -42 b 348 -30 359 -35 354 -30 b 341 -32 346 -30 344 -30 l 304 -46 b 285 -20 295 -46 285 -37 l 285 114 b 304 156 285 124 292 151 z m 242 -65 b 132 -122 233 -94 166 -122 b 115 -115 124 -122 117 -120 b 111 -43 112 -109 111 -78 b 115 63 111 1 112 52 b 220 118 118 88 184 118 b 242 109 230 118 239 115 b 248 27 245 102 248 66 b 242 -65 248 -12 245 -52 z","accidentalFlat":"m 17 -245 b 30 -252 22 -251 26 -252 b 39 -249 35 -252 39 -249 b 153 -161 82 -225 117 -186 b 325 82 281 -72 325 16 b 196 220 325 164 262 216 b 117 196 171 220 137 209 b 85 176 108 189 92 176 b 78 177 82 176 81 176 b 62 202 68 181 62 192 b 72 608 63 233 72 579 b 45 632 72 624 59 632 b 0 592 24 632 1 618 b 17 -245 0 592 6 -230 z m 68 -117 b 63 27 68 -117 63 -30 b 66 73 63 50 65 68 b 167 144 76 102 134 144 b 226 60 209 144 226 96 b 98 -134 226 -17 160 -95 b 84 -138 92 -137 88 -138 b 68 -117 71 -138 68 -124 z","accidentalNatural":"m 203 261 b 197 259 200 261 199 259 b 68 226 197 259 105 226 b 53 233 59 226 53 228 l 53 474 b 36 491 53 484 45 491 l 17 491 b 0 474 7 491 0 484 l 0 -268 b 13 -281 0 -276 4 -281 l 16 -279 b 22 -278 17 -279 20 -279 b 164 -235 42 -269 122 -235 b 189 -251 179 -235 189 -239 l 189 -465 b 206 -482 189 -475 196 -482 l 225 -482 b 242 -465 233 -482 242 -475 l 242 258 b 230 269 242 265 236 269 b 225 268 229 269 226 269 z m 53 56 b 176 114 53 76 141 114 b 189 107 184 114 189 112 l 189 -42 b 71 -101 189 -68 107 -101 b 53 -92 60 -101 53 -98 z","noteheadBlack":"m 140 -180 b 425 60 268 -180 425 -62 b 285 180 425 134 367 180 b 0 -60 127 180 0 63 b 140 -180 0 -135 62 -180 z","noteheadHalf":"m 140 -180 b 425 60 377 -180 425 13 b 282 180 425 134 366 180 b 0 -60 68 180 0 14 b 140 -180 0 -137 60 -180 z m 108 -125 b 50 -92 78 -125 60 -109 b 42 -63 46 -84 42 -73 b 318 121 42 7 251 121 b 372 91 346 121 361 108 b 380 63 376 82 380 73 b 108 -125 380 1 177 -125 z","noteheadWhole":"m 311 180 b 0 3 120 180 0 101 b 297 -180 0 -94 82 -180 b 608 3 533 -180 608 -98 b 311 180 608 105 445 180 z m 160 91 b 274 148 176 141 229 148 b 452 -45 373 148 452 42 b 386 -141 452 -89 433 -130 b 341 -147 372 -145 356 -147 b 206 -72 289 -147 236 -112 b 156 56 177 -39 156 10 b 160 91 156 68 157 79 z","restWhole":"m 406 -157 l 406 -24 b 369 13 406 -3 389 13 l 37 13 b 0 -24 16 13 0 -3 l 0 -157 b 37 -194 0 -177 16 -194 l 369 -194 b 406 -157 389 -194 406 -177 z","restHalf":"m 406 35 l 406 167 b 369 204 406 189 389 204 l 37 204 b 0 167 16 204 0 189 l 0 35 b 37 -3 0 14 16 -3 l 369 -3 b 406 35 389 -3 406 14 z","restQuarter":"m 112 -55 b 174 -141 135 -84 156 -111 b 183 -161 177 -147 183 -158 b 181 -167 183 -163 183 -166 b 166 -174 179 -173 173 -174 b 143 -170 160 -174 148 -171 b 137 -170 141 -170 138 -170 l 125 -166 b 1 -304 50 -166 1 -233 b 168 -527 1 -376 63 -446 b 206 -540 180 -536 194 -540 b 228 -531 216 -540 226 -537 b 230 -521 229 -527 230 -524 b 207 -487 230 -508 219 -497 b 170 -435 189 -487 173 -448 b 164 -397 166 -423 164 -410 b 255 -292 164 -338 194 -292 b 369 -317 297 -292 344 -308 l 370 -318 b 382 -320 376 -320 379 -320 b 389 -314 386 -320 389 -318 b 336 -232 389 -297 351 -249 b 236 -32 281 -166 236 -112 b 236 -27 236 -30 236 -29 l 238 -17 b 238 -13 238 -16 238 -14 b 333 199 243 71 295 140 b 338 220 337 206 338 213 b 333 248 338 235 333 248 b 95 526 333 248 120 501 b 69 537 88 533 78 537 b 40 507 55 537 40 527 b 46 484 40 500 42 492 b 134 291 52 468 134 395 b 48 108 134 238 112 176 b 27 66 33 94 27 78 b 42 32 27 46 42 32 z","rest8th":"m 193 154 b 96 251 193 207 150 251 b 0 154 43 251 0 207 b 39 81 0 124 17 98 b 117 56 62 65 89 56 b 173 66 137 56 157 60 b 225 88 193 72 206 78 b 232 89 228 89 230 89 b 239 76 238 89 239 84 b 238 60 239 72 239 66 b 104 -343 233 39 130 -248 b 145 -361 104 -360 137 -361 b 196 -347 161 -361 181 -359 b 341 161 200 -344 341 161 b 356 217 347 187 354 210 b 338 240 356 232 341 239 b 323 235 336 240 331 240 b 193 140 312 226 240 140 z","rest16th":"m 300 160 b 202 258 300 215 256 258 b 104 160 148 258 104 215 b 219 62 104 101 164 62 b 331 94 258 62 298 75 b 341 96 336 95 338 96 b 348 86 346 96 348 94 b 265 -173 348 63 275 -151 b 194 -217 253 -200 215 -217 b 196 -203 196 -212 196 -207 b 98 -105 196 -148 151 -105 b 0 -203 43 -105 0 -148 b 115 -301 0 -262 60 -301 b 223 -271 153 -301 190 -288 b 229 -279 226 -271 229 -274 l 228 -281 b 228 -282 228 -282 228 -282 l 91 -690 b 91 -691 91 -690 91 -691 l 89 -693 b 134 -720 89 -706 102 -720 b 189 -687 176 -720 183 -703 l 356 -138 b 420 81 393 -16 420 81 b 459 226 420 81 456 207 b 461 232 459 229 461 230 b 446 248 461 240 449 246 b 431 242 439 248 435 245 b 300 145 420 233 348 147 z","flag8thUp":"m 343 -1138 b 380 -888 343 -1138 380 -1001 b 215 -395 380 -708 305 -539 b 58 -19 141 -281 81 -157 b 27 13 53 4 42 13 b 0 -9 12 13 0 9 l 0 -353 b 284 -688 95 -370 232 -566 b 318 -904 305 -737 318 -819 b 284 -1102 318 -969 308 -1037 b 279 -1123 281 -1110 279 -1117 b 302 -1165 279 -1146 294 -1159 b 343 -1138 311 -1171 336 -1162 z","flag8thDown":"m 346 1094 b 376 897 366 1034 376 962 b 318 642 376 812 340 691 b 0 340 265 521 193 405 l 0 1 b 23 -20 0 -13 12 -20 b 58 12 36 -20 55 -12 b 262 387 82 148 189 274 b 441 881 353 530 441 701 b 400 1142 441 994 412 1096 b 377 1164 396 1158 387 1164 b 346 1094 356 1164 331 1136 z","flag16thUp":"m 392 -1146 b 402 -988 397 -1139 402 -1057 l 402 -956 b 360 -783 402 -896 386 -837 b 359 -770 360 -779 359 -776 b 360 -760 359 -768 359 -765 b 396 -577 364 -752 396 -665 b 392 -526 396 -559 395 -543 b 236 -275 377 -428 340 -387 b 53 -16 158 -192 78 -168 b 24 3 50 0 33 3 b 0 -12 16 3 0 -1 l 0 -570 l 7 -570 b 298 -778 96 -573 199 -576 b 344 -992 331 -847 344 -917 b 333 -1120 344 -1034 340 -1077 b 331 -1133 331 -1126 331 -1129 b 363 -1171 331 -1152 343 -1171 b 392 -1146 373 -1171 383 -1165 z m 301 -661 b 223 -562 278 -625 253 -596 b 59 -331 156 -484 89 -449 b 58 -327 58 -330 58 -328 b 78 -312 58 -321 66 -312 l 89 -312 b 302 -464 177 -312 255 -393 b 341 -592 328 -501 341 -546 b 340 -621 341 -602 341 -611 b 330 -658 337 -632 337 -647 b 311 -667 328 -662 318 -667 b 301 -661 307 -667 304 -665 z","flag16thDown":"m 346 1132 b 312 768 367 1011 367 880 b 7 559 213 566 96 562 l 0 559 l 0 1 b 24 -13 0 -6 10 -13 b 53 6 35 -13 50 -10 b 406 516 88 228 372 289 b 410 567 409 531 410 549 b 374 750 410 655 379 742 b 373 760 373 753 373 756 b 374 773 373 766 374 769 b 405 1138 426 881 428 1022 b 370 1169 397 1171 387 1169 b 346 1132 353 1168 341 1156 z m 325 657 b 344 647 333 657 343 652 b 354 611 351 636 351 622 b 356 582 356 600 356 590 b 317 454 356 534 343 491 b 89 302 269 383 177 302 l 78 302 b 58 317 66 302 58 310 b 59 321 58 318 58 320 b 238 552 89 439 170 472 b 315 651 268 585 292 613 b 325 657 318 655 321 657 z","timeSig0":"m 648 0 b 338 361 648 200 510 361 b 29 0 167 361 29 200 b 338 -360 29 -199 167 -360 b 648 0 510 -360 648 -199 z m 338 317 b 446 10 397 317 446 180 b 338 -295 446 -158 397 -295 b 230 10 278 -295 230 -158 b 338 317 230 180 278 317 z","timeSig1":"m 35 19 b 29 0 35 19 29 10 b 45 -20 29 -7 33 -16 b 58 -23 50 -22 56 -23 b 78 -10 72 -23 78 -10 b 156 117 78 -10 140 89 b 170 131 161 127 167 131 b 179 111 176 131 179 120 l 179 -261 b 115 -315 179 -294 145 -315 b 91 -337 105 -315 91 -320 b 122 -360 91 -353 104 -360 l 429 -360 b 452 -337 452 -360 452 -337 b 431 -315 452 -337 452 -315 b 384 -265 410 -315 384 -289 l 384 328 b 356 361 384 351 376 360 b 281 356 336 361 300 356 b 206 360 253 356 228 357 b 199 361 203 360 200 361 b 173 334 184 361 179 347 z","timeSig2":"m 606 -131 b 589 -111 606 -114 599 -111 b 570 -127 577 -111 573 -117 l 569 -128 b 513 -192 554 -164 543 -192 b 488 -187 505 -192 498 -190 b 445 -171 469 -180 459 -179 b 289 -137 416 -160 348 -137 b 236 -145 271 -137 252 -140 b 422 -42 268 -94 390 -50 b 613 147 523 -14 613 27 b 330 366 613 300 464 366 b 69 275 229 366 140 357 b 29 170 45 245 29 209 b 42 108 29 150 33 130 b 160 29 63 63 108 29 b 261 156 248 29 261 120 b 161 275 261 242 161 246 b 275 330 164 295 190 330 b 405 192 403 330 405 233 b 193 -102 405 60 297 -39 b 33 -317 114 -153 58 -223 l 32 -321 b 69 -370 32 -340 48 -370 b 203 -282 101 -370 118 -282 b 410 -360 261 -282 282 -360 b 606 -131 472 -360 583 -354 z","timeSig3":"m 307 357 b 301 357 305 357 304 357 l 291 359 b 285 359 289 359 287 359 b 37 200 161 359 37 276 b 154 84 37 153 65 89 l 161 84 b 256 177 225 84 256 130 l 256 189 b 209 248 252 242 216 245 b 180 268 202 251 180 248 l 180 274 b 240 310 183 298 228 310 b 374 199 363 310 374 233 l 374 189 b 199 36 374 82 289 40 b 164 12 184 35 164 27 b 200 -6 164 -6 189 -6 b 379 -137 366 -6 379 -118 b 269 -307 379 -289 301 -307 b 256 -305 264 -307 258 -305 b 216 -282 245 -304 217 -304 l 216 -275 b 249 -180 216 -243 248 -222 b 145 -76 249 -120 207 -76 b 130 -78 140 -76 135 -76 b 60 -115 105 -82 78 -96 b 29 -203 36 -137 29 -171 b 275 -361 32 -315 134 -359 l 288 -361 b 577 -161 431 -361 577 -288 l 577 -151 b 537 -50 575 -109 564 -82 b 503 -20 528 -39 517 -29 l 472 -3 l 425 10 b 410 17 418 12 413 12 b 409 24 409 20 409 22 b 415 37 409 30 410 36 b 459 50 431 42 446 43 b 547 181 517 78 547 115 b 307 357 547 314 367 353 z","timeSig4":"m 521 -107 l 521 202 b 504 226 521 213 520 226 b 475 213 491 226 484 223 l 338 48 b 325 14 333 40 325 32 l 325 -107 l 131 -107 b 481 336 246 -9 477 318 l 482 340 b 461 361 482 353 472 361 b 363 359 448 361 389 359 b 261 361 337 359 272 361 b 228 334 248 361 228 357 b 43 -105 228 156 86 -45 l 35 -117 b 35 -118 35 -117 35 -118 l 33 -120 b 29 -137 30 -127 29 -132 b 58 -161 29 -151 40 -161 l 325 -161 l 325 -252 b 268 -302 325 -291 294 -302 b 235 -330 245 -302 235 -315 b 262 -360 235 -344 240 -360 l 569 -360 b 598 -330 583 -360 598 -350 b 566 -301 598 -310 580 -301 b 521 -246 552 -301 521 -292 l 521 -161 l 626 -161 b 648 -134 641 -161 648 -151 b 626 -107 648 -117 642 -107 z","timeSig5":"m 109 85 b 117 179 109 85 115 166 b 138 197 118 190 125 197 l 144 197 b 285 184 158 194 226 184 b 492 323 485 184 492 300 b 472 353 492 341 488 353 b 295 340 454 353 341 340 b 101 354 249 340 125 351 b 66 330 75 354 68 341 l 50 10 l 50 7 b 79 -14 50 -12 65 -14 b 111 14 94 -14 95 -1 b 209 62 125 29 160 62 b 357 -125 258 62 357 35 b 235 -304 357 -284 272 -304 b 202 -300 223 -304 212 -304 b 184 -279 194 -295 186 -289 b 202 -259 184 -269 194 -264 b 256 -163 235 -239 256 -203 b 144 -50 256 -99 206 -50 b 30 -157 66 -50 35 -107 b 29 -183 29 -166 29 -174 b 284 -361 29 -302 107 -361 b 552 -125 456 -361 552 -255 b 314 112 552 6 445 112 b 122 71 230 112 168 98 b 115 69 120 69 117 69 b 109 79 109 69 109 75 z","timeSig6":"m 439 120 b 554 229 500 120 554 167 b 553 245 554 235 554 239 b 348 361 539 337 426 361 b 85 209 239 360 137 307 b 29 4 53 148 29 72 l 29 -1 b 73 -200 30 -68 42 -143 b 324 -359 132 -307 203 -359 b 513 -307 389 -359 461 -348 b 596 -137 563 -266 596 -202 b 379 72 596 -24 490 72 b 248 22 333 72 285 55 b 239 19 245 19 242 19 b 226 53 230 19 226 30 b 346 327 230 320 315 327 b 393 305 374 327 393 320 b 357 251 393 285 366 268 b 347 209 350 238 347 223 b 369 150 347 187 354 166 b 439 120 379 131 420 120 z m 320 3 b 405 -158 366 3 405 -69 b 320 -320 405 -248 366 -320 b 236 -158 274 -320 236 -248 b 320 3 236 -69 274 3 z","timeSig7":"m 606 294 b 582 351 606 333 606 351 b 552 336 580 351 557 346 b 485 236 541 318 521 236 b 262 359 449 236 382 359 b 137 307 179 359 157 325 b 98 281 117 288 108 282 b 60 315 86 281 68 301 b 43 325 58 321 50 325 b 29 308 36 325 29 321 l 29 71 b 45 48 29 71 30 48 b 66 76 56 48 60 60 b 164 196 81 112 99 196 b 374 88 222 196 291 88 b 446 118 415 88 435 109 b 459 124 451 121 456 124 b 469 111 465 124 468 120 b 272 -112 469 71 359 -10 b 173 -315 217 -176 173 -259 b 200 -360 173 -346 173 -360 b 294 -347 226 -360 258 -347 b 412 -360 330 -347 397 -360 b 435 -307 426 -360 435 -348 b 606 288 435 -66 606 140 z","timeSig8":"m 481 52 b 567 204 533 85 567 132 b 317 373 567 351 356 373 b 36 176 150 373 36 297 b 161 -16 36 76 92 23 b 29 -190 86 -52 29 -99 b 301 -373 29 -315 158 -373 b 599 -117 445 -373 599 -311 b 481 52 599 -30 549 17 z m 406 85 b 168 240 291 125 168 150 b 314 331 168 301 251 331 b 482 207 360 331 482 308 b 406 85 482 150 454 112 z m 295 -325 b 111 -183 199 -325 111 -276 b 225 -48 111 -125 161 -72 b 436 -219 330 -94 436 -124 b 295 -325 436 -276 392 -325 z","timeSig9":"m 186 -117 b 71 -226 125 -117 71 -164 b 72 -242 71 -232 71 -236 b 276 -359 86 -334 199 -359 b 540 -206 386 -357 488 -304 b 596 -1 572 -145 596 -69 l 596 4 b 552 203 595 71 583 145 b 301 361 492 310 422 361 b 112 310 236 361 164 351 b 29 140 62 269 29 204 b 246 -69 29 27 135 -69 b 377 -19 292 -69 340 -52 b 386 -16 380 -16 383 -16 b 399 -50 395 -16 399 -27 b 279 -324 395 -317 310 -324 b 232 -302 251 -324 232 -317 b 268 -248 232 -282 259 -265 b 278 -206 275 -235 278 -220 b 256 -147 278 -184 271 -163 b 186 -117 246 -128 204 -117 z m 305 0 b 220 161 259 0 220 72 b 305 323 220 251 259 323 b 389 161 351 323 389 251 b 305 0 389 72 351 0 z","augmentationDot":"m 144 0 b 72 72 144 40 112 72 b 0 0 32 72 0 40 b 72 -72 0 -40 32 -72 b 144 0 112 -72 144 -40 z","timeSigCommon":"m 336 361 b 7 -14 131 361 7 180 b 101 -262 7 -108 42 -190 b 321 -359 156 -328 235 -359 b 611 -88 573 -359 611 -130 b 589 -56 611 -56 595 -56 b 567 -82 577 -56 567 -58 b 363 -311 567 -268 409 -311 b 184 40 246 -311 184 -197 b 372 327 184 278 294 327 b 477 278 446 327 477 292 b 451 246 477 265 472 246 b 360 140 393 246 360 184 b 471 32 360 58 431 32 b 580 156 471 32 580 36 b 336 361 580 344 363 361 z"};
+/* ---------- v38: partitura impaginata (anteprima, PDF, stampa) ---------- */
+/* Simboli musicali: contorni del font Bravura (SIL Open Font License 1.1, Steinberg), presi dai dati di VexFlow 4 (MIT). */
+var EGC={};
+function egParse(n){if(EGC[n])return EGC[n];var t=(EGLY[n]||'').split(' '),o=[],i=0;while(i<t.length){var c=t[i++];if(c==='m'||c==='l')o.push([c,+t[i++],+t[i++]]);else if(c==='b')o.push(['b',+t[i++],+t[i++],+t[i++],+t[i++],+t[i++],+t[i++]]);else if(c==='q')o.push(['q',+t[i++],+t[i++],+t[i++],+t[i++]]);else if(c==='z')o.push(['z'])}EGC[n]=o;return o}
+var ESP=6.4,EU=ESP/360,EPW=595,EPH=842,EML=46,EMR=46;
+var EW={noteheadBlack:425,noteheadHalf:425,noteheadWhole:608,accidentalSharp:359,accidentalFlat:325,accidentalNatural:242};
+function egW(n,sc){return(EW[n]||400)*(sc||EU)}
+function etw(s,z,b){var w=0;for(var i=0;i<s.length;i++){var c=s[i];w+=/[il.,;:!|'’‿]/.test(c)?.25:/[fjtrI\-() ]/.test(c)?.32:/[mwMW]/.test(c)?.84:/[A-Z]/.test(c)?.68:/[0-9]/.test(c)?.56:.54}return w*z*(b?1.06:1)}
+var ESTEP='CDEFGAB',SHO=[3,0,4,1,5,2,6],FLO=[6,2,5,1,4,0,3];
+function egKeyAlt(f){var a={};if(f>0)for(var i=0;i<f;i++)a[ESTEP[SHO[i]]]=1;if(f<0)for(var j=0;j<-f;j++)a[ESTEP[FLO[j]]]=-1;return a}
+function scoreRead(){
+ var its=songItems();if(!its.length)return null;var xml=bandXml(its,curName),doc=new DOMParser().parseFromString(xml,'application/xml');
+ var part=doc.querySelector('part');if(!part)return null;var mel=(doc.querySelector('score-part part-name')||{}).textContent==='Melodia';
+ var M=[],key=0,time=[4,4],tempo=st.bpm;
+ [].slice.call(part.children).forEach(function(me){var m={n:M.length+1,els:[],harm:[],marks:[],key:null,time:null},pos=0,done=false;
+  [].slice.call(me.children).forEach(function(x){if(done)return;var tg=x.tagName;
+   if(tg==='attributes'){var f=x.querySelector('key fifths');if(f){key=+f.textContent;m.key=key}var tb=x.querySelector('time beats'),tt=x.querySelector('time beat-type');if(tb&&tt){time=[+tb.textContent,+tt.textContent];m.time=time}}
+   else if(tg==='direction'){var r=x.querySelector('rehearsal');if(r){var of=x.querySelector('offset');m.marks.push({u:pos+(of?+of.textContent:0),t:r.textContent})}}
+   else if(tg==='harmony'){var rs=x.querySelector('root-step'),ra=x.querySelector('root-alter'),kd=x.querySelector('kind');m.harm.push({u:pos,s:rs?rs.textContent:'C',a:ra?+ra.textContent:0,k:kd?kd.getAttribute('text')||'':''})}
+   else if(tg==='backup'){done=true}
+   else if(tg==='note'){var vo=x.querySelector('voice');if(vo&&vo.textContent!=='1')return;var du=+((x.querySelector('duration')||{}).textContent||0);
+    if(x.querySelector('chord')){return}
+    var e={u:pos,d:du,ty:(x.querySelector('type')||{}).textContent||'',dot:!!x.querySelector('dot')};
+    var rr=x.querySelector('rest');if(rr){e.rest=1;e.full=rr.getAttribute('measure')==='yes'}
+    else{var p=x.querySelector('pitch');e.s=p.querySelector('step').textContent;var al=p.querySelector('alter');e.a=al?+al.textContent:0;e.o=+p.querySelector('octave').textContent;
+     [].slice.call(x.querySelectorAll('tie')).forEach(function(t){if(t.getAttribute('type')==='start')e.ts=1;else e.te=1});
+     var b1=x.querySelector('beam[number="1"]'),b2=x.querySelector('beam[number="2"]');if(b1)e.b1=b1.textContent;if(b2)e.b2=b2.textContent;
+     var ly=x.querySelector('lyric');if(ly){e.ly={t:(ly.querySelector('text')||{}).textContent||'',s:(ly.querySelector('syllabic')||{}).textContent||'single',x:!!ly.querySelector('extend')}}}
+    m.els.push(e);pos+=du}});
+  m.L=time[0]*16/time[1];m.k=key;m.ts=time;M.push(m)});
+ var sec=[],cur=null;M.forEach(function(m){if(!cur||m.marks.some(function(k){return k.u===0})){cur={has:false};sec.push(cur)}m.sec=cur;if(m.els.some(function(e){return!e.rest}))cur.has=true});
+ return{M:M,mel:mel,tempo:tempo}}
+function chordTxt(h){var nm=st.ita?IT[h.s]:h.s,k=h.k;var suf=k==='m7b5'?'m7|5':k==='dim'?'°':k;return{r:nm,a:h.a,suf:suf}}
+function scoreLayout(){
+ var R=scoreRead();if(!R)return null;var M=R.M,G=4;
+ var avail=EPW-EML-EMR,pages=[],ops=null,y=0,pg=0;
+ function newPage(){ops=[];pages.push(ops);pg++;y=pg===1?118:52}
+ newPage();
+ var its=songItems(),bars=its.reduce(function(a,x){return a+x.beats/BPB()},0),secs=its.reduce(function(a,x){return a+x.beats*60/st.bpm},0);
+ ops.push({k:'T',x:EPW/2,y:62,z:21,t:curName||'Brano',b:1,a:'m'});
+ ops.push({k:'T',x:EPW/2,y:80,z:9.5,t:'Tonalità '+keyLabel(skey,0)+' · '+smeter+' · '+st.bpm+' bpm · stile '+(STY[st.sty]||'')+' · '+Math.round(bars)+' battute, '+Math.floor(secs/60)+':'+String(Math.round(secs%60)).padStart(2,'0'),a:'m',g:.35});
+ ops.push({k:'T',x:EPW-EMR,y:98,z:8.5,t:'Ruota dei giri',a:'e',g:.45});
+ /* larghezze naturali */
+ var dw=function(d){return d<=1?12:d<=2?15:d<=3?18:d<=4?21:d<=6?25:d<=8?29:d<=12?34:38};
+ M.forEach(function(m){var w=10;if(!R.mel){var nb=m.ts[1]===8?m.ts[0]/3:m.ts[0];m.nb=nb;m.nat=Math.max(56,nb*24);return}
+  m.els.forEach(function(e){var a=e.full?44:dw(e.d);if(!e.rest&&e.a)a+=6;if(e.ly&&e.ly.t){var lw=etw(e.ly.t,9.5)+(e.ly.s==='begin'||e.ly.s==='middle'?8:4);if(lw>a)a=lw}e.nw=a;w+=a});
+  m.harm.forEach(function(h){var c=chordTxt(h),hw=etw(c.r+c.suf,10.5,1)+(c.a?6:0)+6;var e=m.els.find(function(x){return x.u===h.u});if(e&&e.nw<hw){w+=hw-e.nw;e.nw=hw}});
+  m.nat=Math.max(w,60)});
+ /* sistemi */
+ var sys=[],cur=[],cw=0,lastKey=null;
+ function head(i,first){var m=M[i],ka=Math.abs(m.k);return 26+ka*6.6+(first||m.time?18:0)+6}
+ M.forEach(function(m,i){var hd=head(cur.length?cur[0]:i,i===0&&!cur.length),br=cur.length&&(m.marks.some(function(k){return k.u===0})||cur.length>=4||hd+cw+m.nat>avail);if(br){sys.push(cur);cur=[];cw=0}cur.push(i);cw+=m.nat});if(cur.length)sys.push(cur);
+ var yOf=function(top,p){return top+4*ESP-p*ESP/2};
+ var allLy=[],allEl=[];
+ sys.forEach(function(S,si){
+  var first=si===0,m0=M[S[0]],hdw=head(S[0],first),nat=S.reduce(function(a,i){return a+M[i].nat},0),room=avail-hdw,fac=room/nat;if(si===sys.length-1&&S.length<4&&fac>1.35)fac=Math.max(1,Math.min(fac,1.35));
+  /* posizioni orizzontali e altezze per sapere lo spazio sopra e sotto */
+  var x=EML+hdw,hi=0,lo=8,hasLy=false;
+  S.forEach(function(i){var m=M[i];m.x=x;m.w=m.nat*fac;var xx=x+8*fac;
+   if(R.mel)m.els.forEach(function(e){e.x=e.full?x+m.w/2-egW('restWhole')/2:xx;xx+=e.nw*fac;if(!e.rest){e.d7=(e.o*7+ESTEP.indexOf(e.s))-30;if(e.d7>hi)hi=e.d7;if(e.d7<lo)lo=e.d7}if(e.ly&&e.ly.t)hasLy=true});
+   x+=m.w});
+  var marks=S.some(function(i){return M[i].marks.length}),above=Math.max(0,(hi+(hi>=4?0:7))-8)*ESP/2;
+  var top=y+(first?18:0)+(marks?18:0)+16+above,below=Math.max(0,-(lo-(lo<4?0:7)))*ESP/2,h=top-y+4*ESP+below+(hasLy?24:12)+14;
+  if(y+h>EPH-50&&y>(pg===1?130:60)){newPage();top=y+(first?18:0)+(marks?18:0)+16+above}
+  var bot=top+4*ESP;
+  for(var l=0;l<5;l++)ops.push({k:'L',x1:EML,y1:top+l*ESP,x2:EML+avail,y2:top+l*ESP,w:.55,g:0});
+  ops.push({k:'L',x1:EML,y1:top,x2:EML,y2:bot,w:.7,g:0});
+  ops.push({k:'G',n:'gClef',x:EML+4,y:yOf(top,2)});
+  var kx=EML+26,ka=egKeyAlt(m0.k),f=m0.k;
+  var keySig=function(kf,x0){var ps=kf>0?[8,5,9,6,3,7,4]:[4,7,3,6,2,5,1],n=Math.abs(kf);for(var j=0;j<n;j++)ops.push({k:'G',n:kf>0?'accidentalSharp':'accidentalFlat',x:x0+j*6.6,y:yOf(top,ps[j])});return x0+n*6.6};
+  kx=keySig(f,kx);
+  if(first||m0.time){var ts=m0.ts;ops.push({k:'G',n:'timeSig'+ts[0],x:kx+3,y:yOf(top,6)});ops.push({k:'G',n:'timeSig'+ts[1],x:kx+3,y:yOf(top,2)})}
+  if(!first)ops.push({k:'T',x:EML+2,y:top-6,z:7,t:String(m0.n),g:.4});
+  if(first){var ty=top-8-above-(marks?36:20);ops.push({k:'G',n:'noteheadBlack',x:EML+4,y:ty,s:EU*.8});ops.push({k:'L',x1:EML+4+egW('noteheadBlack',EU*.8)-.5,y1:ty,x2:EML+4+egW('noteheadBlack',EU*.8)-.5,y2:ty-16,w:.8,g:0});ops.push({k:'T',x:EML+14,y:ty+3.5,z:10,t:'= '+R.tempo,b:1})}
+  var chordY=top-8-above,pgi=pages.length-1;
+  S.forEach(function(i,j){var m=M[i],xe=m.x+m.w,last=i===M.length-1,nxt=M[i+1],dbl=nxt&&(nxt.marks.some(function(k){return k.u===0})||nxt.k!==m.k);
+   if(j>0&&m.k!==M[S[j-1]].k){keySig(m.k,m.x+2);}
+   if(last){ops.push({k:'L',x1:xe-4.5,y1:top,x2:xe-4.5,y2:bot,w:.7,g:0});ops.push({k:'L',x1:xe-1.5,y1:top,x2:xe-1.5,y2:bot,w:3,g:0})}
+   else if(dbl){ops.push({k:'L',x1:xe-3,y1:top,x2:xe-3,y2:bot,w:.7,g:0});ops.push({k:'L',x1:xe,y1:top,x2:xe,y2:bot,w:.7,g:0})}
+   else ops.push({k:'L',x1:xe,y1:top,x2:xe,y2:bot,w:.7,g:0});
+   m.marks.forEach(function(k){var mx=k.u===0?m.x+(j===0?-hdw+26:2):m.x+8+k.u*(m.w-12)/m.L,tw2=etw(k.t,9.5,1)+8;ops.push({k:'R',x:mx,y:chordY-29,w:tw2,h:14,lw:.8});ops.push({k:'T',x:mx+4,y:chordY-18.5,z:9.5,t:k.t,b:1})});
+   var xAt=function(u){var e=m.els.find(function(z){return z.u===u&&!z.full});return e?e.x:m.x+8*fac+u*(m.w-14*fac)/m.L};
+   m.harm.forEach(function(h){var c=chordTxt(h),hx=R.mel?xAt(h.u):m.x+8+h.u*(m.w-12)/m.L;ops.push({k:'C',x:hx,y:chordY,c:c})});
+   if(!R.mel){var bu=m.L/m.nb;for(var b=0;b<m.nb;b++){var sx=m.x+8+b*(m.w-12)/m.nb+4,my=yOf(top,4);ops.push({k:'L',x1:sx,y1:my+ESP*.9,x2:sx+ESP*1.1,y2:my-ESP*.9,w:2.4,g:0})}return}
+   /* note */
+   var acc={},kAlt=egKeyAlt(m.k);
+   m.els.forEach(function(e){e.sys=si;e.top=top;e.pg=pgi;
+    if(e.rest){if(e.full&&!m.sec.has&&m.harm.length){var nb2=m.ts[1]===8?m.ts[0]/3:m.ts[0];for(var b2=0;b2<nb2;b2++){var sx2=m.x+8+b2*(m.w-12)/nb2+4,my2=yOf(top,4);ops.push({k:'L',x1:sx2,y1:my2+ESP*.9,x2:sx2+ESP*1.1,y2:my2-ESP*.9,w:2.4,g:0})}return}if(e.full){ops.push({k:'G',n:'restWhole',x:e.x,y:yOf(top,6)});return}
+     var rn={whole:'restWhole',half:'restHalf',quarter:'restQuarter',eighth:'rest8th','16th':'rest16th'}[e.ty]||'restQuarter',ry=yOf(top,e.ty==='whole'?6:4);ops.push({k:'G',n:rn,x:e.x,y:ry});if(e.dot)ops.push({k:'G',n:'augmentationDot',x:e.x+egW(rn)+2.5,y:yOf(top,5)});return}
+    var yy=yOf(top,e.d7);e.y=yy;var hn=e.ty==='whole'?'noteheadWhole':e.ty==='half'?'noteheadHalf':'noteheadBlack',hw=egW(hn);e.hw=hw;
+    var kk=e.s+e.o,curA=kk in acc?acc[kk]:(kAlt[e.s]||0);if(e.a!==curA&&!e.te){var an=e.a===1?'accidentalSharp':e.a===-1?'accidentalFlat':'accidentalNatural';ops.push({k:'G',n:an,x:e.x-egW(an)-1.6,y:yy})}acc[kk]=e.a;
+    ops.push({k:'G',n:hn,x:e.x,y:yy});
+    for(var q=-2;q>=e.d7;q-=2)ops.push({k:'L',x1:e.x-2.6,y1:yOf(top,q),x2:e.x+hw+2.6,y2:yOf(top,q),w:.6,g:0});
+    for(var q2=10;q2<=e.d7;q2+=2)ops.push({k:'L',x1:e.x-2.6,y1:yOf(top,q2),x2:e.x+hw+2.6,y2:yOf(top,q2),w:.6,g:0});
+    if(e.dot)ops.push({k:'G',n:'augmentationDot',x:e.x+hw+2.4,y:e.d7%2===0?yy-ESP/2:yy});
+    allEl.push(e);if(e.ly&&e.ly.t)allLy.push(e)});
+   /* gambi, cediglie e travature */
+   var grp=[],groups=[];m.els.forEach(function(e){if(e.rest||e.ty==='whole')return;if(e.b1==='begin'){grp=[e]}else if(e.b1==='continue'&&grp.length)grp.push(e);else if(e.b1==='end'&&grp.length){grp.push(e);groups.push(grp);grp=[]}else groups.push([e])});
+   groups.forEach(function(g){var avg=g.reduce(function(a,e){return a+e.d7},0)/g.length,up=avg<4,sx=function(e){return up?e.x+e.hw-.45:e.x+.45};
+    if(g.length===1){var e=g[0],L=3.5*ESP,end=up?Math.min(e.y-L,e.d7<-1?yOf(top,4):1e9):Math.max(e.y+L,e.d7>9?yOf(top,4):-1e9);ops.push({k:'L',x1:sx(e),y1:e.y+(up?-1:1),x2:sx(e),y2:end,w:.8,g:0});
+     if(e.ty==='eighth'||e.ty==='16th'){var fn=(e.ty==='eighth'?'flag8th':'flag16th')+(up?'Up':'Down');ops.push({k:'G',n:fn,x:sx(e)-.4,y:end})}return}
+    var xf=sx(g[0]),xl=sx(g[g.length-1]),L2=3.3*ESP,t0=up?g[0].y-L2:g[0].y+L2,t1=up?g[g.length-1].y-L2:g[g.length-1].y+L2,sl=Math.max(-.12,Math.min(.12,(t1-t0)/Math.max(1,xl-xf)));
+    var c=up?Math.min.apply(null,g.map(function(e){return(e.y-L2)-sl*(sx(e)-xf)})):Math.max.apply(null,g.map(function(e){return(e.y+L2)-sl*(sx(e)-xf)}));
+    var bY=function(xx){return c+sl*(xx-xf)},th=ESP*.5,dir=up?1:-1;
+    g.forEach(function(e){ops.push({k:'L',x1:sx(e),y1:e.y+(up?-1:1),x2:sx(e),y2:bY(sx(e)),w:.8,g:0})});
+    var beam=function(a,b,off){ops.push({k:'Q',p:[[a,bY(a)+off*dir],[b,bY(b)+off*dir],[b,bY(b)+(off+th)*dir],[a,bY(a)+(off+th)*dir]]})};
+    beam(xf-.4,xl+.4,0);
+    g.forEach(function(e,j2){if(e.ty!=='16th')return;var nx2=g[j2+1],o2=ESP*.78;if(nx2&&nx2.ty==='16th')beam(sx(e)-.4,sx(nx2)+.4,o2);else if(!(g[j2-1]&&g[j2-1].ty==='16th')){if(nx2)beam(sx(e),sx(e)+ESP,o2);else beam(sx(e)-ESP,sx(e),o2)}});
+    g.forEach(function(e){e.up=up})});
+   m.els.forEach(function(e){if(!e.rest&&e.up==null)e.up=e.d7<4});
+  });
+  /* testo: linea di base comune nel sistema */
+  var lyY=bot+below+13;S.forEach(function(i){M[i].els.forEach(function(e){e.lyY=lyY})});
+  y=top+4*ESP+below+(hasLy?24:12)+14;
+ });
+ /* legature di valore */
+ allEl.forEach(function(e,i){if(!e.ts)return;var n=allEl[i+1];if(!n)return;var dn=e.up?1:-1,yy=e.y+dn*ESP*.75;
+  if(n.sys===e.sys)ops0(e).push({k:'A',x1:e.x+e.hw+.8,x2:n.x-.8,y:yy,d:dn});
+  else{ops0(e).push({k:'A',x1:e.x+e.hw+.8,x2:EPW-EMR-2,y:yy,d:dn});ops0(n).push({k:'A',x1:n.x-14,x2:n.x-.8,y:n.y+(n.up?1:-1)*ESP*.75,d:n.up?1:-1})}});
+ function ops0(e){return pages[e.pg||0]}
+ /* parole */
+ allLy.forEach(function(e,i){var o=pages[e.pg||0],l=e.ly,cx=e.x+e.hw/2,tw=etw(l.t,9.5);o.push({k:'T',x:cx,y:e.lyY,z:9.5,t:l.t,a:'m'});
+  var n=allLy[i+1],ne=n&&n.sys===e.sys?n:null;
+  if(l.s==='begin'||l.s==='middle'){var a=cx+tw/2,b=ne?ne.x+ne.hw/2-etw(ne.ly.t,9.5)/2:a+10;o.push({k:'T',x:(a+b)/2,y:e.lyY,z:9.5,t:'-',a:'m'})}
+  else if(l.x){var nx3=allEl[allEl.indexOf(e)+1],end=ne?ne.x-4:(nx3&&nx3.sys===e.sys?nx3.x+nx3.hw:cx+tw/2+12);if(end>cx+tw/2+4)o.push({k:'L',x1:cx+tw/2+1.5,y1:e.lyY+1,x2:end,y2:e.lyY+1,w:.6,g:0})}});
+ pages.forEach(function(o,i){o.push({k:'T',x:EPW/2,y:EPH-26,z:7.5,t:(curName||'Brano')+' · pagina '+(i+1)+' di '+pages.length+' · Ruota dei giri',a:'m',g:.5})});
+ return{pages:pages,mel:R.mel,n:M.length}}
+function egPathSvg(n,x,y,s){var o=egParse(n),d='',f=function(v){return v.toFixed(2)};o.forEach(function(c){if(c[0]==='m')d+='M'+f(x+c[1]*s)+' '+f(y-c[2]*s);else if(c[0]==='l')d+='L'+f(x+c[1]*s)+' '+f(y-c[2]*s);else if(c[0]==='b')d+='C'+f(x+c[3]*s)+' '+f(y-c[4]*s)+' '+f(x+c[5]*s)+' '+f(y-c[6]*s)+' '+f(x+c[1]*s)+' '+f(y-c[2]*s);else if(c[0]==='q')d+='Q'+f(x+c[3]*s)+' '+f(y-c[4]*s)+' '+f(x+c[1]*s)+' '+f(y-c[2]*s);else d+='Z'});return d}
+function egPathPdf(n,x,y,s){var o=egParse(n),d='',Y=EPH-y,f=function(v){return v.toFixed(2)};o.forEach(function(c){if(c[0]==='m')d+=f(x+c[1]*s)+' '+f(Y+c[2]*s)+' m ';else if(c[0]==='l')d+=f(x+c[1]*s)+' '+f(Y+c[2]*s)+' l ';else if(c[0]==='b')d+=f(x+c[3]*s)+' '+f(Y+c[4]*s)+' '+f(x+c[5]*s)+' '+f(Y+c[6]*s)+' '+f(x+c[1]*s)+' '+f(Y+c[2]*s)+' c ';else if(c[0]==='q'){/* quadratica come cubica approssimata */d+=f(x+c[3]*s)+' '+f(Y+c[4]*s)+' '+f(x+c[3]*s)+' '+f(Y+c[4]*s)+' '+f(x+c[1]*s)+' '+f(Y+c[2]*s)+' c '}else d+='h '});return d+'f\n'}
+/* una sigla: radice, alterazione come simbolo, suffisso (| = bemolle) */
+function chordParts(c){var p=[{t:c.r}];if(c.a)p.push({g:c.a>0?'accidentalSharp':'accidentalFlat'});var sf=c.suf,m0=/^m(?!aj)/.test(sf);if(m0){p.push({t:'m',sm:1,bl:1});sf=sf.slice(1)}sf.split('|').forEach(function(z,i){if(i)p.push({g:'accidentalFlat',sm:1});if(z)p.push({t:z,sm:1})});return p}
+function scoreSvg(o){var s='',f=function(v){return(+v).toFixed(2)},TX=function(x,y,z,t,b,a,g){return'<text x="'+f(x)+'" y="'+f(y)+'" font-size="'+z+'"'+(b?' font-weight="700"':'')+(a==='m'?' text-anchor="middle"':a==='e'?' text-anchor="end"':'')+(g?' fill="rgb('+Math.round(g*255)+','+Math.round(g*255)+','+Math.round(g*255)+')"':'')+'>'+esc(t)+'</text>'};
+ o.forEach(function(p){if(p.k==='L')s+='<line x1="'+f(p.x1)+'" y1="'+f(p.y1)+'" x2="'+f(p.x2)+'" y2="'+f(p.y2)+'" stroke-width="'+p.w+'"/>';
+  else if(p.k==='G')s+='<path d="'+egPathSvg(p.n,p.x,p.y,p.s||EU)+'"/>';
+  else if(p.k==='T')s+=TX(p.x,p.y,p.z,p.t,p.b,p.a,p.g);
+  else if(p.k==='R')s+='<rect x="'+f(p.x)+'" y="'+f(p.y)+'" width="'+f(p.w)+'" height="'+f(p.h)+'" fill="none" stroke-width="'+p.lw+'"/>';
+  else if(p.k==='Q')s+='<path d="M'+p.p.map(function(q){return f(q[0])+' '+f(q[1])}).join('L')+'Z"/>';
+  else if(p.k==='A'){var h=Math.min(ESP*1.2,2+(p.x2-p.x1)*.08)*p.d,t=ESP*.18*p.d,mx=(p.x2-p.x1);s+='<path d="M'+f(p.x1)+' '+f(p.y)+'C'+f(p.x1+mx*.25)+' '+f(p.y+h)+' '+f(p.x2-mx*.25)+' '+f(p.y+h)+' '+f(p.x2)+' '+f(p.y)+'C'+f(p.x2-mx*.25)+' '+f(p.y+h-t)+' '+f(p.x1+mx*.25)+' '+f(p.y+h-t)+' '+f(p.x1)+' '+f(p.y)+'Z"/>'}
+  else if(p.k==='C'){var x=p.x;chordParts(p.c).forEach(function(q){if(q.t){var z=q.sm?(q.bl?10:9):11;s+=TX(x,p.y-(q.sm&&!q.bl?2.5:0),z,q.t,!q.sm);x+=etw(q.t,z,!q.sm)}else{var sc=EU*(q.sm?.7:.85);s+='<path d="'+egPathSvg(q.g,x+.6,p.y-(q.sm?5.5:4.5),sc)+'"/>';x+=egW(q.g,sc)+1.4}})}});
+ return'<svg class="spage" viewBox="0 0 '+EPW+' '+EPH+'" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif" stroke="#000" fill="#000"><rect width="'+EPW+'" height="'+EPH+'" fill="#fff" stroke="none"/><g stroke="none">'+s.replace(/<line /g,'<line stroke="#000" ').replace(/<rect x/g,'<rect stroke="#000" x')+'</g></svg>'}
+function scorePdf(pages){var out=pages.map(function(o){var c='',f=function(v){return(+v).toFixed(2)},Y=function(y){return f(EPH-y)},TX=function(x,y,z,t,b,a,g){var w=etw(t,z,b),xx=a==='m'?x-w/2:a==='e'?x-w:x;c+='BT '+(g!=null?g+' g ':'0 g ')+'/'+(b?'F2':'F1')+' '+z+' Tf '+f(xx)+' '+Y(y)+' Td '+pdfStr(t)+' Tj ET\n'};
+  o.forEach(function(p){if(p.k==='L')c+=(p.g||0)+' G '+p.w+' w 0 J '+f(p.x1)+' '+Y(p.y1)+' m '+f(p.x2)+' '+Y(p.y2)+' l S\n';
+   else if(p.k==='G')c+='0 g '+egPathPdf(p.n,p.x,p.y,p.s||EU);
+   else if(p.k==='T')TX(p.x,p.y,p.z,p.t,p.b,p.a,p.g);
+   else if(p.k==='R')c+='0 G '+p.lw+' w '+f(p.x)+' '+Y(p.y+p.h)+' '+f(p.w)+' '+f(p.h)+' re S\n';
+   else if(p.k==='Q')c+='0 g '+p.p.map(function(q,i){return f(q[0])+' '+Y(q[1])+(i?' l ':' m ')}).join('')+'h f\n';
+   else if(p.k==='A'){var h=Math.min(ESP*1.2,2+(p.x2-p.x1)*.08)*p.d,t=ESP*.18*p.d,mx=p.x2-p.x1;c+='0 g '+f(p.x1)+' '+Y(p.y)+' m '+f(p.x1+mx*.25)+' '+Y(p.y+h)+' '+f(p.x2-mx*.25)+' '+Y(p.y+h)+' '+f(p.x2)+' '+Y(p.y)+' c '+f(p.x2-mx*.25)+' '+Y(p.y+h-t)+' '+f(p.x1+mx*.25)+' '+Y(p.y+h-t)+' '+f(p.x1)+' '+Y(p.y)+' c h f\n'}
+   else if(p.k==='C'){var x=p.x;chordParts(p.c).forEach(function(q){if(q.t){var z=q.sm?(q.bl?10:9):11;TX(x,p.y-(q.sm&&!q.bl?2.5:0),z,q.t,!q.sm);x+=etw(q.t,z,!q.sm)}else{var sc=EU*(q.sm?.7:.85);c+='0 g '+egPathPdf(q.g,x+.6,p.y-(q.sm?5.5:4.5),sc);x+=egW(q.g,sc)+1.4}})}});
+  return c});return pdfDoc(out)}
+
+/* ---------- v38: condotta delle voci animata ---------- */
+var VL={mode:'draft',cs:[],key:{t:0,mi:0},V:[],iss:[],anim:null,k:-1,f:0,flash:null};
+var VLPAR=['quinte parallele','ottave parallele','unisoni paralleli','quinte per moto contrario','ottave per moto contrario','quinta nascosta','ottava nascosta'];
+var VLCOL=['#ff6b5b','#c9a7ff','#3fd3c6','#ffb347'];
+function vlWith(cs,key,V,fn){var o={cs:SX.cs,key:SX.key,V:SX.V},r;SX.cs=cs;SX.key=key;SX.V=V;try{r=fn()}finally{var nv=SX.V;SX.cs=o.cs;SX.key=o.key;SX.V=o.V;if(r===undefined)r=nv}return r}
+function vlData(){var sc=song[ssel];if(!sc)return null;var o=secOne(sc),cs=o.list.slice(0,12).map(function(x){var q=(Q[x[1]]||SXQX[x[1]])?x[1]:'';return{pc:(o.t+x[0]+12)%12,q:q}});var key={t:o.p.minor?(o.t+9)%12:o.t,mi:o.p.minor?1:0};
+ if(o.p.lab&&cs.length>1){var kk=songKey(cs);if(kk&&(kk.t===o.t||kk.t===(o.t+9)%12))key={t:kk.t,mi:kk.minor?1:0}}
+ cs.forEach(function(c){c.name=nameAbs(c.pc,c.q,key.t,!!key.mi);c.rn=roman((c.pc-key.t+12)%12,c.q)});return{cs:cs,key:key}}
+function vlIssues(cs,key,V){var out=[];vlWith(cs,key,V,function(){var n=cs.length;for(var k=1;k<=n;k++){if(k===n&&n<3)break;var a=k-1,b=k%n,tmp=[];sxPairIss(cs[a],V[a],cs[b],V[b],key,k,tmp);tmp.forEach(function(x){if(VLPAR.indexOf(x.t)>=0){x.a=a;x.b=b;x.wrap=k===n;out.push(x)}})}return 1});return out}
+function vlCompute(){var d=vlData();if(!d||!d.cs.length){VL.cs=[];VL.V=[];VL.iss=[];return}
+ VL.cs=d.cs;VL.key=d.key;var B=sxBass(d.cs),draft=sxDraft(d.cs,B);
+ VL.draft=draft;VL.solved=vlWith(d.cs,d.key,draft.map(function(v){return v.slice()}),function(){SXF=1;try{return sxSolve0(false)===false?false:undefined}finally{SXF=0}});
+ if(VL.solved===false)VL.solved=draft;
+ VL.V=VL.mode==='draft'?draft:VL.solved;VL.iss=vlIssues(d.cs,d.key,VL.V);VL.issD=vlIssues(d.cs,d.key,draft);VL.issS=vlIssues(d.cs,d.key,VL.solved)}
+function vlNm(m,c){return vlWith(VL.cs,VL.key,VL.V,function(){return sxNm(m,c)})}
+function renderVL(){var box=$('pvl');if(!box||box.hidden)return;vlCompute();var svg=$('vlsvg'),cs=VL.cs,n=cs.length;
+ document.querySelectorAll('#vlseg button').forEach(function(b){var on=b.dataset.m===VL.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ if(!n){svg.innerHTML='';$('vlres').innerHTML='<p class="empty">Questa sezione non ha accordi.</p>';return}
+ vlDraw();
+ var e=VL.iss.filter(function(x){return x.lv===2}),w=VL.iss.filter(function(x){return x.lv===1}),nD=VL.issD.filter(function(x){return x.lv===2}).length,nS=VL.issS.filter(function(x){return x.lv===2}).length;
+ var lab=function(x){return(x.wrap?'Ripresa ':'')+cs[x.a].name+' → '+cs[x.b].name};
+ $('vlres').innerHTML='<p class="gh">'+(e.length?'<b class="vlbad">'+e.length+' '+(e.length===1?'parallela da evitare':'parallele da evitare')+'</b>':'<b class="vlok">Nessuna quinta o ottava parallela.</b>')+(w.length?' · '+w.length+' '+(w.length===1?'quinta o ottava nascosta':'quinte o ottave nascoste o per moto contrario'):'')+'</p>'+
+  '<p class="gt">A blocchi: '+nD+' '+(nD===1?'parallela':'parallele')+' · Condotta corretta: '+nS+'. Tonalità: '+esc(keyLabel(VL.key.t,!!VL.key.mi))+'.</p>'+
+  (e.length+w.length?'<ul class="sxl vll">'+e.concat(w).map(function(x,i){return'<li class="sxi l'+x.lv+'"><button type="button" class="vlgo" data-a="'+x.a+'" data-b="'+x.b+'" data-i="'+i+'"><b>'+esc(lab(x))+'</b> · '+esc(x.m)+'</button></li>'}).join('')+'</ul>':'')}
+function vlGeom(){var svg=$('vlsvg'),n=VL.cs.length,W=Math.max(svg.parentNode.clientWidth||320,n*64+60),H=250,x0=42,colW=(W-x0-12)/n,ms=[].concat.apply([],VL.V),lo=Math.min.apply(null,ms)-3,hi=Math.max.apply(null,ms)+3;
+ return{W:W,H:H,x0:x0,colW:colW,cx:function(k){return x0+colW*(k+.5)},y:function(m){return 30+(hi-m)/(hi-lo)*(H-62)},lo:lo,hi:hi}}
+function vlDraw(){var svg=$('vlsvg'),cs=VL.cs,n=cs.length,g=vlGeom(),s='';svg.setAttribute('width',g.W);svg.setAttribute('height',g.H);svg.setAttribute('viewBox','0 0 '+g.W+' '+g.H);
+ for(var m=Math.ceil(g.lo);m<=g.hi;m++){if(m%12===0)s+='<line x1="'+g.x0+'" x2="'+(g.W-6)+'" y1="'+g.y(m)+'" y2="'+g.y(m)+'" class="vlgr"/><text x="'+(g.x0-6)+'" y="'+(g.y(m)+4)+'" text-anchor="end" class="vlo">'+esc(nn(0,false)+(m/12-1))+'</text>'}
+ cs.forEach(function(c,k){var x=g.cx(k);s+='<rect x="'+(x-g.colW/2+2)+'" y="22" width="'+(g.colW-4)+'" height="'+(g.H-42)+'" rx="10" class="vlcol'+(k===VL.k?' on':'')+'" data-k="'+k+'"/><text x="'+x+'" y="16" text-anchor="middle" class="cn">'+esc(c.name)+'</text><text x="'+x+'" y="'+(g.H-6)+'" text-anchor="middle" class="rn">'+esc(c.rn)+'</text>'});
+ var bad={};VL.iss.forEach(function(x){if(x.lv<1||x.v.length!==2)return;x.v.forEach(function(v){var kk=x.a+':'+v;bad[kk]=Math.max(bad[kk]||0,x.lv)})});
+ for(var v=3;v>=0;v--){for(var k=0;k<n;k++){var a=VL.V[k][v],b=VL.V[(k+1)%n][v],x1=g.cx(k),x2=k+1<n?g.cx(k+1):g.cx(k)+g.colW*.5,y2=k+1<n?g.y(b):g.y(a)+(g.y(b)-g.y(a))*.5,bd=bad[k+':'+v];
+   s+='<path d="M'+(x1+9)+' '+g.y(a)+' C'+(x1+g.colW*.45)+' '+g.y(a)+' '+(x2-g.colW*.45)+' '+y2+' '+(x2-(k+1<n?9:0))+' '+y2+'" class="vlln'+(bd?(bd>1?' e':' w'):'')+'" stroke="'+VLCOL[v]+'"'+(k+1<n?'':' stroke-dasharray="3 4"')+'/>'}}
+ for(var k2=0;k2<n;k2++)VL.V[k2].forEach(function(m,v){var x=g.cx(k2),y=g.y(m);s+='<circle cx="'+x+'" cy="'+y+'" r="8.5" class="vlnd" stroke="'+VLCOL[v]+'"/><text x="'+x+'" y="'+(y+3.5)+'" text-anchor="middle" class="vlnt">'+esc(vlNm(m,cs[k2]).replace(/[𝄫𝄪]/g,''))+'</text>'});
+ s+='<g id="vlballs">'+[0,1,2,3].map(function(v){return'<circle r="11" class="vlball" fill="'+VLCOL[v]+'" cx="-50" cy="-50"/>'}).join('')+'</g><g id="vlflash"></g>';
+ svg.innerHTML=s;$('vllegend').innerHTML=SXN.map(function(nm,v){return'<span><i style="background:'+VLCOL[v]+'"></i>'+nm+'</span>'}).join('')}
+function vlShow(a,b,keep){var fl=$('vlflash');if(!fl)return;var g=vlGeom(),is=VL.iss.filter(function(x){return x.a===a&&x.b===b&&x.lv>=1&&x.v.length===2});var s='';
+ is.forEach(function(x){x.v.forEach(function(v){var y1=g.y(VL.V[a][v]),y2=g.y(VL.V[b][v]),x1=g.cx(a),x2=b>a?g.cx(b):g.cx(a)+g.colW*.5;s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="vlfl'+(x.lv>1?' e':' w')+'"/>'})});
+ if(is.length){var x=is[0],xm=(g.cx(a)+(b>a?g.cx(b):g.cx(a)+g.colW*.5))/2,t=x.t.charAt(0).toUpperCase()+x.t.slice(1)+': '+SXN[x.v[0]].toLowerCase()+' e '+SXN[x.v[1]].toLowerCase(),w=Math.min(g.W-8,t.length*6.4+18),bx=Math.max(4,Math.min(g.W-w-4,xm-w/2));s+='<g class="vltag'+(x.lv>1?' e':' w')+'"><rect x="'+bx+'" y="'+(g.H-44)+'" width="'+w+'" height="22" rx="11"/><text x="'+(bx+w/2)+'" y="'+(g.H-29)+'" text-anchor="middle">'+esc(t)+'</text></g>'}
+ fl.innerHTML=s;clearTimeout(vlShow.tm);if(!keep)vlShow.tm=setTimeout(function(){if($('vlflash'))$('vlflash').innerHTML=''},1600)}
+function vlStop(){if(VL.anim){cancelAnimationFrame(VL.anim);VL.anim=null}VL.k=-1;$('vlplay').textContent='▶ Anima le voci';$('vlplay').setAttribute('aria-pressed','false');document.querySelectorAll('#vlsvg .vlcol').forEach(function(r){r.classList.remove('on')});var bl=document.querySelectorAll('#vlballs circle');bl.forEach(function(b){b.style.opacity=0})}
+function vlPlay(from,to){if(VL.anim){vlStop();if(from==null){if(st.playing)stop();return}}if(!VL.cs.length||!initAudio())return;if(sndWait(function(){vlPlay(from,to)},[]))return;if(ac.state==='suspended')ac.resume();if(st.playing)stop();
+ var n=VL.cs.length,seq=[];if(from!=null){seq=[from,to]}else{for(var k=0;k<n;k++)seq.push(k);if(n>2)seq.push(0)}
+ var bd=Math.max(.9,60/st.bpm*BPB()),t0=ac.currentTime+.1;VL.loop=from==null&&n>2;
+ seq.forEach(function(k,j){var t=t0+j*bd;VL.V[k].forEach(function(m,i){note(m,t,bd*.97,i===0?.5:.4,'piano')})});
+ $('vlplay').textContent='⏸ Ferma';$('vlplay').setAttribute('aria-pressed','true');var lastJ=-1;
+ (function fr(){var el=ac.currentTime-t0,j=Math.floor(el/bd),f=el/bd-j;if(j>=seq.length){vlStop();return}
+  if(j>=0){var k=seq[j],nk=seq[j+1];if(j!==lastJ){lastJ=j;VL.k=k;document.querySelectorAll('#vlsvg .vlcol').forEach(function(r){r.classList.toggle('on',+r.dataset.k===k)});if(j>0)vlShow(seq[j-1],k)}
+   var balls=document.querySelectorAll('#vlballs circle'),g=vlGeom();if(balls.length){var gl=nk==null||RMQ?0:Math.max(0,Math.min(1,(f-.72)/.28)),e=gl*gl*(3-2*gl);balls.forEach(function(b,v){var a=VL.V[k][v],z=nk!=null?VL.V[nk][v]:a,xa=g.cx(k),xb=nk==null?xa:(nk>k?g.cx(nk):g.cx(k)+g.colW*.5);var x=xa+(xb-xa)*e,y=g.y(a)+(g.y(z)-g.y(a))*e;if(nk!=null&&nk<k&&e>.98){x=g.cx(nk)}b.setAttribute('cx',x);b.setAttribute('cy',y);b.style.opacity=1})}}
+  VL.anim=requestAnimationFrame(fr)})()}
+var RMQ=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- v38: colori presi in prestito ---------- */
+var BRW={list:[],play:-1,cs:[],key:null};
+var BRCAT=[['sec','Dominanti secondarie','Un accordo maggiore con la settima che «punta» a un accordo che non è la tonica, come se per un attimo quell\'accordo fosse la tonica. Porta una nota fuori scala che sale di semitono: è il motore delle canzoni dei Beatles e dello swing.'],
+ ['bor','Interscambio modale','Accordi presi in prestito dal modo parallelo, con la stessa tonica: in maggiore si «ruba» dal minore (iv, ♭VI, ♭VII, ♭III, iiø7), in minore dal maggiore o dal dorico (IV, la terza piccarda). Cambiano il colore senza cambiare tonalità.'],
+ ['nap','Napoletana','Il ♭II maggiore, di solito in primo rivolto (basso sul quarto grado), prima della dominante. Malinconica e solenne: è nella terza battuta del «Chiaro di luna» di Beethoven, e nella musica napoletana del Settecento da cui prende il nome.']];
+function brName(c){return nameAbs(c.pc,c.q,BRW.key.t,!!BRW.key.mi)}
+function brRoman(c){return roman((c.pc-BRW.key.t+12)%12,c.q)}
+function brSugg(cs,key){var T=key.t,mi=key.mi,n=cs.length,out=[],r=function(c){return(c.pc-T+12)%12},has=function(i,o,q){return cs[i]&&r(cs[i])===o&&(q==null||cls(cs[i].q)===cls(q))};
+ var DEGN=['I','♭II','II','♭III','III','IV','♯IV','V','♭VI','VI','♭VII','VII'];
+ /* dominanti secondarie */
+ var done={};cs.forEach(function(c,i){var o=r(c),cl=cls(c.q);if(cl==='dim'||o===0)return;
+  var tgtOk=mi?[3,5,7,8,10].indexOf(o)>=0:[2,4,5,7,9].indexOf(o)>=0;if(!tgtOk||done[o])return;var pi=(i-1+n)%n;if(pi===i||n<2)return;if(i===0&&n<3)return;
+  var V={pc:(c.pc+7)%12,q:'7'},pr=cs[pi];if(pr.pc===V.pc&&pr.q==='7')return;if(pr.pc===c.pc)return;done[o]=1;
+  var lt=(c.pc+11)%12,tl=roman(o,c.q).replace(/(maj)?7|°|ø/g,'');
+  out.push({cat:'sec',i:pi,to:V,lab:'V7/'+tl,tt:'Prepara '+brName(c)+' con la sua dominante',why:brName(V)+' è la dominante di '+brName(c)+': contiene '+nn(lt,spell({minor:!!mi},T,lt))+', la nota che sale di semitono su '+nn(c.pc,spell({minor:!!mi},T,c.pc))+'. Per un istante '+brName(c)+' suona come un punto d\'arrivo.'})});
+ /* interscambio modale */
+ cs.forEach(function(c,i){var o=r(c),cl=cls(c.q),add=function(to,lab,tt,why){if(to.pc===c.pc&&to.q===c.q)return;out.push({cat:'bor',i:i,to:to,lab:lab,tt:tt,why:why})};
+  if(!mi){
+   if(o===5&&cl==='maj')add({pc:c.pc,q:'m'},'iv','Il IV diventa minore','Il iv minore viene dal modo minore parallelo: la terza scende di semitono e il giro si fa nostalgico. È il colpo di scena di «Creep» dei Radiohead, che trovi anche tra i giri della ruota.');
+   if(o===9&&cl==='min')add({pc:(T+8)%12,q:''},'♭VI','♭VI al posto del vi','Al posto del relativo minore arriva il ♭VI maggiore: colore epico, da colonna sonora. Funziona bene in un ritornello o prima del V.');
+   if(o===7&&cl==='maj'&&(has((i+1)%n,0)||i===n-1))add({pc:(T+10)%12,q:''},'♭VII','♭VII invece del V','Il ♭VII arriva alla tonica senza sensibile: una cadenza morbida, da rock e da pop anni \'80, al posto della spinta del V.');
+   if(o===2&&cl==='min')add({pc:c.pc,q:'m7b5'},'iiø7','ii semidiminuito','Il iiø7 è il secondo grado del minore: più scuro e teso, prepara il V come nel jazz in minore.');
+   if(o===4&&cl==='min')add({pc:(T+3)%12,q:''},'♭III','♭III al posto del iii','Il ♭III maggiore viene dal minore parallelo: suono rock e blues, molto aperto.');
+   if(o===5&&cl==='maj')add({pc:(T+8)%12,q:''},'♭VI','♭VI al posto del IV','Il ♭VI condivide una nota con il IV ma ha un colore più scuro e cinematografico; ♭VI–♭VII–I è una delle cadenze più amate del pop e delle colonne sonore.');
+  }else{
+   if(o===5&&cl==='min')add({pc:c.pc,q:''},'IV','Il iv diventa maggiore (dorico)','Il IV maggiore in una tonalità minore viene dal modo dorico: una luce inattesa, da soul e da Santana.');
+   if(o===7&&cl==='min')add({pc:c.pc,q:'7'},'V7','Dominante maggiore','La dominante minore è morbida; con la terza alzata (la sensibile) diventa V7 e spinge con forza verso la tonica, come nella musica classica e nel tango.');
+   if(o===2&&(cl==='dim'))add({pc:c.pc,q:'m'},'ii','ii minore (dorico)','Il ii minore al posto del diminuito: meno teso, più fluido.');
+   if(o===0&&cl==='min'&&i===n-1)add({pc:c.pc,q:''},'I','Terza piccarda','L\'ultimo accordo diventa maggiore: la «terza piccarda» del Barocco, un finale che si apre alla luce dopo un brano in minore.');
+  }});
+ /* napoletana */
+ var vi=-1;cs.forEach(function(c,i){if(vi<0&&r(c)===7&&cls(c.q)==='maj')vi=i});
+ var N={pc:(T+1)%12,q:''};
+ if(vi>=0){var pi=(vi-1+n)%n;if(pi!==vi&&!(cs[pi].pc===N.pc&&cls(cs[pi].q)==='maj')&&r(cs[pi])!==0)out.push({cat:'nap',i:pi,to:N,lab:'♭II6',tt:'Napoletana prima del V',why:brName(N)+' al posto di '+brName(cs[pi])+' e poi il V: il basso scende di semitono verso la dominante. Suonalo in primo rivolto, con il basso sul quarto grado ('+nn((T+5)%12,spell({minor:!!mi},T,(T+5)%12))+').'})}
+ else{var ti=-1;cs.forEach(function(c,i){if(ti<0&&i>0&&r(c)===0)ti=i});if(ti<0&&r(cs[0])===0&&n>2)ti=0;if(ti>=0){var p2=(ti-1+n)%n;if(p2!==ti)out.push({cat:'nap',i:p2,to:N,lab:'♭II',tt:'♭II che scivola sulla tonica',why:'Senza V nel giro, il ♭II arriva direttamente alla tonica scendendo di semitono: una cadenza frigia, scura e un po\' esotica, che si usa anche nel flamenco.'})}}
+ return out}
+function brData(){var d=vlData();if(!d)return null;return d}
+function renderBor(){var box=$('pbor');if(!box||box.hidden)return;var d=brData(),L=$('brlist');if(BRW.play>=0&&st.playing)stop();BRW.play=-1;
+ if(!d||d.cs.length<2){L.innerHTML='<p class="empty">Servono almeno due accordi nella sezione.</p>';$('brorig').innerHTML='';return}
+ BRW.cs=d.cs;BRW.key=d.key;BRW.list=brSugg(d.cs,d.key);
+ $('brorig').innerHTML='<span class="gt">Sezione «'+esc(song[ssel].n)+'», '+esc(keyLabel(d.key.t,!!d.key.mi))+':</span> '+d.cs.map(function(c){return'<span class="vch" style="--c:'+COL[kind(c.q)]+'">'+esc(brName(c))+'<small>'+esc(brRoman(c))+'</small></span>'}).join('')+' <button type="button" class="sm vplay" data-br="-2" aria-pressed="false">'+vbtn(false)+'</button>';
+ if(!BRW.list.length){L.innerHTML='<p class="empty">Con questi accordi non trovo prestiti adatti. Prova con un giro più lungo.</p>';return}
+ L.innerHTML=BRCAT.map(function(ct){var its=BRW.list.map(function(x,j){return[x,j]}).filter(function(z){return z[0].cat===ct[0]});if(!its.length)return'';
+  return'<h4 class="brh">'+esc(ct[1])+'</h4><p class="hint2">'+esc(ct[2])+'</p><ol class="vlist">'+its.map(function(z){var x=z[0],j=z[1],nw=BRW.cs.slice();nw[x.i]=x.to;
+   return'<li><div class="vh"><b>'+esc(x.tt)+'</b><span class="pc brl">'+esc(x.lab)+'</span></div><div class="vc">'+nw.map(function(c,k){return'<span class="vch'+(k===x.i?' brnew':'')+'" style="--c:'+COL[kind(c.q)]+'">'+esc(brName(c))+'<small>'+esc(k===x.i?x.lab:brRoman(c))+'</small></span>'}).join('')+'</div><p class="brw">'+esc(x.why)+'</p><div class="sa"><button type="button" class="sm vplay" data-br="'+j+'" aria-pressed="false">'+vbtn(false)+'</button><button type="button" class="sm on" data-bu="'+j+'">Usa in questa sezione</button></div></li>'}).join('')+'</ol>'}).join('')}
+function brSec(j){var sc=JSON.parse(JSON.stringify(song[ssel])),o=secOne(sc),cs=BRW.cs.slice();if(j>=0)cs[BRW.list[j].i]=BRW.list[j].to;sc.p='laboratorio';sc.c=cs.map(function(c){return[(c.pc-o.t+12)%12,c.q]});delete sc.pre;return sc}
+function brBtns(){document.querySelectorAll('#pbor [data-br]').forEach(function(b){var on=+b.dataset.br===BRW.play&&st.playing;b.innerHTML=vbtn(on);b.setAttribute('aria-pressed',on)})}
+$('pbor').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.br!=null){var j=+b.dataset.br,was=BRW.play===j&&st.playing;if(st.playing)stop();if(was){BRW.play=-1;brBtns();return}var sc=brSec(j===-2?-1:j);sc.r=1;var its=secItems(sc,ssel);its.forEach(function(x){x.mark=null;x.crash=false});playQueue(its,true,function(){});BRW.play=j;brBtns();clearTimeout(brBtns.tm);(function chk(){brBtns.tm=setTimeout(function(){if(!st.playing){BRW.play=-1;brBtns()}else chk()},400)})();return}
+ if(b.dataset.bu!=null){var x=BRW.list[+b.dataset.bu],s=song[ssel],o=secOne(s);if(st.playing)stop();var cs=BRW.cs.slice();cs[x.i]=x.to;s.p='laboratorio';s.c=cs.map(function(c){return[(c.pc-o.t+12)%12,c.q]});delete s.md;saveSong();selSec(ssel);alert2('Fatto: '+x.lab+' in «'+s.n+'». Annulla per tornare indietro.')}});
+
+/* ---------- v38: prima e dopo, il brano accanto al modello ---------- */
+var CMP={si:0,gi:0,bpm0:null};
+var CROLE={Strofa:'v','Pre-ritornello':'p',Ritornello:'c',Ponte:'b',Assolo:'s',Intro:'i',Outro:'i'},CRN={v:'Strofa',p:'Pre-ritornello',c:'Ritornello',b:'Ponte',s:'Assolo',i:'Intro/finale'};
+function cmpModel(si,gi){var s=RMSTY[si],g=gi>=0?s.songs[gi]:null,o={};['sty','bpm','meter','t'].forEach(function(k){o[k]=g&&g[k]!=null?g[k]:s[k]});o.meter=o.meter||'4/4';o.g=g&&g.g||s.g;o.c=g&&g.c?(g.c==='='?o.g:g.c):(s.c==='='?o.g:s.c);
+ var bpb=o.meter==='4/4'?4:3,nv=0,secs=s.form.map(function(f){var nm=f[0],role=f[1],sp=role==='v'||role==='s'?o.g:role==='c'?o.c:role==='p'?(s.p||o.g):(s.b||o.c),x=rmSpec(sp),r=rmReps(x.list.length,role,s),e=role==='c'||role==='s'?3:role==='v'?(nv++?2:1):2;return{n:nm,role:role,sp:sp,bars:r*x.list.length,r:r,len:x.list.length,e:e,cpb:1}});
+ var bars=secs.reduce(function(a,x){return a+x.bars},0);return{s:s,g:g,o:o,secs:secs,bars:bars,sec:bars*bpb*60/o.bpm,bpm:o.bpm,sk:rmSk(o),key:rmKeyLabel(o.g,o.t),cn:s.cn,bpb:bpb}}
+function cmpMine(){var bpb=BPB(),secs=song.map(function(s,i){var its=secItems(s,i),b=its.reduce(function(a,x){return a+x.beats},0)/bpb,o=secOne(s),M=s.m||[];return{n:s.n,role:CROLE[s.n]||'v',bars:b,e:s.e||2,cpb:o.list.length/Math.max(.25,o.L/bpb),mel:M.length?M.reduce(function(a,n){return a+n.d},0)/M.length:null,sc:s}});
+ var bars=secs.reduce(function(a,x){return a+x.bars},0);return{secs:secs,bars:bars,sec:bars*bpb*60/st.bpm,bpm:st.bpm,key:keyLabel(song[0]?(skey+song[0].k+(P.find(function(p){return p.id===song[0].p}).minor?9:0))%12:skey,!!(song[0]&&P.find(function(p){return p.id===song[0].p}).minor))}}
+function cmpAt(x,nm){var b=0;for(var i=0;i<x.secs.length;i++){if(x.secs[i].n===nm)return{b:b,i:i};b+=x.secs[i].bars}return null}
+function mmss(s){return Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0')}
+function cmpRow(x,scale,lab,cn){var at=cmpAt(x,cn);return'<div class="cmrow"><div class="cmlab">'+lab+'</div><div class="cmbw"><div class="cmbar">'+x.secs.map(function(z){return'<span class="cmb r'+z.role+'" style="flex:'+(z.bars/scale*100).toFixed(2)+' 0 0" title="'+esc(z.n+', '+Math.round(z.bars)+' battute')+'"><b>'+esc(z.n.replace('Pre-ritornello','Pre-rit.'))+'</b><i>'+'●'.repeat(z.e)+'</i></span>'}).join('')+(scale>x.bars?'<span style="flex:'+((scale-x.bars)/scale*100).toFixed(2)+' 0 0"></span>':'')+'</div>'+(at?'<div class="cmmk" style="left:'+(at.b/scale*100).toFixed(2)+'%"><span>'+esc(cn)+' a '+mmss(at.b*(x.bpb||BPB())*60/x.bpm)+'</span></div>':'')+'</div></div>'}
+function cmpAdvice(A,B){var out=[],cn=B.cn,a1=cmpAt(A,cn),b1=cmpAt(B,cn),secA=function(b){return b*BPB()*60/A.bpm},secB=function(b){return b*B.bpb*60/B.bpm};
+ if(!a1)out.push(['w','Nel tuo brano manca «'+cn+'»: nel modello arriva dopo '+mmss(secB(b1?b1.b:0))+'. È la sezione di contrasto, quella che si ricorda.']);
+ else{var d=secA(a1.b)-secB(b1?b1.b:0);if(d>20)out.push(['w','«'+cn+'» arriva a '+mmss(secA(a1.b))+', nel modello a '+mmss(secB(b1.b))+': prova a togliere una ripetizione alla strofa o a dimezzare l\'intro.']);else if(d<-20)out.push(['i','«'+cn+'» arriva prima che nel modello ('+mmss(secA(a1.b))+' contro '+mmss(secB(b1.b))+'): va bene se vuoi un brano diretto, ma la strofa ha poco tempo per preparare l\'attesa.']);else out.push(['ok','«'+cn+'» arriva più o meno quando arriva nel modello ('+mmss(secA(a1.b))+').'])}
+ var r=A.sec/B.sec;if(r>1.3)out.push(['w','Il tuo brano dura '+mmss(A.sec)+', il modello '+mmss(B.sec)+': ascoltalo tutto e taglia dove ti annoi.']);else if(r<.7)out.push(['i','Il tuo brano dura '+mmss(A.sec)+', il modello '+mmss(B.sec)+': per ora è una bozza corta. Mancano forse delle ripetizioni o un ponte.']);
+ if(Math.abs(A.bpm-B.bpm)>=12)out.push(['i','Tempo: '+A.bpm+' bpm contro '+B.bpm+' del modello. Il tempo cambia il carattere più di quanto sembri.','bpm']);
+ var vA=A.secs.find(function(z){return z.role==='v'}),cA=A.secs.find(function(z){return z.n===cn});
+ if(vA&&cA&&cn!=='Assolo'){var same=rmSame(vA.sc,cA.sc);if(same&&cA.e<=vA.e)out.push(['w','Strofa e «'+cn+'» hanno gli stessi accordi e la stessa energia: per farlo sentire come un posto nuovo cambia giro (scheda Idee › Ritornello) o alza l\'energia.']);else if(same)out.push(['ok','Come in molti brani del modello, la strofa e «'+cn+'» usano lo stesso giro: il contrasto lo fanno energia e melodia.']);else out.push(['ok','Strofa e «'+cn+'» hanno giri diversi: il contrasto c\'è.']);
+  if(cA.e<3)out.push(['w','«'+cn+'» ha energia '+(cA.e===1?'leggera':'media')+'; nel modello è piena. Alzala dal blocco della sezione.']);
+  if(vA.mel!=null&&cA.mel!=null){if(cA.mel<=vA.mel)out.push(['w','La melodia di «'+cn+'» non sta più in alto di quella della strofa. '+(B.s.tips.mel||'')]);else out.push(['ok','La melodia sale nel '+cn.toLowerCase()+': è quello che fa il modello.'])}}
+ if(!A.secs.some(function(z){return z.mel!=null}))out.push(['i','Nessuna sezione ha ancora una melodia: il modello vive della sua linea vocale. Comincia dalla griglia Melodia o da «Proponi».']);
+ ['b','p'].forEach(function(ro){if(B.secs.some(function(z){return z.role===ro})&&!A.secs.some(function(z){return z.role===ro}))out.push(['i','Il modello ha '+(ro==='b'?'un ponte':'un pre-ritornello')+', il tuo brano no. '+(ro==='b'?'Un ponte prima dell\'ultimo ritornello rinfresca l\'ascolto.':'Il pre-ritornello prepara il salto di energia.')])});
+ var cpb=A.secs.reduce(function(a,z){return a+z.cpb*z.bars},0)/Math.max(1,A.bars);if(cpb>1.6)out.push(['i','In media cambi accordo '+cpb.toFixed(1).replace('.',',')+' volte per battuta, il modello una: più movimento, meno spazio per la melodia.']);
+ return out}
+function renderCmp(){var b=$('cmb');if(!b)return;var A=cmpMine(),B=cmpModel(CMP.si,CMP.gi),scale=Math.max(A.bars,B.bars);A.bpb=BPB();
+ var nm=B.g?B.g.n+' ('+B.g.a+')':'Lo stile '+B.s.n;
+ var rows=[['Durata',mmss(B.sec)+' · '+B.bars+' battute',mmss(A.sec)+' · '+Math.round(A.bars)+' battute'],['Tempo',B.bpm+' bpm',A.bpm+' bpm'],['Tonalità',B.key+(B.g&&B.g.v?'':' (un giro così)'),A.key],['Sezioni',B.secs.length,A.secs.length]];
+ var roles=[];B.secs.forEach(function(z){if(roles.indexOf(z.role)<0)roles.push(z.role)});
+ b.innerHTML='<p class="glead">'+esc(B.g?B.g.w:B.s.d)+'</p>'+
+  '<div class="cmform">'+cmpRow(B,scale,'<b>Prima</b><span>'+esc(nm)+'</span>',B.cn)+cmpRow(A,scale,'<b>Dopo</b><span>'+esc(curName||'Il tuo brano')+'</span>',B.cn)+'</div>'+
+  '<table class="cmt"><thead><tr><th></th><th>Il modello</th><th>Il tuo brano</th></tr></thead><tbody>'+rows.map(function(r){return'<tr><th>'+r[0]+'</th><td>'+esc(String(r[1]))+'</td><td>'+esc(String(r[2]))+'</td></tr>'}).join('')+'</tbody></table>'+
+  '<h3 class="h3s">Ascolta a confronto</h3><div class="cmab">'+roles.filter(function(ro){return ro!=='i'}).map(function(ro){var z=B.secs.find(function(x){return x.role===ro}),mi=A.secs.findIndex(function(x){return x.n===z.n});return'<div class="cmabr"><b>'+esc(z.n)+'</b><span class="rmchips">'+rmChipHTML(z.sp,B.sk)+'</span><div class="sa"><button type="button" class="sm" data-rmpl="cm'+ro+'" data-lab="Il modello" data-sp="'+esc(z.sp)+'">▶ Il modello</button>'+(mi>=0?'<button type="button" class="sm" data-cmy="'+mi+'">▶ Il tuo</button>':'<span class="gt">non c\'è nel tuo brano</span>')+'</div></div>'}).join('')+'</div>'+
+  '<h3 class="h3s">Cosa cambia</h3><ul class="cmadv">'+cmpAdvice(A,B).map(function(x){return'<li class="'+x[0]+'">'+esc(x[1])+(x[2]==='bpm'?' <button type="button" class="sm" id="cmbpm">Usa '+B.bpm+' bpm</button>':'')+'</li>'}).join('')+'</ul>';
+ rmPlBtns()}
+function cmpOpen(){var d=$('cmpd'),r=rmCur();if(r){CMP.si=Math.max(0,RMSTY.findIndex(function(s){return s.id===r.s}));CMP.gi=r.i>=0?r.i:-1}else{var k=RMSTY.findIndex(function(s){return s.sty===st.sty});CMP.si=k>=0?k:0;CMP.gi=0}
+ $('cmsel').innerHTML=RMSTY.map(function(s,si){return'<optgroup label="'+esc(s.n)+'"><option value="'+si+':-1">'+esc(s.n)+': lo stile in generale</option>'+s.songs.map(function(g,gi){return'<option value="'+si+':'+gi+'">'+esc(g.n+' · '+g.a)+'</option>'}).join('')+'</optgroup>'}).join('');$('cmsel').value=CMP.si+':'+CMP.gi;
+ renderCmp();if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}}
+function cmpClose(){var d=$('cmpd');if(st.playing)stop();RMPL=null;if(WZ.bpm0!=null){st.bpm=WZ.bpm0;WZ.bpm0=null;$('bpm').value=st.bpm;$('bpmv').textContent=st.bpm+' bpm'}if(d.open){if(d.close)d.close();else d.removeAttribute('open')}}
+$('cmpb').addEventListener('click',cmpOpen);$('cmx').addEventListener('click',cmpClose);$('cmpd').addEventListener('cancel',function(e){e.preventDefault();cmpClose()});
+$('cmsel').addEventListener('change',function(){var v=$('cmsel').value.split(':');CMP.si=+v[0];CMP.gi=+v[1];if(st.playing)stop();renderCmp()});
+$('cmb').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.rmpl){var B=cmpModel(CMP.si,CMP.gi);rmPlay(b.dataset.sp,B.sk,B.o.sty,B.bpm,b.dataset.rmpl);return}
+ if(b.dataset.cmy!=null){var i=+b.dataset.cmy,was=st.playing&&RMPL==='my'+i;if(st.playing)stop();if(WZ.bpm0!=null){st.bpm=WZ.bpm0;WZ.bpm0=null}rmPlBtns();document.querySelectorAll('#cmb [data-cmy]').forEach(function(x){x.textContent='▶ Il tuo'});if(was){RMPL=null;return}RMPL='my'+i;var its=secItems(song[i],i);playQueue(its,false,function(){});b.textContent='⏸ Ferma';(function chk(){setTimeout(function(){if(!st.playing||RMPL!=='my'+i){b.textContent='▶ Il tuo'}else chk()},400)})();return}
+ if(b.id==='cmbpm'){var B2=cmpModel(CMP.si,CMP.gi);if(st.playing)stop();WZ.bpm0=null;$('bpm').value=B2.bpm;$('bpm').dispatchEvent(new Event('input'));saveSong();try{renderSong()}catch(err){}renderCmp()}});
+
+/* ---------- v38: collegamenti ---------- */
+$('vlseg').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;vlStop();VL.mode=b.dataset.m;renderVL()});
+$('vlplay').addEventListener('click',function(){vlPlay()});
+$('vlsvg').addEventListener('click',function(e){var r=e.target.closest('.vlcol');if(!r)return;var k=+r.dataset.k,n=VL.cs.length;vlStop();vlPlay(k,(k+1)%n)});
+$('vlres').addEventListener('click',function(e){var b=e.target.closest('.vlgo');if(!b)return;vlStop();vlPlay(+b.dataset.a,+b.dataset.b)});
+$('vlsatb').addEventListener('click',function(){vlStop();setView('all');$('sxsrc').value='sec';sxLoad();var el=$('psatb');if(el&&el.scrollIntoView)el.scrollIntoView({block:'start'})});
+var vlro=new ResizeObserver(function(){if(VIEW==='comp'&&!$('pvl').hidden&&!VL.anim)renderVL()});vlro.observe($('pmelo'));
+/* partitura */
+var SCO=null,INART=!!(window.claude&&window.claude.use);
+function scoreOpen(){var d=$('scored');$('scmsg').textContent='';$('scprint').hidden=INART;try{SCO=scoreLayout()}catch(e){console.error(e);SCO=null}
+ if(!SCO){$('scb').innerHTML='<p class="empty">Non riesco a impaginare questo brano.</p>'}else $('scb').innerHTML='<p class="gt scnote">'+(SCO.mel?'Melodia con sigle, testo e lettere delle sezioni: la parte da leggere e da cantare.':'Il brano non ha ancora una melodia: stampo gli accordi con le barrette ritmiche, una per tempo.')+' '+SCO.n+' battute, '+SCO.pages.length+' '+(SCO.pages.length===1?'pagina':'pagine')+'. Per tutte le parti (accordi, basso, batteria) usa MusicXML e aprilo in MuseScore.</p>'+SCO.pages.map(scoreSvg).join('');
+ if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}}
+function scoreClose(){var d=$('scored');if(d.open){if(d.close)d.close();else d.removeAttribute('open')}}
+$('spdfs').addEventListener('click',function(){$('mexp').open=false;scoreOpen()});
+$('scx').addEventListener('click',scoreClose);
+$('scpdf').addEventListener('click',function(){if(!SCO)return;var pdf,name=slug(curName)||'brano',msg=$('scmsg');try{pdf=scorePdf(SCO.pages)}catch(e){console.error(e);msg.textContent='Non riesco a creare il PDF.';return}
+ if(DL){DL.save({filename:name+'-partitura.pdf',data:pdf}).then(function(){msg.textContent='Fatto: partitura in PDF scaricata.'}).catch(function(){saveZip(name+'-partitura',[{name:name+'-partitura.pdf',data:pdf}],msg,'Fatto: nello zip c\'è la partitura in PDF.')});return}
+ try{var u=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=name+'-partitura.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);msg.textContent='Partitura in PDF scaricata.'}catch(e){msg.textContent='Download non disponibile in questa vista.'}});
+$('scxml').addEventListener('click',function(){var m=$('smsg');$('sxml').click();$('scmsg').textContent=m.textContent||'MusicXML pronto.'});
+$('scprint').addEventListener('click',function(){if(!SCO)return;var a=$('scpr');if(!a){a=document.createElement('div');a.id='scpr';document.body.appendChild(a)}a.innerHTML=SCO.pages.map(scoreSvg).join('');document.documentElement.classList.add('printing');var done=function(){document.documentElement.classList.remove('printing');a.innerHTML='';window.removeEventListener('afterprint',done)};window.addEventListener('afterprint',done);try{window.print()}catch(e){done()}setTimeout(function(){if(!document.documentElement.classList.contains('printing'))return},0)});
+var V38=1;
+
 renderPicker();
 const h0=P.findIndex(p=>'#'+p.id===location.hash);
 st.i=h0>=0?h0:0;
