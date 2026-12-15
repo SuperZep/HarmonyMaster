@@ -525,11 +525,45 @@ html.fite #vesp>section>*{flex:none}
 html.fite #vesp .fig{flex:1 1 auto;height:auto;min-height:200px}
 html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;overflow-y:auto}
 }
+/* v43 (app v3.5): melodie memorabili */
+#pmemo .mmh{margin:22px 0 4px}
+.mmkey{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 4px}
+.mmkey>div{border:1px solid var(--line);border-left:4px solid var(--maj);border-radius:10px;padding:10px 12px;background:var(--bg2)}
+.mmkey b{display:block;font-size:15px;margin-bottom:4px}.mmkey span{font-size:13.5px;color:var(--mut);line-height:1.45}
+.mmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px;margin-top:10px}
+.mmr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--bg2)}
+.mmr p{font-size:13px;color:var(--mut);margin:8px 0 0;line-height:1.45}
+.mmrh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:8px}
+.mmrh h4{margin:0;font-size:14.5px}
+.mmbd{font-size:11px;padding:2px 7px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.mmb1{color:#38c172}.mmb2{color:#f2c14e}.mmb3{color:var(--mut)}
+.mmbar{display:grid;grid-template-columns:78px 1fr 92px;align-items:center;gap:8px;font-size:12.5px;margin:3px 0}
+.mmbar b{text-align:right;font-weight:600}.mmbl{color:var(--mut)}
+.mmtr{height:10px;border-radius:5px;background:color-mix(in srgb,var(--line) 60%,transparent);position:relative;overflow:hidden}
+.mmtr i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.mmtr.mm2 i.mmf{bottom:50%}.mmtr.mm2 i.mme{top:50%}
+.mmf{background:var(--maj)}.mme{background:color-mix(in srgb,var(--maj) 35%,transparent)}
+.mmp{font-size:11px;opacity:.8;white-space:nowrap}
+.mmtw{overflow-x:auto;margin-top:8px;max-width:100%}
+.mmt{font-size:13px;min-width:980px}.mmt td,.mmt th{vertical-align:top}
+.mmt small{display:block;color:var(--mut);font-size:11.5px}
+.mmt thead th button{all:unset;cursor:pointer;color:var(--mut);font-weight:600}
+.mmt thead th button:focus-visible{outline:2px solid var(--maj);outline-offset:2px}
+.mmt tfoot th,.mmt tfoot td{font-weight:600;border-top:2px solid var(--line)}
+.mmt td:last-child{min-width:220px;color:var(--mut)}
+.mmlit{font-size:13px;min-width:760px}.mmlit td{vertical-align:top}
+.mmres td,.mmres th{font-size:13.5px}.mmok{color:#38c172}.mmno{color:#f08a3c}
+.mmscore{font-size:14.5px;margin:10px 0 0}.mmadv{margin:14px 0 4px;font-size:14.5px}
+.mmadvl{margin:0;padding-left:20px;font-size:13.5px;line-height:1.5}.mmadvl li{margin:4px 0}
+.mmwarn{border-left:3px solid #f2c14e;padding-left:10px}
+.mmmet{margin-top:16px;font-size:13px;color:var(--mut)}.mmmet summary{cursor:pointer;color:var(--ink);font-weight:600}
+.mmmet li{margin:4px 0}.mmsrcs a{color:inherit}
+@media (max-width:760px){.mmkey{grid-template-columns:1fr}.mmbar{grid-template-columns:64px 1fr 84px}}
 </style>
 </head>
 <body>
 <header class="top">
-<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v3.4</span></h1>
+<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v3.5</span></h1>
 <nav class="views" id="views" aria-label="Spazi dell'app"><button type="button" data-v="esp" aria-current="page">Esplora</button><button type="button" data-v="comp">Componi</button><button type="button" data-v="all">Allena</button><button type="button" data-v="ana">Analizza</button></nav>
 <div class="htools"><button class="tog" id="inst" type="button" hidden>Installa l'app</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guida" title="Guida e storie di armonia">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Nomi delle note">Do Re Mi</button><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colori dell'app" title="Colori dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
@@ -764,6 +798,32 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <div class="sa mrow"><button type="button" class="sm on" id="ago">Analizza</button><button type="button" class="sm" id="aex">Prova un esempio</button></div>
 <div id="ares"></div>
 </section>
+<section id="pmemo" class="card wide" aria-labelledby="hmemo"><h2 class="vh2" id="hmemo">Cosa rende memorabile una melodia</h2>
+<p class="hint2">Ho misurato nota per nota 28 melodie celebri di pubblico dominio, dal Cinquecento al Novecento, e le ho confrontate con 1.505 canti popolari qualsiasi (raccolta Essen, stessa lunghezza: 8 battute). Per il pop e il rock, dove le melodie sono protette, riporto i dati degli studi pubblicati. In fondo puoi mettere alla prova la melodia del tuo brano.</p>
+<div class="mmkey" id="mmkey"></div>
+<h3 class="h3s mmh">I tratti misurati</h3>
+<p class="gt">Barra piena: melodie celebri. Barra chiara: canti popolari comuni. Il valore è la mediana; l'etichetta dice se la differenza è reale o se è semplicemente la norma di ogni melodia cantabile.</p>
+<div class="mmgrid" id="mmrules"></div>
+<h3 class="h3s mmh">Tabella statistica: 28 melodie celebri</h3>
+<div class="sa mrow"><label class="ctl" for="mmgen">Genere <select id="mmgen"><option value="">Tutti</option></select></label><span class="gt" id="mmcnt"></span></div>
+<p class="gt">Tocca un'intestazione per ordinare. Estensione in semitoni (12 = un'ottava). Salti = intervalli di quarta o più. Motivo = note che fanno parte di un disegno di tre intervalli con lo stesso ritmo che torna almeno due volte. Culmine = dove cade la prima nota più acuta (0% inizio, 100% fine).</p>
+<div class="mmtw" tabindex="0" role="region" aria-label="Tabella delle melodie celebri"><table class="cmt mmt" id="mmtab"></table></div>
+<h3 class="h3s mmh">Il tuo brano alla prova</h3>
+<p class="gt">Misuro la tua melodia con gli stessi criteri e la confronto con la «zona dei successi», cioè la metà centrale delle melodie celebri (dal primo al terzo quartile). Non è una previsione di successo: è un controllo da professore, tratto per tratto.</p>
+<div class="sa mrow"><label class="ctl" for="mmsrc">Melodia <select id="mmsrc"><option value="sec">La sezione scelta in Componi</option><option value="song">Tutto il brano</option><option value="ex">Esempio: Inno alla gioia</option></select></label><button type="button" class="sm on" id="mmgo">Analizza la melodia</button><button type="button" class="sm" id="mmcomp">Scrivi la melodia in Componi</button></div>
+<div id="mmres" aria-live="polite"></div>
+<h3 class="h3s mmh">Cosa dicono gli studi sul pop e sul rock</h3>
+<div class="mmtw" tabindex="0" role="region" aria-label="Studi pubblicati"><table class="cmt mmlit" id="mmlit"></table></div>
+<details class="mmmet"><summary>Metodo e limiti</summary>
+<ul>
+<li>Le 28 melodie sono trascritte da me (tema principale o ritornello, da 4 a 16 battute) e trasposte in una tonalità comoda: gli intervalli non cambiano. Alcuni ritmi sono semplificati.</li>
+<li>Il termine di paragone sono 1.575 canti popolari della raccolta Essen inclusa in music21 (soprattutto tedeschi, poi cinesi, irlandesi, lussemburghesi e filastrocche), presi a caso. Per i tratti che dipendono dalla lunghezza li ho tagliati alle prime 8 battute (1.505 utilizzabili); fine sulla tonica e ultima nota lunga sono misurati sul canto intero.</li>
+<li>Le differenze sono provate con il test di Mann-Whitney (proporzioni: test esatto di Fisher). Con 28 brani contano solo le differenze grandi: «uguale» vuol dire «non distinguibile con questi dati», non «identico».</li>
+<li>Gli estratti celebri li ho scelti io e finiscono a fine frase: questo gonfia un po' la nota finale lunga. Il motivo ripetuto, invece, regge anche al confronto a parità di lunghezza.</li>
+<li>Nessuna melodia protetta da diritto d'autore è contenuta nell'app: per il pop e il rock riporto solo i numeri pubblicati dagli autori degli studi.</li>
+<li>Le «firme» nella tabella e le tre conclusioni in alto sono la mia lettura da insegnante, non un risultato statistico.</li></ul></details>
+<p class="gt mmsrcs">Fonti: <a href="https://research.gold.ac.uk/19405" target="_blank" rel="noopener">Jakubowski e altri 2017</a> · <a href="https://archives.ismir.net/ismir2015/paper/000148.pdf" target="_blank" rel="noopener">Van Balen, Burgoyne e altri 2015</a> · <a href="https://www.midside.com/publications/temperley_declercq_2013.pdf" target="_blank" rel="noopener">Temperley e de Clercq 2013</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3174665" target="_blank" rel="noopener">Tierney, Russo e Patel 2011</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/26124105/" target="_blank" rel="noopener">Savage e altri 2015</a> · <a href="https://scilit.com/publications/d61da2e28fb69e0f7a57e22fd7fd1969" target="_blank" rel="noopener">von Hippel e Huron 2000</a> · <a href="https://arxiv.org/abs/2604.13119" target="_blank" rel="noopener">Cornelissen e altri 2026</a> · D. Huron, <i>Sweet Anticipation</i>, MIT Press 2006 · corpus Essen in <a href="https://www.music21.org" target="_blank" rel="noopener">music21</a>.</p>
+</section>
 <section id="pauth" class="card" aria-labelledby="hauth"><h2 class="vh2" id="hauth">Analisi d'autore</h2>
 <div class="sa mrow"><label class="ctl" for="ausel">Brano <select id="ausel"></select></label></div>
 <p class="gt" id="auintro"></p>
@@ -834,6 +894,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <li><b>Contrappunto di specie</b>: scrivi una voce sopra un cantus firmus, dalla prima alla quinta specie di Fux, con correzione e soluzioni sempre diverse.</li></ul></details>
 <details class="gsec"><summary>7. Analizza</summary><ul>
 <li><b>Analizza una canzone</b>: scrivi gli accordi (C Am F G oppure Do Lam Fa Sol). L'app trova tonalità, gradi, accordi presi in prestito e giri famosi nascosti.</li>
+<li><b>Cosa rende memorabile una melodia</b>: tabella statistica su 28 melodie celebri confrontate con 1.505 canti popolari, i risultati degli studi su pop e rock, e «Analizza la melodia» per confrontare la tua con la zona dei successi.</li>
 <li><b>Analisi d'autore</b>: Bach, Beethoven, Beatles, «Autumn Leaves» e Cohen spiegati accordo per accordo mentre suonano.</li>
 <li><b>Armonia jazz</b>: per ogni accordo le estensioni, la scala da suonarci sopra e le sostituzioni (tritono, ii–V, backdoor…); «Jazzifica» trasforma il giro.</li>
 <li><b>Temperamenti storici</b>: ascolta come suonavano le tonalità con le accordature del passato (pitagorica, mesotonica, Werckmeister, Vallotti…) e scegline una per tutta l'app.</li></ul></details>
@@ -1898,7 +1959,7 @@ document.addEventListener('keydown',e=>{const t=e.target,typing=t.closest&&t.clo
  if(e.key===' '&&!t.closest('button,a,#fig')){if(VIEW==='comp')$('splay').click();else if(VIEW==='esp')$('play').click();e.preventDefault()}});
 /* spiegazioni a richiesta */
 document.querySelectorAll('.hint2').forEach(p=>{const d=document.createElement('details');d.className='howto';d.innerHTML='<summary>Come funziona</summary>';p.replaceWith(d);d.append(p)});
-(function(){[['vall',{pday:'Sfida',pquiz:'Ascolto',psatb:'4 voci',pcp:'Contrappunto'}],['vana',{pan:'Canzone',pauth:'Autori',pjazz:'Jazz',ptemp:'Temperamenti'}]].forEach(([vid,L])=>{const v=$(vid);if(!v)return;const n=document.createElement('nav');n.className='alljump';n.setAttribute('aria-label','Vai a');
+(function(){[['vall',{pday:'Sfida',pquiz:'Ascolto',psatb:'4 voci',pcp:'Contrappunto'}],['vana',{pan:'Canzone',pmemo:'Melodia',pauth:'Autori',pjazz:'Jazz',ptemp:'Temperamenti'}]].forEach(([vid,L])=>{const v=$(vid);if(!v)return;const n=document.createElement('nav');n.className='alljump';n.setAttribute('aria-label','Vai a');
  Object.keys(L).forEach(id=>{if(!$(id))return;const b=document.createElement('button');b.type='button';b.textContent=L[id];b.dataset.to=id;n.appendChild(b)});v.insertBefore(n,v.firstChild);
  n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){n.querySelectorAll('button').forEach(b=>{const on=b.dataset.to===e.target.id;b.classList.toggle('on',on);if(on&&n.offsetParent)n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})})}})},{rootMargin:'-70px 0px -60% 0px'});Object.keys(L).forEach(id=>$(id)&&io.observe($(id)))}})})();
@@ -4548,6 +4609,7 @@ var COACH={
   ['#pquiz','Allenamento d\'ascolto','Ascolta e indovina il giro o il grado: tre livelli, dal facile al difficile.'],
   ['#psatb','Quattro voci e contrappunto','Scrivi come nei corali di Bach o alla maniera di Fux: ti dico se rispetti le regole.']],
  ana:[['#pan','Analizza una canzone','Scrivi gli accordi di un brano (anche in inglese) e premi «Analizza»: gradi, prestiti e giri famosi nascosti.'],
+  ['#pmemo','Cosa rende memorabile una melodia','Una tabella statistica su 28 melodie celebri, gli studi su pop e rock e un controllo della tua melodia con gli stessi criteri.'],
   ['#pauth','Analisi d\'autore','Brani di Bach, Beethoven, i Beatles e altri, accordo per accordo, da ascoltare mentre leggi.'],
   ['#pjazz','Jazz e temperamenti','Estensioni e sostituzioni jazz, e come suonava la musica con le accordature antiche.']]};
 var CO=null;
@@ -4584,6 +4646,125 @@ function fitEsp(){var m=$('vesp');if(!m||m.hidden)return;var t=m.getBoundingClie
  document.documentElement.classList.toggle('fite',VIEW==='esp');
  try{new ResizeObserver(fitEsp).observe(document.querySelector('.top'))}catch(e){}window.addEventListener('resize',fitEsp);fitEsp()})();
 var V42=1;
+var MMD={"S":{"rng":{"f":[9.0,12.0,13.0],"e":[10.0,12.0,14.0],"p":0.3218},"rep":{"f":[0.079,0.137,0.24],"e":[0.111,0.2,0.304],"p":0.0665},"step":{"f":[0.413,0.517,0.614],"e":[0.36,0.478,0.594],"p":0.3997},"leap":{"f":[0.056,0.094,0.175],"e":[0.064,0.114,0.167],"p":0.5906},"rev":{"f":[0.714,1.0,1.0],"e":[0.5,0.833,1.0],"p":0.2233},"motif":{"f":[0.398,0.667,0.787],"e":[0.0,0.308,0.6],"p":0.0001},"clim":{"f":[0.136,0.414,0.568],"e":[0.177,0.348,0.621],"p":0.6758},"pcs":{"f":[5.0,6.0,7.0],"e":[6.0,6.0,7.0],"p":0.3181},"stab":{"f":[0.609,0.745,0.75],"e":[0.5,0.75,0.75],"p":0.688},"lng":{"f":[2.0,2.45,3.031],"e":[1.418,1.783,2.256],"p":0.0001},"mean":{"f":[1.852,2.217,2.672],"e":[1.818,2.148,2.552],"p":0.4324},"fin":{"f":0.857,"e":0.687,"p":0.063},"fph":{"disc":0.301,"arco":0.226,"asc":0.248,"valle":0.218,"piatto":0.008},"fphn":133,"eph":{"asc":0.255,"disc":0.286,"arco":0.284,"valle":0.163,"piatto":0.011},"ephn":10338,"nE":1575,"nEM":1505,"nF":28},"R":[["Inno alla gioia","Beethoven, Sinfonia n. 9",1824,"classica",12,0.7,0.03,1.0,0.94,0.05,1,5,0.23,62,"Quasi tutta per gradi congiunti su cinque note; l'unico salto, al Sol grave, chiude la frase centrale."],["Ah! vous dirai-je, maman (Twinkle)","canzone francese",1761,"infanzia",9,0.46,0.1,null,1.0,0.09,1,6,0.44,42,"Salto di quinta in apertura, poi discesa a gradini: il modello «salta e ritorna»."],["Greensleeves","tradizionale inglese",1580,"folk",15,0.65,0.04,0.0,1.0,0.53,1,9,0.08,72,"Minore con la sensibile alzata e ritmo puntato; il ritornello attacca dal culmine."],["Per Elisa","Beethoven",1810,"classica",16,0.44,0.32,0.82,0.8,0.01,1,7,0.0,35,"L'oscillazione di semitono Mi–Re♯ è una firma che si riconosce in mezzo secondo."],["Eine kleine Nachtmusik","Mozart",1787,"classica",12,0.06,0.41,0.83,0.0,0.41,0,6,0.0,18,"Arpeggio dell'accordo e pause: più un segnale che un canto, e infatti pochissimi gradi congiunti."],["Largo «Dal nuovo mondo»","Dvořák, Sinfonia n. 9",1893,"classica",7,0.57,0.0,null,0.73,0.05,1,4,0.14,22,"Quattro note diverse in una quinta: la semplicità di uno spiritual."],["Ninna nanna (Wiegenlied)","Brahms",1868,"classica",12,0.36,0.18,0.86,0.49,0.16,1,7,0.12,51,"Terze ribattute che cullano; il culmine arriva nella seconda frase."],["Amazing Grace","inno americano (New Britain)",1835,"spiritual/inno",12,0.25,0.16,0.25,0.67,0.48,1,5,0.09,33,"Pentatonica: sui primi tempi solo note dell'accordo di tonica."],["Happy Birthday","Hill (Good Morning to All)",1893,"popolare",12,0.46,0.21,1.0,0.32,0.56,1,7,0.17,25,"L'estensione si allarga frase dopo frase fino al salto d'ottava."],["Auld Lang Syne","tradizionale scozzese",1788,"folk",14,0.52,0.07,null,0.4,0.45,1,5,0.21,30,"Pentatonica con il culmine al centro, poi ritorno sereno alla tonica."],["When the Saints Go Marching In","spiritual americano",1896,"spiritual/inno",7,0.52,0.06,1.0,0.38,0.1,1,5,0.1,32,"Quattro note di chiamata in levare dopo la pausa, ripetute tre volte."],["Oh! Susanna","Foster",1848,"popolare",9,0.54,0.02,null,0.85,0.07,1,6,0.22,55,"La stessa frase tre volte: cambia solo la chiusa."],["Jingle Bells (ritornello)","Pierpont",1857,"popolare",7,0.26,0.06,1.0,0.76,0.15,1,5,0.58,51,"58% di note ribattute: il gancio è il ritmo, non l'altezza."],["Astro del ciel (Stille Nacht)","Gruber",1818,"spiritual/inno",17,0.42,0.11,0.5,0.65,0.75,1,7,0.11,46,"Culmine tardivo (75% del passo) e lunga discesa finale."],["Fra Martino (Frère Jacques)","canone francese",1780,"infanzia",14,0.52,0.16,0.67,0.62,0.52,1,6,0.13,32,"Ogni battuta si ripete due volte: la ripetizione è la forma."],["Nell'antro del re della montagna","Grieg, Peer Gynt",1875,"classica",12,0.44,0.08,1.0,0.77,0.73,0,8,0.0,26,"Un motivo per gradi ripetuto con insistenza; il culmine arriva tardi."],["Il mattino","Grieg, Peer Gynt",1875,"classica",9,0.61,0.09,1.0,0.58,0.65,1,5,0.0,24,"Pentatonica che ondeggia tra due note e si apre in un arco."],["Minuetto in sol","Petzold (Quaderno di A. M. Bach)",1725,"classica",13,0.71,0.17,0.71,0.89,0.2,1,7,0.06,64,"Sequenze: lo stesso disegno spostato di grado."],["La primavera (I mov.)","Vivaldi",1725,"classica",7,0.59,0.09,null,0.74,0.28,0,5,0.27,23,"Note ribattute e risposta a eco, come il canto degli uccelli che descrive."],["Marcia alla turca","Mozart, Sonata K 331",1783,"classica",16,0.82,0.05,1.0,0.78,0.89,0,8,0.0,23,"Girandola per gradi congiunti che sale fino al culmine finale."],["La Marsigliese","Rouget de Lisle",1792,"inno",12,0.12,0.18,1.0,0.0,0.38,1,7,0.29,18,"Arpeggio ascendente di quarta: un appello più che un canto."],["God Save the King","inno britannico",1745,"inno",10,0.7,0.03,null,0.39,0.86,1,7,0.2,41,"Culmine nella seconda metà, con la seconda frase che risale in progressione."],["Bella ciao","canto popolare italiano",1945,"folk",13,0.55,0.18,0.5,0.36,0.59,1,6,0.13,39,"Ripetizione insistita della stessa cellula e culmine nel ritornello."],["Yankee Doodle","canto americano",1775,"popolare",10,0.63,0.07,1.0,0.68,0.64,1,7,0.15,28,"Tutta su poche note centrali, gradi congiunti e ritmo di marcia."],["London Bridge","filastrocca inglese",1744,"infanzia",9,0.74,0.13,1.0,0.67,0.05,1,6,0.04,24,"Una discesa di tre note ripetuta più volte, culmine subito."],["Mary Had a Little Lamb","filastrocca americana",1830,"infanzia",7,0.56,0.0,null,0.54,0.42,1,4,0.36,26,"Tre note per metà della melodia."],["Old MacDonald","canto americano",1917,"infanzia",9,0.33,0.25,1.0,0.96,0.27,1,5,0.42,25,"Note ribattute e frase ripetuta quasi identica."],["Row, Row, Row Your Boat","canto americano",1852,"infanzia",12,0.38,0.12,1.0,0.0,0.51,1,5,0.42,27,"Ascesa lenta, culmine a metà e discesa in terzine."]]};
+var V43=1;
+/* ===== v43 (app v3.5): Cosa rende memorabile una melodia ===== */
+(function(){
+var S=MMD.S,R=MMD.R,IVN=['unisono','semitono','tono','terza minore','terza maggiore','quarta','tritono','quinta','sesta minore','sesta maggiore','settima minore','settima maggiore','ottava','nona minore','nona','decima minore','decima maggiore','undicesima','undicesima aumentata','dodicesima','tredicesima minore','tredicesima','quattordicesima minore','quattordicesima','due ottave'];
+function pc(x){return Math.round(x*100)+'%'}
+function n1(x){return (Math.round(x*10)/10).toString().replace('.',',')}
+function iv(x){x=Math.round(x);return x+' st'+(IVN[x]?' ('+IVN[x]+')':'')}
+function pv(p){return p<.001?'p < 0,001':'p = '+(Math.round(p*1000)/1000).toString().replace('.',',')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+var RULES=[
+ {k:'motif',t:'Un motivo che ritorna',f:pc,max:1,txt:"È la differenza più netta. Nelle melodie celebri due note su tre fanno parte di un disegno che si ripete; nei canti popolari qualsiasi meno di una su tre. Lo conferma il gioco «Hooked on Music»: la ripetitività della melodia è il tratto che più accelera il riconoscimento."},
+ {k:'fin',t:'Si chiude sulla tonica',f:pc,max:1,txt:"86% delle melodie celebri finisce sulla tonica, contro 69% dei canti popolari. Una chiusura piena dà all'orecchio un punto d'arrivo da ricordare. È una tendenza, al limite della significatività."},
+ {k:'lng',t:"L'ultima nota è lunga",f:function(x){return n1(x)+'×'},max:4,txt:"L'ultima nota dura in mediana 2,5 volte la nota media, contro 1,8. Tierney, Russo e Patel trovano lo stesso allungamento in 9.467 canti popolari: è un tratto universale del canto, qui accentuato (in parte perché gli estratti finiscono a fine frase)."},
+ {k:'rng',t:"Un'ottava, non di più",f:function(x){return iv(x)},max:24,txt:"L'estensione tipica è un'ottava, come in qualunque canto popolare. Non è un segreto dei successi ma una condizione: chi ascolta deve poterla cantare. Van Balen e colleghi trovano che un'estensione «normale» aiuta il riconoscimento."},
+ {k:'step',t:'Metà delle note per grado congiunto',f:pc,max:1,txt:"Circa metà degli intervalli è di un tono o un semitono. È il profilo di ogni melodia vocale: intervalli piccoli sono uno degli «universali statistici» trovati da Savage in 304 registrazioni di tutto il mondo."},
+ {k:'leap',t:'Pochi salti, ma ben piazzati',f:pc,max:1,txt:"Solo un intervallo su dieci è un salto di quarta o più. Il salto è raro e proprio per questo si nota: in Happy Birthday l'ottava arriva una volta sola, nel punto più emozionante."},
+ {k:'rev',t:'Dopo un salto si torna indietro',f:pc,max:1,txt:"Dopo un salto le melodie celebri cambiano direzione quasi sempre (mediana 100%), un po' più dei canti comuni. Von Hippel e Huron hanno mostrato che è in parte un effetto statistico: chi salta si allontana dal centro della voce e tende a rientrarvi."},
+ {k:'pcs',t:'Poche note diverse',f:function(x){return Math.round(x)},max:12,txt:"Bastano sei note diverse, spesso la pentatonica (Amazing Grace, Auld Lang Syne, Il mattino). Pochi elementi ricombinati si ricordano meglio di molti elementi diversi."},
+ {k:'stab',t:'Note stabili sui tempi forti',f:pc,max:1,txt:"Tre note su quattro, all'inizio della battuta, appartengono all'accordo di tonica. Le celebri sono nella norma: la memoria si appoggia proprio su ciò che l'orecchio si aspetta."},
+ {k:'clim',t:'Il culmine non ha un posto fisso',f:pc,max:1,txt:"La nota più acuta arriva in mediana al 41% del passo, ma con grande varietà: l'Inno alla gioia la tocca subito, Astro del ciel al 75%, la Marcia alla turca alla fine. La regola scolastica del culmine ai due terzi qui non emerge."}];
+function badge(p){return p<.01?['mmb1','differenza netta']:p<.1?['mmb2','tendenza']:['mmb3','uguale: è la norma']}
+function renderTop(){
+ $('mmkey').innerHTML='<div><b>1 · Convenzione</b><span>Le melodie celebri non sono strane: estensione, gradi congiunti e salti sono quelli di qualunque canto popolare. Una melodia si ricorda prima di tutto perché suona «giusta».</span></div><div><b>2 · Ripetizione</b><span>Ciò che le distingue davvero è quanto ripetono il proprio motivo: due note su tre contro una su tre. Il motivo torna, identico o spostato, finché diventa familiare.</span></div><div><b>3 · Una firma e un arrivo</b><span>Dentro la norma c\'è un dettaglio insolito (il semitono di Per Elisa, le note ribattute di Jingle Bells, l\'arpeggio di Mozart) e alla fine una chiusura netta sulla tonica, con una nota lunga.</span></div>';
+ var h='';RULES.forEach(function(r){var s=S[r.k],fv=Array.isArray(s.f)?s.f[1]:s.f,ev=Array.isArray(s.e)?s.e[1]:s.e,b=badge(s.p);
+  h+='<article class="mmr"><div class="mmrh"><h4>'+r.t+'</h4><span class="mmbd '+b[0]+'" title="'+pv(s.p)+'">'+b[1]+'</span></div>'
+  +'<div class="mmbar"><span class="mmbl">Celebri</span><span class="mmtr"><i class="mmf" style="width:'+Math.max(2,Math.min(100,fv/r.max*100))+'%"></i></span><b>'+r.f(fv)+'</b></div>'
+  +'<div class="mmbar"><span class="mmbl">Popolari</span><span class="mmtr"><i class="mme" style="width:'+Math.max(2,Math.min(100,ev/r.max*100))+'%"></i></span><b>'+r.f(ev)+'</b></div>'
+  +'<p>'+r.txt+' <span class="mmp">'+pv(s.p)+'</span></p></article>'});
+ var F=S.fph,E=S.eph,ty=[['arco','ad arco'],['disc','discendenti'],['asc','ascendenti'],['valle','a valle']];
+ h+='<article class="mmr"><div class="mmrh"><h4>Il profilo delle frasi</h4><span class="mmbd mmb3">uguale: è la norma</span></div>'+ty.map(function(t){return '<div class="mmbar"><span class="mmbl">'+t[1]+'</span><span class="mmtr mm2"><i class="mmf" style="width:'+(F[t[0]]||0)*200+'%"></i><i class="mme" style="width:'+(E[t[0]]||0)*200+'%"></i></span><b>'+pc(F[t[0]]||0)+' · '+pc(E[t[0]]||0)+'</b></div>'}).join('')
+  +'<p>Frase per frase ('+S.fphn+' frasi celebri, '+S.ephn.toLocaleString('it-IT')+' popolari) i quattro profili si equivalgono, nelle celebri come nei canti comuni. Lo studio sui «tormentoni» di Jakubowski trova invece che conta il profilo complessivo, che sale e ridiscende in modo prevedibile; e uno studio del 2026 avverte che i profili non formano tipi distinti: l\'arco è una tendenza, non una regola.</p></article>';
+ $('mmrules').innerHTML=h;
+ var gens={};R.forEach(function(r){gens[r[3]]=1});Object.keys(gens).sort().forEach(function(g){var o=document.createElement('option');o.value=g;o.textContent=g;$('mmgen').appendChild(o)});
+ var L=[['Jakubowski, Finkel, Stewart, Müllensiefen 2017','100 «tormentoni» indicati da 3.000 persone e 100 brani di pari successo nelle classifiche britanniche','I tormentoni hanno un profilo complessivo più comune (sale e ridiscende; p = 0,03) e sono un po\' più veloci (124 contro 116 bpm, non significativo); spesso contengono un intervallo o una ripetizione insolita. Il modello indovina il 62,5% dei casi.','Profilo prevedibile più un dettaglio che spicca.'],
+ ['Van Balen, Burgoyne e altri 2015','321 brani pop, 1.715 frammenti, 973 giocatori di «Hooked on Music»','Si riconoscono prima i frammenti con la voce in primo piano, una melodia ripetitiva e convenzionale, un\'estensione tipica. Nessun tratto da solo spiega più del 10% delle differenze.','Il ritornello va con la voce davanti e un motivo che torna.'],
+ ['Temperley e de Clercq 2013','194 melodie rock dalla lista dei 500 brani di Rolling Stone','Le note più frequenti sono la tonica e la quinta; il ♭7 è più comune della sensibile; in 41 brani la melodia è minore sopra un\'armonia maggiore.','Nel rock la blue note contro l\'accordo fa parte del carattere.'],
+ ['Tierney, Russo e Patel 2011','9.467 canti popolari (Essen) e 80 canti di uccelli','Frasi ad arco più frequenti di quelle a V, ultima nota 1,58 volte più lunga, intervalli piccoli. Gli stessi tratti negli uccelli fanno pensare a vincoli del corpo che canta.','Respiro e voce disegnano la melodia.'],
+ ['Savage e altri 2015','304 registrazioni da tutto il mondo','Tra i tratti quasi universali: intervalli piccoli, profili discendenti o ad arco, motivi ripetuti, frasi brevi, poche altezze diverse.','Le regole della memorabilità sono quelle del canto umano.'],
+ ['von Hippel e Huron 2000','Canti popolari di diverse culture','Il ritorno dopo un salto si spiega in gran parte con la regressione verso il centro della tessitura.','Dopo un salto acuto, tornare indietro è naturale.'],
+ ['Huron 2006, Sweet Anticipation','Teoria dell\'aspettativa','Il piacere nasce dalla previsione che si avvera, con una sorpresa dosata.','Ripeti abbastanza da farti prevedere, sorprendi una volta.'],
+ ['Cornelissen, Zuidema, Burgoyne, Honing 2026','Canti tedeschi e cinesi, canto gregoriano','I profili melodici non formano tipi distinti: variano con continuità.','L\'arco è una tendenza, non una ricetta.']];
+ $('mmlit').innerHTML='<thead><tr><th>Studio</th><th>Corpus</th><th>Risultato</th><th>Per chi compone</th></tr></thead><tbody>'+L.map(function(r){return '<tr><td><b>'+r[0]+'</b></td><td>'+r[1]+'</td><td>'+r[2]+'</td><td>'+r[3]+'</td></tr>'}).join('')+'</tbody>';
+}
+var COLS=[['Melodia',0,'s'],['Anno',2,'n'],['Genere',3,'s'],['Estensione',4,'n'],['Gradi congiunti',5,'n'],['Salti',6,'n'],['Ritorno dopo salto',7,'n'],['Motivo',8,'n'],['Culmine',9,'n'],['Fine sulla tonica',10,'n'],['Note diverse',11,'n'],['La firma',14,'s']],SORT={c:1,d:1};
+function cell(r,c){var v=r[c];if(c===0)return '<b>'+esc(v)+'</b><small>'+esc(r[1])+'</small>';if(c===2)return (v<1700?'c. ':'')+v;if(c===4)return v+' <small>'+(IVN[v]||'')+'</small>';if(c===5||c===6||c===8||c===9)return pc(v);if(c===7)return v==null?'–':pc(v);if(c===10)return v?'✓':'–';return esc(v)}
+function renderTab(){var g=$('mmgen').value,rows=R.filter(function(r){return !g||r[3]===g}),c=COLS[SORT.c][1],ty=COLS[SORT.c][2];
+ rows.sort(function(a,b){var x=a[c],y=b[c];if(x==null)return 1;if(y==null)return -1;return (ty==='s'?String(x).localeCompare(String(y),'it'):x-y)*SORT.d});
+ var med=function(k){var s=S[k];return s?Array.isArray(s.f)?s.f[1]:s.f:null},emd=function(k){var s=S[k];return s?Array.isArray(s.e)?s.e[1]:s.e:null};
+ var h='<thead><tr>'+COLS.map(function(x,i){return '<th scope="col" aria-sort="'+(SORT.c===i?(SORT.d>0?'ascending':'descending'):'none')+'"><button type="button" data-i="'+i+'">'+x[0]+(SORT.c===i?(SORT.d>0?' ▲':' ▼'):'')+'</button></th>'}).join('')+'</tr></thead><tbody>'
+  +rows.map(function(r){return '<tr>'+COLS.map(function(x){return '<td>'+cell(r,x[1])+'</td>'}).join('')+'</tr>'}).join('')+'</tbody><tfoot>'
+  +'<tr><th scope="row">Mediana celebri (28)</th><td></td><td></td><td>'+iv(med('rng'))+'</td><td>'+pc(med('step'))+'</td><td>'+pc(med('leap'))+'</td><td>'+pc(med('rev'))+'</td><td>'+pc(med('motif'))+'</td><td>'+pc(med('clim'))+'</td><td>'+pc(med('fin'))+'</td><td>'+med('pcs')+'</td><td></td></tr>'
+  +'<tr><th scope="row">Mediana canti popolari ('+S.nEM.toLocaleString('it-IT')+')</th><td></td><td></td><td>'+iv(emd('rng'))+'</td><td>'+pc(emd('step'))+'</td><td>'+pc(emd('leap'))+'</td><td>'+pc(emd('rev'))+'</td><td>'+pc(emd('motif'))+'</td><td>'+pc(emd('clim'))+'</td><td>'+pc(emd('fin'))+'</td><td>'+emd('pcs')+'</td><td></td></tr></tfoot>';
+ $('mmtab').innerHTML=h;$('mmcnt').textContent=rows.length+' melodie'}
+$('mmtab').addEventListener('click',function(e){var b=e.target.closest('button[data-i]');if(!b)return;var i=+b.dataset.i;if(SORT.c===i)SORT.d=-SORT.d;else{SORT.c=i;SORT.d=COLS[i][2]==='s'?1:-1}renderTab();var nb=$('mmtab').querySelector('button[data-i="'+i+'"]');if(nb)nb.focus()});
+$('mmgen').addEventListener('change',renderTab);
+/* stesse misure dello script di analisi (Python), riscritte qui */
+function feats(N,total,ton,minor,bar,pick){
+ var P=N.map(function(n){return n[0]}),D=N.map(function(n){return n[1]}),T=N.map(function(n){return n[2]}),I=[],A=[],i;
+ for(i=1;i<P.length;i++){I.push(P[i]-P[i-1]);A.push(Math.abs(P[i]-P[i-1]))}
+ var n=I.length,cnt=function(f){return A.filter(f).length/n},hi=Math.max.apply(null,P),ci=P.indexOf(hi);
+ var o={n:P.length,rng:hi-Math.min.apply(null,P),rep:cnt(function(a){return a===0}),step:cnt(function(a){return a>=1&&a<=2}),leap:cnt(function(a){return a>=5}),maxleap:Math.max.apply(null,A),clim:(T[ci]+D[ci]/2)/total};
+ var ps=[];for(i=0;i<n-1;i++)if(Math.abs(I[i])>=5&&I[i+1]!==0)ps.push((I[i]>0)!==(I[i+1]>0));o.rev=ps.length?ps.filter(Boolean).length/ps.length:null;o.nleap=ps.length;
+ var k=3,cov=P.map(function(){return 0}),pats={};for(i=0;i+k<=n;i++){var key=I.slice(i,i+k).concat(D.slice(i,i+k).map(function(x){return Math.round(x*100)})).join(',');(pats[key]=pats[key]||[]).push(i)}
+ Object.keys(pats).forEach(function(key){var ix=pats[key];if(ix.length>1)ix.forEach(function(s){for(var j=s;j<=s+k;j++)cov[j]=1})});
+ o.motif=cov.reduce(function(a,b){return a+b},0)/P.length;
+ o.fin=((P[P.length-1]-ton)%12+12)%12===0;var md=D.reduce(function(a,b){return a+b},0)/D.length;o.lng=D[D.length-1]/md;
+ var s={};P.forEach(function(p){s[(p%12+12)%12]=1});o.pcs=Object.keys(s).length;
+ var tri=minor?[0,3,7]:[0,4,7],st=[];P.forEach(function(p,j){var r=((T[j]-pick)%bar+bar)%bar;if(r<1e-6||bar-r<1e-6)st.push(p)});
+ o.stab=st.length?st.filter(function(p){return tri.indexOf(((p-ton)%12+12)%12)>=0}).length/st.length:null;return o}
+var EX='E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 E4:1.5 D4:.5 D4:2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:2 D4 D4 E4 C4 D4 E4:.5 F4:.5 E4 C4 D4 E4:.5 F4:.5 E4 D4 C4 D4 G3:2 E4 E4 F4 G4 G4 F4 E4 D4 C4 C4 D4 E4 D4:1.5 C4:.5 C4:2';
+function parseEx(s){var NM={C:0,D:2,E:4,F:5,G:7,A:9,B:11},out=[],t=0;s.split(' ').forEach(function(tok){var a=tok.split(':'),d=a[1]?parseFloat(a[1]):1,m=a[0].match(/([A-G])([#b]?)(-?\d)/);out.push([NM[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12*(+m[3]+1),d,t]);t+=d});return{N:out,total:t}}
+function chordAt(o,b){var x=null;for(var i=0;i<o.start.length;i++)if(o.start[i]<=b+1e-6)x=o.list[i];return x}
+function collect(src){
+ if(src==='ex'){var e=parseEx(EX);return{N:e.N,total:e.total,ton:0,minor:0,bar:4,ct:null,name:'Inno alla gioia (esempio)'}}
+ var secs=src==='sec'?[ssel]:song.map(function(_,i){return i}),N=[],off=0,ton=null,minor=0,bar=BPB(),ctn=0,cts=0;
+ secs.forEach(function(si){var sc=song[si];if(!sc)return;var o=secOne(sc),M=(sc.m||[]).filter(function(n){return n.b<o.L}).slice().sort(function(a,b){return a.b-b.b||b.d-a.d}),k=secKey(sc);
+  if(M.length&&ton===null){ton=k[0];minor=k[1]}
+  var last=-1;M.forEach(function(n){if(Math.abs(n.b-last)<1e-6)return;last=n.b;var m=60+o.t+n.d;N.push([m,n.l,off+n.b]);
+   var r=(n.b%bar+bar)%bar;if(r<1e-6||bar-r<1e-6){var c=chordAt(o,n.b);var q=c&&Q[c[1]];if(q){cts++;var rel=((m-(o.t+c[0]))%12+12)%12;if(q.indexOf(rel)>=0)ctn++}}});
+  off+=o.L});
+ N.sort(function(a,b){return a[2]-b[2]});
+ for(var i=0;i<N.length-1;i++)N[i][1]=Math.min(N[i][1],Math.max(.125,N[i+1][2]-N[i][2]));
+ var total=N.length?Math.max.apply(null,N.map(function(n){return n[1]+n[2]})):0;
+ return{N:N,total:total,ton:ton===null?0:ton,minor:minor,bar:bar,ct:cts?ctn/cts:null,name:src==='sec'?((song[ssel]||{}).n||'Sezione'):'Tutto il brano'}}
+var CHK=[
+ ['motif','Motivo che ritorna',pc,"Il tuo motivo torna poco. Scegli un disegno di 3 o 4 note e riprendilo almeno due volte, identico o spostato di grado (sequenza), cambiando solo la fine. Lo strumento «Motivo» in Componi ti aiuta a svilupparlo.","Ripeti molto: perfetto per un ritornello, ma in una strofa cambia la chiusa della frase per non stancare."],
+ ['rng','Estensione',iv,"Estensione stretta: va bene per una strofa quasi parlata, ma il ritornello guadagna se si apre di una terza o una quarta verso l'acuto.","Estensione ampia: chi ascolta fatica a cantarla. Tieni la strofa più raccolta e lascia le note estreme al ritornello."],
+ ['step','Gradi congiunti',pc,"Pochi gradi congiunti: la melodia salta molto e suona strumentale. Collega i salti con note di passaggio.","Quasi solo gradi congiunti: rischi la cantilena. Aggiungi un salto (una sesta, un'ottava) nel punto che vuoi far ricordare."],
+ ['leap','Salti di quarta o più',pc,"Nessun salto, o quasi: un salto ben piazzato può diventare la firma della melodia.","Molti salti: scegline uno da tenere come firma e riempi gli altri con note di passaggio."],
+ ['rev','Ritorno dopo il salto',pc,"Dopo i salti prosegui nella stessa direzione: compensa tornando indietro di grado, come fanno quasi tutte le melodie celebri.",""],
+ ['rep','Note ribattute',pc,null,"Molte note ribattute: funziona se il gancio è il ritmo (pensa a Jingle Bells), altrimenti la melodia resta ferma."],
+ ['pcs','Note diverse',function(x){return Math.round(x)},null,"Molte note diverse: le alterazioni danno colore, ma concentrale in un punto preciso perché si notino."],
+ ['stab','Accordo di tonica sui tempi forti',pc,"Sui primi tempi ci sono poche note dell'accordo di tonica: la melodia resta sospesa. Appoggia gli inizi di battuta sui gradi 1, 3 e 5, almeno all'inizio e alla fine delle frasi.",null],
+ ['lng','Ultima nota lunga',function(x){return n1(x)+'×'},"L'ultima nota è breve: allungala per dare il senso d'arrivo.",null],
+ ['fin','Fine sulla tonica',null,"",""]];
+function analyse(){var src=$('mmsrc').value,c=collect(src),box=$('mmres');
+ if(c.N.length<8){box.innerHTML='<p class="gt mmwarn">'+(c.N.length?'La melodia è troppo corta: servono almeno 8 note.':'Qui non c\'è ancora una melodia.')+' Scrivila in Componi (griglia Melodia) oppure premi «Proponi» per farne scrivere una, poi torna qui.</p>';return}
+ var f=feats(c.N,c.total,c.ton,c.minor,c.bar,0),ok=0,tot=0,adv=[];
+ var rows=CHK.map(function(x){var k=x[0],v=f[k],s=S[k],z,verdict,cls;
+  if(k==='fin'){tot++;if(v)ok++;else adv.push("Non finisci sulla tonica: va bene per una strofa che deve proseguire, ma una sezione che chiude il brano si ricorda meglio se termina sulla tonica, con una nota lunga.");return '<tr><td>'+x[1]+'</td><td><b>'+(v?'sì':'no')+'</b></td><td>sì nell\'86%</td><td class="'+(v?'mmok':'mmno')+'">'+(v?'✓ come i successi':'✗ da valutare')+'</td></tr>'}
+  if(v==null)return '<tr><td>'+x[1]+'</td><td>–</td><td>'+x[2](s.f[0])+' – '+x[2](s.f[2])+'</td><td class="gt">nessun salto da misurare</td></tr>';
+  tot++;var lo=s.f[0],hi=s.f[2];
+  if(v<lo-1e-9){if(x[3]===null){verdict='✓ sotto la media, va bene';cls='mmok';ok++}else{verdict='▼ sotto la zona';cls='mmno';adv.push(x[3])}}
+  else if(v>hi+1e-9){if(x[4]===null||x[4]===''){verdict='✓ sopra la media, va bene';cls='mmok';ok++}else{verdict='▲ sopra la zona';cls='mmno';adv.push(x[4])}}
+  else{verdict='✓ nella zona';cls='mmok';ok++}
+  return '<tr><td>'+x[1]+'</td><td><b>'+x[2](v)+'</b></td><td>'+x[2](lo)+' – '+x[2](hi)+'</td><td class="'+cls+'">'+verdict+'</td></tr>'}).join('');
+ var h='<p class="mmscore"><b>'+esc(c.name)+'</b>: '+f.n+' note, '+ok+' tratti su '+tot+' come le melodie celebri.</p>'
+  +'<div class="mmtw"><table class="cmt mmres"><thead><tr><th>Tratto</th><th>La tua melodia</th><th>Zona dei successi</th><th>Giudizio</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+  +'<p class="gt">Culmine (nota più acuta) al '+pc(f.clim)+' della melodia'+(c.ct!=null?'; note dell\'accordo sui tempi forti: '+pc(c.ct)+(c.ct<.6?' (poche: controlla che le note estranee si risolvano)':''):'')+'.</p>';
+ h+=adv.length?'<h4 class="mmadv">Il consiglio del professore</h4><ul class="mmadvl">'+adv.map(function(a){return '<li>'+a+'</li>'}).join('')+'</ul>':'<p class="mmscore">Tutti i tratti sono nella zona dei successi. Ora conta la firma: c\'è un dettaglio (un salto, un ritmo, una nota insolita) che ti fa riconoscere la melodia in due secondi?</p>';
+ if(src!=='ex'&&f.motif<S.motif.f[0])h+='<div class="sa mrow"><button type="button" class="sm" id="mmmot">Sviluppa il motivo in Componi</button></div>';
+ if(src==='ex')h+='<p class="gt mmwarn">Anche un capolavoro esce dalla zona dei successi: la zona descrive la metà centrale delle melodie celebri, non una legge. Beethoven ripete il motivo più di quasi tutti, ed è proprio questo a renderlo indimenticabile.</p>';box.innerHTML=h;var mb=$('mmmot');if(mb)mb.addEventListener('click',function(){setView('comp');var p=$('pmot');if(p&&p.scrollIntoView)setTimeout(function(){p.scrollIntoView({behavior:'smooth',block:'center'})},120)})}
+$('mmgo').addEventListener('click',analyse);
+$('mmcomp').addEventListener('click',function(){setView('comp')});
+renderTop();renderTab();
+if(window.RDG)window.RDG.mm={feats:feats,collect:collect,analyse:analyse};
+})();
+
 
 renderPicker();
 const h0=P.findIndex(p=>'#'+p.id===location.hash);
