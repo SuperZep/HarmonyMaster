@@ -361,7 +361,7 @@ html{--gear:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%2
 #vesp .seg{display:flex;width:100%}#vesp .seg button{flex:1 1 auto;padding:0 6px;line-height:1.15;min-height:44px}
 .top .htools{order:1;margin-left:auto!important;gap:4px}
 .top .htools .tog{min-height:42px;min-width:42px;padding:0 8px}
-.top .views{order:2;flex:1 1 100%;display:grid;grid-template-columns:repeat(3,1fr)}
+.top .views{order:2;flex:1 1 100%;display:grid;grid-template-columns:repeat(4,1fr)}
 .top .views button,body.compv .top .views button{min-height:44px;padding:0 6px;font-size:14px;line-height:1.15}
 .songbar{order:3;flex:1 1 100%;margin-left:0!important;display:flex;flex-wrap:wrap;gap:6px}
 .songbar>*{flex:none}.songbar .sname{flex:1 1 calc(100% - 110px);min-width:0;width:auto;order:0}#hundo,#hredo{order:1;min-width:44px}
@@ -390,7 +390,7 @@ summary{min-height:44px;min-width:44px}
 .alljump::-webkit-scrollbar{display:none}
 .alljump button{flex:none;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:500 14px Inter,sans-serif;white-space:nowrap}
 .alljump button.on{border-color:var(--maj);color:var(--maj)}
-#vall .card{scroll-margin-top:64px}
+.all .card{scroll-margin-top:64px}
 .menu .mpop,.endm .mpop,.endm.rt .mpop{position:fixed;left:8px!important;right:8px!important;top:auto;bottom:calc(var(--trh,64px) + 8px);width:auto!important;min-width:0;max-height:min(62vh,520px);overflow-y:auto;z-index:45;box-shadow:0 -8px 40px rgba(0,0,0,.5)}.mpop button{min-height:44px}
 .aui{grid-template-columns:104px minmax(0,1fr);align-items:start}.aui .vch{width:100%;box-sizing:border-box}.aul{max-height:min(55vh,420px);overscroll-behavior:contain}
 .rhrow{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important}.rhc select{min-height:40px;width:100%}
@@ -491,8 +491,8 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 </head>
 <body>
 <header class="top">
-<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v3.0</span></h1>
-<nav class="views" id="views" aria-label="Spazi dell'app"><button type="button" data-v="esp" aria-current="page">Esplora</button><button type="button" data-v="comp">Componi</button><button type="button" data-v="all">Allena e analizza</button></nav>
+<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v3.1</span></h1>
+<nav class="views" id="views" aria-label="Spazi dell'app"><button type="button" data-v="esp" aria-current="page">Esplora</button><button type="button" data-v="comp">Componi</button><button type="button" data-v="all">Allena</button><button type="button" data-v="ana">Analizza</button></nav>
 <div class="songbar" id="songbar"><input id="sname" class="sname" aria-label="Nome del brano" maxlength="40"><select id="slib" aria-label="I miei brani"></select><button type="button" class="sm" id="sshare">Condividi</button><button type="button" class="sm ic" id="sdel" aria-label="Elimina questo brano" title="Elimina questo brano">✕</button><button type="button" class="sm ic" id="hundo" aria-label="Annulla" title="Annulla (Ctrl+Z)">↶</button><button type="button" class="sm ic" id="hredo" aria-label="Ripeti" title="Ripeti (Ctrl+Y)">↷</button></div>
 <div class="htools"><button class="tog" id="inst" type="button" hidden>Installa l'app</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guida" title="Guida e storie di armonia">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Nomi delle note">Do Re Mi</button><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colori dell'app" title="Colori dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
@@ -691,8 +691,8 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 <div id="ptlab" role="tabpanel" hidden><div class="slot" id="comp-lab"></div><div id="labcta"><p class="era">Questa sezione usa un giro della ruota. Per cambiare, togliere o aggiungere accordi, rendila personalizzata: resta solo in questa sezione.</p><button type="button" class="sm on" id="mkcustom">Personalizza gli accordi</button></div></div>
 </aside>
 </div>
-</main><main class="view all" id="vall" aria-label="Allena e analizza" hidden>
-<section id="pday" class="card wide sgcard" aria-labelledby="hday"><div class="sggrid"><div><h2 class="vh2" id="hday">Sfida del giorno</h2><div id="sgbody"></div>
+</main><main class="view all" id="vall" aria-label="Allena" hidden>
+<section id="pday" class="card sgcard" aria-labelledby="hday"><div class="sggrid"><div><h2 class="vh2" id="hday">Sfida del giorno</h2><div id="sgbody"></div>
 <div class="sa mrow"><button type="button" class="sm on" id="sgacc">Accetta la sfida</button><button type="button" class="sm" id="sgoth">Un'altra</button><button type="button" class="sm" id="sgchk">Verifica il brano aperto</button></div><p class="gt" id="sgmsg" aria-live="polite"></p></div>
 <div><h3 class="h3s">Il tuo diario</h3><div id="sglog"><p class="empty">Ancora nessuna sfida.</p></div></div></div></section>
 <section id="pquiz" class="card" aria-labelledby="hquiz"><h2 class="vh2" id="hquiz">Allenamento d'ascolto</h2>
@@ -701,12 +701,6 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 <div class="pr qr" id="qopts"></div>
 <p class="gh" id="qfb" aria-live="polite"></p>
 <p class="gt" id="qscore"></p>
-</section>
-<section id="pan" class="card" aria-labelledby="han"><h2 class="vh2" id="han">Analizza una canzone</h2>
-<p class="hint2">Scrivi gli accordi di un brano, con le sigle inglesi (C, Am, F7) o italiane (Do, Lam, Fa7), separati da spazi o battute. Trovo la tonalità, i gradi, i prestiti, le dominanti secondarie e i giri famosi nascosti.</p>
-<textarea id="atext" class="ta" rows="3" placeholder="Es.: Do Lam Fa Sol | Do Mi7 Lam Fa"></textarea>
-<div class="sa mrow"><button type="button" class="sm on" id="ago">Analizza</button><button type="button" class="sm" id="aex">Prova un esempio</button></div>
-<div id="ares"></div>
 </section>
 <section id="psatb" class="card wide" aria-labelledby="hsatb"><h2 class="vh2" id="hsatb">Armonia a quattro voci e basso continuo</h2>
 <p class="hint2">Soprano, contralto, tenore e basso, come nei corali di Bach. Parti dalla bozza «a blocchi», scritta come farebbe un principiante, e correggila: gli errori delle regole classiche compaiono in rosso, le cose da evitare in giallo. Oppure chiedi la soluzione e confrontala con la tua. Nel <b>basso continuo</b> il basso è dato con le sue cifre, come nel Barocco: 6 = primo rivolto, 6/4 = secondo, 7 = settima, 6/5, 4/3 e 4/2 = settima rivoltata, ♯ = terza alzata. Realizzalo tu o chiedi la realizzazione. Per scriverlo: una nota per accordo con le cifre attaccate (Mi6, Sol7, Re4/3); se la cifra comincia con un'alterazione usa i due punti (Mi:♯).</p>
@@ -725,6 +719,13 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 <div class="sa mrow sxed"><button type="button" class="sm ic" id="cpup" aria-label="Nota più acuta">▲</button><button type="button" class="sm ic" id="cpdn" aria-label="Nota più grave">▼</button><button type="button" class="sm" id="cpsh" title="Alza di un semitono (per la sensibile della cadenza)">♯</button><div class="seg sm2" id="cppat" role="group" aria-label="Ritmo della battuta" hidden><button type="button" data-p="2">2 minime</button><button type="button" data-p="3">4 semiminime</button><button type="button" data-p="4">sincope</button></div><span class="gt" id="cpselt"></span></div>
 <p class="gt">Tocca una nota del contrappunto e spostala con ▲ ▼ o con le frecce; tocca un punto vuoto del pentagramma in alto per mettere lì la nota. Ogni clic su «Proponi una soluzione» ne scrive una diversa.</p>
 <div id="cpres" aria-live="polite"></div></section>
+</main><main class="view all" id="vana" aria-label="Analizza" hidden>
+<section id="pan" class="card wide" aria-labelledby="han"><h2 class="vh2" id="han">Analizza una canzone</h2>
+<p class="hint2">Scrivi gli accordi di un brano, con le sigle inglesi (C, Am, F7) o italiane (Do, Lam, Fa7), separati da spazi o battute. Trovo la tonalità, i gradi, i prestiti, le dominanti secondarie e i giri famosi nascosti.</p>
+<textarea id="atext" class="ta" rows="3" placeholder="Es.: Do Lam Fa Sol | Do Mi7 Lam Fa"></textarea>
+<div class="sa mrow"><button type="button" class="sm on" id="ago">Analizza</button><button type="button" class="sm" id="aex">Prova un esempio</button></div>
+<div id="ares"></div>
+</section>
 <section id="pauth" class="card" aria-labelledby="hauth"><h2 class="vh2" id="hauth">Analisi d'autore</h2>
 <div class="sa mrow"><label class="ctl" for="ausel">Brano <select id="ausel"></select></label></div>
 <p class="gt" id="auintro"></p>
@@ -754,7 +755,7 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 <div class="gdh"><h2 id="gtit">Guida</h2><div class="seg sm2" id="gseg" role="tablist" aria-label="Sezioni della guida"><button type="button" class="on" role="tab" aria-selected="true" data-g="guse">Come si usa</button><button type="button" role="tab" aria-selected="false" data-g="gstory">Storie di armonia</button></div><button type="button" class="sm ic" id="gclose" aria-label="Chiudi la guida">✕</button></div>
 <div class="gdb">
 <div id="guse" role="tabpanel">
-<p class="glead">Ruota dei giri ti aiuta a trovare gli accordi, a costruire un brano e a scriverne melodia e testo. È divisa in tre spazi, che scegli in alto: <b>Esplora</b>, <b>Componi</b> e <b>Allena e analizza</b>. Ogni riquadro ha una <b>ⓘ</b> con la spiegazione dettagliata.</p>
+<p class="glead">Ruota dei giri ti aiuta a trovare gli accordi, a costruire un brano e a scriverne melodia e testo. È divisa in quattro spazi, che scegli in alto: <b>Esplora</b>, <b>Componi</b>, <b>Allena</b> e <b>Analizza</b>. Ogni riquadro ha una <b>ⓘ</b> con la spiegazione dettagliata.</p>
 <details class="gsec" open><summary>1. Esplora: scegli un giro</summary><ul>
 <li><b>Ruota 3D</b>: trascina per farla girare, tocca un disco per sceglierlo e ascoltarlo. Con le frecce ← → passi al giro vicino.</li>
 <li><b>Mappa delle emozioni</b>: i giri sono disposti da scuri a luminosi e da calmi a tesi; con «Assi» puoi guardarli anche per <b>energia</b> o <b>sorpresa</b>. Le parole sullo sfondo (nostalgico, epico, sognante…) dicono che aria si respira in ogni zona. Tocca un punto vuoto per avere tre giri nuovi con quel carattere. Le <b>stelle</b> sono canzoni famose: sotto la mappa leggi a quali somiglia il tuo giro. I <b>numeri</b> sono le sezioni del tuo brano, unite da frecce: è il viaggio emotivo da strofa a ritornello a ponte. Mentre il giro suona, un cerchio segue accordo per accordo quanto è teso o luminoso il momento.</li>
@@ -787,16 +788,17 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 <li><b>Melodia dal testo</b> mette i versi in musica. Tocca una sillaba sotto la griglia per tenerla su più note (melisma).</li>
 <li><b>Rime</b> e <b>Sinonimi</b> cercano parole, anche con lo stesso numero di sillabe e lo stesso accento. Tocca una parola del testo per cercarla.</li>
 <li><b>Tutto il brano</b> controlla titolo, gancio e ritornelli, e prepara accordi e parole da copiare o stampare.</li></ul></details>
-<details class="gsec"><summary>6. Allena e analizza</summary><ul>
+<details class="gsec"><summary>6. Allena</summary><ul>
 <li><b>Sfida del giorno</b>: ogni giorno una regola diversa per comporre. «Accetta» apre un brano nuovo, «Verifica» controlla se l'hai rispettata; il diario conta i giorni di fila.</li>
 <li><b>Allenamento d'ascolto</b>: ascolta e indovina il giro o l'accordo, in tre livelli.</li>
-<li><b>Analizza una canzone</b>: scrivi gli accordi (C Am F G oppure Do Lam Fa Sol). L'app trova tonalità, gradi, accordi presi in prestito e giri famosi nascosti.</li>
 <li><b>Armonia a quattro voci</b>: soprano, contralto, tenore e basso su un esercizio, sul tuo giro o su una sezione. «Suonato da» fa ascoltare le stesse quattro voci al quartetto d'archi, ai sax, agli ottoni o alla big band. Sposta le note con ▲ ▼: l'app segnala quinte e ottave parallele, sensibile e settima non risolte, voci incrociate. «Soluzione» propone una versione corretta. Con il <b>basso continuo</b> parti da un basso cifrato (6, 6/4, 7, 4/3…) e lo realizzi a quattro voci.</li>
-<li><b>Contrappunto di specie</b>: scrivi una voce sopra un cantus firmus, dalla prima alla quinta specie di Fux, con correzione e soluzioni sempre diverse.</li>
+<li><b>Contrappunto di specie</b>: scrivi una voce sopra un cantus firmus, dalla prima alla quinta specie di Fux, con correzione e soluzioni sempre diverse.</li></ul></details>
+<details class="gsec"><summary>7. Analizza</summary><ul>
+<li><b>Analizza una canzone</b>: scrivi gli accordi (C Am F G oppure Do Lam Fa Sol). L'app trova tonalità, gradi, accordi presi in prestito e giri famosi nascosti.</li>
 <li><b>Analisi d'autore</b>: Bach, Beethoven, Beatles, «Autumn Leaves» e Cohen spiegati accordo per accordo mentre suonano.</li>
 <li><b>Armonia jazz</b>: per ogni accordo le estensioni, la scala da suonarci sopra e le sostituzioni (tritono, ii–V, backdoor…); «Jazzifica» trasforma il giro.</li>
 <li><b>Temperamenti storici</b>: ascolta come suonavano le tonalità con le accordature del passato (pitagorica, mesotonica, Werckmeister, Vallotti…) e scegline una per tutta l'app.</li></ul></details>
-<details class="gsec"><summary>7. Su misura</summary><ul>
+<details class="gsec"><summary>8. Su misura</summary><ul>
 <li>In <b>Impostazioni</b> scegli anche l'<b>Accordatura</b>: equabile come oggi, oppure una storica.</li>
 <li><b>Do Re Mi</b>, in alto, passa ai nomi C D E e viceversa. La <b>tavolozza</b> cambia i colori: Notte, Giorno, Jazz club.</li>
 <li>Dal sito su GitHub Pages, con Chrome o Edge, puoi <b>installare l'app</b> e usarla anche offline. Microfono e tastiere MIDI funzionano solo lì, non nell'anteprima dentro Claude.</li></ul></details>
@@ -1809,10 +1811,10 @@ function selSec(i){
 function updLabPanel(){const custom=VIEW==='comp'&&song[ssel]&&song[ssel].p==='laboratorio';$('labcta').hidden=!!custom;if(VIEW==='comp')$('lab').hidden=!custom;if(custom)renderLab()}
 function updUse(){const sc=song[ssel];$('userep').textContent=sc?`Al posto di «${sc.n}» (sezione ${ssel+1})`:'';$('userep').hidden=!sc}
 function setView(v){
- VIEW=v;['esp','comp','all'].forEach(x=>{$('v'+x).hidden=x!==v});
+ VIEW=v;['esp','comp','all','ana'].forEach(x=>{$('v'+x).hidden=x!==v});
  document.querySelectorAll('#views button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  $(v==='comp'?'comp-chips':'esp-chips').append($('chips'));$(v==='comp'?'comp-lab':'esp-lab').append($('lab'));
- $('splay').hidden=v!=='comp';$('mid').hidden=v!=='esp';$('play').hidden=v==='all';$('credits').hidden=v!=='esp';$('songbar').hidden=v!=='comp';
+ $('splay').hidden=v!=='comp';$('mid').hidden=v!=='esp';$('play').hidden=v==='all'||v==='ana';$('credits').hidden=v!=='esp';$('songbar').hidden=v!=='comp';
  if(v==='comp')selSec(ssel);else{$('lab').hidden=!P[st.i].lab;if(st.i===LAB)renderLab()}
  btn();updUse();window.scrollTo(0,0);document.body.classList.toggle('compv',v==='comp');if(typeof tzShow==='function')tzShow(v==='esp');if(typeof fitComp==='function')requestAnimationFrame(fitComp);
 }
@@ -1848,10 +1850,10 @@ document.addEventListener('keydown',e=>{const t=e.target,typing=t.closest&&t.clo
  if(e.key===' '&&!t.closest('button,a,#fig')){if(VIEW==='comp')$('splay').click();else if(VIEW==='esp')$('play').click();e.preventDefault()}});
 /* spiegazioni a richiesta */
 document.querySelectorAll('.hint2').forEach(p=>{const d=document.createElement('details');d.className='howto';d.innerHTML='<summary>Come funziona</summary>';p.replaceWith(d);d.append(p)});
-(function(){const v=$('vall');if(!v)return;const L={pday:'Sfida',pquiz:'Ascolto',pan:'Analizza',psatb:'4 voci',pcp:'Contrappunto',pauth:'Autori',pjazz:'Jazz',ptemp:'Temperamenti'};const n=document.createElement('nav');n.className='alljump';n.setAttribute('aria-label','Vai a');
+(function(){[['vall',{pday:'Sfida',pquiz:'Ascolto',psatb:'4 voci',pcp:'Contrappunto'}],['vana',{pan:'Canzone',pauth:'Autori',pjazz:'Jazz',ptemp:'Temperamenti'}]].forEach(([vid,L])=>{const v=$(vid);if(!v)return;const n=document.createElement('nav');n.className='alljump';n.setAttribute('aria-label','Vai a');
  Object.keys(L).forEach(id=>{if(!$(id))return;const b=document.createElement('button');b.type='button';b.textContent=L[id];b.dataset.to=id;n.appendChild(b)});v.insertBefore(n,v.firstChild);
  n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
- if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){n.querySelectorAll('button').forEach(b=>{const on=b.dataset.to===e.target.id;b.classList.toggle('on',on);if(on&&n.offsetParent)n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})})}})},{rootMargin:'-70px 0px -60% 0px'});Object.keys(L).forEach(id=>$(id)&&io.observe($(id)))}})();
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){n.querySelectorAll('button').forEach(b=>{const on=b.dataset.to===e.target.id;b.classList.toggle('on',on);if(on&&n.offsetParent)n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})})}})},{rootMargin:'-70px 0px -60% 0px'});Object.keys(L).forEach(id=>$(id)&&io.observe($(id)))}})})();
 (function(){const fx=()=>{const b=$('splay');if(b&&/^(Ascolta il brano|Brano intero)$/.test(b.textContent))b.textContent=TL('Ascolta il brano','Brano intero');const l=$('plab');if(l&&/^(Ascolta la sezione|Sezione)$/.test(l.textContent))l.textContent=TL('Ascolta la sezione','Sezione')};fx();addEventListener('resize',fx)})();
 const tro=new ResizeObserver(()=>{document.body.style.paddingBottom=($('transport').offsetHeight+12)+'px';document.documentElement.style.setProperty('--trh',$('transport').offsetHeight+'px')});tro.observe($('transport'));
 if(!LIB[curName])LIB[curName]={song:JSON.parse(JSON.stringify(song)),skey};renderLib();snap();$('songbar').hidden=true;$('splay').hidden=true;$('lab').hidden=true;
@@ -3025,7 +3027,7 @@ $('tzclr').addEventListener('click',function(){TZ.trail=[];tzInfo();if(TZ.api)TZ
 $('tzplay').addEventListener('click',function(){var path=tzPath();if(!path.length)return;if(!TZ.trail.length){if(!st.playing)play();return}if(st.playing&&st.queue===TZ.q){stop();return}var items=TZ.trail.map(function(x){var q=x.mi?'m':'';return{ch:mkCh(x.r,q,st.tonic,false),beats:4}});TZ.q=items;playQueue(items,true,function(k){TZ.pi=k})});
 $('tzuse').addEventListener('click',function(){if(!TZ.trail.length)return;if(TZ.trail.length>12)alert2('Nel brano entrano al massimo 12 accordi: porto i primi 12 del percorso.');toLab(TZ.trail.slice(0,12).map(function(x){return{pc:x.r,q:x.mi?'m':''}}),TZ.trail[0].r)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&TZ.vis&&TZ.api)TZ.api.start()});
-function goSpecial(id){if(id==='temp'||id==='satb'||id==='cp'){setView('all');var el=$(id==='temp'?'ptemp':id==='cp'?'pcp':'psatb');if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},60);if(id==='temp')setTimeout(function(){tmGo(1)},300)}else if(id==='tz'){setView('esp');tzSeg('vtz')}}
+function goSpecial(id){if(id==='temp'||id==='satb'||id==='cp'){setView(id==='temp'?'ana':'all');var el=$(id==='temp'?'ptemp':id==='cp'?'pcp':'psatb');if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},60);if(id==='temp')setTimeout(function(){tmGo(1)},300)}else if(id==='tz'){setView('esp');tzSeg('vtz')}}
 tmDraw();tzInfo();
 
 /* ---------- v28: basso continuo ---------- */
@@ -3428,7 +3430,7 @@ function sgRender(){var day=sgDay(),L=SG.log[day],ch=L&&L.id?SFIDE.find(function
  $('sgbody').innerHTML='<p class="sgd">'+esc(it)+'</p><h3 class="sgt">'+esc(ch.t)+'</h3><p class="gt">'+esc(ch.d)+'</p>'+(done?'<p class="gh sgok">✓ Sfida completata con «'+esc(L.song||'')+'».</p>':'');
  $('sgacc').hidden=!!(L&&L.ok);$('sgoth').hidden=!!(L&&L.song);
  var ks=Object.keys(SG.log).sort().reverse().slice(0,8),stk=sgStreak();$('sglog').innerHTML=(stk?'<p class="gt">Giorni di fila: <b>'+stk+'</b></p>':'')+(ks.length?'<ul class="sgl">'+ks.map(function(k){var x=SG.log[k],c=SFIDE.find(function(y){return y.id===x.id});return'<li><span>'+(x.ok?'✓':'○')+'</span> '+esc(k.split('-').reverse().slice(0,2).join('/'))+' · '+esc(c?c.t:'')+(x.song?' · '+esc(x.song):'')+'</li>'}).join('')+'</ul>':'<p class="empty">Ancora nessuna sfida: accettane una e il diario comincia.</p>')}
-$('sgacc').addEventListener('click',function(){var day=sgDay(),ch=SG.cur;newSong();var nm='Sfida '+day.split('-').reverse().slice(0,2).join('-')+': '+ch.t;nm=nm.slice(0,40);var k=2,n0=nm;while(LIB[nm])nm=(n0.slice(0,36)+' '+k++);$('sname').value=nm;$('sname').dispatchEvent(new Event('change'));SG.log[day]={id:ch.id,song:nm,ok:false};sgSave();sgRender();alert2('Sfida accettata: «'+ch.t+'». Quando hai finito, torna in Allena e analizza e tocca «Verifica».')});
+$('sgacc').addEventListener('click',function(){var day=sgDay(),ch=SG.cur;newSong();var nm='Sfida '+day.split('-').reverse().slice(0,2).join('-')+': '+ch.t;nm=nm.slice(0,40);var k=2,n0=nm;while(LIB[nm])nm=(n0.slice(0,36)+' '+k++);$('sname').value=nm;$('sname').dispatchEvent(new Event('change'));SG.log[day]={id:ch.id,song:nm,ok:false};sgSave();sgRender();alert2('Sfida accettata: «'+ch.t+'». Quando hai finito, torna in Allena e tocca «Verifica».')});
 $('sgoth').addEventListener('click',function(){SG.off++;sgRender()});
 $('sgchk').addEventListener('click',function(){var day=sgDay(),ch=SG.cur,ok=false;try{ok=!!ch.c()}catch(e){ok=false}var L=SG.log[day]||{id:ch.id};L.id=ch.id;if(!L.song)L.song=curName;if(ok){L.ok=true;$('sgmsg').textContent='Ce l\'hai fatta! Sfida completata con il brano aperto, «'+curName+'».'}else $('sgmsg').textContent='Non ancora: il brano aperto («'+curName+'») non rispetta la regola. Rileggila e riprova.';SG.log[day]=L;sgSave();sgRender()});
 sgRender();
@@ -3517,7 +3519,7 @@ var RMSTY=[
  alt:['P:ii-v-i','P:quinte','M:Imaj7 vi7 ii7 V7'],
  form:[['Strofa','v'],['Strofa','v'],['Ponte','c'],['Strofa','v'],['Assolo','s'],['Strofa','v']],
  intro:'dom',end:'perf',
- tips:{giro:'Pensa per ii–V–I: ogni accordo di settima vuole andare a quello una quinta sotto. La scheda Armonia jazz, in Allena, ti mostra sostituzioni e voicing.',
+ tips:{giro:'Pensa per ii–V–I: ogni accordo di settima vuole andare a quello una quinta sotto. La scheda Armonia jazz, in Analizza, ti mostra sostituzioni e voicing.',
  strut:'La forma AABA: tema (A) due volte, ponte (B), tema; poi gli assoli sulla stessa forma e il tema che torna alla fine. Qui le A sono le «Strofe».',
  rit:'Il ponte va in un\'altra zona armonica, spesso con una catena di dominanti (III7–VI7–II7–V7) che riporta a casa.',
  mel:'Le note guida (terze e settime) sui tempi forti; le altre le collegano con cromatismi. La scheda Note ti mostra quali sono.',
@@ -3526,7 +3528,7 @@ var RMSTY=[
  arr:'Contrabbasso walking e batteria swing; nelle A puoi usare il basso a note lunghe, nel ponte il walking.',
  ends:'Intro sull\'accordo di dominante, finale con ii–V–I e un accordo di tonica lungo.'},
  songs:[
- {n:'Autumn Leaves',a:'Joseph Kosma',y:1945,g:'m:iv7 bVII7 bIIImaj7 bVImaj7 iiø V7 i i',v:1,t:7,bpm:120,w:'Una catena di ii–V–I, prima verso il maggiore relativo e poi verso il minore: il miglior esercizio per imparare il jazz.',x:{giro:'Lo trovi anche in Allena, Analisi d\'autore, accordo per accordo.'}},
+ {n:'Autumn Leaves',a:'Joseph Kosma',y:1945,g:'m:iv7 bVII7 bIIImaj7 bVImaj7 iiø V7 i i',v:1,t:7,bpm:120,w:'Una catena di ii–V–I, prima verso il maggiore relativo e poi verso il minore: il miglior esercizio per imparare il jazz.',x:{giro:'Lo trovi anche in Analizza, Analisi d\'autore, accordo per accordo.'}},
  {n:'Take Five',a:'Dave Brubeck Quartet (di Paul Desmond)',y:1959,g:'m:i v7 i v7',v:1,t:3,bpm:160,w:'In 5/4, con un vamp di due accordi minori che gira sotto il tema e l\'assolo.',x:{car:'Take Five è in 5/4, un metro che questa app non gestisce: ho usato il 4/4. Tieni l\'idea del vamp di due accordi.'}},
  {n:'Fly Me to the Moon',a:'Bart Howard (resa celebre da Frank Sinatra)',y:1954,g:'M:vi7 ii7 V7 Imaj7 IVmaj7 viiø III7 vi7',v:1,t:0,bpm:120,w:'Scende lungo il circolo delle quinte: ogni accordo tira verso il successivo come gli anelli di una catena.',x:{giro:'Ogni accordo scende di una quinta verso il successivo: in Esplora trovi il giro «Circolo delle quinte».'}},
  {n:'All the Things You Are',a:'Jerome Kern',y:1939,g:'M:vi7 ii7 V7 Imaj7 IVmaj7 VII7 IIImaj7 IIImaj7',v:1,t:8,bpm:132,w:'Il tema cambia tonalità di continuo, salendo per terze: un viaggio tenuto insieme dai ii–V.',x:{rit:'Il ponte cambia tonalità di colpo e torna con un ii–V: prova la scheda Tonalità per costruire il passaggio.'}},
