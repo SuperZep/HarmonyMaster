@@ -61,7 +61,7 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 - `index.html`: tutta l'app (HTML, CSS, JavaScript; Three.js r128 da cdnjs)
 - `piano/`: campioni di pianoforte (raccolta tonejs-instruments)
 - `snd/`: campioni degli altri strumenti e della batteria (crediti e licenze in `snd/CREDITI.txt`)
-- `manifest.webmanifest`, `sw.js`, `icon-*.png`: app installabile e cache per l'uso offline
+- `manifest.webmanifest`, `sw.js`, `icon-*.png`, `favicon.*`, `apple-touch-icon.png`: icone (scheda del browser, app installata) e app installabile e cache per l'uso offline
 
 ## In locale
 
