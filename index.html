@@ -498,11 +498,22 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 #rmb:not(.on){font-size:14px!important;color:inherit;justify-content:center;font-weight:600;border-color:var(--maj)}
 .transport .tadvb{align-items:center;align-self:center}
 @media(max-width:700px),(max-height:500px) and (max-width:1000px){.tadvb{display:none!important}.tadv,.tadv.open{display:contents!important}}
+/* v41 (app v3.3): benvenuto e fumetti */
+#welc{width:min(760px,94vw);max-height:92vh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+#welc[open]{display:flex;flex-direction:column}#welc::backdrop{background:rgba(5,3,8,.6);backdrop-filter:blur(3px)}#welc .gdh{flex-wrap:nowrap}#welc .gdh h2{margin-right:auto;font-size:clamp(18px,4.8vw,24px)}#welc .gdb{overflow:auto}
+.wellead{margin:0 0 14px;font-size:16px;line-height:1.45}
+.welg{grid-template-columns:repeat(2,minmax(0,1fr))}.welc{padding:16px 16px 14px;min-height:118px}.welc b{font-size:18px}.welc span{font-size:14px}
+.welnote{margin:14px 0 0;color:var(--mut);font-size:13.5px}
+.coachb{position:fixed;z-index:60;width:min(340px,calc(100vw - 24px));box-sizing:border-box;padding:12px 14px;border-radius:14px;background:var(--bg2);color:var(--ink);border:1px solid var(--maj);box-shadow:0 16px 40px rgba(0,0,0,.45);font:14px/1.45 Inter,sans-serif}
+.coachb b{display:block;font-size:16px;margin:2px 0 4px}.coachb p{margin:0}.coachb .coachk{color:var(--mut);font-size:12px}
+.coacha{display:flex;gap:8px;justify-content:flex-end;margin-top:10px}
+.coachon{outline:3px solid var(--maj)!important;outline-offset:4px;border-radius:12px}
+@media(max-width:600px){.welg{grid-template-columns:1fr}.welc{min-height:0}#welc{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}}
 </style>
 </head>
 <body>
 <header class="top">
-<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v3.2</span></h1>
+<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v3.3</span></h1>
 <nav class="views" id="views" aria-label="Spazi dell'app"><button type="button" data-v="esp" aria-current="page">Esplora</button><button type="button" data-v="comp">Componi</button><button type="button" data-v="all">Allena</button><button type="button" data-v="ana">Analizza</button></nav>
 <div class="htools"><button class="tog" id="inst" type="button" hidden>Installa l'app</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guida" title="Guida e storie di armonia">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Nomi delle note">Do Re Mi</button><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colori dell'app" title="Colori dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
@@ -767,6 +778,7 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 <div class="gdb">
 <div id="guse" role="tabpanel">
 <p class="glead">Ruota dei giri ti aiuta a trovare gli accordi, a costruire un brano e a scriverne melodia e testo. È divisa in quattro spazi, che scegli in alto: <b>Esplora</b>, <b>Componi</b>, <b>Allena</b> e <b>Analizza</b>. Ogni riquadro ha una <b>ⓘ</b> con la spiegazione dettagliata.</p>
+<p class="glead"><button type="button" class="sm" id="welagain">Rivedi il benvenuto e i suggerimenti</button></p>
 <details class="gsec" open><summary>1. Esplora: scegli un giro</summary><ul>
 <li><b>Ruota 3D</b>: trascina per farla girare, tocca un disco per sceglierlo e ascoltarlo. Con le frecce ← → passi al giro vicino.</li>
 <li><b>Mappa delle emozioni</b>: i giri sono disposti da scuri a luminosi e da calmi a tesi; con «Assi» puoi guardarli anche per <b>energia</b> o <b>sorpresa</b>. Le parole sullo sfondo (nostalgico, epico, sognante…) dicono che aria si respira in ogni zona. Tocca un punto vuoto per avere tre giri nuovi con quel carattere. Le <b>stelle</b> sono canzoni famose: sotto la mappa leggi a quali somiglia il tuo giro. I <b>numeri</b> sono le sezioni del tuo brano, unite da frecce: è il viaggio emotivo da strofa a ritornello a ponte. Mentre il giro suona, un cerchio segue accordo per accordo quanto è teso o luminoso il momento.</li>
@@ -852,6 +864,14 @@ body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
 <dialog id="diary" aria-labelledby="dytit"><div class="gdh"><h2 id="dytit">Diario del compositore</h2><div class="sa"><button type="button" class="sm on" id="dynew">Nuova pagina</button><button type="button" class="sm" id="dyexp">Esporta</button><button type="button" class="sm" id="dyimp">Importa</button><input type="file" id="dyimpf" accept=".zip" hidden></div><button type="button" class="sm ic" id="dyclose" aria-label="Chiudi">✕</button></div><p class="lstat" id="dymsg" aria-live="polite"></p><div class="gdb" id="dyb"></div></dialog>
 <dialog id="rmd" aria-labelledby="rmdt"><div class="gdh"><h2 id="rmdt">Riarmonizzatore a confronto</h2><span class="gt" id="rmds"></span><button type="button" class="sm ic" id="rmdx" aria-label="Chiudi">✕</button></div><div class="gdb" id="rmcmp"></div></dialog>
 <dialog id="cmpd" aria-labelledby="cmtit"><div class="gdh"><h2 id="cmtit">Prima e dopo</h2><label class="ctl" for="cmsel">Modello <select id="cmsel"></select></label><button type="button" class="sm ic" id="cmx" aria-label="Chiudi">✕</button></div><div class="gdb" id="cmb"></div></dialog>
+<dialog id="welc" aria-labelledby="weltit"><div class="gdh"><h2 id="weltit">Benvenuto nella Ruota dei giri</h2><button type="button" class="sm ic" id="welx" aria-label="Chiudi">✕</button></div><div class="gdb"><p class="wellead">Che cosa vuoi fare oggi? Scegli da dove partire: potrai sempre cambiare spazio dalla barra in alto.</p>
+<div class="wzg welg">
+<button type="button" class="wzc welc" data-go="esp" style="--c:#ff6b5b"><b>Ascoltare i giri famosi</b><span>La ruota 3D con i giri di accordi più usati, la loro storia e le canzoni che li usano.</span><small>Esplora</small></button>
+<button type="button" class="wzc welc" data-go="comp" style="--c:#2ec4b6"><b>Scrivere una canzone</b><span>Scegli uno stile e un brano modello: ti accompagno passo passo fino al brano finito.</span><small>Componi, con il percorso guidato</small></button>
+<button type="button" class="wzc welc" data-go="all" style="--c:#a78bfa"><b>Allenare l'orecchio</b><span>Riconosci giri e gradi, prova la sfida del giorno, scrivi a quattro voci e in contrappunto.</span><small>Allena</small></button>
+<button type="button" class="wzc welc" data-go="ana" style="--c:#f4b942"><b>Capire una canzone</b><span>Scrivi gli accordi di un brano e scopri gradi, prestiti e giri famosi nascosti.</span><small>Analizza</small></button>
+</div><p class="welnote">La prima volta che apri uno spazio ti mostro le sue parti principali, in pochi fumetti.</p></div>
+<div class="wzf"><button type="button" class="sm" id="welguide">Leggi la guida</button><button type="button" class="sm" id="welself">Mi guardo intorno da solo</button></div></dialog>
 <dialog id="wiz" aria-labelledby="wztit"><div class="gdh"><h2 id="wztit">In che stile vuoi comporre?</h2><button type="button" class="sm ic" id="wzx" aria-label="Chiudi">✕</button></div><div class="gdb" id="wzb"></div><div class="wzf" id="wzf"></div></dialog>
 <div id="lanepop" role="menu" hidden></div>
 <div class="transport" id="transport" role="region" aria-label="Ascolto e impostazioni">
@@ -1827,7 +1847,7 @@ function setView(v){
  $(v==='comp'?'comp-chips':'esp-chips').append($('chips'));$(v==='comp'?'comp-lab':'esp-lab').append($('lab'));
  $('splay').hidden=v!=='comp';$('mid').hidden=v!=='esp';$('play').hidden=v==='all'||v==='ana';$('credits').hidden=v!=='esp';$('songbar').hidden=v!=='comp';
  if(v==='comp')selSec(ssel);else{$('lab').hidden=!P[st.i].lab;if(st.i===LAB)renderLab()}
- btn();updUse();window.scrollTo(0,0);document.body.classList.toggle('compv',v==='comp');if(typeof tzShow==='function')tzShow(v==='esp');if(typeof fitComp==='function')requestAnimationFrame(fitComp);
+ btn();updUse();window.scrollTo(0,0);document.body.classList.toggle('compv',v==='comp');if(typeof coachMaybe==='function')setTimeout(coachMaybe,700);if(typeof tzShow==='function')tzShow(v==='esp');if(typeof fitComp==='function')requestAnimationFrame(fitComp);
 }
 $('views').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
 $('stl').addEventListener('click',e=>{const b=e.target.closest('.blk');if(!b)return;if(b.id==='sadd2')addSec();else selSec(+b.dataset.s)});
@@ -2785,7 +2805,7 @@ function setGTab(t){document.querySelectorAll('#gseg button').forEach(b=>{const 
 $('helpb').addEventListener('click',()=>openGuide());$('gclose').addEventListener('click',()=>$('guide').close?$('guide').close():$('guide').removeAttribute('open'));
 $('gseg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setGTab(b.dataset.g)});
 $('guide').addEventListener('click',e=>{if(e.target===$('guide')){$('guide').close();return}const b=e.target.closest('[data-go]');if(!b)return;const i=P.findIndex(p=>p.id===b.dataset.go);if(i<0){$('guide').close();goSpecial(b.dataset.go);return}$('guide').close();setView('esp');select(i);if(!st.playing)play()});
-try{if(!localStorage.getItem('ruota.guide'))setTimeout(()=>alert2('Prima volta qui? Tocca «?» in alto per la guida e qualche storia di armonia.'),1500)}catch(e){}
+/* v41: il benvenuto prende il posto del vecchio «Prima volta qui?» */
 
 /* ---------- v26: temperamenti storici ---------- */
 var V26=true;
@@ -4483,6 +4503,64 @@ $('dyimpf').addEventListener('change',function(e){var f=e.target.files&&e.target
    (Array.isArray(x.au)?x.au:[]).forEach(function(a){if(!a||typeof a.id!=='string')return;var nm=Object.keys(z).find(function(k){return k.indexOf('audio/'+a.id+'.')===0});if(!nm||!z[nm])return;var b=new Blob([z[nm]],{type:a.type||'audio/webm'});c.au.push({id:a.id,dur:a.dur||0,type:a.type||'audio/webm'});ps.push(dPut(a.id,b));au++});DY.list.push(c);add++});
   DY.list.sort(function(a,b){return a.d<b.d?1:-1});dySave();return Promise.all(ps).then(function(){msg.textContent=add?'Ho aggiunto '+add+(add===1?' pagina':' pagine')+(au?' e '+au+(au===1?' nota vocale':' note vocali'):'')+'.':'Nessuna pagina nuova: le avevi già tutte.';dyRender()})}).catch(function(){msg.textContent='Questo file non è un diario esportato da Ruota dei giri.'})});
 var V39=1;
+
+/* ===== v41 (app v3.3): benvenuto «cosa vuoi fare?» e fumetti al primo ingresso ===== */
+var WELK='ruota.welcome',COK='ruota.coach.';
+function lsG(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function lsS(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}}
+function welOpen(){var d=$('welc');if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}setTimeout(function(){var b=d.querySelector('.welc');if(b)b.focus()},50)}
+function welClose(){var d=$('welc');lsS(WELK,'1');lsS('ruota.guide','1');if(d.open){if(d.close)d.close();else d.removeAttribute('open')}}
+$('welc').addEventListener('click',function(e){var b=e.target.closest('.welc');if(!b)return;var v=b.dataset.go;welClose();
+ if(v==='comp'){setView('comp');setTimeout(function(){if(VIEW==='comp'&&!$('wiz').open&&typeof wzOpen==='function')wzOpen(0)},450)}
+ else{setView(v)}});
+$('welx').addEventListener('click',welClose);
+$('welc').addEventListener('cancel',function(e){e.preventDefault();welClose()});
+$('welself').addEventListener('click',function(){lsS('ruota.coach.off','1');welClose()});
+$('welguide').addEventListener('click',function(){welClose();openGuide()});
+$('welagain').addEventListener('click',function(){['esp','comp','all','ana'].forEach(function(v){lsS(COK+v,null)});lsS('ruota.coach.off',null);var g=$('guide');if(g.open){if(g.close)g.close();else g.removeAttribute('open')}welOpen()});
+var COACH={
+ esp:[['#fig','La ruota dei giri','Trascinala per farla girare e tocca un disco: senti subito il giro. Con «Mappa delle emozioni», «Tonnetz» e «Modi» la guardi in altri modi.'],
+  ['#iname','Storia e canzoni','Qui leggi da dove viene il giro, come usarlo e in quali canzoni famose lo senti.'],
+  ['#useadd','Usa nel brano','Porta il giro nel tuo brano: lo ritrovi in Componi come nuova sezione.'],
+  ['#play','Ascolta','Qui ascolti il giro e scegli tonalità, tempo, stile e suono.']],
+ comp:[['#stl','Il brano a blocchi','Ogni blocco è una sezione: strofa, ritornello, ponte… Toccane una per modificarla, «+» ne aggiunge un\'altra.'],
+  ['#slist','La sezione scelta','Qui cambi il giro, quante volte si ripete, l\'energia e la tonalità della sezione.'],
+  ['#pmelo','La melodia','Tocca la griglia per scrivere le note, oppure premi «Proponi» per una melodia sugli accordi.'],
+  ['#tabs','Gli strumenti','Idee per gli accordi, testo con sillabe e rime, motivo, ingresso e cambi di tonalità.'],
+  ['#splay','Ascolta il brano','Ascolta la sezione o tutto il brano. «Esporta» in alto salva MIDI, audio, PDF e partitura.']],
+ all:[['#pday','La sfida del giorno','Ogni giorno un piccolo compito di composizione. Le sfide accettate finiscono nel tuo diario.'],
+  ['#pquiz','Allenamento d\'ascolto','Ascolta e indovina il giro o il grado: tre livelli, dal facile al difficile.'],
+  ['#psatb','Quattro voci e contrappunto','Scrivi come nei corali di Bach o alla maniera di Fux: ti dico se rispetti le regole.']],
+ ana:[['#pan','Analizza una canzone','Scrivi gli accordi di un brano (anche in inglese) e premi «Analizza»: gradi, prestiti e giri famosi nascosti.'],
+  ['#pauth','Analisi d\'autore','Brani di Bach, Beethoven, i Beatles e altri, accordo per accordo, da ascoltare mentre leggi.'],
+  ['#pjazz','Jazz e temperamenti','Estensioni e sostituzioni jazz, e come suonava la musica con le accordature antiche.']]};
+var CO=null;
+function coachMaybe(){if(CO||!COACH[VIEW])return;if(!lsG(WELK)||lsG('ruota.coach.off')||lsG(COK+VIEW))return;
+ if(document.querySelector('dialog[open]')){var v0=VIEW;setTimeout(function(){if(VIEW===v0)coachMaybe()},1000);return}
+ CO={v:VIEW,i:0};coachShow()}
+function coachEnd(done){var b=$('coachb');if(b)b.remove();document.querySelectorAll('.coachon').forEach(function(e){e.classList.remove('coachon')});if(CO&&done)lsS(COK+CO.v,'1');CO=null;window.removeEventListener('resize',coachPos);window.removeEventListener('scroll',coachPos,true)}
+function coachVis(el){if(!el)return false;var r=el.getBoundingClientRect();return r.width>0&&r.height>0}
+function coachShow(){if(!CO)return;if(VIEW!==CO.v){coachEnd(false);return}var L=COACH[CO.v];
+ while(CO.i<L.length&&!coachVis(document.querySelector(L[CO.i][0])))CO.i++;
+ if(CO.i>=L.length){coachEnd(true);return}
+ var st0=L[CO.i],el=document.querySelector(st0[0]),last=!L.slice(CO.i+1).some(function(x){return coachVis(document.querySelector(x[0]))});
+ document.querySelectorAll('.coachon').forEach(function(e){e.classList.remove('coachon')});el.classList.add('coachon');
+ var b=$('coachb');if(!b){b=document.createElement('div');b.id='coachb';b.className='coachb';b.setAttribute('role','dialog');b.setAttribute('aria-live','polite');document.body.appendChild(b);
+  b.addEventListener('click',function(e){var a=e.target.closest('button');if(!a)return;if(a.dataset.a==='skip')coachEnd(true);else{CO.i++;coachShow()}});
+  window.addEventListener('resize',coachPos);window.addEventListener('scroll',coachPos,true)}
+ var n=L.filter(function(x){return coachVis(document.querySelector(x[0]))}).length,k=L.slice(0,CO.i).filter(function(x){return coachVis(document.querySelector(x[0]))}).length+1;
+ b.setAttribute('aria-label',st0[1]);
+ b.innerHTML='<p class="coachk">'+k+' di '+n+'</p><b>'+esc(st0[1])+'</b><p>'+esc(st0[2])+'</p><div class="coacha"><button type="button" class="sm" data-a="skip">'+(last?'Chiudi':'Salta')+'</button>'+(last?'<button type="button" class="sm on" data-a="skip">Ho capito</button>':'<button type="button" class="sm on" data-a="next">Avanti</button>')+'</div>';
+ var r=el.getBoundingClientRect(),th=($('transport')&&!$('transport').hidden)?$('transport').getBoundingClientRect().height:0;
+ if(r.top<70||r.bottom>innerHeight-th-10)el.scrollIntoView({block:r.height>innerHeight*.6?'start':'center'});
+ coachPos();var f=b.querySelector('button.on');if(f)f.focus({preventScroll:true})}
+function coachPos(){var b=$('coachb');if(!b||!CO)return;var L=COACH[CO.v],el=L[CO.i]&&document.querySelector(L[CO.i][0]);if(!el)return;
+ var r=el.getBoundingClientRect(),bw=b.offsetWidth,bh=b.offsetHeight,tp=$('transport'),th=tp&&!tp.hidden?tp.getBoundingClientRect().height:0,lim=innerHeight-th-8,y;
+ if(r.height>innerHeight*.45)y=Math.max(8,Math.min(r.bottom,lim)-bh-16);else if(r.bottom+12+bh<=lim)y=r.bottom+12;else if(r.top-12-bh>=8)y=r.top-12-bh;else y=Math.max(8,Math.min(lim-bh,r.top+Math.min(r.height,lim-r.top)-bh-12));
+ var x=Math.max(8,Math.min(innerWidth-bw-8,r.left+Math.min(24,r.width/4)));b.style.left=x+'px';b.style.top=y+'px'}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&CO){coachEnd(true)}});
+setTimeout(function(){if(lsG(WELK)){coachMaybe();return}if(/^#brano=/.test(location.hash)){lsS(WELK,'1');return}if(document.querySelector('dialog[open]'))return;welOpen()},900);
+var V41=1;
 
 renderPicker();
 const h0=P.findIndex(p=>'#'+p.id===location.hash);
