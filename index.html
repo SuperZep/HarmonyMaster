@@ -564,12 +564,30 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 .mmmet{margin-top:16px;font-size:13px;color:var(--mut)}.mmmet summary{cursor:pointer;color:var(--ink);font-weight:600}
 .mmmet li{margin:4px 0}.mmsrcs a{color:inherit}
 @media (max-width:760px){.mmkey{grid-template-columns:1fr}.mmbar{grid-template-columns:64px 1fr 84px}}
+/* v45 (app v3.7): Analizza a menu */
+.vdrop{position:relative;display:flex}.vdrop>#anab{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%}
+.vcar{font-size:.8em;transition:transform .15s}#anab[aria-expanded=true] .vcar{transform:rotate(180deg)}
+.vmenu{position:absolute;z-index:60;top:calc(100% + 8px);left:0;min-width:290px;display:flex;flex-direction:column;gap:2px;padding:6px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);box-shadow:0 12px 32px rgba(0,0,0,.35)}
+.vmenu[hidden]{display:none}
+.views .vmenu button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:48px;height:auto;padding:8px 12px;border-radius:10px;text-align:left;color:var(--ink);background:transparent;font:600 15px Inter,sans-serif;line-height:1.2;white-space:normal}
+.views .vmenu button small{font:400 13px Inter,sans-serif;color:var(--mut)}
+.views .vmenu button:hover,.views .vmenu button:focus-visible{background:color-mix(in srgb,var(--ink) 10%,transparent)}
+.views .vmenu button[aria-checked=true]{box-shadow:inset 3px 0 0 var(--maj)}.views .vmenu button[aria-checked=true]::after{content:'✓';position:absolute;right:16px;color:var(--maj)}
+.views .vmenu button{position:relative;padding-right:34px}
+.anatabs{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+.anatabs button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.anatabs button[aria-current]{border-color:var(--maj);color:var(--maj);font-weight:700}
+.anatabs button:focus-visible{outline:3px solid var(--min);outline-offset:2px}
+@media(max-width:700px),(max-height:500px) and (max-width:1000px){
+.vmenu{left:auto;right:0;min-width:0;width:min(300px,calc(100vw - 24px))}
+.anatabs{position:sticky;top:0;z-index:20;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px 12px;padding:8px 12px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.anatabs::-webkit-scrollbar{display:none}.anatabs button{flex:none;min-height:38px;padding:0 12px;font-size:14px;white-space:nowrap}}
 </style>
 </head>
 <body>
 <header class="top">
-<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v3.6</span></h1>
-<nav class="views" id="views" aria-label="Spazi dell'app"><button type="button" data-v="esp" aria-current="page">Esplora</button><button type="button" data-v="comp">Componi</button><button type="button" data-v="all">Allena</button><button type="button" data-v="ana">Analizza</button></nav>
+<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v3.7</span></h1>
+<nav class="views" id="views" aria-label="Spazi dell'app"><button type="button" data-v="esp" aria-current="page">Esplora</button><button type="button" data-v="comp">Componi</button><button type="button" data-v="all">Allena</button><div class="vdrop" id="anadrop"><button type="button" data-v="ana" id="anab" aria-haspopup="true" aria-expanded="false" aria-controls="anamenu">Analizza<span class="vcar" aria-hidden="true">▾</span></button><div class="vmenu" id="anamenu" role="menu" aria-label="Parti di Analizza" hidden></div></div></nav>
 <div class="htools"><button class="tog" id="inst" type="button" hidden>Installa l'app</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guida" title="Guida e storie di armonia">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Nomi delle note">Do Re Mi</button><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colori dell'app" title="Colori dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
 <main class="app view" id="vesp" aria-label="Esplora">
@@ -797,6 +815,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <p class="gt">Tocca una nota del contrappunto e spostala con ▲ ▼ o con le frecce; tocca un punto vuoto del pentagramma in alto per mettere lì la nota. Ogni clic su «Proponi una soluzione» ne scrive una diversa.</p>
 <div id="cpres" aria-live="polite"></div></section>
 </main><main class="view all" id="vana" aria-label="Analizza" hidden>
+<nav class="anatabs" id="anatabs" aria-label="Parti di Analizza"></nav>
 <section id="pan" class="card wide" aria-labelledby="han"><h2 class="vh2" id="han">Analizza una canzone</h2>
 <p class="hint2">Scrivi gli accordi di un brano, con le sigle inglesi (C, Am, F7) o italiane (Do, Lam, Fa7), separati da spazi o battute. Trovo la tonalità, i gradi, i prestiti, le dominanti secondarie e i giri famosi nascosti.</p>
 <textarea id="atext" class="ta" aria-label="Accordi della canzone da analizzare" rows="3" placeholder="Es.: Do Lam Fa Sol | Do Mi7 Lam Fa"></textarea>
@@ -898,6 +917,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <li><b>Armonia a quattro voci</b>: soprano, contralto, tenore e basso su un esercizio, sul tuo giro o su una sezione. «Suonato da» fa ascoltare le stesse quattro voci al quartetto d'archi, ai sax, agli ottoni o alla big band. Sposta le note con ▲ ▼: l'app segnala quinte e ottave parallele, sensibile e settima non risolte, voci incrociate. «Soluzione» propone una versione corretta. Con il <b>basso continuo</b> parti da un basso cifrato (6, 6/4, 7, 4/3…) e lo realizzi a quattro voci.</li>
 <li><b>Contrappunto di specie</b>: scrivi una voce sopra un cantus firmus, dalla prima alla quinta specie di Fux, con correzione e soluzioni sempre diverse.</li></ul></details>
 <details class="gsec"><summary>7. Analizza</summary><ul>
+<li><b>Il menu «Analizza ▾»</b>: la pagina è divisa in quattro parti (Canzone, Melodia, Autori e jazz, Temperamenti) e ne mostra una alla volta. La scegli dal menu in alto o dalla fila di pulsanti in cima alla pagina; l'app ricorda l'ultima che hai aperto.</li>
 <li><b>Analizza una canzone</b>: scrivi gli accordi (C Am F G oppure Do Lam Fa Sol). L'app trova tonalità, gradi, accordi presi in prestito e giri famosi nascosti.</li>
 <li><b>Cosa rende memorabile una melodia</b>: tabella statistica su 28 melodie celebri confrontate con 1.505 canti popolari, i risultati degli studi su pop e rock, e «Analizza la melodia» per confrontare la tua con la zona dei successi.</li>
 <li><b>Analisi d'autore</b>: Bach, Beethoven, Beatles, «Autumn Leaves» e Cohen spiegati accordo per accordo mentre suonano.</li>
@@ -1929,9 +1949,9 @@ function setView(v){
  $(v==='comp'?'comp-chips':'esp-chips').append($('chips'));$(v==='comp'?'comp-lab':'esp-lab').append($('lab'));
  $('splay').hidden=v!=='comp';$('mid').hidden=v!=='esp';$('play').hidden=v==='all'||v==='ana';$('credits').hidden=v!=='esp';$('songbar').hidden=v!=='comp';
  if(v==='comp')selSec(ssel);else{$('lab').hidden=!P[st.i].lab;if(st.i===LAB)renderLab()}
- btn();updUse();window.scrollTo(0,0);document.body.classList.toggle('compv',v==='comp');document.documentElement.classList.toggle('fite',v==='esp');if(typeof fitEsp==='function')fitEsp();if(typeof coachMaybe==='function')setTimeout(coachMaybe,700);if(typeof tzShow==='function')tzShow(v==='esp');if(typeof fitComp==='function')requestAnimationFrame(fitComp);
+ if(typeof anaApply==='function')anaApply(v);btn();updUse();window.scrollTo(0,0);document.body.classList.toggle('compv',v==='comp');document.documentElement.classList.toggle('fite',v==='esp');if(typeof fitEsp==='function')fitEsp();if(typeof coachMaybe==='function')setTimeout(coachMaybe,700);if(typeof tzShow==='function')tzShow(v==='esp');if(typeof fitComp==='function')requestAnimationFrame(fitComp);
 }
-$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
+$('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='anab'){if(typeof anaMenu==='function')anaMenu();else setView('ana');return}if(b.dataset.ag){if(typeof anaGo==='function')anaGo(b.dataset.ag);return}if(b.dataset.v)setView(b.dataset.v)});
 $('stl').addEventListener('click',e=>{const b=e.target.closest('.blk');if(!b)return;if(b.id==='sadd2')addSec();else selSec(+b.dataset.s)});
 $('mkcustom').addEventListener('click',()=>{const sc=song[ssel];if(!sc)return;sc.c=curRel(sc);sc.p='laboratorio';saveSong();selSec(ssel)});
 $('useadd').addEventListener('click',()=>{if(song.length>=16){alert2('Il brano ha già 16 sezioni.');setView('comp');return}const p=P[st.i],sc={n:'Strofa',p:p.id,r:2,k:0};if(p.lab)sc.c=lab.map(c=>c.slice());song.splice(ssel+1,0,sc);ssel++;saveSong();setView('comp');alert2(`«${p.lab?'Il tuo giro':p.name}» aggiunto al brano come Strofa (sezione ${ssel+1}).`)});
@@ -1964,7 +1984,7 @@ document.addEventListener('keydown',e=>{const t=e.target,typing=t.closest&&t.clo
  if(e.key===' '&&!t.closest('button,a,#fig')){if(VIEW==='comp')$('splay').click();else if(VIEW==='esp')$('play').click();e.preventDefault()}});
 /* spiegazioni a richiesta */
 document.querySelectorAll('.hint2').forEach(p=>{const d=document.createElement('details');d.className='howto';d.innerHTML='<summary>Come funziona</summary>';p.replaceWith(d);d.append(p)});
-(function(){[['vall',{pday:'Sfida',pquiz:'Ascolto',psatb:'4 voci',pcp:'Contrappunto'}],['vana',{pan:'Canzone',pmemo:'Melodia',pauth:'Autori',pjazz:'Jazz',ptemp:'Temperamenti'}]].forEach(([vid,L])=>{const v=$(vid);if(!v)return;const n=document.createElement('nav');n.className='alljump';n.setAttribute('aria-label','Vai a');
+(function(){[['vall',{pday:'Sfida',pquiz:'Ascolto',psatb:'4 voci',pcp:'Contrappunto'}]].forEach(([vid,L])=>{const v=$(vid);if(!v)return;const n=document.createElement('nav');n.className='alljump';n.setAttribute('aria-label','Vai a');
  Object.keys(L).forEach(id=>{if(!$(id))return;const b=document.createElement('button');b.type='button';b.textContent=L[id];b.dataset.to=id;n.appendChild(b)});v.insertBefore(n,v.firstChild);
  n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){n.querySelectorAll('button').forEach(b=>{const on=b.dataset.to===e.target.id;b.classList.toggle('on',on);if(on&&n.offsetParent)n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})})}})},{rootMargin:'-70px 0px -60% 0px'});Object.keys(L).forEach(id=>$(id)&&io.observe($(id)))}})})();
@@ -3141,7 +3161,7 @@ $('tzclr').addEventListener('click',function(){TZ.trail=[];tzInfo();if(TZ.api)TZ
 $('tzplay').addEventListener('click',function(){var path=tzPath();if(!path.length)return;if(!TZ.trail.length){if(!st.playing)play();return}if(st.playing&&st.queue===TZ.q){stop();return}var items=TZ.trail.map(function(x){var q=x.mi?'m':'';return{ch:mkCh(x.r,q,st.tonic,false),beats:4}});TZ.q=items;playQueue(items,true,function(k){TZ.pi=k})});
 $('tzuse').addEventListener('click',function(){if(!TZ.trail.length)return;if(TZ.trail.length>12)alert2('Nel brano entrano al massimo 12 accordi: porto i primi 12 del percorso.');toLab(TZ.trail.slice(0,12).map(function(x){return{pc:x.r,q:x.mi?'m':''}}),TZ.trail[0].r)});
 document.addEventListener('visibilitychange',function(){if(!document.hidden&&TZ.vis&&TZ.api)TZ.api.start()});
-function goSpecial(id){if(id==='temp'||id==='satb'||id==='cp'){setView(id==='temp'?'ana':'all');var el=$(id==='temp'?'ptemp':id==='cp'?'pcp':'psatb');if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},60);if(id==='temp')setTimeout(function(){tmGo(1)},300)}else if(id==='tz'){setView('esp');tzSeg('vtz')}}
+function goSpecial(id){if(id==='temp')ANAG='temp';if(id==='temp'||id==='satb'||id==='cp'){setView(id==='temp'?'ana':'all');var el=$(id==='temp'?'ptemp':id==='cp'?'pcp':'psatb');if(el)setTimeout(function(){el.scrollIntoView({behavior:'smooth',block:'start'})},60);if(id==='temp')setTimeout(function(){tmGo(1)},300)}else if(id==='tz'){setView('esp');tzSeg('vtz')}}
 tmDraw();tzInfo();
 
 /* ---------- v28: basso continuo ---------- */
@@ -4594,7 +4614,7 @@ function welOpen(){var d=$('welc');if(!d.open){if(d.showModal)d.showModal();else
 function welClose(){var d=$('welc');lsS(WELK,'1');lsS('ruota.guide','1');if(d.open){if(d.close)d.close();else d.removeAttribute('open')}}
 $('welc').addEventListener('click',function(e){var b=e.target.closest('.welc');if(!b)return;var v=b.dataset.go;welClose();
  if(v==='comp'){setView('comp');setTimeout(function(){if(VIEW==='comp'&&!$('wiz').open&&typeof wzOpen==='function')wzOpen(0)},450)}
- else{setView(v)}});
+ else{if(v==='ana')ANAG='can';setView(v)}});
 $('welx').addEventListener('click',welClose);
 $('welc').addEventListener('cancel',function(e){e.preventDefault();welClose()});
 $('welself').addEventListener('click',function(){lsS('ruota.coach.off','1');welClose()});
@@ -4613,10 +4633,12 @@ var COACH={
  all:[['#pday','La sfida del giorno','Ogni giorno un piccolo compito di composizione. Le sfide accettate finiscono nel tuo diario.'],
   ['#pquiz','Allenamento d\'ascolto','Ascolta e indovina il giro o il grado: tre livelli, dal facile al difficile.'],
   ['#psatb','Quattro voci e contrappunto','Scrivi come nei corali di Bach o alla maniera di Fux: ti dico se rispetti le regole.']],
- ana:[['#pan','Analizza una canzone','Scrivi gli accordi di un brano (anche in inglese) e premi «Analizza»: gradi, prestiti e giri famosi nascosti.'],
+ ana:[['#anab','Quattro parti','Analizza è divisa in quattro parti: Canzone, Melodia, Autori e jazz, Temperamenti. Tocca «Analizza ▾» per sceglierne una.'],
+  ['#anatabs','Cambia parte','Da qui passi da una parte all\'altra senza riaprire il menu.'],
+  ['#pan','Analizza una canzone','Scrivi gli accordi di un brano (anche in inglese) e premi «Analizza»: gradi, prestiti e giri famosi nascosti.'],
   ['#pmemo','Cosa rende memorabile una melodia','Una tabella statistica su 28 melodie celebri, gli studi su pop e rock e un controllo della tua melodia con gli stessi criteri.'],
   ['#pauth','Analisi d\'autore','Brani di Bach, Beethoven, i Beatles e altri, accordo per accordo, da ascoltare mentre leggi.'],
-  ['#pjazz','Jazz e temperamenti','Estensioni e sostituzioni jazz, e come suonava la musica con le accordature antiche.']]};
+  ['#ptemp','Temperamenti storici','Come suonava la musica con le accordature antiche.']]};
 var CO=null;
 function coachMaybe(){if(CO||!COACH[VIEW])return;if(!lsG(WELK)||lsG('ruota.coach.off')||lsG(COK+VIEW))return;
  if(document.querySelector('dialog[open]')){var v0=VIEW;setTimeout(function(){if(VIEW===v0)coachMaybe()},1000);return}
@@ -4653,6 +4675,31 @@ function fitEsp(){var m=$('vesp');if(!m||m.hidden)return;var t=m.getBoundingClie
 var V42=1;
 var MMD={"S":{"rng":{"f":[9.0,12.0,13.0],"e":[10.0,12.0,14.0],"p":0.3218},"rep":{"f":[0.079,0.137,0.24],"e":[0.111,0.2,0.304],"p":0.0665},"step":{"f":[0.413,0.517,0.614],"e":[0.36,0.478,0.594],"p":0.3997},"leap":{"f":[0.056,0.094,0.175],"e":[0.064,0.114,0.167],"p":0.5906},"rev":{"f":[0.714,1.0,1.0],"e":[0.5,0.833,1.0],"p":0.2233},"motif":{"f":[0.398,0.667,0.787],"e":[0.0,0.308,0.6],"p":0.0001},"clim":{"f":[0.136,0.414,0.568],"e":[0.177,0.348,0.621],"p":0.6758},"pcs":{"f":[5.0,6.0,7.0],"e":[6.0,6.0,7.0],"p":0.3181},"stab":{"f":[0.609,0.745,0.75],"e":[0.5,0.75,0.75],"p":0.688},"lng":{"f":[2.0,2.45,3.031],"e":[1.418,1.783,2.256],"p":0.0001},"mean":{"f":[1.852,2.217,2.672],"e":[1.818,2.148,2.552],"p":0.4324},"fin":{"f":0.857,"e":0.687,"p":0.063},"fph":{"disc":0.301,"arco":0.226,"asc":0.248,"valle":0.218,"piatto":0.008},"fphn":133,"eph":{"asc":0.255,"disc":0.286,"arco":0.284,"valle":0.163,"piatto":0.011},"ephn":10338,"nE":1575,"nEM":1505,"nF":28},"R":[["Inno alla gioia","Beethoven, Sinfonia n. 9",1824,"classica",12,0.7,0.03,1.0,0.94,0.05,1,5,0.23,62,"Quasi tutta per gradi congiunti su cinque note; l'unico salto, al Sol grave, chiude la frase centrale."],["Ah! vous dirai-je, maman (Twinkle)","canzone francese",1761,"infanzia",9,0.46,0.1,null,1.0,0.09,1,6,0.44,42,"Salto di quinta in apertura, poi discesa a gradini: il modello «salta e ritorna»."],["Greensleeves","tradizionale inglese",1580,"folk",15,0.65,0.04,0.0,1.0,0.53,1,9,0.08,72,"Minore con la sensibile alzata e ritmo puntato; il ritornello attacca dal culmine."],["Per Elisa","Beethoven",1810,"classica",16,0.44,0.32,0.82,0.8,0.01,1,7,0.0,35,"L'oscillazione di semitono Mi–Re♯ è una firma che si riconosce in mezzo secondo."],["Eine kleine Nachtmusik","Mozart",1787,"classica",12,0.06,0.41,0.83,0.0,0.41,0,6,0.0,18,"Arpeggio dell'accordo e pause: più un segnale che un canto, e infatti pochissimi gradi congiunti."],["Largo «Dal nuovo mondo»","Dvořák, Sinfonia n. 9",1893,"classica",7,0.57,0.0,null,0.73,0.05,1,4,0.14,22,"Quattro note diverse in una quinta: la semplicità di uno spiritual."],["Ninna nanna (Wiegenlied)","Brahms",1868,"classica",12,0.36,0.18,0.86,0.49,0.16,1,7,0.12,51,"Terze ribattute che cullano; il culmine arriva nella seconda frase."],["Amazing Grace","inno americano (New Britain)",1835,"spiritual/inno",12,0.25,0.16,0.25,0.67,0.48,1,5,0.09,33,"Pentatonica: sui primi tempi solo note dell'accordo di tonica."],["Happy Birthday","Hill (Good Morning to All)",1893,"popolare",12,0.46,0.21,1.0,0.32,0.56,1,7,0.17,25,"L'estensione si allarga frase dopo frase fino al salto d'ottava."],["Auld Lang Syne","tradizionale scozzese",1788,"folk",14,0.52,0.07,null,0.4,0.45,1,5,0.21,30,"Pentatonica con il culmine al centro, poi ritorno sereno alla tonica."],["When the Saints Go Marching In","spiritual americano",1896,"spiritual/inno",7,0.52,0.06,1.0,0.38,0.1,1,5,0.1,32,"Quattro note di chiamata in levare dopo la pausa, ripetute tre volte."],["Oh! Susanna","Foster",1848,"popolare",9,0.54,0.02,null,0.85,0.07,1,6,0.22,55,"La stessa frase tre volte: cambia solo la chiusa."],["Jingle Bells (ritornello)","Pierpont",1857,"popolare",7,0.26,0.06,1.0,0.76,0.15,1,5,0.58,51,"58% di note ribattute: il gancio è il ritmo, non l'altezza."],["Astro del ciel (Stille Nacht)","Gruber",1818,"spiritual/inno",17,0.42,0.11,0.5,0.65,0.75,1,7,0.11,46,"Culmine tardivo (75% del passo) e lunga discesa finale."],["Fra Martino (Frère Jacques)","canone francese",1780,"infanzia",14,0.52,0.16,0.67,0.62,0.52,1,6,0.13,32,"Ogni battuta si ripete due volte: la ripetizione è la forma."],["Nell'antro del re della montagna","Grieg, Peer Gynt",1875,"classica",12,0.44,0.08,1.0,0.77,0.73,0,8,0.0,26,"Un motivo per gradi ripetuto con insistenza; il culmine arriva tardi."],["Il mattino","Grieg, Peer Gynt",1875,"classica",9,0.61,0.09,1.0,0.58,0.65,1,5,0.0,24,"Pentatonica che ondeggia tra due note e si apre in un arco."],["Minuetto in sol","Petzold (Quaderno di A. M. Bach)",1725,"classica",13,0.71,0.17,0.71,0.89,0.2,1,7,0.06,64,"Sequenze: lo stesso disegno spostato di grado."],["La primavera (I mov.)","Vivaldi",1725,"classica",7,0.59,0.09,null,0.74,0.28,0,5,0.27,23,"Note ribattute e risposta a eco, come il canto degli uccelli che descrive."],["Marcia alla turca","Mozart, Sonata K 331",1783,"classica",16,0.82,0.05,1.0,0.78,0.89,0,8,0.0,23,"Girandola per gradi congiunti che sale fino al culmine finale."],["La Marsigliese","Rouget de Lisle",1792,"inno",12,0.12,0.18,1.0,0.0,0.38,1,7,0.29,18,"Arpeggio ascendente di quarta: un appello più che un canto."],["God Save the King","inno britannico",1745,"inno",10,0.7,0.03,null,0.39,0.86,1,7,0.2,41,"Culmine nella seconda metà, con la seconda frase che risale in progressione."],["Bella ciao","canto popolare italiano",1945,"folk",13,0.55,0.18,0.5,0.36,0.59,1,6,0.13,39,"Ripetizione insistita della stessa cellula e culmine nel ritornello."],["Yankee Doodle","canto americano",1775,"popolare",10,0.63,0.07,1.0,0.68,0.64,1,7,0.15,28,"Tutta su poche note centrali, gradi congiunti e ritmo di marcia."],["London Bridge","filastrocca inglese",1744,"infanzia",9,0.74,0.13,1.0,0.67,0.05,1,6,0.04,24,"Una discesa di tre note ripetuta più volte, culmine subito."],["Mary Had a Little Lamb","filastrocca americana",1830,"infanzia",7,0.56,0.0,null,0.54,0.42,1,4,0.36,26,"Tre note per metà della melodia."],["Old MacDonald","canto americano",1917,"infanzia",9,0.33,0.25,1.0,0.96,0.27,1,5,0.42,25,"Note ribattute e frase ripetuta quasi identica."],["Row, Row, Row Your Boat","canto americano",1852,"infanzia",12,0.38,0.12,1.0,0.0,0.51,1,5,0.42,27,"Ascesa lenta, culmine a metà e discesa in terzine."]]};
 var V43=1;
+/* ===== v45 (app v3.7): Analizza divisa in parti, menu a tendina ===== */
+var ANAG=null;
+var ANAGR=[['can','Canzone','Accordi di un brano: gradi, prestiti, giri nascosti',['pan']],['mel','Melodia','Cosa rende memorabile una melodia',['pmemo']],['aut','Autori e jazz','Brani d\'autore accordo per accordo, armonia jazz',['pauth','pjazz']],['temp','Temperamenti','Accordature storiche da ascoltare',['ptemp']]];
+function anaCur(){var g=ANAG||lsG('ruota.anag')||'can';return ANAGR.some(function(x){return x[0]===g})?g:'can'}
+function anaApply(v){if(v&&v!=='ana'){anaMenu(false);return}var g=anaCur();ANAG=g;
+ ANAGR.forEach(function(x){x[3].forEach(function(id){var e=$(id);if(e)e.hidden=x[0]!==g})});
+ document.querySelectorAll('#anamenu button').forEach(function(b){b.setAttribute('aria-checked',b.dataset.ag===g?'true':'false')});
+ document.querySelectorAll('#anatabs button').forEach(function(b){if(b.dataset.ag===g){b.setAttribute('aria-current','true');var t=$('anatabs');if(t.scrollWidth>t.clientWidth)t.scrollLeft=b.offsetLeft-t.clientWidth/2+b.offsetWidth/2}else b.removeAttribute('aria-current')});
+ var L=ANAGR.filter(function(x){return x[0]===g})[0];$('vana').setAttribute('aria-label','Analizza: '+L[1])}
+function anaGo(g,keep){ANAG=g;lsS('ruota.anag',g);anaMenu(false,!keep);if(VIEW!=='ana')setView('ana');else{anaApply('ana');window.scrollTo(0,0)}}
+function anaMenu(open,focusBtn){var m=$('anamenu'),b=$('anab');if(open===undefined)open=m.hidden;
+ if(!open){if(!m.hidden){m.hidden=true;b.setAttribute('aria-expanded','false');if(focusBtn)b.focus()}return}
+ anaApply('ana');m.hidden=false;b.setAttribute('aria-expanded','true');
+ var c=m.querySelector('[aria-checked=true]')||m.querySelector('button');if(c)c.focus()}
+(function(){var m=$('anamenu'),t=$('anatabs');
+ ANAGR.forEach(function(x){var b=document.createElement('button');b.type='button';b.setAttribute('role','menuitemradio');b.dataset.ag=x[0];b.innerHTML='<span>'+x[1]+'</span><small>'+x[2]+'</small>';m.appendChild(b);
+  var c=document.createElement('button');c.type='button';c.dataset.ag=x[0];c.textContent=x[1];t.appendChild(c)});
+ t.addEventListener('click',function(e){var b=e.target.closest('button');if(b)anaGo(b.dataset.ag,1)});
+ document.addEventListener('click',function(e){if(!m.hidden&&!e.target.closest('#anadrop'))anaMenu(false)});
+ m.addEventListener('keydown',function(e){var bs=[].slice.call(m.querySelectorAll('button')),i=bs.indexOf(document.activeElement);
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();bs[(i+(e.key==='ArrowDown'?1:-1)+bs.length)%bs.length].focus()}
+  else if(e.key==='Home'||e.key==='End'){e.preventDefault();bs[e.key==='Home'?0:bs.length-1].focus()}
+  else if(e.key==='Escape'||e.key==='Tab'){if(e.key==='Escape')e.preventDefault();anaMenu(false,e.key==='Escape')}});
+ $('anab').addEventListener('keydown',function(e){if(e.key==='ArrowDown'){e.preventDefault();anaMenu(true)}else if(e.key==='Escape')anaMenu(false)});
+ anaApply(VIEW)})();
 /* ===== v43 (app v3.5): Cosa rende memorabile una melodia ===== */
 (function(){
 var S=MMD.S,R=MMD.R,IVN=['unisono','semitono','tono','terza minore','terza maggiore','quarta','tritono','quinta','sesta minore','sesta maggiore','settima minore','settima maggiore','ottava','nona minore','nona','decima minore','decima maggiore','undicesima','undicesima aumentata','dodicesima','tredicesima minore','tredicesima','quattordicesima minore','quattordicesima','due ottave'];
