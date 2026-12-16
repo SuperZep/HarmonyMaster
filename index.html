@@ -600,11 +600,67 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 .vmenu{left:auto;right:0;min-width:0;width:min(300px,calc(100vw - 24px))}
 .anatabs{position:sticky;top:0;z-index:20;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px 12px;padding:8px 12px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .anatabs::-webkit-scrollbar{display:none}.anatabs button{flex:none;min-height:38px;padding:0 12px;font-size:14px;white-space:nowrap}}
+/* v47 (app v4.0) */
+.tsegw{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.tseg{flex-wrap:wrap;row-gap:4px;max-width:100%}
+.tsegx{align-items:center;font-size:12px}.tsegx .tsegl{font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:0 8px 0 4px}
+.tsegx button{font-size:12px}
+.fends{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}.fends .h3s{margin-bottom:4px}
+.ptabs{display:none}
+.pickw{position:relative;display:flex;align-items:center;gap:4px}.pickw .picker{flex:1;min-width:0;scrollbar-width:none}.pickw .picker::-webkit-scrollbar{display:none}
+.pkar{flex:none;width:34px;height:34px;margin-top:12px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:600 20px/1 Inter,sans-serif;cursor:pointer;display:none;align-items:center;justify-content:center;padding:0 0 2px}
+.pickw.ovf .pkar{display:flex}.pkar:disabled{opacity:.3;cursor:default}.pkar:not(:disabled):hover{border-color:var(--ink)}
+.pickw.ovf.atr .picker{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+.pickw.ovf.atl .picker{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px);mask-image:linear-gradient(90deg,transparent,#000 48px)}
+.pickw.ovf.atl.atr .picker{-webkit-mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,transparent,#000 48px,#000 calc(100% - 48px),transparent)}
+.prog .gtop{align-items:baseline;flex-wrap:wrap;gap:4px 12px}
+.prts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:8px 0 12px}
+.prt{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.prt b{font:800 28px/1.05 Inter,sans-serif;color:var(--maj);font-variant-numeric:tabular-nums}.prt b i{font-style:normal;font-size:18px;color:var(--mut)}
+.prt span{font-size:13px;font-weight:600}.prt small{font-size:12px;color:var(--mut);line-height:1.3}
+.prdays{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;margin:0 0 12px;max-width:520px}
+.prd{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10px;color:var(--mut)}
+.prd i{display:block;width:100%;aspect-ratio:1;max-width:26px;border-radius:6px;background:var(--line)}
+.prd.l1 i{background:color-mix(in srgb,var(--maj) 35%,var(--bg2))}.prd.l2 i{background:color-mix(in srgb,var(--maj) 65%,var(--bg2))}.prd.l3 i{background:var(--maj)}
+.prd.now{color:var(--ink);font-weight:700}.prd.now i{outline:2px solid var(--ink);outline-offset:1px}
+.prlv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+.prr{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:40px}.prn{font-size:14px;font-weight:600;min-width:140px}
+.prps{display:flex;gap:4px;flex-wrap:wrap}
+.prp{min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mut);font:500 13px Inter,sans-serif;cursor:pointer}
+.prp small{font-size:11px;opacity:.85}.prp.go{color:var(--ink);border-color:color-mix(in srgb,var(--ink) 40%,var(--line))}.prp.ok{color:var(--maj);border-color:var(--maj);font-weight:700}
+.prp:focus-visible,.pkar:focus-visible{outline:3px solid var(--min);outline-offset:2px}
+.prbar{flex:1;max-width:180px;height:8px;border-radius:99px;background:var(--line);overflow:hidden}.prbar i{display:block;height:100%;background:var(--maj);border-radius:99px}
+.prnext{display:flex;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--maj) 10%,var(--bg));border:1px solid color-mix(in srgb,var(--maj) 40%,var(--line))}
+.prnext>div{flex:1;min-width:200px}.prnext b{display:block;font-size:16px}.prnext p{margin:2px 0 0}.prk{display:block;font:600 11px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--maj);margin-bottom:2px}
+@media(max-width:900px){.prts{grid-template-columns:repeat(2,minmax(0,1fr))}.prlv{grid-template-columns:1fr}}
+@media(max-width:700px),(max-height:500px) and (max-width:1000px){
+.ptabs{display:flex;position:sticky;top:0;z-index:25;gap:4px;margin:10px -12px 10px;padding:8px 12px;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.ptabs button{flex:1 1 0;min-width:0;min-height:42px;padding:0 4px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:500 14px Inter,sans-serif;white-space:nowrap;cursor:pointer}
+.ptabs button[aria-selected=true]{background:var(--ink);color:var(--bg);font-weight:700;border-color:var(--ink)}
+.ptabs button:focus-visible{outline:3px solid var(--min);outline-offset:2px}
+#cgrid[data-pt=acc] .cmid,#cgrid[data-pt=mel] .cleft,#cgrid[data-pt=txt] .cleft,#cgrid[data-pt=txt] .cmid,#cgrid[data-pt=for] .cleft,#cgrid[data-pt=for] .cmid{display:none!important}
+#cgrid[data-pt=acc] .ctools,#cgrid[data-pt=mel] .ctools{margin-top:12px}
+#cgrid:not([data-pt=""]) #tabs{display:none}
+#cgrid[data-pt] .ccol{margin-top:0}
+/* testata del brano più bassa */
+.songtop{padding:10px 12px}.songtop>.songbar{margin-bottom:6px}
+.sthead{gap:4px 8px}.sthead .vh2{font-size:18px!important;margin:0}.sthead #ssum{font-size:12px;flex:1 1 auto}.sthead #curvelg{display:none}
+.stmenu{flex:1 1 100%;flex-wrap:wrap;gap:6px;margin:2px 0 0}
+.stmenu>*{flex:none}.stmenu .sm,.stmenu summary.sm{min-height:36px;padding:0 10px;font-size:13px;white-space:nowrap}.stmenu select{min-height:36px}
+.curvebox{height:28px}#curvemsg{display:none}
+/* titoli */
+.vh2,.view.all h2,.view.comp h2,.h3s,.sgt,dialog h2{font-family:Inter,sans-serif!important;letter-spacing:-.01em}
+.vh2{font-size:20px!important;font-weight:800;line-height:1.2}
+.view.all h2,.view.comp h2{font-size:20px}
+.h3s{font-size:15px;font-weight:700}.sgt{font-size:18px;font-weight:800}
+
+.prts{gap:8px}.prt{padding:8px 10px}.prt b{font-size:24px}.prn{min-width:0;flex:1 1 100%;font-size:13px}.prr{gap:4px 8px}
+}
 </style>
 </head>
 <body>
 <header class="top">
-<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v3.8</span></h1>
+<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v4.0</span></h1>
 <nav class="views" id="views" aria-label="Spazi dell'app"><button type="button" data-v="esp" aria-current="page">Esplora</button><button type="button" data-v="comp">Componi</button><button type="button" data-v="all">Allena</button><div class="vdrop" id="anadrop"><button type="button" data-v="ana" id="anab" aria-haspopup="true" aria-expanded="false" aria-controls="anamenu">Analizza<span class="vcar" aria-hidden="true">▾</span></button><div class="vmenu" id="anamenu" role="menu" aria-label="Parti di Analizza" hidden></div></div></nav>
 <div class="htools"><button class="tog" id="inst" type="button" hidden>Installa l'app</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guida" title="Guida e storie di armonia">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Nomi delle note">Do Re Mi</button><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colori dell'app" title="Colori dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
@@ -640,7 +696,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </div>
 <div id="pmodi" hidden><div class="mdgrid"><svg id="mdsvg" class="mdsvg" viewBox="0 0 340 344" role="group" aria-label="Ruota dei modi, dal più luminoso al più scuro: tocca un modo per ascoltarlo"></svg><div id="mdinfo"></div></div>
 <p class="hint2">I sette modi usano le stesse note della scala maggiore, partendo da un grado diverso. Qui sono in ordine di luce: dal lidio, il più luminoso, al locrio, il più scuro. Passando da uno al vicino cambia una nota sola. La tonica è quella scelta in Tonalità, nella barra in basso.</p></div>
-<nav class="picker" id="picker" aria-label="Scegli un giro"></nav>
+<div class="pickw" id="pickw"><button type="button" class="pkar pkl" id="pkl" aria-label="Giri precedenti" tabindex="-1">‹</button><nav class="picker" id="picker" aria-label="Scegli un giro"></nav><button type="button" class="pkar pkr" id="pkr" aria-label="Altri giri" tabindex="-1">›</button></div>
 <div class="slot" id="esp-chips"><div class="chips" id="chips" aria-label="Accordi del giro: tocca per ascoltarne uno"></div></div>
 <div class="legend"><span><i style="background:var(--maj)"></i>maggiore</span><span><i style="background:var(--min)"></i>minore</span><span><i style="background:var(--dom)"></i>settima di dominante</span><span><i style="background:var(--hd)"></i>semidiminuito</span></div>
 </section>
@@ -684,7 +740,8 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </div>
 <div id="curvemsg" class="cmsgw"></div>
 </section>
-<div class="cgrid3">
+<div class="ptabs" id="ptabs" role="tablist" aria-label="Cosa vuoi vedere"><button type="button" role="tab" data-pt="acc" aria-selected="true">Accordi</button><button type="button" role="tab" data-pt="mel" aria-selected="false">Melodia</button><button type="button" role="tab" data-pt="txt" aria-selected="false">Testo</button><button type="button" role="tab" data-pt="for" aria-selected="false">Forma</button></div>
+<div class="cgrid3" id="cgrid" data-pt="">
 <section class="ccol cleft" aria-label="Sezione selezionata">
 <ol class="slist one" id="slist"></ol>
 <div class="card modbox" id="modbox" hidden></div>
@@ -702,7 +759,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </section>
 <section class="ccol cmid" aria-label="Foglio di lavoro">
 <div class="card" id="pmelo">
-<div class="gtop"><div class="seg sm2" id="cvseg" role="group" aria-label="Vista"><button type="button" class="on" data-v="mel" aria-pressed="true">Melodia<span class="lf"> e testo</span></button><button type="button" data-v="voc" aria-pressed="false">Pentagramma</button><button type="button" data-v="vl" aria-pressed="false" title="Le quattro voci che si muovono da un accordo all'altro, con gli avvisi su quinte e ottave parallele">Voci</button></div><div class="sa"><div class="seg sm2" id="rlen" role="group" aria-label="Durata della nota"><button type="button" data-l=".5" title="croma"><span class="lf">croma</span><span class="ls">1/8</span></button><button type="button" data-l="1" class="on" title="semiminima"><span class="lf">semiminima</span><span class="ls">1/4</span></button><button type="button" data-l="2" title="minima"><span class="lf">minima</span><span class="ls">1/2</span></button><button type="button" data-l="4" title="semibreve"><span class="lf">semibreve</span><span class="ls">1</span></button></div><label class="ctl" for="mins"><span class="lf">Strumento</span><span class="ls" aria-hidden="true">♪</span> <select id="mins" aria-label="Strumento della melodia"></select></label><button type="button" class="sm on" id="rgen" title="Proponi una melodia (ogni clic una nuova)">Proponi<span class="lf"> una melodia</span></button><button type="button" class="sm" id="motopen">Motivo</button><button type="button" class="sm" id="rclr">Cancella</button></div></div>
+<div class="gtop"><div class="seg sm2" id="cvseg" role="group" aria-label="Vista"><button type="button" class="on" data-v="mel" aria-pressed="true">Melodia<span class="lf"> e testo</span></button><button type="button" data-v="voc" aria-pressed="false">Pentagramma</button><button type="button" data-v="vl" aria-pressed="false" title="Le quattro voci che si muovono da un accordo all'altro, con gli avvisi su quinte e ottave parallele">Voci</button></div><div class="sa"><div class="seg sm2" id="rlen" role="group" aria-label="Durata della nota"><button type="button" data-l=".5" title="croma"><span class="lf">croma</span><span class="ls">1/8</span></button><button type="button" data-l="1" class="on" title="semiminima"><span class="lf">semiminima</span><span class="ls">1/4</span></button><button type="button" data-l="2" title="minima"><span class="lf">minima</span><span class="ls">1/2</span></button><button type="button" data-l="4" title="semibreve"><span class="lf">semibreve</span><span class="ls">1</span></button></div><label class="ctl" for="mins"><span class="lf">Strumento</span><span class="ls" aria-hidden="true">♪</span> <select id="mins" aria-label="Strumento della melodia"></select></label><button type="button" class="sm on" id="rgen" title="Proponi una melodia (ogni clic una nuova)">Proponi<span class="lf"> una melodia</span></button><button type="button" class="sm" id="motopen" title="Sviluppa il motivo (scheda Melodia, a destra)">Sviluppa<span class="lf"> il motivo</span></button><button type="button" class="sm" id="rclr">Cancella</button></div></div>
 <p class="hint2">Tocca la griglia per mettere una nota, toccala di nuovo per toglierla; la melodia è una voce sola, quindi una nota nuova sostituisce quelle che si sovrappongono. Le righe color corallo sotto ogni accordo sono le sue note sicure; le righe scure sono note fuori scala, da usare solo di passaggio. La melodia si ripete a ogni giro della sezione, cambia tonalità con lei e finisce nel MIDI su una traccia a parte.</p>
 <div class="scroll rollw"><svg id="roll" class="roll" role="img" aria-label="Griglia della melodia: tempo da sinistra a destra, altezza dal basso in alto"></svg><svg id="lane" class="lane" role="img" aria-label="Sillabe del testo sotto le note"></svg></div>
 <p class="gt" id="rinfo"></p>
@@ -734,9 +791,10 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <details class="clist"><summary id="clsum"></summary><ol id="clist" class="rmlist"></ol><div class="sa"><button type="button" class="sm" id="cnew">Cambia stile o brano</button><button type="button" class="sm" id="cquit">Nascondi il percorso</button></div></details>
 </div>
 </section>
-<div class="tabs" id="tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-p="pidee">Idee</button><button type="button" role="tab" aria-selected="false" data-p="plyrc">Testo</button><button type="button" role="tab" aria-selected="false" data-p="pgd">Note</button><button type="button" role="tab" aria-selected="false" data-p="pmot">Motivo</button><button type="button" role="tab" aria-selected="false" data-p="pmel">Ingresso</button><button type="button" role="tab" aria-selected="false" data-p="pbr">Tonalità</button><button type="button" role="tab" aria-selected="false" data-p="ptlab">Accordi</button></div>
-<div id="pidee" role="tabpanel">
-<div class="seg sm2" id="iseg" role="group" aria-label="Idee"><button type="button" class="on" data-s="pvar" aria-pressed="true">Varianti</button><button type="button" data-s="prm" aria-pressed="false">Riarmonizza</button><button type="button" data-s="pchor" aria-pressed="false">Ritornello</button><button type="button" data-s="pmodo" aria-pressed="false">Modo</button><button type="button" data-s="pbor" aria-pressed="false">Prestiti</button></div>
+<div class="tabs" id="tabs" role="tablist" aria-label="Strumenti"><button type="button" role="tab" id="tb-gacc" aria-controls="gacc" aria-selected="true" data-p="gacc">Accordi</button><button type="button" role="tab" id="tb-gmel" aria-controls="gmel" aria-selected="false" data-p="gmel">Melodia</button><button type="button" role="tab" id="tb-plyrc" aria-controls="plyrc" aria-selected="false" data-p="plyrc">Testo</button><button type="button" role="tab" id="tb-gfor" aria-controls="gfor" aria-selected="false" data-p="gfor">Forma</button></div>
+<div id="gacc" role="tabpanel" aria-labelledby="tb-gacc">
+<div class="tsegw"><div class="seg sm2 tseg" id="iseg" role="group" aria-label="Cambia gli accordi"><button type="button" data-s="pvar" aria-pressed="true" class="on" title="Tre giri meno scontati con lo stesso numero di battute">Varianti</button><button type="button" data-s="prm" aria-pressed="false" title="Accordi nuovi sotto la tua melodia">Riarmonizza</button><button type="button" data-s="ptlab" aria-pressed="false" title="Scegli tu gli accordi della sezione">A mano</button></div>
+<div class="seg sm2 tseg tsegx" role="group" aria-label="Altro sugli accordi"><span class="tsegl" aria-hidden="true">Altro</span><button type="button" data-s="pbor" aria-pressed="false" title="Accordi presi in prestito da altre scale">Prestiti</button><button type="button" data-s="pmodo" aria-pressed="false" title="Il colore modale della sezione">Modo</button><button type="button" data-s="pbr" aria-pressed="false" title="Come passare a un'altra tonalità">Cambi di tonalità</button></div></div>
 <div id="pvar">
 <p class="era" id="vbase"></p>
 <button type="button" class="sm on" id="vgen">Genera 3 varianti</button>
@@ -747,23 +805,47 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <div class="sa rmtop"><button type="button" class="sm on" id="rmgo">Riarmonizza la sezione</button><button type="button" class="sm" id="rmcmpb">Confronta gli stili</button></div>
 <ol class="vlist" id="rmlist"></ol>
 </div>
-<div id="pchor" hidden>
-<div class="gtop"><h3 class="h3s" id="chh">Proponi il ritornello</h3><button type="button" class="sm on" id="chgo">Proponi</button></div>
-<p class="hint2">Guardo l'umore della sezione selezionata sulla mappa delle emozioni e cerco giri che le facciano da contrasto: uno più luminoso, uno con più tensione, e lo stesso giro più in alto. Ascoltali e aggiungi quello che ti piace subito dopo la sezione; se la sezione ha una melodia, ne propongo una anche per la nuova, in un registro più alto.</p>
-<ol class="vlist" id="chlist"></ol>
-</div>
-<div id="pmodo" hidden>
-<div class="gtop"><h3 class="h3s">Il colore del brano: quale modo?</h3></div>
-<div id="modout"></div>
-</div>
+<div id="ptlab" hidden><div class="slot" id="comp-lab"></div><div id="labcta"><p class="era">Questa sezione usa un giro della ruota. Per cambiare, togliere o aggiungere accordi, rendila personalizzata: resta solo in questa sezione.</p><button type="button" class="sm on" id="mkcustom">Personalizza gli accordi</button></div></div>
 <div id="pbor" hidden>
 <div class="gtop"><h3 class="h3s">Colori presi in prestito</h3></div>
 <p class="hint2">Accordi che non appartengono alla scala ma che i compositori «prendono in prestito» per colorare un giro: dominanti secondarie, accordi del modo parallelo, la sesta napoletana. Ognuno cambia un solo accordo della sezione: ascolta prima e dopo, poi usalo se ti piace. Annulla riporta tutto com'era.</p>
 <div class="brorig" id="brorig"></div>
 <div id="brlist"></div>
 </div>
+<div id="pmodo" hidden>
+<div class="gtop"><h3 class="h3s">Il colore del brano: quale modo?</h3></div>
+<div id="modout"></div>
 </div>
-<div id="plyrc" role="tabpanel" hidden>
+<div id="pbr" hidden>
+<p class="hint2">Scegli da quale tonalità parti e dove vuoi arrivare: ti propongo i modi classici per modulare, da ascoltare o da mostrare sulla ruota.</p>
+<div class="brow"><label class="ctl" for="bfrom">Da <select id="bfrom"></select></label><button type="button" class="sm" id="bswap" aria-label="Scambia le tonalità">⇄</button><label class="ctl" for="bto">A <select id="bto"></select></label></div>
+<div id="bres"></div>
+</div>
+</div>
+<div id="gmel" role="tabpanel" aria-labelledby="tb-gmel" hidden>
+<div class="tsegw"><div class="seg sm2 tseg" id="mseg" role="group" aria-label="Strumenti per la melodia"><button type="button" data-s="pgd" aria-pressed="true" class="on" title="Le note da usare sopra ogni accordo">Note sicure</button><button type="button" data-s="pmot" aria-pressed="false" title="Trasforma le prime battute in una frase">Sviluppa il motivo</button><button type="button" data-s="pmel" aria-pressed="false" title="Tastiera, MIDI, microfono o file: trovo gli accordi">Suona o canta</button></div></div>
+<div id="pgd">
+<div class="gtop"><span class="gt">Le note da usare sopra ogni accordo.</span><button type="button" class="sm" id="gscale">Ascolta accordo e scala</button></div>
+<div id="gtext"></div>
+<svg id="kbd" class="kbd" role="img" aria-label="Tastiera con le note consigliate per la melodia"></svg>
+<p class="hint2">Tocca un accordo per vederne le note, oppure avvia l'ascolto e la guida seguirà il giro. Tocca un tasto per sentirlo; il cerchio indica le note guida (terza e settima).</p>
+</div>
+<div id="pmot" hidden>
+<div class="gtop"><h3 class="h3s">Sviluppa il motivo</h3><button type="button" class="sm on" id="motfr">Costruisci la frase</button></div>
+<p class="hint2">Il motivo sono le prime battute della melodia qui sopra. Ti propongo le trasformazioni che i compositori usano per costruire una frase coerente invece di tante idee slegate: ascoltale e mettile dove vuoi. «Costruisci la frase» le combina in automatico: motivo, progressione, motivo, domanda… e alla fine la risposta.</p>
+<div class="sa mrow"><label class="ctl" for="motlen">Motivo <select id="motlen"><option value="1">1 battuta</option><option value="2" selected>2 battute</option></select></label><label class="ctl" for="motat">Metti dalla battuta <select id="motat"></select></label><label class="ctl chk"><input type="checkbox" id="motfit" checked> adatta agli accordi</label></div>
+<ol class="vlist" id="motlist"></ol>
+</div>
+<div id="pmel" hidden>
+<p class="hint2">Inserisci una melodia: suonala sulla tastiera qui sotto o con una tastiera MIDI, cantala nel microfono, oppure carica un file MIDI o audio con una sola voce. Ti propongo gli accordi e i giri famosi che le stanno sotto.</p>
+<div class="sa"><button type="button" class="sm" id="mmidi">Collega tastiera MIDI</button><button type="button" class="sm" id="mmic">Canta nel microfono</button><label class="sm file" for="mfile">Carica file MIDI o audio<input type="file" id="mfile" accept=".mid,.midi,audio/*"></label></div>
+<p class="lstat" id="mstat" aria-live="polite"></p>
+<svg id="mkbd" class="kbd mk" role="img" aria-label="Tastiera per inserire la melodia"></svg>
+<div class="sa mrow"><span id="mcount" class="lstat"></span><button type="button" class="sm" id="mundo">Togli l'ultima</button><button type="button" class="sm" id="mclear">Cancella</button><label class="ctl" for="hn">Accordi <select id="hn"><option>2</option><option selected>4</option><option>8</option></select></label></div>
+<div id="hres"></div>
+</div>
+</div>
+<div id="plyrc" role="tabpanel" aria-labelledby="tb-plyrc" hidden>
 <div class="gtop"><h3 class="h3s">Testo</h3><div class="seg sm2" id="lyseg" role="group" aria-label="Vista del testo"><button type="button" class="on" data-v="sec" aria-pressed="true">Sezione</button><button type="button" data-v="song" aria-pressed="false">Tutto il brano</button></div></div>
 <div class="sa mrow"><label class="ctl" for="lylg">Lingua <select id="lylg"><option value="it">Italiano</option><option value="en">English</option></select></label><button type="button" class="sm on" id="lymel" title="Mette i versi in musica: ritmo con gli accenti sui tempi forti e melodia sugli accordi">Melodia dal testo</button></div>
 <div id="lysec">
@@ -776,35 +858,18 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </div>
 <div id="lysong" hidden></div>
 </div>
-<div id="pgd" role="tabpanel" hidden>
-<div class="gtop"><span class="gt">Le note da usare sopra ogni accordo.</span><button type="button" class="sm" id="gscale">Ascolta accordo e scala</button></div>
-<div id="gtext"></div>
-<svg id="kbd" class="kbd" role="img" aria-label="Tastiera con le note consigliate per la melodia"></svg>
-<p class="hint2">Tocca un accordo per vederne le note, oppure avvia l'ascolto e la guida seguirà il giro. Tocca un tasto per sentirlo; il cerchio indica le note guida (terza e settima).</p>
+<div id="gfor" role="tabpanel" aria-labelledby="tb-gfor" hidden>
+<div id="pchor">
+<div class="gtop"><h3 class="h3s" id="chh">Proponi il ritornello</h3><button type="button" class="sm on" id="chgo">Proponi un ritornello</button></div>
+<p class="hint2">Guardo l'umore della sezione selezionata sulla mappa delle emozioni e cerco giri che le facciano da contrasto: uno più luminoso, uno con più tensione, e lo stesso giro più in alto. Ascoltali e aggiungi quello che ti piace subito dopo la sezione; se la sezione ha una melodia, ne propongo una anche per la nuova, in un registro più alto.</p>
+<ol class="vlist" id="chlist"></ol>
 </div>
-<div id="pmot" role="tabpanel" hidden>
-<div class="gtop"><h3 class="h3s">Sviluppa il motivo</h3><button type="button" class="sm on" id="motfr">Costruisci la frase</button></div>
-<p class="hint2">Il motivo sono le prime battute della melodia qui sopra. Ti propongo le trasformazioni che i compositori usano per costruire una frase coerente invece di tante idee slegate: ascoltale e mettile dove vuoi. «Costruisci la frase» le combina in automatico: motivo, progressione, motivo, domanda… e alla fine la risposta.</p>
-<div class="sa mrow"><label class="ctl" for="motlen">Motivo <select id="motlen"><option value="1">1 battuta</option><option value="2" selected>2 battute</option></select></label><label class="ctl" for="motat">Metti dalla battuta <select id="motat"></select></label><label class="ctl chk"><input type="checkbox" id="motfit" checked> adatta agli accordi</label></div>
-<ol class="vlist" id="motlist"></ol>
+<div class="card2 fends"><h3 class="h3s">Inizio e fine del brano</h3><p class="hint2">Un'intro prepara l'ascolto, un finale chiude il discorso: sceglili dai riquadri ai lati della striscia del brano.</p><div class="sa"><button type="button" class="sm" id="fointro">Scegli l'intro</button><button type="button" class="sm" id="fofin">Scegli il finale</button><button type="button" class="sm" id="foadd">Aggiungi una sezione</button></div></div>
 </div>
-<div id="pmel" role="tabpanel" hidden>
-<p class="hint2">Inserisci una melodia: suonala sulla tastiera qui sotto o con una tastiera MIDI, cantala nel microfono, oppure carica un file MIDI o audio con una sola voce. Ti propongo gli accordi e i giri famosi che le stanno sotto.</p>
-<div class="sa"><button type="button" class="sm" id="mmidi">Collega tastiera MIDI</button><button type="button" class="sm" id="mmic">Canta nel microfono</button><label class="sm file" for="mfile">Carica file MIDI o audio<input type="file" id="mfile" accept=".mid,.midi,audio/*"></label></div>
-<p class="lstat" id="mstat" aria-live="polite"></p>
-<svg id="mkbd" class="kbd mk" role="img" aria-label="Tastiera per inserire la melodia"></svg>
-<div class="sa mrow"><span id="mcount" class="lstat"></span><button type="button" class="sm" id="mundo">Togli l'ultima</button><button type="button" class="sm" id="mclear">Cancella</button><label class="ctl" for="hn">Accordi <select id="hn"><option>2</option><option selected>4</option><option>8</option></select></label></div>
-<div id="hres"></div>
-</div>
-<div id="pbr" role="tabpanel" hidden>
-<p class="hint2">Scegli da quale tonalità parti e dove vuoi arrivare: ti propongo i modi classici per modulare, da ascoltare o da mostrare sulla ruota.</p>
-<div class="brow"><label class="ctl" for="bfrom">Da <select id="bfrom"></select></label><button type="button" class="sm" id="bswap" aria-label="Scambia le tonalità">⇄</button><label class="ctl" for="bto">A <select id="bto"></select></label></div>
-<div id="bres"></div>
-</div>
-<div id="ptlab" role="tabpanel" hidden><div class="slot" id="comp-lab"></div><div id="labcta"><p class="era">Questa sezione usa un giro della ruota. Per cambiare, togliere o aggiungere accordi, rendila personalizzata: resta solo in questa sezione.</p><button type="button" class="sm on" id="mkcustom">Personalizza gli accordi</button></div></div>
 </aside>
 </div>
 </main><main class="view all" id="vall" aria-label="Allena" hidden>
+<section id="pprog" class="card wide prog" aria-labelledby="hprog"><div class="gtop"><h2 class="vh2" id="hprog">I tuoi progressi</h2><span class="gt" id="prsub"></span></div><div id="prbody"></div></section>
 <section id="pday" class="card sgcard" aria-labelledby="hday"><div class="sggrid"><div><h2 class="vh2" id="hday">Sfida del giorno</h2><div id="sgbody"></div>
 <div class="sa mrow"><button type="button" class="sm on" id="sgacc">Accetta la sfida</button><button type="button" class="sm" id="sgoth">Un'altra</button><button type="button" class="sm" id="sgchk">Verifica il brano aperto</button></div><p class="gt" id="sgmsg" aria-live="polite"></p></div>
 <div><h3 class="h3s">Il tuo diario</h3><div id="sglog"><p class="empty">Ancora nessuna sfida.</p></div></div></div></section>
@@ -921,7 +986,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <details class="gsec"><summary>4. Componi: le tre colonne</summary><ul>
 <li><b>A sinistra, la sezione</b>: nome, giro, ripetizioni, energia e tonalità; i suoi accordi; il <b>ritmo armonico</b> (quanto dura ogni accordo, anticipi, pausa finale); l'<b>arrangiamento</b> (basso, batteria, archi, arpeggio, controcanto). «Insieme» fa suonare la sezione da un <b>quartetto d'archi</b>, da un'<b>orchestra d'archi</b> o da una <b>big band</b> (sax, trombe, tromboni): le voci seguono gli accordi muovendosi il meno possibile, e il disegno cambia con l'energia della sezione. Le parti finiscono anche nel MIDI e nella partitura MusicXML.</li>
 <li><b>Al centro, la melodia</b>: tocca la griglia per mettere o togliere una nota, scegli la durata (1/8 è la croma, 1 la semibreve). <b>Proponi</b> ne inventa una a ogni clic, <b>Motivo</b> la sviluppa, <b>Cancella</b> la toglie. Sotto le note compaiono le sillabe del testo. <b>Pentagramma</b> mostra gli accordi con le voci e i rivolti. <b>Voci</b> anima soprano, contralto, tenore e basso da un accordo all'altro e accende di rosso le quinte e le ottave parallele; confronta gli accordi a blocchi con la condotta corretta.</li>
-<li><b>A destra, gli strumenti</b>: <b>Idee</b> (varianti meno scontate, riarmonizzazioni in otto stili da ascoltare in fila e mescolare accordo per accordo con «Confronta gli stili», un ritornello o un ponte di contrasto, <b>Prestiti</b>: dominanti secondarie, accordi del modo parallelo e sesta napoletana proposti sugli accordi della sezione, con la spiegazione e l'ascolto prima e dopo; e <b>Modo</b>: ti dico in che modo è ogni sezione e quale colore provare, guardando i tuoi accordi, la melodia, l'energia, il ruolo della sezione e lo stile scelto nel percorso guidato; «Rendi…» trasforma accordi e melodia, «Ascolta» te lo fa sentire prima), <b>Testo</b>, <b>Note</b> (le note sicure sopra ogni accordo e, con ◆, la nota di colore del modo, segnata anche nella griglia della melodia), <b>Motivo</b>, <b>Ingresso</b> (suona o canta una melodia e l'app trova gli accordi), <b>Tonalità</b> (come passare a un'altra tonalità), <b>Accordi</b> (un giro con accordi a scelta).</li>
+<li><b>A destra, gli strumenti</b>, divisi per quello che vuoi fare. <b>Accordi</b>: <b>Varianti</b> meno scontate, <b>Riarmonizza</b> (otto stili da ascoltare in fila e mescolare accordo per accordo con «Confronta gli stili»), <b>A mano</b> (un giro con accordi a scelta) e, sotto «Altro», <b>Prestiti</b> (dominanti secondarie, accordi del modo parallelo e sesta napoletana, con l'ascolto prima e dopo), <b>Modo</b> (in che modo è ogni sezione e quale colore provare; «Rendi…» trasforma accordi e melodia) e <b>Cambi di tonalità</b>. <b>Melodia</b>: <b>Note sicure</b> sopra ogni accordo (con ◆ la nota di colore del modo), <b>Sviluppa il motivo</b>, <b>Suona o canta</b> (tastiera, MIDI, microfono o file: l'app trova gli accordi). <b>Testo</b>: versi, sillabe, accenti e rime. <b>Forma</b>: «Proponi un ritornello» (o un ponte) che faccia contrasto, intro e finale. Sul telefono Componi mostra una cosa alla volta, dalla fila di pulsanti sotto il brano: <b>Accordi</b> (la sezione, il ritmo armonico, l'arrangiamento e gli strumenti per gli accordi), <b>Melodia</b> (la griglia con le note e i suoi strumenti), <b>Testo</b> e <b>Forma</b>.</li>
 <li>Durante «Ascolta il brano» il pannello segue la sezione che suona.</li></ul></details>
 <details class="gsec"><summary>5. Scrivere il testo</summary><ul>
 <li>Nella scheda <b>Testo</b> scegli la lingua (italiano o inglese) e scrivi una riga per verso.</li>
@@ -945,7 +1010,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <li>In <b>Impostazioni</b> scegli anche l'<b>Accordatura</b>: equabile come oggi, oppure una storica.</li>
 <li><b>Do Re Mi</b>, in alto, passa ai nomi C D E e viceversa. La <b>tavolozza</b> cambia i colori: Notte, Giorno, Jazz club.</li>
 <li>Dal sito su GitHub Pages, con Chrome o Edge, puoi <b>installare l'app</b> e usarla anche offline. Microfono e tastiere MIDI funzionano solo lì, non nell'anteprima dentro Claude.</li></ul></details>
-<p class="gtip">Un percorso per cominciare: scegli un giro in Esplora → «Usa nel brano» → in Componi aggiungi un ritornello con «Idee → Ritornello» → scrivi due versi in «Testo» → «Melodia dal testo» → «Ascolta il brano».</p>
+<p class="gtip">Un percorso per cominciare: scegli un giro in Esplora → «Usa nel brano» → in Componi aggiungi un ritornello con «Forma → Proponi un ritornello» → scrivi due versi in «Testo» → «Melodia dal testo» → «Ascolta il brano».</p>
 </div>
 <div id="gstory" role="tabpanel" hidden>
 <p class="glead">Mille anni di accordi in venticinque storie. Dove c'è «Prova», un tocco ti porta al giro nell'app. Le leggende sono dichiarate come tali.</p>
@@ -1381,7 +1446,7 @@ function select(i,fromWheel){
  renderSel();renderTon();renderChips();renderInfo();renderPicker();
  const pb=document.querySelector('.pick.on');if(pb){const pk=$('picker');pk.scrollTo({left:pb.offsetLeft-pk.offsetLeft-16,behavior:'smooth'})}
  if(R){R.choose(i,fromWheel);R.notes()}
- if(changed){skipHash=true;location.hash=P[i].id}
+ if(changed&&VIEW==='esp'){try{history.replaceState(null,'','#'+P[i].id)}catch(e){}}
  if(st.playing&&!st.queue)play();
 }
 function pickPlay(i,w){select(i,w);if(!st.playing&&chords().length)play()}
@@ -1401,7 +1466,7 @@ setTimeout(()=>{try{preloadCur()}catch(e){}},600);['pointerdown','keydown'].forE
 $('sty').addEventListener('change',e=>{st.sty=e.target.value});
 $('nam').addEventListener('click',e=>{st.ita=!st.ita;e.target.textContent=st.ita?'Do Re Mi':'C D E';e.target.setAttribute('aria-pressed',st.ita);renderTon();renderChips();renderLab();if(R)R.notes()});
 $('fig').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){select(st.i-1);e.preventDefault()}else if(e.key==='ArrowRight'){select(st.i+1);e.preventDefault()}else if(e.key===' '){st.playing?stop():play();e.preventDefault()}});
-window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#brano=')){importLink();return}if(skipHash){skipHash=false;return}const k=P.findIndex(p=>'#'+p.id===location.hash);if(k>=0)select(k)});
+window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#brano=')){importLink();return}if(skipHash){skipHash=false;return}const hv=typeof HV!=='undefined'&&(location.hash.length<2?'esp':HV[location.hash.slice(1)]);if(hv){if(VIEW!==hv)setView(hv,'nav');return}const k=P.findIndex(p=>'#'+p.id===location.hash);if(k>=0){if(VIEW!=='esp')setView('esp','nav');select(k)}});
 
 /* ---------- guida alla melodia ---------- */
 const MODES=['ionio','dorico','frigio','lidio','misolidio','eolio','locrio'];
@@ -1582,8 +1647,18 @@ function toLab(abs,tonic,replace){
  saveSong();setView('comp');selSec(ssel);openTab('ptlab');
 }
 const chipsHTML=(list,t,minor)=>list.map(c=>{const r=(c.pc-t+12)%12;return`<span class="vch" style="--c:${COL[kind(c.q)]}">${esc(nameAbs(c.pc,c.q,t,minor))}<small>${esc(roman(r,c.q))}</small></span>`}).join('');
-function openTab(id){document.querySelectorAll('#tabs [role=tab]').forEach(x=>{const on=x.dataset.p===id;x.setAttribute('aria-selected',on);$(x.dataset.p).hidden=!on});if(id==='pgd')renderGuide();if(id==='pmel')try{drawMelKbd()}catch(e){}if(id==='prm'&&V20)renderRm();if(RMREADY)rmTab(id)}
+const TGRP={gacc:['pvar','prm','ptlab','pbor','pmodo','pbr'],gmel:['pgd','pmot','pmel'],plyrc:[],gfor:[]},TSUB={gacc:'pvar',gmel:'pgd'};let TCUR='gacc';
+function tgOf(id){if(id==='pidee')return'gacc';if(id==='pchor')return'gfor';if(TGRP[id])return id;for(const g in TGRP)if(TGRP[g].includes(id))return g;return'gacc'}
+function openTab(id){const g=tgOf(id);if(TGRP[g].includes(id))TSUB[g]=id;TCUR=g;
+ document.querySelectorAll('#tabs [role=tab]').forEach(x=>{const on=x.dataset.p===g;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$(x.dataset.p).hidden=!on});
+ for(const k in TGRP)TGRP[k].forEach(sid=>{$(sid).hidden=!(k===g&&TSUB[k]===sid)});
+ document.querySelectorAll('#vcomp .tseg button[data-s]').forEach(b=>{const on=TSUB[tgOf(b.dataset.s)]===b.dataset.s;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ const sub=TSUB[g]||g;
+ if(sub==='pgd')renderGuide();if(sub==='pmel')try{drawMelKbd()}catch(e){}if(sub==='prm'&&V20)renderRm();if(sub==='pmodo'&&typeof renderModo==='function')renderModo();if(sub==='pbor'&&typeof V38!=='undefined'&&V38)renderBor();
+ if(RMREADY){rmTab(sub);rmTab(id)}if(typeof ptSync==='function')ptSync(g)}
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('[role=tab]');if(b)openTab(b.dataset.p)});
+$('tabs').addEventListener('keydown',e=>{const t=[...document.querySelectorAll('#tabs [role=tab]')].filter(x=>!x.hidden&&x.offsetParent),i=t.indexOf(document.activeElement);if(i<0)return;let j=-1;if(e.key==='ArrowRight')j=(i+1)%t.length;else if(e.key==='ArrowLeft')j=(i-1+t.length)%t.length;else if(e.key==='Home')j=0;else if(e.key==='End')j=t.length-1;if(j<0)return;e.preventDefault();t[j].focus();openTab(t[j].dataset.p)});
+$('vcomp').addEventListener('click',e=>{const b=e.target.closest('.tseg button[data-s]');if(b)openTab(b.dataset.s)});
 
 /* ---------- 5. mappa delle emozioni ---------- */
 function emo(list,minor){
@@ -1961,13 +2036,13 @@ function selSec(i){
 }
 function updLabPanel(){const custom=VIEW==='comp'&&song[ssel]&&song[ssel].p==='laboratorio';$('labcta').hidden=!!custom;if(VIEW==='comp')$('lab').hidden=!custom;if(custom)renderLab()}
 function updUse(){const ub=$('usebox'),pp=typeof st!=='undefined'&&P[st.i];if(ub&&pp){if(!pp.lab){if(ub.previousElementSibling!==$('iera'))$('iera').after(ub);ub.classList.add('up')}else{if(ub.previousElementSibling!==$('esp-lab'))$('esp-lab').after(ub);ub.classList.remove('up')}}const sc=song[ssel];$('userep').textContent=sc?`Al posto di «${sc.n}» (sezione ${ssel+1})`:'';$('userep').hidden=!sc}
-function setView(v){
- VIEW=v;['esp','comp','all','ana'].forEach(x=>{$('v'+x).hidden=x!==v});
+function setView(v,nav){
+ const prevV=VIEW;VIEW=v;['esp','comp','all','ana'].forEach(x=>{$('v'+x).hidden=x!==v});
  document.querySelectorAll('#views button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  $(v==='comp'?'comp-chips':'esp-chips').append($('chips'));$(v==='comp'?'comp-lab':'esp-lab').append($('lab'));
  $('splay').hidden=v!=='comp';$('mid').hidden=v!=='esp';$('play').hidden=v==='all'||v==='ana';$('credits').hidden=v!=='esp';$('songbar').hidden=v!=='comp';
  if(v==='comp')selSec(ssel);else{$('lab').hidden=!P[st.i].lab;if(st.i===LAB)renderLab()}
- if(typeof anaApply==='function')anaApply(v);btn();updUse();window.scrollTo(0,0);document.body.classList.toggle('compv',v==='comp');document.documentElement.classList.toggle('fite',v==='esp');if(typeof fitEsp==='function')fitEsp();if(typeof coachMaybe==='function')setTimeout(coachMaybe,700);if(typeof tzShow==='function')tzShow(v==='esp');if(typeof fitComp==='function')requestAnimationFrame(fitComp);
+ if(typeof anaApply==='function')anaApply(v);btn();updUse();window.scrollTo(0,0);document.body.classList.toggle('compv',v==='comp');document.documentElement.classList.toggle('fite',v==='esp');if(typeof fitEsp==='function')fitEsp();if(typeof coachMaybe==='function')setTimeout(coachMaybe,700);if(typeof tzShow==='function')tzShow(v==='esp');if(typeof fitComp==='function')requestAnimationFrame(fitComp);if(typeof navPush==='function')navPush(v,nav,prevV);if(typeof ptApply==='function'&&v==='comp')ptApply();if(typeof prRender==='function'&&v==='all')prRender();
 }
 $('views').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='anab'){if(typeof anaMenu==='function')anaMenu();else setView('ana');return}if(b.dataset.ag){if(typeof anaGo==='function')anaGo(b.dataset.ag);return}if(b.dataset.v)setView(b.dataset.v)});
 $('stl').addEventListener('click',e=>{const b=e.target.closest('.blk');if(!b)return;if(b.id==='sadd2')addSec();else selSec(+b.dataset.s)});
@@ -2002,7 +2077,7 @@ document.addEventListener('keydown',e=>{const t=e.target,typing=t.closest&&t.clo
  if(e.key===' '&&!t.closest('button,a,#fig')){if(VIEW==='comp')$('splay').click();else if(VIEW==='esp')$('play').click();e.preventDefault()}});
 /* spiegazioni a richiesta */
 document.querySelectorAll('.hint2').forEach(p=>{const d=document.createElement('details');d.className='howto';d.innerHTML='<summary>Come funziona</summary>';p.replaceWith(d);d.append(p)});
-(function(){[['vall',{pday:'Sfida',pquiz:'Ascolto',psatb:'4 voci',pcp:'Contrappunto'}]].forEach(([vid,L])=>{const v=$(vid);if(!v)return;const n=document.createElement('nav');n.className='alljump';n.setAttribute('aria-label','Vai a');
+(function(){[['vall',{pprog:'Progressi',pday:'Sfida',pquiz:'Ascolto',psatb:'4 voci',pcp:'Contrappunto'}]].forEach(([vid,L])=>{const v=$(vid);if(!v)return;const n=document.createElement('nav');n.className='alljump';n.setAttribute('aria-label','Vai a');
  Object.keys(L).forEach(id=>{if(!$(id))return;const b=document.createElement('button');b.type='button';b.textContent=L[id];b.dataset.to=id;n.appendChild(b)});v.insertBefore(n,v.firstChild);
  n.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$(b.dataset.to).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})});
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){n.querySelectorAll('button').forEach(b=>{const on=b.dataset.to===e.target.id;b.classList.toggle('on',on);if(on&&n.offsetParent)n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})})}})},{rootMargin:'-70px 0px -60% 0px'});Object.keys(L).forEach(id=>$(id)&&io.observe($(id)))}})})();
@@ -2105,7 +2180,7 @@ $('sharex').addEventListener('click',()=>{$('sharebox').hidden=true});
 async function importLink(){if(!location.hash.startsWith('#brano='))return false;try{const o=await readLink(location.hash);libSave();let base=(typeof o.n==='string'&&o.n.trim()?o.n.trim():'Brano condiviso').slice(0,30),n=base,k=2;while(LIB[n])n=base+' ('+k++ +')';
  curName=n;song=JSON.parse(JSON.stringify(o.s));skey=Number.isInteger(o.k)?(o.k%12+12)%12:0;smeter=['4/4','3/4','6/8'].includes(o.m)?o.m:'4/4';if(Number.isInteger(o.b)&&o.b>=50&&o.b<=160){st.bpm=o.b;$('bpm').value=o.b;$('bpmv').textContent=o.b+' bpm'}
  if(typeof o.y==='string'&&o.y in PAT){st.sty=o.y;if(typeof o.i==='string'&&o.i in INS)st.ins=o.i;if(typeof o.l==='string'&&o.l in MELS)st.mel=o.l;if(typeof renderSel==='function')renderSel()}
- ssel=0;H.a=[];H.i=-1;restoring=true;saveSong();restoring=false;snap();libSave();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}setView('comp');alert2(`Hai aperto «${n}»: è salvato tra i tuoi brani.`);return true}catch(e){alert2('Il link al brano non è valido o è incompleto.');return false}}
+ ssel=0;H.a=[];H.i=-1;restoring=true;saveSong();restoring=false;snap();libSave();try{history.replaceState(null,'',location.pathname+location.search+'#componi')}catch(e){}setView('comp');alert2(`Hai aperto «${n}»: è salvato tra i tuoi brani.`);return true}catch(e){alert2('Il link al brano non è valido o è incompleto.');return false}}
 
 /* ---------- export audio WAV ---------- */
 function waitSets(ids,ms){return new Promise(r=>{const t0=Date.now(),chk=()=>{const ok=ids.every(id=>!sstat[id]||Object.keys(sbank[id]).length>=sstat[id].n||(sstat[id].got>=sstat[id].n&&Date.now()-t0>1500));if(ok||Date.now()-t0>ms)r();else setTimeout(chk,150)};chk()})}
@@ -2404,7 +2479,7 @@ function renderQuiz(){
  $('qopts').innerHTML=quiz.opts.map((o,i)=>{const lab_=quiz.mode==='giri'?o.name:roman(o[0],o[1]);const right=quiz.done&&(quiz.mode==='giri'?o===quiz.ans:o===quiz.ans);return`<button type="button" class="pb qo${right?' ok':''}" data-i="${i}"${quiz.done?' disabled':''}><b>${esc(lab_)}</b>${quiz.mode==='giri'?esc(o.num.slice(0,4).join('–')+(o.num.length>4?'…':'')):''}</button>`}).join('');
  $('qprompt').textContent=quiz.mode==='giri'?`Quale giro stai ascoltando?${quiz.lvl>1?' La tonalità cambia ogni volta.':''}${quiz.lvl===3?' Anche lo stile è a caso.':''}`:'Senti prima la tonica, poi un secondo accordo: quale grado è?';
 }
-$('qopts').addEventListener('click',e=>{const b=e.target.closest('.qo');if(!b||quiz.done)return;const o=quiz.opts[+b.dataset.i],ok=o===quiz.ans;quiz.done=true;quiz.tot++;if(ok){quiz.ok++;quiz.streak++}else quiz.streak=0;
+$('qopts').addEventListener('click',e=>{const b=e.target.closest('.qo');if(!b||quiz.done)return;const o=quiz.opts[+b.dataset.i],ok=o===quiz.ans;quiz.done=true;quiz.tot++;if(ok){quiz.ok++;quiz.streak++}else quiz.streak=0;if(typeof prQuiz==='function')prQuiz(ok);
  const a=quiz.ans;$('qfb').textContent=quiz.mode==='giri'?(ok?`Giusto: ${a.name} (${a.num.join(' – ')}).`:`Era ${a.name} (${a.num.join(' – ')}). Hai scelto ${o.name}: ${o.num.join(' – ')}.`):(ok?`Giusto: ${roman(a[0],a[1])}.`:`Era ${roman(a[0],a[1])}, non ${roman(o[0],o[1])}. Riascolta e confrontali.`);renderQuiz()});
 $('qnew').addEventListener('click',newQuiz);$('qagain').addEventListener('click',hearQuiz);
 $('qmode').addEventListener('change',e=>{quiz.mode=e.target.value;quiz.ans=null;renderQuiz()});
@@ -2692,7 +2767,6 @@ function fitComp(){const v=$('vcomp');if(!v)return;const wide=matchMedia('(min-w
  const top=v.getBoundingClientRect().top+scrollY,tr=$('transport').offsetHeight;v.style.height=Math.max(420,innerHeight-top-tr)+'px';fitRoll()}
 addEventListener('resize',()=>fitComp());new ResizeObserver(()=>fitComp()).observe($('transport'));
 document.addEventListener('click',e=>{document.querySelectorAll('details.menu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});const b=e.target.closest('.mpop button');if(b){const d=b.closest('details.menu');if(d&&b.id!=='bswap')setTimeout(()=>d.open=false,0)}});
-$('iseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#iseg button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on);$(x.dataset.s).hidden=!on});if(b.dataset.s==='prm')renderRm();if(b.dataset.s==='pmodo')renderModo();if(b.dataset.s==='pbor'&&V38)renderBor()});
 $('cvseg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=b.dataset.v,voc=v==='voc',vl=v==='vl',mel=v==='mel';document.querySelectorAll('#cvseg button').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});$('pvoc').hidden=!voc;$('pvl').hidden=!vl;if(!vl&&typeof vlStop==='function'&&V38)vlStop();['roll','lane'].forEach(id=>$(id).parentNode.hidden=!mel);$('rinfo').hidden=!mel;$('rlen').hidden=!mel;$('rclr').hidden=!mel;const hp=$('pmelo').querySelector(':scope > .hint2');if(hp)hp.hidden=!mel;if(voc){setInv();drawStaff()}else if(vl)renderVL();else fitRoll()});
 $('pvl').remove;document.querySelector('#pmelo').append($('pvl'));
 $('pvoc').remove;document.querySelector('#pmelo').append($('pvoc'));$('pvoc').classList.remove('card');
@@ -3077,7 +3151,7 @@ function sxRender(){var svg=$('sxsvg');if(!svg)return;var cs=SX.cs,n=cs.length;
  var e=iss.filter(function(x){return x.lv===2}),w=iss.filter(function(x){return x.lv===1}),tip=iss.filter(function(x){return x.lv===0});
  var lab=function(x){return x.par?'Accordi '+x.k+'→'+(x.k+1):'Accordo '+(x.k+1)};
  var li=function(x){return'<li class="sxi l'+x.lv+'" data-k="'+x.k+'"><b>'+esc(lab(x))+'</b> · '+esc(x.m)+'</li>'};
- $('sxres').innerHTML=fresh?'<p class="gh fresh">Questa è la bozza «a blocchi»: le voci sono solo appoggiate sugli accordi. Tocca una nota e spostala con ▲ ▼ (o con le frecce), oppure premi «Soluzione»: appena cambi qualcosa ti dico se la condotta delle voci rispetta le regole.</p>':'<p class="gh">'+(e.length||w.length?'<b>'+e.length+' '+(e.length===1?'errore':'errori')+'</b> e '+w.length+' '+(w.length===1?'cosa da evitare':'cose da evitare')+'.':'<b>Nessun errore: la condotta delle voci è corretta.</b>')+' Tonalità: '+esc(keyLabel(SX.key.t,!!SX.key.mi))+'.</p>'+(e.length+w.length+tip.length?'<ul class="sxl">'+e.map(li).join('')+w.map(li).join('')+tip.map(li).join('')+'</ul>':'');
+ if(typeof prEx==='function')prEx('sx',fresh,e.length,w.length);$('sxres').innerHTML=fresh?'<p class="gh fresh">Questa è la bozza «a blocchi»: le voci sono solo appoggiate sugli accordi. Tocca una nota e spostala con ▲ ▼ (o con le frecce), oppure premi «Soluzione»: appena cambi qualcosa ti dico se la condotta delle voci rispetta le regole.</p>':'<p class="gh">'+(e.length||w.length?'<b>'+e.length+' '+(e.length===1?'errore':'errori')+'</b> e '+w.length+' '+(w.length===1?'cosa da evitare':'cose da evitare')+'.':'<b>Nessun errore: la condotta delle voci è corretta.</b>')+' Tonalità: '+esc(keyLabel(SX.key.t,!!SX.key.mi))+'.</p>'+(e.length+w.length+tip.length?'<ul class="sxl">'+e.map(li).join('')+w.map(li).join('')+tip.map(li).join('')+'</ul>':'');
  var c=cs[SX.sel.k],m=SX.V[SX.sel.k]&&SX.V[SX.sel.k][SX.sel.v];$('sxselt').textContent=c&&m!=null?SXN[SX.sel.v]+', accordo '+(SX.sel.k+1)+' ('+c.name+'): '+sxNm(m,c):'';
  document.querySelectorAll('#sxv button').forEach(function(b){var on=+b.dataset.v===SX.sel.v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
  try{localStorage.setItem('ruota.satb',JSON.stringify({src:SX.src,txt:$('sxtxt').value,V:SX.V,n:cs.map(function(c){return c.pc+c.q}).join(',')}))}catch(err){}}
@@ -3289,7 +3363,7 @@ function cpRender(){var svg=$('cpsvg');if(!svg)return;var cf=cpCF(),L=cf.length,
  svg.innerHTML=s;
  var e2=iss.filter(function(z){return z.lv===2}),w2=iss.filter(function(z){return z.lv===1}),t2=iss.filter(function(z){return z.lv===0}),rt=iss.filter(function(z){return z.lv===-1}).length;
  var li=function(z){return'<li class="sxi l'+z.lv+'" data-k="'+z.k+'" data-i="'+z.i+'"><b>Battuta '+(z.k+1)+'</b> · '+esc(z.m)+'</li>'};
- $('cpres').innerHTML=fresh?'<p class="gh fresh">La bozza ripete la stessa nota sopra il cantus firmus. Tocca una nota del contrappunto e spostala con ▲ ▼, oppure tocca un punto vuoto del pentagramma in alto: appena scrivi qualcosa ti dico se Fux sarebbe d\'accordo.</p>':'<p class="gh">'+(e2.length||w2.length?'<b>'+e2.length+' '+(e2.length===1?'errore':'errori')+'</b> e '+w2.length+' '+(w2.length===1?'cosa da evitare':'cose da evitare')+'.':'<b>Nessun errore: Fux sarebbe contento.</b>')+(rt?' Ritardi ben risolti: '+rt+'.':'')+'</p>'+(e2.length+w2.length+t2.length?'<ul class="sxl">'+e2.map(li).join('')+w2.map(li).join('')+t2.map(li).join('')+'</ul>':'');
+ if(typeof prEx==='function')prEx('cp',fresh,e2.length,w2.length);$('cpres').innerHTML=fresh?'<p class="gh fresh">La bozza ripete la stessa nota sopra il cantus firmus. Tocca una nota del contrappunto e spostala con ▲ ▼, oppure tocca un punto vuoto del pentagramma in alto: appena scrivi qualcosa ti dico se Fux sarebbe d\'accordo.</p>':'<p class="gh">'+(e2.length||w2.length?'<b>'+e2.length+' '+(e2.length===1?'errore':'errori')+'</b> e '+w2.length+' '+(w2.length===1?'cosa da evitare':'cose da evitare')+'.':'<b>Nessun errore: Fux sarebbe contento.</b>')+(rt?' Ritardi ben risolti: '+rt+'.':'')+'</p>'+(e2.length+w2.length+t2.length?'<ul class="sxl">'+e2.map(li).join('')+w2.map(li).join('')+t2.map(li).join('')+'</ul>':'');
  var b=CP.bars[CP.sel.k],m=b&&b.n[CP.sel.i];$('cpselt').textContent=m!=null?'Battuta '+(CP.sel.k+1)+': '+cpNm(m):'';
  document.querySelectorAll('#cppat button').forEach(function(x){var on=b&&x.dataset.p===b.p;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}
 function cpHear(m,k){if(!initAudio())return;if(ac.state==='suspended')ac.resume();var t=ac.currentTime+.03;note(m,t,.9,.55,'piano');note(cpCF()[k],t,.9,.4,'organ')}
@@ -3472,7 +3546,7 @@ $('pmodi').addEventListener('click',function(e){var b=e.target.closest('button')
  if(b.id==='mdgo'){maOpen();return}
  if(b.id==='mdapply'){var sc=song[ssel],a=maSec(sc);if(!a)return;if(st.playing)stop();song[ssel]=maApply(sc,a.c,a.i,MD.i);saveSong();maOpen();alert2('«'+sc.n+'» ora è in '+mdLbl(a.c,MODI[MD.i])+'.');return}
  if(b.id==='mdadd'){var md=MODI[MD.i];toLab(md.g.map(function(x){return{pc:(st.tonic+x[0])%12,q:x[1]}}),st.tonic);var s=song[ssel];if(s&&s.p==='laboratorio'){s.md={c:((st.tonic-(skey+s.k))%12+12)%12,m:md.id};saveSong();selSec(ssel)}}});
-function maOpen(){setView('comp');openTab('pidee');var bb=document.querySelector('#iseg [data-s=pmodo]');if(bb)bb.click()}
+function maOpen(){setView('comp');openTab('pmodo')}
 
 /* ---------- v28: analisi d'autore ---------- */
 var AUTH=[
@@ -3552,7 +3626,7 @@ function sgCh(){var out=[];song.forEach(function(sc,si){var o=secOne(sc),key=o.p
 function sgMel(){var out=[];song.forEach(function(sc){var t=(skey+sc.k+12)%12;(sc.m||[]).slice().sort(function(a,b){return a.b-b.b}).forEach(function(n){out.push({b:n.b,p:t+n.d,sec:sc})})});return out}
 var SFIDE=[
  {id:'min',t:'Solo accordi minori',d:'Scrivi un brano usando soltanto accordi minori. Dove trovi la luce?',c:function(){var C=sgCh();return C.length>=4&&C.every(function(c){return cls(c.q)!=='maj'})}},
- {id:'mod',t:'Un cambio di tonalità',d:'Almeno una sezione in un\'altra tonalità. Usa «Ingresso» per prepararla.',c:function(){return new Set(song.map(function(s){return s.k})).size>1}},
+ {id:'mod',t:'Un cambio di tonalità',d:'Almeno una sezione in un\'altra tonalità. Cambia la «Tonalità» di una sezione: l\'app ti propone il passaggio.',c:function(){return new Set(song.map(function(s){return s.k})).size>1}},
  {id:'five',t:'Melodia di cinque note',d:'Una melodia di almeno 12 note che usa solo cinque altezze diverse.',c:function(){var M=sgMel();return M.length>=12&&new Set(M.map(function(n){return((n.p%12)+12)%12})).size<=5}},
  {id:'walz',t:'Un valzer',d:'Passa il brano in 3/4 e scrivi almeno due sezioni.',c:function(){return smeter==='3/4'&&song.length>=2}},
  {id:'bor',t:'Prestito dal minore',d:'In una sezione maggiore usa un accordo preso in prestito: ♭VI, ♭VII o iv minore.',c:function(){return sgCh().some(function(c){var r=(c.pc-c.key+12)%12;return!c.mi&&((r===8||r===10)&&cls(c.q)==='maj'||r===5&&cls(c.q)==='min')})}},
@@ -3940,7 +4014,7 @@ function rmExtra(r,x,s,o){var vi=rmFirst('Strofa'),t=o.t;
  if(x.id==='giro'){var opts=[],seen={};[o.g,s.g].concat(s.alt).forEach(function(sp){if(!seen[sp]&&opts.length<4){seen[sp]=1;opts.push(sp)}});var v=song[vi],cur=v?JSON.stringify(curRel(v)):'';
   return'<ol class="rmopts">'+opts.map(function(sp,j){var lab=j===0&&o.song&&o.song.g?(o.song.v?'Ispirato a «'+o.song.n+'»':'Proposta per «'+o.song.n+'»'):sp.slice(0,2)==='P:'?P.find(function(p){return p.id===sp.slice(2)}).name:'Tipico dello stile',inuse=cur===JSON.stringify(rmSpec(sp).list);return'<li><span class="rml">'+esc(lab)+(inuse?' <em>in uso</em>':'')+'</span><div class="rmchips">'+rmChipHTML(sp,skey)+'</div><div class="sa"><button type="button" class="sm" data-rmpl="g'+j+'" data-lab="Ascolta" data-sp="'+esc(sp)+'">▶ Ascolta</button><button type="button" class="sm'+(inuse?'':' on')+'" data-use="'+esc(sp)+'">'+(inuse?'Va bene questo':'Usa nella strofa')+'</button></div></li>'}).join('')+'</ol>'}
  if(x.id==='strut')return'<p class="rmform">'+s.form.map(function(f){return'<span class="rmfb r'+f[1]+'">'+esc(f[0])+'</span>'}).join('')+'</p><p class="gt">«Crea la struttura» tiene le sezioni che hai già (con melodia e testo) e aggiunge quelle che mancano. Intro e finale arrivano più avanti.</p>';
- if(x.id==='rit'){var sp=o.c;return'<p class="gt">'+(s.cn==='Assolo'?'L\'assolo usa lo stesso giro della strofa, con più energia.':'Proposta per il '+esc(s.cn.toLowerCase())+':')+'</p>'+(s.cn==='Assolo'?'':'<div class="rmchips">'+rmChipHTML(sp,skey)+'</div><div class="sa"><button type="button" class="sm" data-rmpl="c0" data-lab="Ascolta" data-sp="'+esc(sp)+'">▶ Ascolta</button></div>')+'<p class="gt">Altre idee: scheda Idee → Ritornello, con giri scelti per fare contrasto.</p>'}
+ if(x.id==='rit'){var sp=o.c;return'<p class="gt">'+(s.cn==='Assolo'?'L\'assolo usa lo stesso giro della strofa, con più energia.':'Proposta per il '+esc(s.cn.toLowerCase())+':')+'</p>'+(s.cn==='Assolo'?'':'<div class="rmchips">'+rmChipHTML(sp,skey)+'</div><div class="sa"><button type="button" class="sm" data-rmpl="c0" data-lab="Ascolta" data-sp="'+esc(sp)+'">▶ Ascolta</button></div>')+'<p class="gt">Altre idee: scheda Forma → «Proponi un ritornello», con giri scelti per fare contrasto.</p>'}
  if(x.id==='ends'){var it=INTRO.find(function(z){return z[0]===s.intro}),en=ENDS.find(function(z){return z[0]===s.end});return'<p class="gt">Per lo stile '+esc(s.n.toLowerCase())+' ti propongo: intro «'+esc(it?it[1]:'')+'» e finale «'+esc(en?en[1]:'')+'». Puoi sceglierne altri dai menu Intro e Finale ai lati del brano.</p>'}
  if(x.id==='fin')return'<p class="gt">Ultimi controlli: la curva sopra i blocchi sale verso il ritornello? Ogni sezione ha un motivo per esserci? Il titolo si sente?</p>';
  return''}
@@ -3949,7 +4023,7 @@ function rmGo(id){var r=rmCur();if(!r)return;var s=rmStyle(r.s),ci=rmFirst(s.cn)
  if(id==='car'){var ts=$('tset'),tm=$('tmore');if(tm&&tm.getAttribute('aria-expanded')!=='true')tm.click();$('bpm').focus();return}
  if(id==='giro'){if(vi>=0)selSec(vi);var ch=$('comp-chips');if(ch)ch.scrollIntoView({block:'nearest'});return}
  if(id==='strut'){var tl=$('stl');tl.scrollIntoView({block:'nearest'});tl.classList.add('rmflash');setTimeout(function(){tl.classList.remove('rmflash')},1400);return}
- if(id==='rit'){if(ci>=0)selSec(ci);openTab('pidee');var bb=document.querySelector('#iseg [data-s=pchor]');if(bb)bb.click();return}
+ if(id==='rit'){if(ci>=0)selSec(ci);openTab('pchor');return}
  if(id==='mel'){if(vi>=0)selSec(vi);var mb=document.querySelector('#cvseg [data-v=mel]');if(mb)mb.click();openTab('pgd');return}
  if(id==='hook'){if(ci>=0)selSec(ci);openTab('pmot');return}
  if(id==='testo'){if(vi>=0)selSec(vi);openTab('plyrc');setTimeout(function(){$('lyr').focus()},50);return}
@@ -4368,7 +4442,7 @@ function cmpAdvice(A,B){var out=[],cn=B.cn,a1=cmpAt(A,cn),b1=cmpAt(B,cn),secA=fu
  var r=A.sec/B.sec;if(r>1.3)out.push(['w','Il tuo brano dura '+mmss(A.sec)+', il modello '+mmss(B.sec)+': ascoltalo tutto e taglia dove ti annoi.']);else if(r<.7)out.push(['i','Il tuo brano dura '+mmss(A.sec)+', il modello '+mmss(B.sec)+': per ora è una bozza corta. Mancano forse delle ripetizioni o un ponte.']);
  if(Math.abs(A.bpm-B.bpm)>=12)out.push(['i','Tempo: '+A.bpm+' bpm contro '+B.bpm+' del modello. Il tempo cambia il carattere più di quanto sembri.','bpm']);
  var vA=A.secs.find(function(z){return z.role==='v'}),cA=A.secs.find(function(z){return z.n===cn});
- if(vA&&cA&&cn!=='Assolo'){var same=rmSame(vA.sc,cA.sc);if(same&&cA.e<=vA.e)out.push(['w','Strofa e «'+cn+'» hanno gli stessi accordi e la stessa energia: per farlo sentire come un posto nuovo cambia giro (scheda Idee › Ritornello) o alza l\'energia.']);else if(same)out.push(['ok','Come in molti brani del modello, la strofa e «'+cn+'» usano lo stesso giro: il contrasto lo fanno energia e melodia.']);else out.push(['ok','Strofa e «'+cn+'» hanno giri diversi: il contrasto c\'è.']);
+ if(vA&&cA&&cn!=='Assolo'){var same=rmSame(vA.sc,cA.sc);if(same&&cA.e<=vA.e)out.push(['w','Strofa e «'+cn+'» hanno gli stessi accordi e la stessa energia: per farlo sentire come un posto nuovo cambia giro (scheda Forma, «Proponi un ritornello») o alza l\'energia.']);else if(same)out.push(['ok','Come in molti brani del modello, la strofa e «'+cn+'» usano lo stesso giro: il contrasto lo fanno energia e melodia.']);else out.push(['ok','Strofa e «'+cn+'» hanno giri diversi: il contrasto c\'è.']);
   if(cA.e<3)out.push(['w','«'+cn+'» ha energia '+(cA.e===1?'leggera':'media')+'; nel modello è piena. Alzala dal blocco della sezione.']);
   if(vA.mel!=null&&cA.mel!=null){if(cA.mel<=vA.mel)out.push(['w','La melodia di «'+cn+'» non sta più in alto di quella della strofa. '+(B.s.tips.mel||'')]);else out.push(['ok','La melodia sale nel '+cn.toLowerCase()+': è quello che fa il modello.'])}}
  if(!A.secs.some(function(z){return z.mel!=null}))out.push(['i','Nessuna sezione ha ancora una melodia: il modello vive della sua linea vocale. Comincia dalla griglia Melodia o da «Proponi».']);
@@ -4646,7 +4720,7 @@ var COACH={
  comp:[['#stl','Il brano a blocchi','Ogni blocco è una sezione: strofa, ritornello, ponte… Toccane una per modificarla, «+» ne aggiunge un\'altra.'],
   ['#slist','La sezione scelta','Qui cambi il giro, quante volte si ripete, l\'energia e la tonalità della sezione.'],
   ['#pmelo','La melodia','Tocca la griglia per scrivere le note, oppure premi «Proponi» per una melodia sugli accordi.'],
-  ['#tabs','Gli strumenti','Idee per gli accordi, testo con sillabe e rime, motivo, ingresso e cambi di tonalità.'],
+  ['#tabs','Gli strumenti','Divisi per quello che vuoi fare: Accordi, Melodia, Testo e Forma. Le funzioni più avanzate sono sotto «Altro».'],
   ['#splay','Ascolta il brano','Ascolta la sezione o tutto il brano. «Esporta» in alto salva MIDI, audio, PDF e partitura.']],
  all:[['#pday','La sfida del giorno','Ogni giorno un piccolo compito di composizione. Le sfide accettate finiscono nel tuo diario.'],
   ['#pquiz','Allenamento d\'ascolto','Ascolta e indovina il giro o il grado: tre livelli, dal facile al difficile.'],
@@ -4836,10 +4910,84 @@ if(window.RDG)window.RDG.mm={feats:feats,collect:collect,analyse:analyse};
 })();
 
 
+/* ===== v47 (app v4.0): strumenti di Componi per compito, Componi a schede su telefono, indirizzo per spazio e tasto Indietro, progressi in Allena, frecce sulla fila dei giri ===== */
+var V47=0,HV={esplora:'esp',componi:'comp',allena:'all',analizza:'ana'},VHASH={esp:'esplora',comp:'componi',all:'allena',ana:'analizza'},NAVBOOT=0;
+function vHash(v){if(v==='esp'){var p=P[st.i];return'#'+(p?p.id:'esplora')}return'#'+VHASH[v]}
+function navPush(v,nav,prev){if(!V47||nav==='nav')return;try{localStorage.setItem('ruota.view',v)}catch(e){}var h=vHash(v);if(location.hash===h)return;try{if(NAVBOOT||nav==='replace'||prev===v||/^#brano=/.test(location.hash))history.replaceState(null,'',h);else history.pushState(null,'',h)}catch(e){}}
+function navBoot(){if(!V47)return;NAVBOOT=1;try{var hv=HV[location.hash.slice(1)],sv=null;try{sv=localStorage.getItem('ruota.view')}catch(e){}
+ if(hv){if(hv!==VIEW)setView(hv)}else if(!location.hash&&sv&&sv!=='esp'&&VHASH[sv]&&lsG(WELK))setView(sv)}finally{NAVBOOT=0}}
+/* --- Componi su telefono: una cosa per schermo --- */
+var PTQ=matchMedia('(max-width:700px),(max-height:500px) and (max-width:1000px)'),PT='acc',PTBUSY=0,PT2G={acc:'gacc',mel:'gmel',txt:'plyrc',for:'gfor'},G2PT={gacc:'acc',gmel:'mel',plyrc:'txt',gfor:'for'};try{var pt0=localStorage.getItem('ruota.pt');if(PT2G[pt0])PT=pt0}catch(e){}
+function ptApply(){if(!V47)return;var g=$('cgrid'),ph=PTQ.matches;g.dataset.pt=ph?PT:'';
+ document.querySelectorAll('#ptabs [role=tab]').forEach(function(b){var on=b.dataset.pt===PT;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});
+ if(!ph)return;PTBUSY=1;try{if(TCUR!==PT2G[PT])openTab(PT2G[PT])}finally{PTBUSY=0}
+ if(PT==='mel'&&typeof fitRoll==='function')requestAnimationFrame(fitRoll)}
+function ptGo(t,scroll){PT=t;try{localStorage.setItem('ruota.pt',t)}catch(e){}ptApply();if(scroll!==false){var n=$('ptabs'),y=n.getBoundingClientRect().top;if(y<0||y>innerHeight*.5)scrollTo({top:scrollY+y-4,behavior:'smooth'})}}
+function ptSync(g){if(!V47||PTBUSY||!PTQ.matches||VIEW!=='comp')return;var t=G2PT[g];if(t&&PT!==t)ptGo(t)}
+$('ptabs').addEventListener('click',function(e){var b=e.target.closest('[role=tab]');if(b)ptGo(b.dataset.pt)});
+$('ptabs').addEventListener('keydown',function(e){var t=[].slice.call(document.querySelectorAll('#ptabs [role=tab]')),i=t.indexOf(document.activeElement),j=-1;if(i<0)return;if(e.key==='ArrowRight')j=(i+1)%t.length;else if(e.key==='ArrowLeft')j=(i-1+t.length)%t.length;if(j<0)return;e.preventDefault();t[j].focus();ptGo(t[j].dataset.pt,false)});
+try{PTQ.addEventListener('change',ptApply)}catch(e){PTQ.addListener(ptApply)}
+$('fointro').addEventListener('click',function(){var d=$('mintro');d.open=true;d.scrollIntoView({block:'nearest'});var f=$('inty');if(f)f.focus()});
+$('fofin').addEventListener('click',function(){var d=$('mfin');d.open=true;d.scrollIntoView({block:'nearest'});var f=$('ency');if(f)f.focus()});
+$('foadd').addEventListener('click',function(){$('sadd').click()});
+/* --- fila dei giri con frecce --- */
+function pkUpd(){var k=$('picker'),w=$('pickw');if(!k||!w)return;var over=k.scrollWidth>k.clientWidth+4,l=k.scrollLeft>4,r=k.scrollLeft+k.clientWidth<k.scrollWidth-4;w.classList.toggle('ovf',over);w.classList.toggle('atl',l);w.classList.toggle('atr',r);$('pkl').disabled=!l;$('pkr').disabled=!r}
+function pkMove(d){var k=$('picker');k.scrollBy({left:d*Math.max(160,k.clientWidth*.7),behavior:'smooth'})}
+$('pkl').addEventListener('click',function(){pkMove(-1)});$('pkr').addEventListener('click',function(){pkMove(1)});
+$('picker').addEventListener('scroll',pkUpd,{passive:true});addEventListener('resize',pkUpd);try{new ResizeObserver(pkUpd).observe($('picker'))}catch(e){}
+/* --- progressi in Allena --- */
+var PR={d:{},lv:{},pass:{},sx:{},cp:{}},PRH={sx:0,cp:0};try{var pr0=JSON.parse(localStorage.getItem('ruota.prog')||'null');if(pr0&&typeof pr0==='object')['d','lv','pass','sx','cp'].forEach(function(k){if(pr0[k]&&typeof pr0[k]==='object')PR[k]=pr0[k]})}catch(e){}
+function prSave(){try{localStorage.setItem('ruota.prog',JSON.stringify(PR))}catch(e){}}
+function prDay(){var k=sgDay();return PR.d[k]||(PR.d[k]={q:0,qo:0,x:0})}
+var PRLV=['Facile','Medio','Difficile'],PRQN={giri:'Indovina il giro',accordi:'Indovina l\'accordo'};
+var PRSX=[['ex1','Cadenza perfetta'],['ex5','Cadenza d\'inganno'],['ex2','I vi ii V7 I'],['ex3','In minore'],['ex4','Corale in Sol'],['bc1','Basso cifrato 1'],['bc2','Basso cifrato 2'],['bc4','Settime rivoltate'],['bc3','Minore con il ♯'],['bc5','Minore con la 6/5']];
+function prLvl(key){var a=PR.lv[key]||[];return{n:a.length,ok:a.reduce(function(x,y){return x+y},0),pass:!!PR.pass[key]}}
+function prQuiz(ok){if(!V47)return;var d=prDay();d.q++;if(ok)d.qo++;var key=quiz.mode+quiz.lvl,a=PR.lv[key]||(PR.lv[key]=[]);a.push(ok?1:0);if(a.length>10)a.splice(0,a.length-10);
+ if(!PR.pass[key]&&a.length>=10&&a.reduce(function(x,y){return x+y},0)>=8){PR.pass[key]=sgDay();alert2('Livello superato: '+PRQN[quiz.mode]+', '+PRLV[quiz.lvl-1]+'. Prova il successivo!')}prSave();prRender()}
+function prSpOk(sp){return Object.keys(PR.cp).some(function(k){return k.split('|')[1]===String(sp)&&PR.cp[k]===2})}
+function prEx(kind,fresh,ne,nw){if(!V47||fresh||ne)return;var key=kind==='sx'?$('sxsrc').value:$('cpcf').value+'|'+$('cpsp').value,val=PRH[kind]?1:2,map=PR[kind];if((map[key]||0)>=val)return;
+ var first=!map[key];map[key]=val;if(first)prDay().x++;prSave();prRender();if(val===2)alert2(kind==='sx'?'Esercizio a quattro voci risolto da te: segnato nei progressi.':'Contrappunto senza errori: specie segnata nei progressi.')}
+document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;if(t.closest('#sxsol'))PRH.sx=1;else if(t.closest('#sxload'))PRH.sx=0;else if(t.closest('#cpsol'))PRH.cp=1;else if(t.closest('#cpnew'))PRH.cp=0},true);
+document.addEventListener('change',function(e){var id=e.target&&e.target.id;if(id==='sxsrc'||id==='sxtxt')PRH.sx=0;if(id==='cpcf'||id==='cpsp')PRH.cp=0},true);
+function prActive(k){var d=PR.d[k];return!!((d&&(d.q||d.x))||(SG.log[k]&&SG.log[k].ok))}
+function prStreak(){var d=new Date(),n=0;if(!prActive(sgDay(d)))d.setDate(d.getDate()-1);for(;;){if(prActive(sgDay(d))){n++;d.setDate(d.getDate()-1)}else break}return n}
+function prSteps(){var S=[['q','giri',1],['q','accordi',1],['sx','ex1'],['cp',1],['q','giri',2],['sx','ex5'],['q','accordi',2],['cp',2],['sx','ex2'],['sx','bc1'],['q','giri',3],['cp',3],['sx','ex3'],['q','accordi',3],['sx','bc2'],['cp',4],['sx','ex4'],['sx','bc4'],['cp',5],['sx','bc3'],['sx','bc5']];
+ return S.filter(function(x){return x[0]==='q'?!PR.pass[x[1]+x[2]]:x[0]==='sx'?PR.sx[x[1]]!==2:!prSpOk(x[1])})}
+function prDesc(x){if(x[0]==='q'){var L=prLvl(x[1]+x[2]);return[PRQN[x[1]]+', livello '+PRLV[x[2]-1],L.n?'Ultime '+L.n+' risposte: '+L.ok+' giuste. Ne servono 8 su 10.':'Ascolta e scegli: con 8 risposte giuste su 10 il livello è superato.','Allenati']}
+ if(x[0]==='sx'){var e=PRSX.find(function(y){return y[0]===x[1]});return['Quattro voci: '+(e?e[1]:x[1]),'Correggi la bozza finché non resta nessun errore, senza chiedere la soluzione.','Apri l\'esercizio']}
+ return['Contrappunto, '+CPN[x[1]].toLowerCase(),'Scrivi la voce sopra il cantus firmus finché Fux non trova errori.','Apri l\'esercizio']}
+function prGo(x){if(x[0]==='q'){$('qmode').value=x[1];$('qmode').dispatchEvent(new Event('change'));$('qlvl').value=String(x[2]);$('qlvl').dispatchEvent(new Event('change'));newQuiz();$('pquiz').scrollIntoView({behavior:'smooth',block:'start'});return}
+ if(x[0]==='sx'){$('sxsrc').value=x[1];$('sxsrc').dispatchEvent(new Event('change'));$('psatb').scrollIntoView({behavior:'smooth',block:'start'});return}
+ $('cpsp').value=String(x[1]);$('cpsp').dispatchEvent(new Event('change'));$('pcp').scrollIntoView({behavior:'smooth',block:'start'})}
+function prRender(){if(!V47)return;var box=$('prbody');if(!box||VIEW!=='all')return;
+ var stk=prStreak(),today=prActive(sgDay()),wq=0,wo=0,days=[],d=new Date();d.setDate(d.getDate()-13);
+ for(var i=0;i<14;i++){var k=sgDay(d),r=PR.d[k]||{},sg=SG.log[k]&&SG.log[k].ok,a=(r.q||0)+(r.x||0)*3+(sg?3:0);if(i>=7){wq+=r.q||0;wo+=r.qo||0}days.push([k,a,d.getDay(),r,sg]);d.setDate(d.getDate()+1)}
+ var sfide=Object.keys(SG.log).filter(function(k){return SG.log[k].ok}).length,sx2=PRSX.filter(function(y){return PR.sx[y[0]]===2}).length,sp2=[1,2,3,4,5].filter(prSpOk).length;
+ var tile=function(n,l,sub){return'<div class="prt"><b>'+n+'</b><span>'+l+'</span>'+(sub?'<small>'+sub+'</small>':'')+'</div>'};
+ var h='<div class="prts">'+tile(stk,stk===1?'giorno di fila':'giorni di fila',stk&&!today?'Allenati oggi per non interrompere la serie.':(today?'Oggi ti sei già allenato.':'Comincia oggi la tua serie.'))
+  +tile(wo+'<i>/'+wq+'</i>','risposte giuste in 7 giorni',wq?Math.round(wo*100/wq)+'% di precisione':'Nessuna risposta questa settimana.')
+  +tile(sfide,sfide===1?'sfida completata':'sfide completate','')
+  +tile(sx2+sp2,'esercizi scritti senza aiuto',sx2+' a quattro voci · '+sp2+' di contrappunto')+'</div>';
+ var WD=['D','L','M','M','G','V','S'];
+ h+='<div class="prdays" role="img" aria-label="Attività degli ultimi 14 giorni">'+days.map(function(x){var lv=x[1]?(x[1]>=12?3:x[1]>=5?2:1):0,dd=x[0].split('-');return'<span class="prd l'+lv+(x[0]===sgDay()?' now':'')+'" title="'+dd[2]+'/'+dd[1]+': '+(x[3].q?x[3].qo+' giuste su '+x[3].q:'nessuna risposta')+(x[3].x?', '+x[3].x+' esercizi':'')+(x[4]?', sfida ✓':'')+'"><i></i>'+WD[x[2]]+'</span>'}).join('')+'</div>';
+ var pills=function(mode){return[1,2,3].map(function(l){var L=prLvl(mode+l);return'<button type="button" class="prp'+(L.pass?' ok':L.n?' go':'')+'" data-q="'+mode+'" data-l="'+l+'" title="'+(L.pass?'Superato':'Ultime '+L.n+' risposte: '+L.ok+' giuste')+'">'+(L.pass?'✓ ':'')+PRLV[l-1]+(L.pass?'':L.n?' <small>'+L.ok+'/'+L.n+'</small>':'')+'</button>'}).join('')};
+ h+='<div class="prlv"><div class="prr"><span class="prn">Indovina il giro</span><span class="prps">'+pills('giri')+'</span></div><div class="prr"><span class="prn">Indovina l\'accordo</span><span class="prps">'+pills('accordi')+'</span></div>'
+  +'<div class="prr"><span class="prn">Quattro voci</span><span class="prbar" title="'+sx2+' esercizi su '+PRSX.length+'"><i style="width:'+(sx2*100/PRSX.length)+'%"></i></span><span class="gt">'+sx2+' su '+PRSX.length+'</span></div>'
+  +'<div class="prr"><span class="prn">Contrappunto</span><span class="prps">'+[1,2,3,4,5].map(function(sp){var ok=prSpOk(sp);return'<button type="button" class="prp'+(ok?' ok':'')+'" data-sp="'+sp+'" title="'+esc(CPN[sp])+'">'+(ok?'✓ ':'')+sp+'ª</button>'}).join('')+'</span></div></div>';
+ var nx=prSteps()[0];
+ if(nx){var ds=prDesc(nx);h+='<div class="prnext"><div><span class="prk">Prossimo passo consigliato</span><b>'+esc(ds[0])+'</b><p class="gt">'+esc(ds[1])+'</p></div><button type="button" class="sm on" id="prgo">'+esc(ds[2])+'</button></div>'}
+ else h+='<div class="prnext"><div><span class="prk">Hai completato tutto il percorso</span><b>Complimenti!</b><p class="gt">Ora prova a scrivere i tuoi accordi nelle quattro voci o a comporre con la sfida del giorno.</p></div></div>';
+ box.innerHTML=h;var L=SG.log[sgDay()];$('prsub').textContent=L&&L.ok?'Sfida di oggi completata ✓':'La sfida di oggi ti aspetta qui sotto';
+ var g=$('prgo');if(g)g.onclick=function(){prGo(nx)}}
+$('prbody').addEventListener('click',function(e){var b=e.target.closest('.prp');if(!b)return;if(b.dataset.q)prGo(['q',b.dataset.q,+b.dataset.l]);else if(b.dataset.sp)prGo(['cp',+b.dataset.sp])});
+['sgchk'].forEach(function(id){var b=$(id);if(b)b.addEventListener('click',function(){setTimeout(prRender,0)})});
+V47=1;
+if(VIEW==='comp')ptApply();pkUpd();
+
 renderPicker();
 const h0=P.findIndex(p=>'#'+p.id===location.hash);
 st.i=h0>=0?h0:0;
-function boot(){try{if(!window.THREE)throw 0;R=scene3d()}catch(e){R=null;$('fail').style.display='grid';$('cv').style.display='none'}select(st.i);importLink()}
+function boot(){try{if(!window.THREE)throw 0;R=scene3d()}catch(e){R=null;$('fail').style.display='grid';$('cv').style.display='none'}select(st.i);importLink();if(typeof navBoot==='function')navBoot()}
 (document.fonts&&document.fonts.ready?Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,1500))]):Promise.resolve()).then(boot);
 }
 </script>
