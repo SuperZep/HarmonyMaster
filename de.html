@@ -676,7 +676,8 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 /* v48 (app v5.0): menu della lingua */
 .lang>button{width:auto;padding:0 10px;gap:6px;font-weight:600}.lang>button svg{width:20px;height:20px}.palm .lgc{display:inline-flex;align-items:center;justify-content:center;width:32px;height:24px;border:1px solid var(--line);border-radius:7px;font-size:12px;font-weight:700;color:var(--mut);flex:none}.palm button[aria-checked=true] .lgc{color:var(--ink);border-color:var(--maj)}.palm b{font-weight:inherit}#langm{min-width:190px}
 @media(max-width:700px),(max-height:500px) and (max-width:1000px){.top .htools .lang>button{padding:0 6px;gap:0}.lang>button svg{display:none}}
-@media(max-width:700px){html[lang=fr] .top h1,html[lang=fr] body.compv .top h1,html[lang=es] .top h1,html[lang=es] body.compv .top h1{font-size:max(12.5px,min(22px,calc((100vw - 238px) / 9)));letter-spacing:-.03em}}
+@media(max-width:700px){html[lang=fr] .top h1,html[lang=fr] body.compv .top h1,html[lang=es] .top h1,html[lang=es] body.compv .top h1{font-size:max(12px,min(20px,calc((100vw - 257px) / 8.3)));letter-spacing:-.03em}}
+@media(max-width:700px){.top h1,body.compv .top h1{font-family:Inter,sans-serif}}
 </style>
 </head>
 <body>
@@ -749,7 +750,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </main>
 <main class="view comp" id="vcomp" aria-label="Schreiben" hidden>
 <section class="songtop">
-<div class="songbar" id="songbar"><input id="sname" class="sname" aria-label="Name des Songs" maxlength="40"><select id="slib" aria-label="Meine Songs"></select><button type="button" class="sm" id="sshare">Teilen</button><button type="button" class="sm ic" id="hundo" aria-label="Rückgängig" title="Rückgängig (Strg+Z)">↶</button><button type="button" class="sm ic" id="hredo" aria-label="Wiederholen" title="Wiederholen (Strg+Y)">↷</button></div>
+<div class="songbar" id="songbar"><input id="sname" class="sname" aria-label="Name des Songs" maxlength="40"><select id="slib" aria-label="Meine Songs"></select><button type="button" class="sm" id="sshare">Teilen</button><button type="button" class="sm ic" id="hundo" aria-label="Rückgängig" title="Rückgängig (Strg+Z)">↶</button><button type="button" class="sm ic" id="hredo" aria-label="Wiederholen (Strg+Y)" title="Wiederholen (Strg+Y)">↷</button></div>
 <div class="gtop sthead"><h2 class="vh2">Der Song</h2><span class="gt" id="ssum"></span><div class="legend" id="curvelg"></div>
 <div class="sa stmenu"><button type="button" class="sm rmb" id="rmb" title="Schritt für Schritt, ausgehend von einem Stil und einem Vorbild-Song">Geführter Weg</button><button type="button" class="sm" id="cmpb" title="Dein Song neben einem Vorbild: Form, Zeiten, Energie, Hörvergleich">Vorher und nachher</button><label class="ctl" for="smeter">Taktart <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (Walzer)</option><option value="6/8">6/8</option></select></label>
 <details class="menu" id="mbrano"><summary class="sm">Song ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Abschnitt hinzufügen</button><button type="button" class="sm" id="snew">Neuer Song</button><button type="button" class="sm" id="sreset">Mit dem Beispiel neu beginnen</button><button type="button" class="sm" id="simp" title="MusicXML aus MuseScore, Sibelius, Finale, Dorico">Partitur importieren</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden><button type="button" class="sm" id="dyopen">Kompositionstagebuch</button><button type="button" class="sm" id="sdel" title="Diesen Song aus den gespeicherten Songs löschen">Diesen Song löschen</button></div></details>

@@ -675,7 +675,8 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 /* v48 (app v5.0): menu della lingua */
 .lang>button{width:auto;padding:0 10px;gap:6px;font-weight:600}.lang>button svg{width:20px;height:20px}.palm .lgc{display:inline-flex;align-items:center;justify-content:center;width:32px;height:24px;border:1px solid var(--line);border-radius:7px;font-size:12px;font-weight:700;color:var(--mut);flex:none}.palm button[aria-checked=true] .lgc{color:var(--ink);border-color:var(--maj)}.palm b{font-weight:inherit}#langm{min-width:190px}
 @media(max-width:700px),(max-height:500px) and (max-width:1000px){.top .htools .lang>button{padding:0 6px;gap:0}.lang>button svg{display:none}}
-@media(max-width:700px){html[lang=fr] .top h1,html[lang=fr] body.compv .top h1,html[lang=es] .top h1,html[lang=es] body.compv .top h1{font-size:max(12.5px,min(22px,calc((100vw - 238px) / 9)));letter-spacing:-.03em}}
+@media(max-width:700px){html[lang=fr] .top h1,html[lang=fr] body.compv .top h1,html[lang=es] .top h1,html[lang=es] body.compv .top h1{font-size:max(12px,min(20px,calc((100vw - 257px) / 8.3)));letter-spacing:-.03em}}
+@media(max-width:700px){.top h1,body.compv .top h1{font-family:Inter,sans-serif}}
 </style>
 </head>
 <body>
@@ -748,7 +749,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </main>
 <main class="view comp" id="vcomp" aria-label="Componi" hidden>
 <section class="songtop">
-<div class="songbar" id="songbar"><input id="sname" class="sname" aria-label="Nome del brano" maxlength="40"><select id="slib" aria-label="I miei brani"></select><button type="button" class="sm" id="sshare">Condividi</button><button type="button" class="sm ic" id="hundo" aria-label="Annulla" title="Annulla (Ctrl+Z)">↶</button><button type="button" class="sm ic" id="hredo" aria-label="Ripeti" title="Ripeti (Ctrl+Y)">↷</button></div>
+<div class="songbar" id="songbar"><input id="sname" class="sname" aria-label="Nome del brano" maxlength="40"><select id="slib" aria-label="I miei brani"></select><button type="button" class="sm" id="sshare">Condividi</button><button type="button" class="sm ic" id="hundo" aria-label="Annulla" title="Annulla (Ctrl+Z)">↶</button><button type="button" class="sm ic" id="hredo" aria-label="Ripeti (Ctrl+Y)" title="Ripeti (Ctrl+Y)">↷</button></div>
 <div class="gtop sthead"><h2 class="vh2">Il brano</h2><span class="gt" id="ssum"></span><div class="legend" id="curvelg"></div>
 <div class="sa stmenu"><button type="button" class="sm rmb" id="rmb" title="Un percorso passo passo, a partire da uno stile e da un brano modello">Percorso guidato</button><button type="button" class="sm" id="cmpb" title="Il tuo brano accanto a un brano modello: forma, tempi, energia, ascolto a confronto">Prima e dopo</button><label class="ctl" for="smeter">Metro <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (valzer)</option><option value="6/8">6/8</option></select></label>
 <details class="menu" id="mbrano"><summary class="sm">Brano ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Aggiungi sezione</button><button type="button" class="sm" id="snew">Nuovo brano</button><button type="button" class="sm" id="sreset">Ricomincia dall'esempio</button><button type="button" class="sm" id="simp" title="MusicXML da MuseScore, Sibelius, Finale, Dorico">Importa partitura</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden><button type="button" class="sm" id="dyopen">Diario del compositore</button><button type="button" class="sm" id="sdel" title="Elimina questo brano dai brani salvati">Elimina questo brano</button></div></details>
