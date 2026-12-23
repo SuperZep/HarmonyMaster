@@ -19,6 +19,7 @@ function contextKey(u) {
   const a = u.parent;
   if (!a || a.type !== 'ArrayExpression' || !a.elements[0]) return null;
   const first = a.elements[0].value, second = a.elements[1] && a.elements[1].value;
+  if (u.flat === 'Italiano' && first === 'it' && a.elements.length === 3) return 'Italiano (menu)';
   if (u.flat === 'piano' && first === 'tronco') return 'piano (verso)';
   if (u.flat === 'sdrucciola' && first === 'tronca') return 'sdrucciola (parola)';
   if (u.flat === 'fondamentale' && second === '1° rivolto') return 'fondamentale (posizione)';
