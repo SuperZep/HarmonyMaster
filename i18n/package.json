@@ -1,0 +1,7 @@
+{
+  "name": "ruota-dei-giri-i18n",
+  "private": true,
+  "description": "Genera en.html, fr.html, es.html e de.html da index.html",
+  "scripts": { "build": "node build.js" },
+  "dependencies": { "acorn": "8.14.0" }
+}

@@ -4,6 +4,8 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 
 **Apri l'app:** https://superzep.github.io/HarmonyMaster/
 
+In italiano, [inglese](https://superzep.github.io/HarmonyMaster/en.html), [francese](https://superzep.github.io/HarmonyMaster/fr.html), [spagnolo](https://superzep.github.io/HarmonyMaster/es.html) e [tedesco](https://superzep.github.io/HarmonyMaster/de.html): si cambia dal menu con il mappamondo in alto a destra.
+
 - 10 giri famosi (asse del pop, anni '50, ii–V–I, cadenza andalusa, canone di Pachelbel, blues in 12 battute e altri) con storia e canzoni
 - Ascolto in qualsiasi tonalità, con stili ritmici (pop, swing, rumba flamenca, barocco, shuffle…) e pianoforte campionato
 - Laboratorio per costruire il proprio giro, con somiglianze e sostituzioni
@@ -58,10 +60,24 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 
 ## Struttura
 
-- `index.html`: tutta l'app (HTML, CSS, JavaScript; Three.js r128 da cdnjs)
+- `index.html`: tutta l'app in italiano (HTML, CSS, JavaScript; Three.js r128 da cdnjs). È l'unico sorgente da modificare
+- `en.html`, `fr.html`, `es.html`, `de.html` e `manifest.*.webmanifest`: generati, non modificarli a mano
+- `i18n/`: traduzioni (`en.json`, `fr.json`, `es.json`, `de.json`, con il testo italiano come chiave), testi da lasciare uguali (`skip.json`) e generatore (`build.js`)
 - `piano/`: campioni di pianoforte (raccolta tonejs-instruments)
 - `snd/`: campioni degli altri strumenti e della batteria (crediti e licenze in `snd/CREDITI.txt`)
 - `manifest.webmanifest`, `sw.js`, `icon-*.png`, `favicon.*`, `apple-touch-icon.png`: icone (scheda del browser, app installata) e app installabile e cache per l'uso offline
+
+## Traduzioni
+
+Dopo ogni modifica a `index.html`:
+
+```
+cd i18n
+npm install
+npm run build
+```
+
+Il comando rigenera le quattro pagine ed elenca i testi nuovi senza traduzione: vanno aggiunti ai quattro file JSON (o a `skip.json` se restano uguali), poi si ripete. I dizionari per i testi delle canzoni (sillabe, accenti, rime) restano quelli italiano e inglese.
 
 ## In locale
 
