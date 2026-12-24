@@ -357,5 +357,6 @@
  "♭VImaj7",
  "♯IV",
  "type=\"button\" data-f=\"{0}\"",
- ";cursor:default"
+ ";cursor:default",
+ "ABC"
 ]
