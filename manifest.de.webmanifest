@@ -1,0 +1,43 @@
+{
+  "name": "Akkordrad",
+  "short_name": "Akkordrad",
+  "description": "Akkordfolgen, Geschichte, Songs und Werkzeuge zum Komponieren",
+  "lang": "de",
+  "start_url": "./de.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120a17",
+  "theme_color": "#120a17",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
