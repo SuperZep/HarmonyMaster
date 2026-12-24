@@ -679,6 +679,17 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 @media(max-width:700px),(max-height:500px) and (max-width:1000px){.top .htools .lang>button{padding:0 6px;gap:0}.lang>button #langc{display:none}}
 @media(max-width:700px){html[lang=fr] .top h1,html[lang=fr] body.compv .top h1,html[lang=es] .top h1,html[lang=es] body.compv .top h1{font-size:max(12px,min(20px,calc((100vw - 257px) / 8.3)));letter-spacing:-.03em}}
 @media(max-width:700px){.top h1,body.compv .top h1{font-family:Inter,sans-serif}}
+/* «E adesso?» */
+#adesso{width:min(640px,94vw);max-height:92vh;max-height:92dvh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+#adesso[open]{display:flex;flex-direction:column}#adesso::backdrop{background:rgba(5,3,8,.6);backdrop-filter:blur(3px)}#adesso .gdh{flex-wrap:nowrap}#adesso .gdh h2{margin-right:auto}#adesso .gdb{overflow:auto}#adesso .wzf:empty{display:none}
+.adg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.adc{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg);text-align:center}.adc b{font:800 44px/1 Syne,Inter,sans-serif}.adc .sm{justify-content:center}
+.adc.now{border-color:var(--maj);box-shadow:0 0 0 1px var(--maj)}
+#adesso [data-ap]{display:inline-flex;align-items:center;justify-content:center;gap:7px}#adesso [data-ap] svg{width:14px;height:14px;flex:none}
+.adst{min-height:1.5em;margin:0;color:var(--mut)}
+.ador{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}.ador summary{cursor:pointer;min-height:40px;display:flex;align-items:center}
+.adgu{margin:14px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+@media(max-width:600px){#adesso{width:100vw;max-width:100vw;border-radius:0}.adg{grid-template-columns:1fr;gap:8px}.adc{display:grid;grid-template-columns:44px 1fr 1fr;align-items:center;padding:10px}.adc b{font-size:32px}}
 </style>
 </head>
 <body>
@@ -753,7 +764,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <section class="songtop">
 <div class="songbar" id="songbar"><input id="sname" class="sname" aria-label="Song name" maxlength="40"><select id="slib" aria-label="My songs"></select><button type="button" class="sm" id="sshare">Share</button><button type="button" class="sm ic" id="hundo" aria-label="Undo" title="Undo (Ctrl+Z)">↶</button><button type="button" class="sm ic" id="hredo" aria-label="Redo (Ctrl+Y)" title="Redo (Ctrl+Y)">↷</button></div>
 <div class="gtop sthead"><h2 class="vh2">The song</h2><span class="gt" id="ssum"></span><div class="legend" id="curvelg"></div>
-<div class="sa stmenu"><button type="button" class="sm rmb" id="rmb" title="A step-by-step path, starting from a style and a model song">Guided path</button><button type="button" class="sm" id="cmpb" title="Your song next to a model song: form, timings, energy, side-by-side listening">Before and after</button><label class="ctl" for="smeter">Meter <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (waltz)</option><option value="6/8">6/8</option></select></label>
+<div class="sa stmenu"><button type="button" class="sm on" id="adb" title="Stuck? Hear three ways to carry on and choose by ear">What next?</button><button type="button" class="sm rmb" id="rmb" title="A step-by-step path, starting from a style and a model song">Guided path</button><button type="button" class="sm" id="cmpb" title="Your song next to a model song: form, timings, energy, side-by-side listening">Before and after</button><label class="ctl" for="smeter">Meter <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (waltz)</option><option value="6/8">6/8</option></select></label>
 <details class="menu" id="mbrano"><summary class="sm">Song ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Add a section</button><button type="button" class="sm" id="snew">New song</button><button type="button" class="sm" id="sreset">Start again from the example</button><button type="button" class="sm" id="simp" title="MusicXML from MuseScore, Sibelius, Finale, Dorico">Import a score</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden><button type="button" class="sm" id="dyopen">Composer's diary</button><button type="button" class="sm" id="sdel" title="Delete this song from the saved songs">Delete this song</button></div></details>
 <details class="menu" id="mexp"><summary class="sm">Export ▾</summary><div class="mpop"><button class="sm" id="smid" type="button">MIDI</button><button class="sm" id="swav" type="button">WAV audio</button><button class="sm" id="spdf" type="button">Lead sheet PDF</button><button class="sm" id="sacc" type="button">Chords and lyrics</button><button class="sm" id="spdfs" type="button" title="Melody, chord symbols and lyrics laid out to print or save as PDF">Score PDF</button><button class="sm" id="sxml" type="button" title="MusicXML for MuseScore, Sibelius, Finale, Dorico">Score MusicXML</button></div></details></div></div>
 <div class="strow">
@@ -1003,6 +1014,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <li>The line above the blocks is the <b>song curve</b>: melody height, energy and tension, with the ★ at the climax.</li>
 <li><b>Intro</b> and <b>Ending</b>, at the sides, add a ready-made opening and close.</li>
 <li><b>Song ▾</b>: add a section, create a new song, start again from the example or import a MusicXML score. <b>Export ▾</b>: MIDI, WAV audio, lead sheet PDF, <b>score PDF</b> (melody with chord symbols and lyrics, laid out like sheet music: preview, PDF and print), band score in MusicXML, and chords and lyrics.</li>
+<li><b>What next?</b>: when you get stuck, the app picks up the end of the selected section and continues it in three ways, A, B and C, without showing you the chords. Choose by ear: only then do you see which chords they are, why they work and which famous song makes the same move. Over time the app learns your taste (kept only in this browser) and also suggests something you rarely use.</li>
 <li><b>Before and after</b>: your song next to one of the guided path's model songs. Compare form, length, tempo, when the chorus arrives, energy and melody; listen to your verse and the model's one after the other and read what to change.</li>
 <li><b>Composer's diary</b> (in Song ▾): a page for each day of work, with the emotions you felt, voice notes recorded on the fly and, if you like, the song as it was at that moment, ready to reopen. Filter by emotion, search the text, export everything as a zip.</li>
 <li>Songs save themselves in this browser; you'll find them under “My songs”. To delete one: “Song ▾” › “Delete this song”. <b>Share</b> creates a link containing the whole song. ↶ ↷ or Ctrl+Z / Ctrl+Y undo and redo.</li></ul></details>
@@ -1080,6 +1092,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <button type="button" class="wzc welc" data-go="ana" style="--c:#f4b942"><b>Understand a song</b><span>Type a song's chords and discover degrees, borrowed chords and hidden famous progressions.</span><small>Analyze</small></button>
 </div><p class="welnote">The first time you open a space I'll show you its main parts in a few pop-ups.</p></div>
 <div class="wzf"><button type="button" class="sm" id="welguide">Read the guide</button><button type="button" class="sm" id="welself">I'll look around on my own</button></div></dialog>
+<dialog id="adesso" aria-labelledby="adtit"><div class="gdh"><h2 id="adtit">What next?</h2><button type="button" class="sm ic" id="adx" aria-label="Close">✕</button></div><div class="gdb" id="adbody"></div><div class="wzf" id="adf"></div></dialog>
 <dialog id="wiz" aria-labelledby="wztit"><div class="gdh"><h2 id="wztit">What style do you want to compose in?</h2><button type="button" class="sm ic" id="wzx" aria-label="Close">✕</button></div><div class="gdb" id="wzb"></div><div class="wzf" id="wzf"></div></dialog>
 <div id="lanepop" role="menu" hidden></div>
 <div class="transport" id="transport" role="region" aria-label="Playback and settings">
@@ -4998,6 +5011,80 @@ $('prbody').addEventListener('click',function(e){var b=e.target.closest('.prp');
 ['sgchk'].forEach(function(id){var b=$(id);if(b)b.addEventListener('click',function(){setTimeout(prRender,0)})});
 V47=1;
 if(VIEW==='comp')ptApply();pkUpd();
+
+/* ===== «E adesso?»: tre continuazioni da scegliere a orecchio ===== */
+/* mosse: gradi dalla tonica (del minore se il brano è in minore), famiglia, titolo, perché, canzone */
+var ADFAM={cas:'home chords',cad:'jazz cadences',col:'out-of-scale chords',mod:'modal colours',sos:'open endings'};
+var ADMAJ=[
+ {id:'asse',f:'cas',c:[[0,''],[7,''],[9,'m'],[5,'']],t:'The pop axis',w:'Four chords from the same scale: no surprises, but each one pushes towards the next and the loop can go round forever.',s:['Let It Be','The Beatles',1970]},
+ {id:'sesta',f:'cas',c:[[9,'m'],[5,''],[0,''],[7,'']],t:'Starting from the relative minor',w:'You begin on the vi instead of the tonic: the chords are the home ones, but the mood turns more wistful.',s:['Apologize','Timbaland feat. OneRepublic',2007]},
+ {id:'anni50',f:'cas',c:[[0,''],[9,'m'],[5,''],[7,'']],t:'\'50s progression',w:'The bass steps down from the tonic to the vi and the IV, then the V asks to go home.',s:['Stand by Me','Ben E. King',1961]},
+ {id:'iivi',f:'cad',c:[[2,'m7'],[7,'7'],[0,'maj7'],[0,'maj7']],t:'ii–V–I cadence',w:'The ii prepares, the V7 builds tension, the I releases it: the phrase closes smoothly and firmly.',s:['Satin Doll','Duke Ellington & Billy Strayhorn',1953]},
+ {id:'turn',f:'cad',c:[[0,''],[9,'m7'],[2,'m7'],[7,'7']],t:'Jazz turnaround',w:'From the vi onwards the bass moves in fifths: a ramp that leads back to the start of the progression.',s:['I Got Rhythm','George e Ira Gershwin',1930]},
+ {id:'iv',f:'col',c:[[0,''],[5,''],[5,'m'],[0,'']],t:'The IV becomes minor',w:'A single note drops a semitone between the IV and the minor iv, borrowed from the minor mode: that alone is enough for nostalgia.',s:['In My Life','The Beatles',1965,'in the IV–iv–I passage']},
+ {id:'creep',f:'col',c:[[0,''],[4,''],[5,''],[5,'m']],t:'The major III',w:'The major III is not in the scale and suddenly turns the light on; the minor iv at the end turns it off.',s:['Creep','Radiohead',1992]},
+ {id:'epica',f:'col',c:[[0,''],[8,''],[10,''],[0,'']],t:'♭VI–♭VII–I climb',w:'Two chords taken from the minor climb by whole tones to the tonic: an epic arrival, without the usual dominant.',s:['With a Little Help from My Friends','The Beatles',1967,'in the last three chords']},
+ {id:'otto',f:'col',c:[[0,''],[2,''],[5,''],[0,'']],t:'The major II',w:'The II becomes major and seems to aim for the V, but goes to the IV instead: a cheerful little surprise.',s:['Eight Days a Week','The Beatles',1964]},
+ {id:'misol',f:'mod',c:[[0,''],[10,''],[5,''],[0,'']],t:'Mixolydian progression',w:'The ♭VII comes from the Mixolydian mode: you get home without passing through the dominant, with an open rock sound.',s:['Hey Jude','The Beatles',1968,'in the coda']},
+ {id:'royal',f:'sos',c:[[5,''],[7,''],[4,'m'],[9,'m']],t:'The tonic that never comes',w:'IV and V promise the tonic, but iii and vi arrive instead: the phrase stays open and asks to go on.',s:['Titanium','David Guetta feat. Sia',2011,'in the first part']},
+ {id:'tre',f:'sos',c:[[0,''],[5,''],[7,''],[5,'']],t:'The V turns back',w:'After the V you go back to the IV instead of closing on the tonic: just three chords and an energy that never stops.',s:['Wild Thing','The Troggs',1966]}];
+var ADMOON='Moonlight Sonata';
+var ADMIN=[
+ {id:'mpop',f:'cas',c:[[0,'m'],[8,''],[3,''],[10,'']],t:'The pop progression in minor',w:'These are the chords of the pop axis seen from the minor: dark at first, then they open up.',s:['Zombie','The Cranberries',1994]},
+ {id:'torre',f:'cas',c:[[0,'m'],[10,''],[8,''],[10,'']],t:'Down and back up',w:'From the tonic you step down to the ♭VI and back up: a wave that can repeat through the whole song.',s:['All Along the Watchtower','Bob Dylan',1967]},
+ {id:'mquinte',f:'cad',c:[[5,'m7'],[10,'7'],[3,'maj7'],[8,'maj7']],t:'Descending fifths',w:'Each chord falls a fifth to the next and for a moment you pass through the relative major: constant motion, no jolts.',s:['Autumn Leaves','Joseph Kosma e Jacques Prévert',1945,'in the opening bars']},
+ {id:'miivi',f:'cad',c:[[2,'m7b5'],[7,'7'],[0,'m'],[0,'m']],t:'iiø–V–i cadence',w:'The minor version of the jazz cadence: darker and tenser, it closes the phrase firmly.',s:['Autumn Leaves','Joseph Kosma e Jacques Prévert',1945,'at the end of the opening phrase']},
+ {id:'casa',f:'col',c:[[0,'m'],[3,''],[5,''],[8,'']],t:'The major IV',w:'In minor the IV would be minor: here it is major and lights up the progression, before the ♭VI takes it back into the shade.',s:['The House of the Rising Sun','The Animals',1964]},
+ {id:'nap',f:'col',c:[[0,'m'],[8,''],[1,''],[7,'7']],t:'The Neapolitan chord',w:'The ♭II, a semitone above the tonic, is the most distant chord here: it prepares the V with a dramatic colour.',s:[ADMOON,'Beethoven',1801,'in the opening bars']},
+ {id:'dor',f:'mod',c:[[0,'m7'],[5,'7'],[0,'m7'],[5,'7']],t:'Dorian swing',w:'Just two chords: the major IV comes from the Dorian mode and makes the minor dance instead of sounding sad.',s:['Oye Como Va','Santana',1970]},
+ {id:'andal',f:'sos',c:[[0,'m'],[10,''],[8,''],[7,'']],t:'Andalusian cadence',w:'The bass steps down and stops on the major V: you are left holding your breath, ready to start again.',s:['Hit the Road Jack','Ray Charles',1961]}];
+var AD={o:[],si:-1,ph:0,ch:-1,q:null,cur:-1,all:0,tm:0,first:null},ADG={n:{},r:[]};
+try{var ad0=JSON.parse(localStorage.getItem('ruota.gusto')||'null');if(ad0&&typeof ad0==='object'){if(ad0.n&&typeof ad0.n==='object')Object.keys(ADFAM).forEach(function(k){if(ad0.n[k]>0)ADG.n[k]=Math.floor(ad0.n[k])});if(Array.isArray(ad0.r))ADG.r=ad0.r.slice(-6)}}catch(e){}
+function adSave(){try{localStorage.setItem('ruota.gusto',JSON.stringify(ADG))}catch(e){}}
+function adTot(){return Object.keys(ADFAM).reduce(function(a,k){return a+(ADG.n[k]||0)},0)}
+/* tonica della sezione rispetto alla sua scala: il modo scelto a mano vince sul giro */
+function adKey(sc){var mi=secMinor(sc),T=mi?9:0;if(sc.md){T=sc.md.c;mi=['dor','eol','phr','loc'].includes(sc.md.m)}return{T:T,mi:mi,tk:(secOne(sc).t+T)%12}}
+function adName(si){var n=song[si].n,nx=song[si+1];if(nx)return n==='Strofa'&&nx.n==='Ritornello'?'Pre-ritornello':n;return{Intro:'Strofa',Strofa:'Ritornello','Pre-ritornello':'Ritornello',Ritornello:'Ponte',Ponte:'Ritornello',Assolo:'Ritornello'}[n]||n}
+function adPick(sc,old){var K=adKey(sc),list=secOne(sc).list,sg=function(L){return L.map(function(c){return((c[0]-K.T+24)%12)+cls(c[1])})},own=sg(list),last=own[own.length-1],tot=adTot(),fams=Object.keys(ADFAM);
+ var score=function(m){var a=m.c.map(function(c){return c[0]+cls(c[1])}),v=Math.random();if(own.length===a.length&&a.some(function(_,r){return a.every(function(x,i){return x===own[(i+r)%a.length]})}))return-9;if(a[0]===last)v-=1;if(ADG.r.includes(m.id))v-=.8;if(old&&old.includes(m.id))v-=3;return v};
+ var best={};(K.mi?ADMIN:ADMAJ).forEach(function(m){var v=score(m);if(!best[m.f]||v>best[m.f].v)best[m.f]={m:m,v:v}});
+ fams=fams.filter(function(f){return best[f]&&best[f].v>-8});
+ /* due proposte vicine ai gusti, una della famiglia scelta meno spesso */
+ var rare=null;if(tot>=3)rare=fams.slice().sort(function(a,b){return(ADG.n[a]||0)-(ADG.n[b]||0)||Math.random()-.5})[0];
+ var rest=fams.filter(function(f){return f!==rare}).map(function(f){return{f:f,v:best[f].v+Math.random()+(tot?1.2*(ADG.n[f]||0)/tot:0)}}).sort(function(a,b){return b.v-a.v}).map(function(x){return x.f});
+ var out=(rare?[rare]:[]).concat(rest).slice(0,3);for(var i=out.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=out[i];out[i]=out[j];out[j]=x}
+ return out.map(function(f){var m=best[f].m,ns={n:adName(AD.si),p:'laboratorio',r:1,k:sc.k,e:sc.e||2,c:m.c.map(function(c){return[(c[0]+K.T)%12,c[1]]})};
+  if(sc.lg)ns.lg=sc.lg;if(sc.a)ns.a=JSON.parse(JSON.stringify(sc.a));var a=adKey(ns);if(a.T!==K.T||a.mi!==K.mi)ns.md={c:K.T,m:K.mi?'eol':'ion'};if(sc.m&&sc.m.length)ns.m=genMel(ns);
+  return{m:m,sec:ns,rare:f===rare,K:K}})}
+function adOpen(){var sc=song[ssel];if(!sc)return;if(st.playing)stop();if(!secOne(sc).list.length){alert2('This section has no chords: add at least one.');return}if(song.length>=16){alert2('The song already has 16 sections: remove one to add another.');return}
+ AD.si=ssel;AD.o=adPick(sc);AD.ph=0;AD.ch=-1;adRender();var d=$('adesso');if(!d.open)d.showModal();clearInterval(AD.tm);AD.tm=setInterval(function(){if(AD.q&&st.queue!==AD.q){AD.q=null;AD.cur=-1;adMark('')}},150)}
+function adStop(){AD.q=null;AD.cur=-1;if(st.playing)stop()}
+function adClose(){var d=$('adesso');if(d.open)d.close()}
+/* le ultime battute della sezione, poi la continuazione */
+function adItems(j){var sc=song[AD.si],tail=secItems({...sc,r:1,pre:null,rest:0,fx:null},0).slice(-2).map(function(x){return{...x,crash:false,adw:-1}});return tail.concat(secItems(AD.o[j].sec,0).map(function(x){return{...x,adw:j}}))}
+function adPlay(j){var was=AD.q&&AD.cur===j;adStop();if(was){adMark('');return}var its=[];
+ if(j<0)AD.o.forEach(function(_,i){var a=adItems(i);if(i){var l=its[its.length-1];its.push({...l,rest:true,mel:[],beats:BPB(),adw:-2})}its=its.concat(a)});else its=adItems(j);
+ playQueue(its,false,function(k){var it=its[k];if(!it||AD.q!==its)return;adMark(it.adw===-1?'The last bars of your song…':it.adw>=0?'Continuation '+'ABC'[it.adw]:'',it.adw)});
+ if(st.queue===its){AD.q=its;AD.cur=j;adMark('')}}
+function adMark(t,w){var s=$('adst');if(s)s.textContent=t;document.querySelectorAll('#adesso [data-ap]').forEach(function(b){var on=!!AD.q&&AD.cur===+b.dataset.ap;b.setAttribute('aria-pressed',on);b.innerHTML=on?vbtn(true):+b.dataset.ap<0?vbtn(false)+' to all three':vbtn(false)});document.querySelectorAll('#adesso .adc').forEach(function(c,i){c.classList.toggle('now',!!AD.q&&w===i)})}
+function adCard(o){var s=o.m.s;return'<div class="vc">'+o.m.c.map(function(c){return'<span class="vch" style="--c:'+COL[kind(c[1])]+'">'+esc(nameAbs((c[0]+o.K.tk)%12,c[1],o.K.tk,o.K.mi))+'<small>'+esc(roman(c[0],c[1]))+'</small></span>'}).join('')+'</div><p>'+esc(o.m.w)+'</p><p class="gh">♪ You can hear the same move in “'+esc(s[0])+'”, '+esc(s[1])+' ('+s[2]+')'+(s[3]?', '+esc(s[3]):'')+'.</p>'}
+function adTaste(){var tot=adTot(),o=AD.o[AD.ch],k=Object.keys(ADFAM);if(tot<3)return'';var top=k.slice().sort(function(a,b){return(ADG.n[b]||0)-(ADG.n[a]||0)})[0],never=k.filter(function(f){return!ADG.n[f]})[0];
+ return'<p class="adgu"><b>Your taste</b><br>'+(o.rare?'This time you chose something you rarely use. ':'')+'So far you prefer: '+ADFAM[top]+' ('+ADG.n[top]+' out of '+tot+').'+(never?' You haven\'t tried yet: '+ADFAM[never]+'.':'')+'</p>'}
+function adRender(){var b=$('adbody'),f=$('adf');
+ if(!AD.ph){$('adtit').textContent='What next?';b.innerHTML='<p class="wellead">I pick up from “'+esc(SL(song[AD.si].n))+'” and carry on in three different ways. The chords stay hidden: listen and choose the one you like best.</p><button type="button" class="sm" data-ap="-1"></button><div class="adg">'+AD.o.map(function(_,i){var L='ABC'[i];return'<div class="adc"><b>'+L+'</b><button type="button" class="sm" data-ap="'+i+'" aria-label="Listen to continuation '+L+'"></button><button type="button" class="sm on" data-ac="'+i+'" aria-label="Choose continuation '+L+'">Choose this one</button></div>'}).join('')+'</div><p class="adst" id="adst" aria-live="polite"></p>';
+  f.innerHTML='<button type="button" class="sm" id="adnew">Three more ideas</button>'}
+ else{var o=AD.o[AD.ch];$('adtit').textContent=o.m.t;b.innerHTML='<p class="wellead">You chose '+'ABC'[AD.ch]+': I\'ve added it to the song as “'+esc(SL(o.sec.n))+'”.</p>'+adCard(o)+'<div class="sa"><button type="button" class="sm" data-ap="'+AD.ch+'"></button></div>'+adTaste()+'<details class="ador"><summary>What were the other two? ▾</summary>'+AD.o.map(function(x,i){return i===AD.ch?'':'<h3 class="h3s">'+'ABC'[i]+' · '+esc(x.m.t)+'</h3>'+adCard(x)}).join('')+'</details>';
+  f.innerHTML='<button type="button" class="sm" id="adund">Back to the choice</button><button type="button" class="sm" id="admore">Keep going</button><button type="button" class="sm on" id="adok">Done</button>'}
+ b.scrollTop=0;adMark('')}
+function adChoose(j){adStop();var o=AD.o[j];AD.ch=j;AD.ph=1;AD.bk=JSON.stringify(ADG);ADG.n[o.m.f]=(ADG.n[o.m.f]||0)+1;ADG.r=ADG.r.concat(o.m.id).slice(-6);adSave();song.splice(AD.si+1,0,JSON.parse(JSON.stringify(o.sec)));saveSong();selSec(AD.si+1);adRender();$('adok').focus()}
+$('adb').addEventListener('click',adOpen);$('adx').addEventListener('click',adClose);
+$('adesso').addEventListener('close',function(){clearInterval(AD.tm);adStop()});
+$('adesso').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ap!=null)adPlay(+b.dataset.ap);else if(b.dataset.ac!=null)adChoose(+b.dataset.ac);
+ else if(b.id==='adnew'){adStop();AD.o=adPick(song[AD.si],AD.o.map(function(x){return x.m.id}));adRender()}
+ else if(b.id==='adund'){adStop();ADG=JSON.parse(AD.bk);adSave();ssel=AD.si;goH(-1);AD.ph=0;AD.ch=-1;adRender()}
+ else if(b.id==='admore'){adStop();if(song.length>=16)adClose();adOpen()}
+ else if(b.id==='adok')adClose()});
 
 renderPicker();
 const h0=P.findIndex(p=>'#'+p.id===location.hash);
