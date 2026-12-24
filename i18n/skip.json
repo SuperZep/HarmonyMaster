@@ -355,5 +355,7 @@
  "♭VII",
  "♭VII7",
  "♭VImaj7",
- "♯IV"
+ "♯IV",
+ "type=\"button\" data-f=\"{0}\"",
+ ";cursor:default"
 ]
