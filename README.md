@@ -4,7 +4,7 @@ Ruota 3D interattiva dei giri di accordi per compositori.
 
 **Apri l'app:** https://superzep.github.io/HarmonyMaster/
 
-In italiano, [inglese](https://superzep.github.io/HarmonyMaster/en.html), [francese](https://superzep.github.io/HarmonyMaster/fr.html), [spagnolo](https://superzep.github.io/HarmonyMaster/es.html) e [tedesco](https://superzep.github.io/HarmonyMaster/de.html): si cambia dal menu con il mappamondo in alto a destra.
+In italiano, [inglese](https://superzep.github.io/HarmonyMaster/en.html), [francese](https://superzep.github.io/HarmonyMaster/fr.html), [spagnolo](https://superzep.github.io/HarmonyMaster/es.html) e [tedesco](https://superzep.github.io/HarmonyMaster/de.html): si cambia dal menu con la bandiera in alto a destra.
 
 - 10 giri famosi (asse del pop, anni '50, ii–V–I, cadenza andalusa, canone di Pachelbel, blues in 12 battute e altri) con storia e canzoni
 - Ascolto in qualsiasi tonalità, con stili ritmici (pop, swing, rumba flamenca, barocco, shuffle…) e pianoforte campionato

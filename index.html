@@ -672,18 +672,18 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 
 .prts{gap:8px}.prt{padding:8px 10px}.prt b{font-size:24px}.prn{min-width:0;flex:1 1 100%;font-size:13px}.prr{gap:4px 8px}
 }
-/* v48 (app v5.0): menu della lingua */
-.lang>button{width:auto;padding:0 10px;gap:6px;font-weight:600}.lang>button svg{width:20px;height:20px}.palm .lgc{display:inline-flex;align-items:center;justify-content:center;width:32px;height:24px;border:1px solid var(--line);border-radius:7px;font-size:12px;font-weight:700;color:var(--mut);flex:none}.palm button[aria-checked=true] .lgc{color:var(--ink);border-color:var(--maj)}.palm b{font-weight:inherit}#langm{min-width:190px}
-@media(max-width:700px),(max-height:500px) and (max-width:1000px){.top .htools .lang>button{padding:0 6px;gap:0}.lang>button svg{display:none}}
+/* v48–v49 (app v5.0–v5.1): menu della lingua con bandiere */
+.lang>button{width:auto;padding:0 10px;gap:6px;font-weight:600}.lflag{display:inline-flex;flex:none;width:24px;height:16px;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 28%,transparent)}.lflag svg,.pal .lflag svg{display:block;width:100%;height:100%}.palm .lflag{width:30px;height:20px}.palm b{font-weight:inherit}#langm{min-width:190px}
+@media(max-width:700px),(max-height:500px) and (max-width:1000px){.top .htools .lang>button{padding:0 6px;gap:0}.lang>button #langc{display:none}}
 @media(max-width:700px){html[lang=fr] .top h1,html[lang=fr] body.compv .top h1,html[lang=es] .top h1,html[lang=es] body.compv .top h1{font-size:max(12px,min(20px,calc((100vw - 257px) / 8.3)));letter-spacing:-.03em}}
 @media(max-width:700px){.top h1,body.compv .top h1{font-family:Inter,sans-serif}}
 </style>
 </head>
 <body>
 <header class="top">
-<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v5.0</span></h1>
+<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v5.1</span></h1>
 <nav class="views" id="views" aria-label="Spazi dell'app"><button type="button" data-v="esp" aria-current="page">Esplora</button><button type="button" data-v="comp">Componi</button><button type="button" data-v="all">Allena</button><div class="vdrop" id="anadrop"><button type="button" data-v="ana" id="anab" aria-haspopup="true" aria-expanded="false" aria-controls="anamenu">Analizza<span class="vcar" aria-hidden="true">▾</span></button><div class="vmenu" id="anamenu" role="menu" aria-label="Parti di Analizza" hidden></div></div></nav>
-<div class="htools"><button class="tog" id="inst" type="button" hidden>Installa l'app</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guida" title="Guida e storie di armonia">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Nomi delle note">Do Re Mi</button><div class="pal lang"><button class="tog" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langm" aria-label="Lingua dell'app" title="Lingua dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.6 2.5 3.7 5.4 3.7 8.6s-1.1 6.1-3.7 8.6c-2.6-2.5-3.7-5.4-3.7-8.6s1.1-6.1 3.7-8.6Z"/></g></svg><span id="langc" aria-hidden="true">IT</span></button><div class="palm" id="langm" role="menu" aria-label="Lingua dell'app" hidden></div></div><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colori dell'app" title="Colori dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
+<div class="htools"><button class="tog" id="inst" type="button" hidden>Installa l'app</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guida" title="Guida e storie di armonia">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Nomi delle note">Do Re Mi</button><div class="pal lang"><button class="tog" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langm" aria-label="Lingua dell'app" title="Lingua dell'app"><span id="langf" class="lflag" aria-hidden="true"></span><span id="langc" aria-hidden="true">IT</span></button><div class="palm" id="langm" role="menu" aria-label="Lingua dell'app" hidden></div></div><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colori dell'app" title="Colori dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
 <main class="app view" id="vesp" aria-label="Esplora">
 <section aria-label="Ruota dei giri">
@@ -2427,8 +2427,15 @@ $('spdf').addEventListener('click',()=>{try{const pdf=leadSheet(),name=slug(curN
  const u=URL.createObjectURL(new Blob([pdf],{type:'application/pdf'})),a=document.createElement('a');a.href=u;a.download=name+'-sigla.pdf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('smsg').textContent='Sigla in PDF scaricata.'}catch(e){$('smsg').textContent='Non riesco a creare il PDF.'}});
 /* ---------- lingua: ogni lingua è una pagina (index.html, en.html, fr.html, es.html, de.html) generata da i18n/build.js ---------- */
 const LANGS=[['it','Italiano','./'],['en','English','en.html'],['fr','Français','fr.html'],['es','Español','es.html'],['de','Deutsch','de.html']];
-$('langc').textContent=LANG.toUpperCase();
-$('langm').innerHTML=LANGS.map(([id,n])=>`<button type="button" role="menuitemradio" lang="${id}" aria-checked="${id===LANG}" data-l="${id}"><span class="lgc" aria-hidden="true">${id.toUpperCase()}</span><b>${n}</b></button>`).join('');
+/* bandiere disegnate: gli emoji delle bandiere non si vedono su Windows */
+const FLAGS={it:'<path fill="#fff" d="M0 0h24v16H0z"/><path fill="#008c45" d="M0 0h8v16H0z"/><path fill="#cd212a" d="M16 0h8v16h-8z"/>',
+ en:'<path fill="#012169" d="M0 0h24v16H0z"/><path stroke="#fff" stroke-width="3.2" d="M0 0l24 16M24 0L0 16"/><path stroke="#c8102e" stroke-width="1.3" d="M0 0l24 16M24 0L0 16"/><path stroke="#fff" stroke-width="5.2" d="M12 0v16M0 8h24"/><path stroke="#c8102e" stroke-width="3" d="M12 0v16M0 8h24"/>',
+ fr:'<path fill="#fff" d="M0 0h24v16H0z"/><path fill="#002654" d="M0 0h8v16H0z"/><path fill="#ce1126" d="M16 0h8v16h-8z"/>',
+ es:'<path fill="#aa151b" d="M0 0h24v16H0z"/><path fill="#f1bf00" d="M0 4h24v8H0z"/><path fill="#aa151b" d="M6 6h3v2.6a1.5 1.5 0 0 1-3 0z"/>',
+ de:'<path fill="#000" d="M0 0h24v5.4H0z"/><path fill="#d00" d="M0 5.33h24v5.4H0z"/><path fill="#ffce00" d="M0 10.67h24V16H0z"/>'};
+const flag=id=>'<svg viewBox="0 0 24 16" aria-hidden="true">'+FLAGS[id]+'</svg>';
+$('langf').innerHTML=flag(LANG);$('langc').textContent=LANG.toUpperCase();
+$('langm').innerHTML=LANGS.map(([id,n])=>`<button type="button" role="menuitemradio" lang="${id}" aria-checked="${id===LANG}" data-l="${id}"><span class="lflag" aria-hidden="true">${flag(id)}</span><b>${n}</b></button>`).join('');
 function langOpen(o){$('langm').hidden=!o;$('langb').setAttribute('aria-expanded',o);if(o)$('langm').querySelector('[aria-checked=true]').focus()}
 function langGo(id){langOpen(false);if(id===LANG)return;try{localStorage.setItem('ruota.lang',id)}catch(e){}const h=location.hash;location.href=LANGS.find(x=>x[0]===id)[2]+h}
 if(LANG!=='it'&&TL(0,1)){$('mid').title=$('mid').textContent;$('mid').textContent='MIDI'}
