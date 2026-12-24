@@ -447,6 +447,22 @@ summary{min-height:44px;min-width:44px}
 .songbar{flex-wrap:nowrap}.songbar .sname{flex:1 1 160px}.songbar select{flex:0 1 220px}
 .stl{overflow-x:auto;padding:4px}.stl .blk{flex:0 0 104px!important}
 }
+/* v52 (app v5.4): pop-up delle novità e pagina di tutte le funzioni */
+button.vrib{border:0;cursor:pointer}button.vrib:focus-visible{outline:3px solid var(--min);outline-offset:2px}
+.smlink{display:inline-flex;align-items:center;text-decoration:none}
+#news{width:min(620px,94vw);max-height:90vh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+#news[open]{display:flex;flex-direction:column}#news::backdrop{background:rgba(5,3,8,.6);backdrop-filter:blur(3px)}#news .gdh{flex-wrap:nowrap}#news .gdh h2{margin-right:auto;font-size:clamp(18px,4.8vw,24px)}
+.newsl{display:grid;gap:10px}.newsl .wzc small{color:var(--c);font-weight:700}
+#news .wzf .smlink{margin-right:auto}
+.fun{padding:8px max(4vw,16px) 40px;max-width:1440px;margin:0 auto}
+.funh{max-width:760px;margin-bottom:8px}.funh h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin:10px 0}.funh p{margin:0 0 12px}
+.funq{display:flex;gap:8px;margin-bottom:8px}.funq input{flex:1;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px Inter,sans-serif}.funq input:focus-visible{outline:3px solid var(--min);outline-offset:2px}
+.fung{margin:26px 0 0}.fung h3{font-size:22px;font-weight:800;margin:0 0 12px}
+.funl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.fun .wzc{background:var(--bg2);padding:14px 16px}
+.fun .wzc i{font:700 11px/1 Inter,sans-serif;font-style:normal;margin-left:8px;padding:3px 7px;border-radius:999px;background:var(--maj);color:var(--on);vertical-align:middle;white-space:nowrap}
+.funhl{outline:3px solid var(--maj)!important;outline-offset:4px;border-radius:12px}
+@media(max-width:600px){#news{width:100vw;max-width:100vw;max-height:100dvh}.funl{gap:8px}}
 /* Ribbon con la versione dell'app (v1.0: +0.1 per aggiornamenti minori, +1 per quelli maggiori) */
 .vrib{display:inline-flex;align-items:center;vertical-align:middle;position:relative;top:-.12em;height:26px;margin-left:14px;padding:0 16px 0 10px;font:800 14px/1 system-ui,sans-serif;letter-spacing:.04em;color:#fff;background:linear-gradient(100deg,#ff5f6d 0%,#ff9f43 45%,#7d5bff 100%);clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%);border-radius:4px 0 0 4px;text-shadow:0 1px 1px rgba(0,0,0,.35);white-space:nowrap;user-select:none}
 body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
@@ -693,7 +709,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </head>
 <body>
 <header class="top">
-<h1>Ruota dei giri<span class="vrib" id="vrib" title="Versione dell'app">v5.3</span></h1>
+<h1>Ruota dei giri<button type="button" class="vrib" id="vrib" aria-haspopup="dialog" title="Novità di questa versione">v6.0</button></h1>
 <nav class="views" id="views" aria-label="Spazi dell'app"><button type="button" data-v="esp" aria-current="page">Esplora</button><button type="button" data-v="comp">Componi</button><button type="button" data-v="all">Allena</button><div class="vdrop" id="anadrop"><button type="button" data-v="ana" id="anab" aria-haspopup="true" aria-expanded="false" aria-controls="anamenu">Analizza<span class="vcar" aria-hidden="true">▾</span></button><div class="vmenu" id="anamenu" role="menu" aria-label="Parti di Analizza" hidden></div></div></nav>
 <div class="htools"><button class="tog" id="inst" type="button" hidden>Installa l'app</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guida" title="Guida e storie di armonia">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Nomi delle note">Do Re Mi</button><div class="pal lang"><button class="tog" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langm" aria-label="Lingua dell'app" title="Lingua dell'app"><span id="langf" class="lflag" aria-hidden="true"></span><span id="langc" aria-hidden="true">IT</span></button><div class="palm" id="langm" role="menu" aria-label="Lingua dell'app" hidden></div></div><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colori dell'app" title="Colori dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
@@ -985,6 +1001,12 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <p class="gt">I cerchi colorati mostrano la terza maggiore di ogni tonalità, gli archi la quinta tra due tonalità vicine. I numeri sono in cent, centesimi di semitono, rispetto all'intervallo puro.</p></div></div>
 </section>
 </main>
+<main class="view fun" id="vfun" aria-labelledby="funtit" hidden>
+<div class="funh"><h2 id="funtit">Tutte le funzioni</h2><p>Quello che puoi fare con Ruota dei giri, spazio per spazio. Tocca una voce per aprire lo strumento.</p>
+<div class="funq"><input type="search" id="funq" placeholder="Cerca una funzione" aria-label="Cerca una funzione" autocomplete="off"><button type="button" class="sm" id="funnews">Novità</button></div>
+<p class="gt" id="funn" aria-live="polite"></p></div>
+<div id="funb"></div>
+</main>
 <footer id="credits">
 <p>Gli accordi sono nella forma più comune del giro e trasposti nella tonalità scelta: molte canzoni lo usano solo nella strofa o nel ritornello, spesso in un'altra tonalità o con piccole varianti. I titoli aprono una ricerca su YouTube. Pianoforte, chitarre, organo, arpa, archi, basso, contrabbasso e strumenti della melodia sono campioni reali della raccolta tonejs-instruments (licenza MIT); il pianoforte dolce e il piano felpato usano il Salamander Grand Piano di Alexander Holm (CC BY 3.0), i piani elettrici il soundfont FluidR3 GM (licenza MIT); clavicembalo, pad e batteria sono sintetizzati nel browser.</p>
 <p>Le voci segnate «da verificare» sono attribuzioni o trascrizioni incerte; il resto è controllato su fonti di storia della musica e trascrizioni diffuse.</p>
@@ -994,7 +1016,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <div class="gdb">
 <div id="guse" role="tabpanel">
 <p class="glead">Ruota dei giri ti aiuta a trovare gli accordi, a costruire un brano e a scriverne melodia e testo. È divisa in quattro spazi, che scegli in alto: <b>Esplora</b>, <b>Componi</b>, <b>Allena</b> e <b>Analizza</b>. Ogni riquadro ha una <b>ⓘ</b> con la spiegazione dettagliata.</p>
-<p class="glead"><button type="button" class="sm" id="welagain">Rivedi il benvenuto e i suggerimenti</button></p>
+<p class="glead"><button type="button" class="sm" id="welagain">Rivedi il benvenuto e i suggerimenti</button> <button type="button" class="sm" id="newsagain">Novità</button> <a class="sm smlink" href="#funzioni">Tutte le funzioni</a></p>
 <details class="gsec" open><summary>1. Esplora: scegli un giro</summary><ul>
 <li><b>Ruota 3D</b>: trascina per farla girare, tocca un disco per sceglierlo e ascoltarlo. Con le frecce ← → passi al giro vicino.</li>
 <li><b>Mappa delle emozioni</b>: i giri sono disposti da scuri a luminosi e da calmi a tesi; con «Assi» puoi guardarli anche per <b>energia</b> o <b>sorpresa</b>. Le parole sullo sfondo (nostalgico, epico, sognante…) dicono che aria si respira in ogni zona. Tocca un punto vuoto per avere tre giri nuovi con quel carattere. Le <b>stelle</b> sono canzoni famose: sotto la mappa leggi a quali somiglia il tuo giro. I <b>numeri</b> sono le sezioni del tuo brano, unite da frecce: è il viaggio emotivo da strofa a ritornello a ponte. Mentre il giro suona, un cerchio segue accordo per accordo quanto è teso o luminoso il momento.</li>
@@ -1092,6 +1114,8 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </div><p class="welnote">La prima volta che apri uno spazio ti mostro le sue parti principali, in pochi fumetti.</p></div>
 <div class="wzf"><button type="button" class="sm" id="welguide">Leggi la guida</button><button type="button" class="sm" id="welself">Mi guardo intorno da solo</button></div></dialog>
 <dialog id="adesso" aria-labelledby="adtit"><div class="gdh"><h2 id="adtit">E adesso?</h2><button type="button" class="sm ic" id="adx" aria-label="Chiudi">✕</button></div><div class="gdb" id="adbody"></div><div class="wzf" id="adf"></div></dialog>
+<dialog id="news" aria-labelledby="newstit"><div class="gdh"><h2 id="newstit"></h2><button type="button" class="sm ic" id="newsx" aria-label="Chiudi">✕</button></div><div class="gdb"><p class="wellead" id="newslead"></p><div class="newsl" id="newsl"></div></div>
+<div class="wzf"><a class="sm smlink" id="newsall" href="#funzioni">Vedi tutte le funzioni</a><button type="button" class="sm on" id="newsok"></button></div></dialog>
 <dialog id="wiz" aria-labelledby="wztit"><div class="gdh"><h2 id="wztit">In che stile vuoi comporre?</h2><button type="button" class="sm ic" id="wzx" aria-label="Chiudi">✕</button></div><div class="gdb" id="wzb"></div><div class="wzf" id="wzf"></div></dialog>
 <div id="lanepop" role="menu" hidden></div>
 <div class="transport" id="transport" role="region" aria-label="Ascolto e impostazioni">
@@ -2077,10 +2101,10 @@ function selSec(i){
 function updLabPanel(){const custom=VIEW==='comp'&&song[ssel]&&song[ssel].p==='laboratorio';$('labcta').hidden=!!custom;if(VIEW==='comp')$('lab').hidden=!custom;if(custom)renderLab()}
 function updUse(){const ub=$('usebox'),pp=typeof st!=='undefined'&&P[st.i];if(ub&&pp){if(!pp.lab){if(ub.previousElementSibling!==$('iera'))$('iera').after(ub);ub.classList.add('up')}else{if(ub.previousElementSibling!==$('esp-lab'))$('esp-lab').after(ub);ub.classList.remove('up')}}const sc=song[ssel];$('userep').textContent=sc?`Al posto di «${SL(sc.n)}» (sezione ${ssel+1})`:'';$('userep').hidden=!sc}
 function setView(v,nav){
- const prevV=VIEW;VIEW=v;['esp','comp','all','ana'].forEach(x=>{$('v'+x).hidden=x!==v});
+ const prevV=VIEW;VIEW=v;['esp','comp','all','ana','fun'].forEach(x=>{$('v'+x).hidden=x!==v});
  document.querySelectorAll('#views button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  $(v==='comp'?'comp-chips':'esp-chips').append($('chips'));$(v==='comp'?'comp-lab':'esp-lab').append($('lab'));
- $('splay').hidden=v!=='comp';$('mid').hidden=v!=='esp';$('play').hidden=v==='all'||v==='ana';$('credits').hidden=v!=='esp';$('songbar').hidden=v!=='comp';
+ $('splay').hidden=v!=='comp';$('mid').hidden=v!=='esp';$('play').hidden=v==='all'||v==='ana'||v==='fun';$('transport').hidden=v==='fun';if(v==='fun'&&st.playing)stop();$('credits').hidden=v!=='esp';$('songbar').hidden=v!=='comp';
  if(v==='comp')selSec(ssel);else{$('lab').hidden=!P[st.i].lab;if(st.i===LAB)renderLab()}
  if(typeof anaApply==='function')anaApply(v);btn();updUse();window.scrollTo(0,0);document.body.classList.toggle('compv',v==='comp');document.documentElement.classList.toggle('fite',v==='esp');if(typeof fitEsp==='function')fitEsp();if(typeof coachMaybe==='function')setTimeout(coachMaybe,700);if(typeof tzShow==='function')tzShow(v==='esp');if(typeof fitComp==='function')requestAnimationFrame(fitComp);if(typeof navPush==='function')navPush(v,nav,prevV);if(typeof ptApply==='function'&&v==='comp')ptApply();if(typeof prRender==='function'&&v==='all')prRender();
 }
@@ -4789,8 +4813,8 @@ var COACH={
   ['#pmemo','Cosa rende memorabile una melodia','Una tabella statistica su 28 melodie celebri, gli studi su pop e rock e un controllo della tua melodia con gli stessi criteri.'],
   ['#pauth','Analisi d\'autore','Brani di Bach, Beethoven, i Beatles e altri, accordo per accordo, da ascoltare mentre leggi.'],
   ['#ptemp','Temperamenti storici','Come suonava la musica con le accordature antiche.']]};
-var CO=null;
-function coachMaybe(){if(CO||!COACH[VIEW])return;if(!lsG(WELK)||lsG('ruota.coach.off')||lsG(COK+VIEW))return;
+var CO=null,FUNJ=0;
+function coachMaybe(){if(CO||!COACH[VIEW]||Date.now()-FUNJ<2500)return;if(!lsG(WELK)||lsG('ruota.coach.off')||lsG(COK+VIEW))return;
  if(document.querySelector('dialog[open]')){var v0=VIEW;setTimeout(function(){if(VIEW===v0)coachMaybe()},1000);return}
  CO={v:VIEW,i:0};coachShow()}
 function coachEnd(done){var b=$('coachb');if(b)b.remove();document.querySelectorAll('.coachon').forEach(function(e){e.classList.remove('coachon')});if(CO&&done)lsS(COK+CO.v,'1');CO=null;window.removeEventListener('resize',coachPos);window.removeEventListener('scroll',coachPos,true)}
@@ -4814,7 +4838,10 @@ function coachPos(){var b=$('coachb');if(!b||!CO)return;var L=COACH[CO.v],el=L[C
  if(r.height>innerHeight*.45)y=Math.max(8,Math.min(r.bottom,lim)-bh-16);else if(r.bottom+12+bh<=lim)y=r.bottom+12;else if(r.top-12-bh>=8)y=r.top-12-bh;else y=Math.max(8,Math.min(lim-bh,r.top+Math.min(r.height,lim-r.top)-bh-12));
  var x=Math.max(8,Math.min(innerWidth-bw-8,r.left+Math.min(24,r.width/4)));b.style.left=x+'px';b.style.top=y+'px'}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&CO){coachEnd(true)}});
-setTimeout(function(){if(lsG(WELK)){coachMaybe();return}if(/^#brano=/.test(location.hash)){lsS(WELK,'1');return}if(document.querySelector('dialog[open]'))return;welOpen()},900);
+setTimeout(function(){if(/^#brano=/.test(location.hash)){if(lsG(WELK))coachMaybe();else lsS(WELK,'1');return}
+ if(VIEW==='fun'||document.querySelector('dialog[open]'))return;
+ if(newsDue()){newsOpen();return}
+ if(lsG(WELK))coachMaybe();else welOpen()},900);
 var V41=1;
 
 /* ===== v42 (app v3.4): Esplora alta quanto lo schermo, una sola barra di scorrimento ===== */
@@ -4969,9 +4996,9 @@ if(window.RDG)window.RDG.mm={feats:feats,collect:collect,analyse:analyse};
 
 
 /* ===== v47 (app v4.0): strumenti di Componi per compito, Componi a schede su telefono, indirizzo per spazio e tasto Indietro, progressi in Allena, frecce sulla fila dei giri ===== */
-var V47=0,HV={esplora:'esp',componi:'comp',allena:'all',analizza:'ana'},VHASH={esp:'esplora',comp:'componi',all:'allena',ana:'analizza'},NAVBOOT=0;
+var V47=0,HV={esplora:'esp',componi:'comp',allena:'all',analizza:'ana',funzioni:'fun'},VHASH={esp:'esplora',comp:'componi',all:'allena',ana:'analizza',fun:'funzioni'},NAVBOOT=0;
 function vHash(v){if(v==='esp'){var p=P[st.i];return'#'+(p?p.id:'esplora')}return'#'+VHASH[v]}
-function navPush(v,nav,prev){if(!V47||nav==='nav')return;try{localStorage.setItem('ruota.view',v)}catch(e){}var h=vHash(v);if(location.hash===h)return;try{if(NAVBOOT||nav==='replace'||prev===v||/^#brano=/.test(location.hash))history.replaceState(null,'',h);else history.pushState(null,'',h)}catch(e){}}
+function navPush(v,nav,prev){if(!V47||nav==='nav')return;if(v!=='fun')try{localStorage.setItem('ruota.view',v)}catch(e){}var h=vHash(v);if(location.hash===h)return;try{if(NAVBOOT||nav==='replace'||prev===v||/^#brano=/.test(location.hash))history.replaceState(null,'',h);else history.pushState(null,'',h)}catch(e){}}
 function navBoot(){if(!V47)return;NAVBOOT=1;try{var hv=HV[location.hash.slice(1)],sv=null;try{sv=localStorage.getItem('ruota.view')}catch(e){}
  if(hv){if(hv!==VIEW)setView(hv)}else if(!location.hash&&sv&&sv!=='esp'&&VHASH[sv]&&lsG(WELK))setView(sv)}finally{NAVBOOT=0}}
 /* --- Componi su telefono: una cosa per schermo --- */
@@ -5115,6 +5142,148 @@ $('adesso').addEventListener('click',function(e){var b=e.target.closest('button'
  else if(b.id==='adund'){adStop();ADG=JSON.parse(AD.bk);adSave();ssel=AD.si;goH(-1);AD.ph=0;AD.ch=-1;adRender()}
  else if(b.id==='admore'){adStop();if(song.length>=16)adClose();adOpen()}
  else if(b.id==='adok')adClose()});
+/* ===== v52 (app v5.4): pop-up delle novità e pagina #funzioni =====
+   A ogni rilascio con qualcosa di nuovo: aggiungere IN CIMA a NEWS [versione, titolo, testo, destinazione] e la voce nel gruppo giusto di FUN
+   [titolo, testo, destinazione, versione]; la versione, se è l'ultima di NEWS, mostra l'etichetta «Nuovo». Una correzione senza voce in NEWS non riapre il pop-up.
+   Destinazione: spazio[:passo…]:elemento. Un passo è una scheda di Componi (pvar, gmel…), «gruppo.valore» (il pulsante con quel data-v) o l'id di un pulsante da premere;
+   l'ultimo pezzo è l'id da mostrare. «@nome» esegue FUNACT[nome]. */
+var NEWS=[
+ ['6.0',"E adesso?","Ti sei bloccato? In Componi premi «E adesso?»: ascolti tre modi di continuare il brano, scegli a orecchio e poi scopri quali accordi erano.",'comp:adb'],
+ ['5.4',"Tutte le funzioni in una pagina","L'elenco di quello che l'app sa fare, con la ricerca: tocchi una voce e si apre lo strumento. Le novità di ogni versione le ritrovi toccando il numero accanto al titolo.",'fun'],
+ ['5.3',"Nomi dei giri più chiari","Ogni giro ha il suo nome affermato, oppure i suoi gradi. I gradi li leggi anche sotto il nome, quando scegli il giro.",'esp:picker'],
+ ['5.0',"L'app in cinque lingue","Italiano, inglese, francese, spagnolo e tedesco: scegli la bandiera in alto a destra. I tuoi brani restano gli stessi in ogni lingua.",'esp:langb'],
+ ['4.0',"I tuoi progressi in Allena","I giorni di fila, i livelli superati e il prossimo esercizio consigliato.",'all:pprog'],
+ ['4.0',"Componi più ordinato","Gli strumenti sono divisi per quello che vuoi fare: Accordi, Melodia, Testo e Forma.",'comp:gacc:tabs']];
+var FUN=[
+ ["Esplora i giri famosi",'#ff6b5b',[
+  ["Ruota 3D","I giri di accordi più famosi su una ruota da far girare: tocca un disco e ascoltalo in ogni tonalità.",'esp:vwheel:fig'],
+  ["Storia e canzoni famose","Da dove viene ogni giro, come usarlo e in quali canzoni lo senti.",'esp:iname'],
+  ["Mappa delle emozioni","I giri da scuri a luminosi e da calmi a tesi. Tocca un punto vuoto per ricevere giri nuovi con quel carattere.",'esp:vmap:pmap'],
+  ["Tonnetz 3D","La rete di Eulero e Riemann in cui ogni triangolo è un accordo, piana o arrotolata a ciambella.",'esp:vtz:ptz'],
+  ["Ruota dei modi","I sette modi, dal lidio al locrio, con la nota caratteristica, un giro tipico e qualche esempio.",'esp:vmodi:pmodi'],
+  ["Il tuo giro","Costruisci un giro con gli accordi che vuoi e scopri a quali giri famosi somiglia.",'@lab'],
+  ["Dal giro al brano","Un pulsante porta il giro che ti piace nella canzone che stai scrivendo.",'esp:usebox']]],
+ ["Ascolta come vuoi",'#f4b942',[
+  ["Strumenti campionati","Pianoforti, chitarre, organo, arpa, archi e altri suoni registrati da strumenti veri.",'esp:snd'],
+  ["Stili e groove","Pop, rock, swing, bossa nova, funk, hip hop e altri ritmi, dritti o swing.",'esp:sty'],
+  ["Tonalità e tempo","Ogni giro in qualsiasi tonalità, lento o veloce.",'esp:ton'],
+  ["Suono umano","Piccole differenze di tempo e di forza tra le note, come quando suona una persona.",'esp:hum'],
+  ["Accordature storiche","Tutta l'app con l'accordatura di oggi o con una del passato.",'esp:tune'],
+  ["Giro in MIDI","Scarica il giro e aprilo nel tuo programma musicale.",'esp:mid']]],
+ ["Componi: il brano",'#2ec4b6',[
+  ["E adesso?","Tre continuazioni del tuo brano da scegliere a orecchio, senza vedere gli accordi. Poi scopri perché funzionano e in quale canzone famosa le senti.",'comp:adb','6.0'],
+  ["Percorso guidato","Scegli uno stile e un brano modello: dieci passi, dal giro della strofa al brano finito, con il pulsante «Fallo per me».",'@wiz'],
+  ["Brano a blocchi","Strofa, ritornello, ponte: ogni sezione è un blocco da aggiungere, spostare e ascoltare.",'comp:stl'],
+  ["Curva del brano","Altezza della melodia, energia e tensione, sezione per sezione, con il punto culminante.",'comp:curve'],
+  ["Intro e finali","Inizi e chiuse già pronti, dalla cadenza perfetta al finale sospeso.",'comp:gfor:fointro'],
+  ["Proponi il ritornello","Giri che fanno contrasto con la sezione scelta, con una melodia più alta.",'comp:gfor:pchor'],
+  ["Prima e dopo","Il tuo brano accanto a un brano famoso: forma, energia e melodia a confronto.",'@cmp'],
+  ["Diario del compositore","Una pagina per ogni giorno di lavoro, con emozioni, note vocali e il brano di quel momento.",'@diary'],
+  ["Più brani, salvati da soli","I brani restano in questo browser. Puoi annullare e ripetere ogni modifica.",'comp:slib'],
+  ["Condividi con un link","Un link che contiene tutto il brano: chi lo apre lo ascolta e lo modifica.",'comp:sshare'],
+  ["Importa una partitura","Un file MusicXML diventa un brano con sezioni, accordi, melodia e testo.",'@brano']]],
+ ["Componi: accordi e arrangiamento",'#5aa9ff',[
+  ["Varianti meno scontate","Tre giri più audaci al posto del tuo, con un indice di originalità.",'comp:pvar:pvar'],
+  ["Riarmonizza","La stessa melodia con altri accordi, in otto stili da ascoltare in fila e mescolare.",'comp:prm:prm'],
+  ["Accordi a mano","Scegli uno per uno gli accordi della sezione.",'comp:ptlab:ptlab'],
+  ["Accordi in prestito","Dominanti secondarie, accordi del modo parallelo e sesta napoletana, con l'ascolto prima e dopo.",'comp:pbor:pbor'],
+  ["Il modo della sezione","In che modo è ogni sezione e quale colore provare: l'app trasforma accordi e melodia.",'comp:pmodo:pmodo'],
+  ["Cambi di tonalità","Gli accordi di passaggio per andare da una tonalità all'altra.",'comp:pbr:pbr'],
+  ["Ritmo armonico","Quanto dura ogni accordo, con anticipi e battute di pausa.",'comp:gacc:prh'],
+  ["Arrangiamento a strati","Basso, batteria, archi, arpeggio e controcanto, sezione per sezione.",'comp:gacc:parr'],
+  ["Archi e big band","La sezione suonata da un quartetto, da un'orchestra d'archi o da una big band.",'comp:gacc:parr'],
+  ["Pentagramma e rivolti","Gli accordi sul pentagramma, con voci e rivolti da scegliere.",'comp:gmel:cvseg.voc:pvoc'],
+  ["Voci in movimento","Soprano, contralto, tenore e basso da un accordo all'altro, con gli avvisi su quinte e ottave parallele.",'comp:gmel:cvseg.vl:pvl']]],
+ ["Componi: melodia e testo",'#e879b9',[
+  ["Griglia della melodia","Tocca per scrivere le note, oppure fatti proporre una melodia sugli accordi.",'comp:gmel:cvseg.mel:pmelo'],
+  ["Note sicure","Le note da usare sopra ogni accordo, le tensioni e quelle da evitare.",'comp:pgd:pgd'],
+  ["Sviluppa il motivo","Progressione, inversione, domanda e risposta: poche note diventano una frase.",'comp:pmot:pmot'],
+  ["Suona o canta","Con la tastiera, il microfono o un file: l'app trova gli accordi per la tua melodia.",'comp:pmel:pmel'],
+  ["Testo, sillabe e accenti","Conta le sillabe, riconosce il verso e controlla gli accenti, in italiano e in inglese.",'comp:plyrc:lyseg.sec:lysec'],
+  ["Melodia dal testo","I tuoi versi in musica, con gli accenti sulle parti forti della battuta.",'comp:plyrc:lyseg.sec:lymel'],
+  ["Rime e sinonimi","Rime, assonanze e sinonimi, anche con lo stesso numero di sillabe.",'comp:plyrc:lyseg.sec:rhw'],
+  ["Controllo di tutto il testo","Titolo, gancio e ritornelli: dove compaiono e se la strofa fa contrasto.",'comp:plyrc:lyseg.song:lysong']]],
+ ["Esporta",'#7fc65a',[
+  ["MIDI del brano","Accordi, melodia, basso e batteria da aprire nel tuo programma musicale.",'@esporta'],
+  ["Audio WAV","Il brano come file audio.",'@esporta'],
+  ["Sigla e partitura in PDF","Le sigle degli accordi o lo spartito con melodia e testo, da stampare.",'@esporta'],
+  ["Partitura per band","Un file MusicXML per MuseScore, Sibelius, Finale o Dorico.",'@esporta'],
+  ["Accordi e parole","Le sigle sopra le sillabe, da copiare o stampare.",'@esporta']]],
+ ["Allena l'orecchio e la mano",'#a78bfa',[
+  ["I tuoi progressi","Giorni di fila, livelli superati e prossimo esercizio consigliato.",'all:pprog'],
+  ["Sfida del giorno","Ogni giorno una regola diversa per comporre, con il diario delle sfide.",'all:pday'],
+  ["Allenamento d'ascolto","Ascolta e indovina il giro o l'accordo, in tre livelli.",'all:pquiz'],
+  ["Armonia a quattro voci","Scrivi come in un corale: l'app segnala gli errori e propone una soluzione. C'è anche il basso continuo.",'all:psatb'],
+  ["Contrappunto di specie","Una voce sopra un cantus firmus, dalla prima alla quinta specie di Fux.",'all:pcp']]],
+ ["Analizza",'#ff9a5b',[
+  ["Analizza una canzone","Scrivi gli accordi e scopri tonalità, gradi, prestiti e giri famosi nascosti.",'ana:can:pan'],
+  ["Cosa rende memorabile una melodia","La tua melodia a confronto con 28 melodie celebri.",'ana:mel:pmemo'],
+  ["Analisi d'autore","Bach, Beethoven, i Beatles e altri, spiegati accordo per accordo mentre suonano.",'ana:aut:pauth'],
+  ["Armonia jazz","Estensioni, scale e sostituzioni per ogni accordo, e «Jazzifica» per trasformare il giro.",'ana:aut:pjazz'],
+  ["Temperamenti storici","Come suonavano le tonalità con le accordature del passato.",'ana:temp:ptemp']]],
+ ["Su misura",'#9d93b8',[
+  ["Cinque lingue","Italiano, inglese, francese, spagnolo e tedesco, dalla bandiera in alto.",'esp:langb'],
+  ["Tre temi di colore","Notte, Giorno e Jazz club.",'esp:palb'],
+  ["Nomi delle note","Do Re Mi oppure C D E.",'esp:nam'],
+  ["App da installare","Con Chrome o Edge la installi sul telefono o sul computer, e funziona anche senza rete.",''],
+  ["Guida","Come si usa ogni spazio, in breve.",'@guida'],
+  ["Storie di armonia","Da Pitagora ai giorni nostri: aneddoti da leggere e giri da ascoltare.",'@storie'],
+  ["Novità della versione","Le ultime aggiunte, sempre a portata di mano.",'@news','5.4']]]];
+var NEWK='ruota.news',NEWSV=NEWS[0][0];
+function verCmp(a,b){var x=String(a).split('.'),y=String(b).split('.');return(+x[0]||0)-(+y[0]||0)||(+x[1]||0)-(+y[1]||0)}
+function newsDue(){var s=lsG(NEWK);return!s||verCmp(NEWSV,s)>0}
+/* all=true: tutto l'elenco (dal ribbon, dalla guida, dalla pagina); altrimenti solo ciò che è uscito dopo l'ultima visita */
+function newsOpen(all){var d=$('news'),s=lsG(NEWK),first=!lsG(WELK),L=NEWS.filter(function(n){return all||!s||verCmp(n[0],s)>0});
+ if(!all)L=L.slice(0,5);
+ $('newstit').textContent='Novità della versione '+NEWSV;
+ $('newslead').textContent=first&&!all?'Ecco le ultime aggiunte all\'app. Subito dopo scegli da dove partire.':'Ecco le ultime aggiunte. Tocca una voce per provarla.';
+ $('newsok').textContent=first&&!all?'Continua':'Ho capito';
+ $('newsl').innerHTML=L.map(function(n){return'<button type="button" class="wzc" data-f="'+esc(n[3])+'" style="--c:'+(n[0]===NEWSV?'var(--maj)':'var(--min)')+'"><small>v'+n[0]+'</small><b>'+esc(n[1])+'</b><span>'+esc(n[2])+'</span></button>'}).join('');
+ lsS(NEWK,NEWSV);if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}d.querySelector('.gdb').scrollTop=0;$('newsok').focus()}
+function dlgClose(d){if(d.open){if(d.close)d.close();else d.removeAttribute('open')}}
+/* alla prima visita, chiuse le novità, si passa al benvenuto */
+function newsNext(){dlgClose($('news'));if(VIEW==='fun')return;if(lsG(WELK))coachMaybe();else welOpen()}
+$('newsx').addEventListener('click',newsNext);$('newsok').addEventListener('click',newsNext);
+$('news').addEventListener('cancel',function(e){e.preventDefault();newsNext()});
+$('newsall').addEventListener('click',function(){dlgClose($('news'))});
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b){dlgClose($('news'));funGo(b.dataset.f)}});
+$('vrib').addEventListener('click',function(){newsOpen(true)});
+$('newsagain').addEventListener('click',function(){dlgClose($('guide'));newsOpen(true)});
+$('guide').addEventListener('click',function(e){if(e.target.closest('a[href="#funzioni"]'))dlgClose($('guide'))});
+$('funnews').addEventListener('click',function(){newsOpen(true)});
+/* --- apertura di uno strumento --- */
+var FUNACT={
+ lab:function(){setView('esp');select(LAB);funShow('lab')},
+ wiz:function(){setView('comp');wzOpen(0)},
+ cmp:function(){setView('comp');$('cmpb').click()},
+ diary:function(){setView('comp');$('dyopen').click()},
+ brano:function(){setView('comp');setTimeout(function(){$('mbrano').open=true;funShow('simp')},60)},
+ esporta:function(){setView('comp');setTimeout(function(){$('mexp').open=true;funShow('mexp')},60)},
+ guida:function(){openGuide('guse')},storie:function(){openGuide('gstory')},news:function(){newsOpen(true)}};
+function funShow(id){setTimeout(function(){var e=$(id);if(!e)return;
+ if(!e.offsetParent&&e.closest('#tset')){if($('tmore').offsetParent&&!$('tset').classList.contains('open'))$('tmore').click();if(!e.offsetParent&&!$('tadvbox').classList.contains('open'))$('tadvb').click()}
+ var t=e.closest('label')||e,inT=t.closest('.transport,.top');if(!inT&&$('tmore').offsetParent&&$('tset').classList.contains('open'))$('tmore').click();
+ var r=t.getBoundingClientRect(),pt=[].slice.call(document.querySelectorAll('#ptabs,#anatabs,.alljump')).reduce(function(m,n){return Math.max(m,n.offsetHeight)},0),th=$('transport').offsetHeight;t.style.scrollMarginTop=(pt+14)+'px';
+ if(!inT&&(r.top<pt+14||r.bottom>innerHeight-th-10))t.scrollIntoView({block:r.height>(innerHeight-th-pt)*.6?'start':'center'});
+ t.classList.add('funhl');setTimeout(function(){t.classList.remove('funhl')},2600)},140)}
+function funGo(f){if(!f)return;lsS(WELK,'1');FUNJ=Date.now();
+ if(f[0]==='@'){FUNACT[f.slice(1)]();return}
+ if(f==='fun'){setView('fun');return}
+ var p=f.split(':'),v=p[0],el=p[p.length-1];
+ if(v==='ana')anaGo(p[1]);else setView(v);
+ if(v!=='ana')p.slice(1,-1).forEach(function(x){if(x.indexOf('.')>0){var q=x.split('.');$(q[0]).querySelector('[data-v="'+q[1]+'"]').click()}else if(v==='comp')openTab(x);else $(x).click()});
+ funShow(el)}
+/* --- pagina --- */
+function funNorm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function funRender(){var q=funNorm($('funq').value.trim()).split(/\s+/).filter(Boolean),n=0;
+ $('funb').innerHTML=FUN.map(function(g){var L=g[2].filter(function(x){var t=funNorm(g[0]+' '+x[0]+' '+x[1]);return q.every(function(w){return t.indexOf(w)>=0})});n+=L.length;if(!L.length)return'';
+  return'<section class="fung"><h3>'+esc(g[0])+'</h3><div class="funl">'+L.map(function(x){var tg=x[2]?'button':'div';return'<'+tg+(x[2]?' type="button" data-f="'+esc(x[2])+'"':' tabindex="-1"')+' class="wzc" style="--c:'+g[1]+(x[2]?'':';cursor:default')+'"><b>'+esc(x[0])+(x[3]===NEWSV?'<i>Nuovo</i>':'')+'</b><span>'+esc(x[1])+'</span></'+tg+'>'}).join('')+'</div></section>'}).join('');
+ $('funn').textContent=n?(q.length?(n===1?'1 funzione trovata':n+' funzioni trovate'):n+' funzioni'):'Nessuna funzione trovata: prova con un\'altra parola.'}
+$('funq').addEventListener('input',funRender);
+$('funb').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b)funGo(b.dataset.f)});
+/* chi arriva da questa pagina e sceglie uno spazio dalla barra ha già scelto da dove partire: niente benvenuto */
+$('views').addEventListener('click',function(){if(VIEW==='fun')lsS(WELK,'1')},true);
+funRender();
 
 renderPicker();
 const h0=P.findIndex(p=>'#'+p.id===location.hash);

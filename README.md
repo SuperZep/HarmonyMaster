@@ -29,6 +29,8 @@ In italiano, [inglese](https://superzep.github.io/HarmonyMaster/en.html), [franc
 - **Allena**: sfida del giorno con diario, allenamento d'ascolto, armonia a quattro voci e basso continuo (correttore delle regole classiche e realizzazione proposta), contrappunto di specie alla Fux (dalla prima alla quinta specie)
 - **Analizza**: analisi degli accordi di una canzone, analisi d'autore (Bach, Beethoven, Beatles, «Autumn Leaves», Cohen), armonia jazz (estensioni, scale, sostituzioni) e temperamenti storici (pitagorico, naturale, mesotonico, Werckmeister III, Vallotti)
 - **Benvenuto**: al primo avvio una schermata chiede cosa vuoi fare (ascoltare i giri, scrivere una canzone, allenare l'orecchio, capire una canzone) e porta allo spazio giusto; la prima volta che apri uno spazio, pochi fumetti ne mostrano le parti principali
+- **Novità**: a ogni versione con qualcosa di nuovo, un pop-up ne mostra le aggiunte alla prima apertura; si rivede toccando il numero di versione accanto al titolo
+- **Tutte le funzioni** ([#funzioni](https://superzep.github.io/HarmonyMaster/#funzioni)): l'elenco di ciò che l'app sa fare, con la ricerca; ogni voce apre il suo strumento
 - **Guida** (pulsante «?» in alto a destra): «Come si usa», in breve, e «Storie di armonia», una linea del tempo da Pitagora ai giorni nostri con aneddoti e un pulsante per ascoltare il giro di cui si parla
 - Melodia per ogni sezione (griglia con le note sicure, «Proponi una melodia», traccia a parte nel MIDI)
 - Energia per sezione (leggera, media, piena) con piatto all'ingresso e stacco di batteria tra le sezioni
@@ -79,6 +81,10 @@ npm run build
 ```
 
 Il comando rigenera le quattro pagine ed elenca i testi nuovi senza traduzione: vanno aggiunti ai quattro file JSON (o a `skip.json` se restano uguali), poi si ripete. I dizionari per i testi delle canzoni (sillabe, accenti, rime) restano quelli italiano e inglese.
+
+## Novità e pagina delle funzioni
+
+A ogni rilascio con qualcosa di nuovo, in `index.html`: aggiungere una voce in cima a `NEWS` (il pop-up si riapre a chi non l'ha ancora vista) e la funzione nel gruppo giusto di `FUN` (la pagina `#funzioni`). Il formato è spiegato nel commento sopra i due elenchi.
 
 ## In locale
 

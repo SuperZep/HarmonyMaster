@@ -448,6 +448,22 @@ summary{min-height:44px;min-width:44px}
 .songbar{flex-wrap:nowrap}.songbar .sname{flex:1 1 160px}.songbar select{flex:0 1 220px}
 .stl{overflow-x:auto;padding:4px}.stl .blk{flex:0 0 104px!important}
 }
+/* v52 (app v5.4): pop-up delle novità e pagina di tutte le funzioni */
+button.vrib{border:0;cursor:pointer}button.vrib:focus-visible{outline:3px solid var(--min);outline-offset:2px}
+.smlink{display:inline-flex;align-items:center;text-decoration:none}
+#news{width:min(620px,94vw);max-height:90vh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+#news[open]{display:flex;flex-direction:column}#news::backdrop{background:rgba(5,3,8,.6);backdrop-filter:blur(3px)}#news .gdh{flex-wrap:nowrap}#news .gdh h2{margin-right:auto;font-size:clamp(18px,4.8vw,24px)}
+.newsl{display:grid;gap:10px}.newsl .wzc small{color:var(--c);font-weight:700}
+#news .wzf .smlink{margin-right:auto}
+.fun{padding:8px max(4vw,16px) 40px;max-width:1440px;margin:0 auto}
+.funh{max-width:760px;margin-bottom:8px}.funh h2{font-size:clamp(28px,4vw,40px);font-weight:800;margin:10px 0}.funh p{margin:0 0 12px}
+.funq{display:flex;gap:8px;margin-bottom:8px}.funq input{flex:1;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font:16px Inter,sans-serif}.funq input:focus-visible{outline:3px solid var(--min);outline-offset:2px}
+.fung{margin:26px 0 0}.fung h3{font-size:22px;font-weight:800;margin:0 0 12px}
+.funl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.fun .wzc{background:var(--bg2);padding:14px 16px}
+.fun .wzc i{font:700 11px/1 Inter,sans-serif;font-style:normal;margin-left:8px;padding:3px 7px;border-radius:999px;background:var(--maj);color:var(--on);vertical-align:middle;white-space:nowrap}
+.funhl{outline:3px solid var(--maj)!important;outline-offset:4px;border-radius:12px}
+@media(max-width:600px){#news{width:100vw;max-width:100vw;max-height:100dvh}.funl{gap:8px}}
 /* Ribbon con la versione dell'app (v1.0: +0.1 per aggiornamenti minori, +1 per quelli maggiori) */
 .vrib{display:inline-flex;align-items:center;vertical-align:middle;position:relative;top:-.12em;height:26px;margin-left:14px;padding:0 16px 0 10px;font:800 14px/1 system-ui,sans-serif;letter-spacing:.04em;color:#fff;background:linear-gradient(100deg,#ff5f6d 0%,#ff9f43 45%,#7d5bff 100%);clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%);border-radius:4px 0 0 4px;text-shadow:0 1px 1px rgba(0,0,0,.35);white-space:nowrap;user-select:none}
 body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
@@ -694,7 +710,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </head>
 <body>
 <header class="top">
-<h1>Akkordrad<span class="vrib" id="vrib" title="Version der App">v5.3</span></h1>
+<h1>Akkordrad<button type="button" class="vrib" id="vrib" aria-haspopup="dialog" title="Neu in dieser Version">v6.0</button></h1>
 <nav class="views" id="views" aria-label="Bereiche der App"><button type="button" data-v="esp" aria-current="page">Entdecken</button><button type="button" data-v="comp">Schreiben</button><button type="button" data-v="all">Üben</button><div class="vdrop" id="anadrop"><button type="button" data-v="ana" id="anab" aria-haspopup="true" aria-expanded="false" aria-controls="anamenu">Analyse<span class="vcar" aria-hidden="true">▾</span></button><div class="vmenu" id="anamenu" role="menu" aria-label="Teile der Analyse" hidden></div></div></nav>
 <div class="htools"><button class="tog" id="inst" type="button" hidden>App installieren</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Anleitung" title="Anleitung und Geschichten der Harmonie">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Notennamen">Do Re Mi</button><div class="pal lang"><button class="tog" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langm" aria-label="Sprache der App" title="Sprache der App"><span id="langf" class="lflag" aria-hidden="true"></span><span id="langc" aria-hidden="true">IT</span></button><div class="palm" id="langm" role="menu" aria-label="Sprache der App" hidden></div></div><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Farben der App" title="Farben der App"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
@@ -986,6 +1002,12 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <p class="gt">Die farbigen Kreise zeigen die große Terz jeder Tonart, die Bögen die Quinte zwischen zwei benachbarten Tonarten. Die Zahlen sind in Cent, Hundertstel eines Halbtons, bezogen auf das reine Intervall.</p></div></div>
 </section>
 </main>
+<main class="view fun" id="vfun" aria-labelledby="funtit" hidden>
+<div class="funh"><h2 id="funtit">Alle Funktionen</h2><p>Was du mit dem Akkordrad machen kannst, Bereich für Bereich. Tippe auf einen Eintrag, um das Werkzeug zu öffnen.</p>
+<div class="funq"><input type="search" id="funq" placeholder="Funktion suchen" aria-label="Funktion suchen" autocomplete="off"><button type="button" class="sm" id="funnews">Neuigkeiten</button></div>
+<p class="gt" id="funn" aria-live="polite"></p></div>
+<div id="funb"></div>
+</main>
 <footer id="credits">
 <p>Die Akkorde stehen in der gängigsten Form der Folge, transponiert in die gewählte Tonart: Viele Songs verwenden sie nur in der Strophe oder im Refrain, oft in einer anderen Tonart oder mit kleinen Varianten. Die Titel öffnen eine YouTube-Suche. Klavier, Gitarren, Orgel, Harfe, Streicher, Bass, Kontrabass und Melodieinstrumente sind echte Samples aus der Sammlung tonejs-instruments (MIT-Lizenz); das weiche Klavier und das Filzklavier verwenden das Salamander Grand Piano von Alexander Holm (CC BY 3.0), die E-Pianos das Soundfont FluidR3 GM (MIT-Lizenz); Cembalo, Pad und Schlagzeug werden im Browser synthetisiert.</p>
 <p>Mit „zu prüfen“ markierte Einträge sind unsichere Zuschreibungen oder Transkriptionen; der Rest ist anhand musikgeschichtlicher Quellen und verbreiteter Transkriptionen geprüft.</p>
@@ -995,7 +1017,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <div class="gdb">
 <div id="guse" role="tabpanel">
 <p class="glead">Akkordrad hilft dir, Akkorde zu finden, einen Song zu bauen und Melodie und Text dazu zu schreiben. Es hat vier Bereiche, die du oben auswählst: <b>Entdecken</b>, <b>Schreiben</b>, <b>Üben</b> und <b>Analyse</b>. Jedes Feld hat ein <b>ⓘ</b> mit einer ausführlichen Erklärung.</p>
-<p class="glead"><button type="button" class="sm" id="welagain">Begrüßung und Tipps noch einmal zeigen</button></p>
+<p class="glead"><button type="button" class="sm" id="welagain">Begrüßung und Tipps noch einmal zeigen</button> <button type="button" class="sm" id="newsagain">Neuigkeiten</button> <a class="sm smlink" href="#funzioni">Alle Funktionen</a></p>
 <details class="gsec" open><summary>1. Entdecken: eine Akkordfolge wählen</summary><ul>
 <li><b>3D-Rad</b>: Ziehe, um es zu drehen, tippe auf eine Scheibe, um sie auszuwählen und zu hören. Mit den Pfeilen ← → gehst du zur Nachbarfolge.</li>
 <li><b>Karte der Gefühle</b>: Die Folgen sind von dunkel nach hell und von ruhig nach gespannt angeordnet; mit „Achsen“ kannst du sie auch nach <b>Energie</b> oder <b>Überraschung</b> betrachten. Die Wörter im Hintergrund (nostalgisch, episch, verträumt…) sagen, welche Luft in jeder Zone weht. Tippe auf eine leere Stelle, um drei neue Folgen mit diesem Charakter zu bekommen. Die <b>Sterne</b> sind berühmte Songs: Unter der Karte liest du, welchen deine Folge ähnelt. Die <b>Zahlen</b> sind die Abschnitte deines Songs, durch Pfeile verbunden: die emotionale Reise von der Strophe über den Refrain zur Bridge. Während die Folge spielt, zeigt ein Kreis Akkord für Akkord, wie gespannt oder hell der Moment ist.</li>
@@ -1093,6 +1115,8 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </div><p class="welnote">Wenn du einen Bereich zum ersten Mal öffnest, zeige ich dir seine wichtigsten Teile in wenigen Sprechblasen.</p></div>
 <div class="wzf"><button type="button" class="sm" id="welguide">Anleitung lesen</button><button type="button" class="sm" id="welself">Ich schaue mich selbst um</button></div></dialog>
 <dialog id="adesso" aria-labelledby="adtit"><div class="gdh"><h2 id="adtit">Und jetzt?</h2><button type="button" class="sm ic" id="adx" aria-label="Schließen">✕</button></div><div class="gdb" id="adbody"></div><div class="wzf" id="adf"></div></dialog>
+<dialog id="news" aria-labelledby="newstit"><div class="gdh"><h2 id="newstit"></h2><button type="button" class="sm ic" id="newsx" aria-label="Schließen">✕</button></div><div class="gdb"><p class="wellead" id="newslead"></p><div class="newsl" id="newsl"></div></div>
+<div class="wzf"><a class="sm smlink" id="newsall" href="#funzioni">Alle Funktionen ansehen</a><button type="button" class="sm on" id="newsok"></button></div></dialog>
 <dialog id="wiz" aria-labelledby="wztit"><div class="gdh"><h2 id="wztit">In welchem Stil möchtest du schreiben?</h2><button type="button" class="sm ic" id="wzx" aria-label="Schließen">✕</button></div><div class="gdb" id="wzb"></div><div class="wzf" id="wzf"></div></dialog>
 <div id="lanepop" role="menu" hidden></div>
 <div class="transport" id="transport" role="region" aria-label="Wiedergabe und Einstellungen">
@@ -2083,10 +2107,10 @@ function selSec(i){
 function updLabPanel(){const custom=VIEW==='comp'&&song[ssel]&&song[ssel].p==='laboratorio';$('labcta').hidden=!!custom;if(VIEW==='comp')$('lab').hidden=!custom;if(custom)renderLab()}
 function updUse(){const ub=$('usebox'),pp=typeof st!=='undefined'&&P[st.i];if(ub&&pp){if(!pp.lab){if(ub.previousElementSibling!==$('iera'))$('iera').after(ub);ub.classList.add('up')}else{if(ub.previousElementSibling!==$('esp-lab'))$('esp-lab').after(ub);ub.classList.remove('up')}}const sc=song[ssel];$('userep').textContent=sc?`Anstelle von „${SL(sc.n)}“ (Abschnitt ${ssel+1})`:'';$('userep').hidden=!sc}
 function setView(v,nav){
- const prevV=VIEW;VIEW=v;['esp','comp','all','ana'].forEach(x=>{$('v'+x).hidden=x!==v});
+ const prevV=VIEW;VIEW=v;['esp','comp','all','ana','fun'].forEach(x=>{$('v'+x).hidden=x!==v});
  document.querySelectorAll('#views button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  $(v==='comp'?'comp-chips':'esp-chips').append($('chips'));$(v==='comp'?'comp-lab':'esp-lab').append($('lab'));
- $('splay').hidden=v!=='comp';$('mid').hidden=v!=='esp';$('play').hidden=v==='all'||v==='ana';$('credits').hidden=v!=='esp';$('songbar').hidden=v!=='comp';
+ $('splay').hidden=v!=='comp';$('mid').hidden=v!=='esp';$('play').hidden=v==='all'||v==='ana'||v==='fun';$('transport').hidden=v==='fun';if(v==='fun'&&st.playing)stop();$('credits').hidden=v!=='esp';$('songbar').hidden=v!=='comp';
  if(v==='comp')selSec(ssel);else{$('lab').hidden=!P[st.i].lab;if(st.i===LAB)renderLab()}
  if(typeof anaApply==='function')anaApply(v);btn();updUse();window.scrollTo(0,0);document.body.classList.toggle('compv',v==='comp');document.documentElement.classList.toggle('fite',v==='esp');if(typeof fitEsp==='function')fitEsp();if(typeof coachMaybe==='function')setTimeout(coachMaybe,700);if(typeof tzShow==='function')tzShow(v==='esp');if(typeof fitComp==='function')requestAnimationFrame(fitComp);if(typeof navPush==='function')navPush(v,nav,prevV);if(typeof ptApply==='function'&&v==='comp')ptApply();if(typeof prRender==='function'&&v==='all')prRender();
 }
@@ -4770,8 +4794,8 @@ var COACH={
   ['#pmemo','Was eine Melodie einprägsam macht','Eine statistische Tabelle zu 28 berühmten Melodien, Studien zu Pop und Rock und eine Prüfung deiner Melodie nach denselben Kriterien.'],
   ['#pauth','Meisteranalysen','Stücke von Bach, Beethoven, den Beatles und anderen, Akkord für Akkord, zum Hören beim Lesen.'],
   ['#ptemp','Historische Stimmungen','Wie Musik in alten Stimmungen klang.']]};
-var CO=null;
-function coachMaybe(){if(CO||!COACH[VIEW])return;if(!lsG(WELK)||lsG('ruota.coach.off')||lsG(COK+VIEW))return;
+var CO=null,FUNJ=0;
+function coachMaybe(){if(CO||!COACH[VIEW]||Date.now()-FUNJ<2500)return;if(!lsG(WELK)||lsG('ruota.coach.off')||lsG(COK+VIEW))return;
  if(document.querySelector('dialog[open]')){var v0=VIEW;setTimeout(function(){if(VIEW===v0)coachMaybe()},1000);return}
  CO={v:VIEW,i:0};coachShow()}
 function coachEnd(done){var b=$('coachb');if(b)b.remove();document.querySelectorAll('.coachon').forEach(function(e){e.classList.remove('coachon')});if(CO&&done)lsS(COK+CO.v,'1');CO=null;window.removeEventListener('resize',coachPos);window.removeEventListener('scroll',coachPos,true)}
@@ -4795,7 +4819,10 @@ function coachPos(){var b=$('coachb');if(!b||!CO)return;var L=COACH[CO.v],el=L[C
  if(r.height>innerHeight*.45)y=Math.max(8,Math.min(r.bottom,lim)-bh-16);else if(r.bottom+12+bh<=lim)y=r.bottom+12;else if(r.top-12-bh>=8)y=r.top-12-bh;else y=Math.max(8,Math.min(lim-bh,r.top+Math.min(r.height,lim-r.top)-bh-12));
  var x=Math.max(8,Math.min(innerWidth-bw-8,r.left+Math.min(24,r.width/4)));b.style.left=x+'px';b.style.top=y+'px'}
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&CO){coachEnd(true)}});
-setTimeout(function(){if(lsG(WELK)){coachMaybe();return}if(/^#brano=/.test(location.hash)){lsS(WELK,'1');return}if(document.querySelector('dialog[open]'))return;welOpen()},900);
+setTimeout(function(){if(/^#brano=/.test(location.hash)){if(lsG(WELK))coachMaybe();else lsS(WELK,'1');return}
+ if(VIEW==='fun'||document.querySelector('dialog[open]'))return;
+ if(newsDue()){newsOpen();return}
+ if(lsG(WELK))coachMaybe();else welOpen()},900);
 var V41=1;
 
 /* ===== v42 (app v3.4): Esplora alta quanto lo schermo, una sola barra di scorrimento ===== */
@@ -4941,9 +4968,9 @@ if(window.RDG)window.RDG.mm={feats:feats,collect:collect,analyse:analyse};
 
 
 /* ===== v47 (app v4.0): strumenti di Componi per compito, Componi a schede su telefono, indirizzo per spazio e tasto Indietro, progressi in Allena, frecce sulla fila dei giri ===== */
-var V47=0,HV={esplora:'esp',componi:'comp',allena:'all',analizza:'ana'},VHASH={esp:'esplora',comp:'componi',all:'allena',ana:'analizza'},NAVBOOT=0;
+var V47=0,HV={esplora:'esp',componi:'comp',allena:'all',analizza:'ana',funzioni:'fun'},VHASH={esp:'esplora',comp:'componi',all:'allena',ana:'analizza',fun:'funzioni'},NAVBOOT=0;
 function vHash(v){if(v==='esp'){var p=P[st.i];return'#'+(p?p.id:'esplora')}return'#'+VHASH[v]}
-function navPush(v,nav,prev){if(!V47||nav==='nav')return;try{localStorage.setItem('ruota.view',v)}catch(e){}var h=vHash(v);if(location.hash===h)return;try{if(NAVBOOT||nav==='replace'||prev===v||/^#brano=/.test(location.hash))history.replaceState(null,'',h);else history.pushState(null,'',h)}catch(e){}}
+function navPush(v,nav,prev){if(!V47||nav==='nav')return;if(v!=='fun')try{localStorage.setItem('ruota.view',v)}catch(e){}var h=vHash(v);if(location.hash===h)return;try{if(NAVBOOT||nav==='replace'||prev===v||/^#brano=/.test(location.hash))history.replaceState(null,'',h);else history.pushState(null,'',h)}catch(e){}}
 function navBoot(){if(!V47)return;NAVBOOT=1;try{var hv=HV[location.hash.slice(1)],sv=null;try{sv=localStorage.getItem('ruota.view')}catch(e){}
  if(hv){if(hv!==VIEW)setView(hv)}else if(!location.hash&&sv&&sv!=='esp'&&VHASH[sv]&&lsG(WELK))setView(sv)}finally{NAVBOOT=0}}
 /* --- Componi su telefono: una cosa per schermo --- */
@@ -5085,6 +5112,148 @@ $('adesso').addEventListener('click',function(e){var b=e.target.closest('button'
  else if(b.id==='adund'){adStop();ADG=JSON.parse(AD.bk);adSave();ssel=AD.si;goH(-1);AD.ph=0;AD.ch=-1;adRender()}
  else if(b.id==='admore'){adStop();if(song.length>=16)adClose();adOpen()}
  else if(b.id==='adok')adClose()});
+/* ===== v52 (app v5.4): pop-up delle novità e pagina #funzioni =====
+   A ogni rilascio con qualcosa di nuovo: aggiungere IN CIMA a NEWS [versione, titolo, testo, destinazione] e la voce nel gruppo giusto di FUN
+   [titolo, testo, destinazione, versione]; la versione, se è l'ultima di NEWS, mostra l'etichetta «Nuovo». Una correzione senza voce in NEWS non riapre il pop-up.
+   Destinazione: spazio[:passo…]:elemento. Un passo è una scheda di Componi (pvar, gmel…), «gruppo.valore» (il pulsante con quel data-v) o l'id di un pulsante da premere;
+   l'ultimo pezzo è l'id da mostrare. «@nome» esegue FUNACT[nome]. */
+var NEWS=[
+ ['6.0','Und jetzt?','Du kommst nicht weiter? Drücke in „Schreiben“ auf „Und jetzt?“: Du hörst drei Fortsetzungen deines Songs, wählst nach Gehör und erfährst dann, welche Akkorde es waren.','comp:adb'],
+ ['5.4','Alle Funktionen auf einer Seite','Eine Liste mit Suche, die zeigt, was die App kann: Eintrag antippen, und das Werkzeug öffnet sich. Die Neuigkeiten findest du wieder, wenn du auf die Nummer neben dem Titel tippst.','fun'],
+ ['5.3','Klarere Namen für die Folgen','Jede Folge trägt ihren etablierten Namen oder ihre Stufen. Die Stufen stehen auch unter dem Namen, wenn du eine Folge auswählst.','esp:picker'],
+ ['5.0','Die App in fünf Sprachen','Italienisch, Englisch, Französisch, Spanisch und Deutsch: Wähle die Flagge oben rechts. Deine Songs bleiben in jeder Sprache gleich.','esp:langb'],
+ ['4.0','Deine Fortschritte in Üben','Deine Tage in Folge, die geschafften Stufen und die nächste empfohlene Übung.','all:pprog'],
+ ['4.0','Schreiben, besser geordnet','Die Werkzeuge sind danach geordnet, was du tun möchtest: Akkorde, Melodie, Text und Form.','comp:gacc:tabs']];
+var FUN=[
+ ['Berühmte Folgen entdecken','#ff6b5b',[
+  ['3D-Rad','Die berühmtesten Akkordfolgen auf einem Rad zum Drehen: Tippe auf eine Scheibe und höre sie in jeder Tonart.','esp:vwheel:fig'],
+  ['Geschichte und berühmte Songs','Woher jede Folge kommt, wie du sie einsetzt und in welchen Songs du sie hörst.','esp:iname'],
+  ['Karte der Gefühle','Die Folgen von dunkel bis hell und von ruhig bis gespannt. Tippe auf eine leere Stelle, um neue Folgen mit diesem Charakter zu bekommen.','esp:vmap:pmap'],
+  ['3D-Tonnetz','Das Netz von Euler und Riemann, in dem jedes Dreieck ein Akkord ist, flach oder zum Ring gerollt.','esp:vtz:ptz'],
+  ['Rad der Modi','Die sieben Modi von Lydisch bis Lokrisch, mit dem charakteristischen Ton, einer typischen Folge und einigen Beispielen.','esp:vmodi:pmodi'],
+  ['Deine Akkordfolge','Baue eine Folge aus beliebigen Akkorden und finde heraus, welchen berühmten Folgen sie ähnelt.','@lab'],
+  ['Von der Folge zum Song','Ein Knopf bringt die Folge, die dir gefällt, in den Song, an dem du schreibst.','esp:usebox']]],
+ ['Hören, wie du willst','#f4b942',[
+  ['Gesampelte Instrumente','Klaviere, Gitarren, Orgel, Harfe, Streicher und weitere Klänge, von echten Instrumenten aufgenommen.','esp:snd'],
+  ['Stile und Grooves','Pop, Rock, Swing, Bossa Nova, Funk, Hip-Hop und andere Rhythmen, gerade oder geswingt.','esp:sty'],
+  ['Tonart und Tempo','Jede Folge in jeder Tonart, langsam oder schnell.','esp:ton'],
+  ['Menschliches Spiel','Kleine Unterschiede in Timing und Anschlag zwischen den Tönen, wie wenn ein Mensch spielt.','esp:hum'],
+  ['Historische Stimmungen','Die ganze App in der heutigen Stimmung oder in einer aus der Vergangenheit.','esp:tune'],
+  ['Folge als MIDI','Lade die Folge herunter und öffne sie in deinem Musikprogramm.','esp:mid']]],
+ ['Schreiben: der Song','#2ec4b6',[
+  ['Und jetzt?','Drei Fortsetzungen deines Songs zur Auswahl nach Gehör, ohne die Akkorde zu sehen. Danach erfährst du, warum sie funktionieren und in welchem berühmten Song du sie hörst.','comp:adb','6.0'],
+  ['Geführter Weg','Wähle einen Stil und einen Modellsong: zehn Schritte, von der Strophenfolge bis zum fertigen Song, mit dem Knopf „Mach es für mich“.','@wiz'],
+  ['Song in Blöcken','Strophe, Refrain, Bridge: Jeder Abschnitt ist ein Block, den du hinzufügen, verschieben und anhören kannst.','comp:stl'],
+  ['Songkurve','Melodiehöhe, Energie und Spannung, Abschnitt für Abschnitt, mit dem Höhepunkt.','comp:curve'],
+  ['Intros und Schlüsse','Fertige Anfänge und Schlüsse, von der vollkommenen Kadenz bis zum offenen Schluss.','comp:gfor:fointro'],
+  ['Refrain vorschlagen','Folgen, die sich vom gewählten Abschnitt abheben, mit einer höheren Melodie.','comp:gfor:pchor'],
+  ['Vorher und nachher','Dein Song neben einem berühmten: Form, Energie und Melodie im Vergleich.','@cmp'],
+  ['Kompositionstagebuch','Eine Seite für jeden Arbeitstag, mit Gefühlen, Sprachnotizen und dem Song von diesem Moment.','@diary'],
+  ['Mehrere Songs, automatisch gespeichert','Deine Songs bleiben in diesem Browser. Du kannst jede Änderung rückgängig machen und wiederholen.','comp:slib'],
+  ['Mit einem Link teilen','Ein Link, der den ganzen Song enthält: Wer ihn öffnet, kann ihn anhören und bearbeiten.','comp:sshare'],
+  ['Noten importieren','Eine MusicXML-Datei wird zum Song mit Abschnitten, Akkorden, Melodie und Text.','@brano']]],
+ ['Schreiben: Akkorde und Arrangement','#5aa9ff',[
+  ['Weniger naheliegende Varianten','Drei mutigere Folgen anstelle deiner eigenen, mit einem Originalitätswert.','comp:pvar:pvar'],
+  ['Reharmonisieren','Dieselbe Melodie mit anderen Akkorden, in acht Stilen zum Nacheinanderhören und Mischen.','comp:prm:prm'],
+  ['Akkorde von Hand','Wähle die Akkorde des Abschnitts einzeln aus.','comp:ptlab:ptlab'],
+  ['Leihakkorde im Song','Zwischendominanten, Akkorde aus der Varianttonart und neapolitanischer Sextakkord, zum Anhören vorher und nachher.','comp:pbor:pbor'],
+  ['Der Modus des Abschnitts','In welchem Modus jeder Abschnitt steht und welche Farbe du probieren kannst: Die App wandelt Akkorde und Melodie um.','comp:pmodo:pmodo'],
+  ['Tonartwechsel','Die Übergangsakkorde von einer Tonart zur anderen.','comp:pbr:pbr'],
+  ['Harmonischer Rhythmus','Wie lange jeder Akkord dauert, mit Vorziehungen und Pausentakten.','comp:gacc:prh'],
+  ['Arrangement in Schichten','Bass, Schlagzeug, Streicher, Arpeggio und Gegenmelodie, Abschnitt für Abschnitt.','comp:gacc:parr'],
+  ['Streicher und Big Band','Der Abschnitt gespielt von einem Quartett, einem Streichorchester oder einer Big Band.','comp:gacc:parr'],
+  ['Notensystem und Umkehrungen','Die Akkorde im Notensystem, mit Stimmen und Umkehrungen zur Auswahl.','comp:gmel:cvseg.voc:pvoc'],
+  ['Stimmen in Bewegung','Sopran, Alt, Tenor und Bass von einem Akkord zum nächsten, mit Hinweisen auf Quint- und Oktavparallelen.','comp:gmel:cvseg.vl:pvl']]],
+ ['Schreiben: Melodie und Text','#e879b9',[
+  ['Melodieraster','Tippe, um Töne zu setzen, oder lass dir eine Melodie zu den Akkorden vorschlagen.','comp:gmel:cvseg.mel:pmelo'],
+  ['Sichere Töne','Die Töne, die zu jedem Akkord passen, die Spannungstöne und die, die du besser meidest.','comp:pgd:pgd'],
+  ['Motiv entwickeln','Sequenz, Umkehrung, Frage und Antwort: Aus wenigen Tönen wird eine Phrase.','comp:pmot:pmot'],
+  ['Spielen oder singen','Mit Tastatur, Mikrofon oder Datei: Die App findet die Akkorde zu deiner Melodie.','comp:pmel:pmel'],
+  ['Text, Silben und Betonung','Zählt Silben, erkennt das Versmaß und prüft die Betonungen, auf Italienisch und Englisch.','comp:plyrc:lyseg.sec:lysec'],
+  ['Melodie aus Text','Deine Verse vertont, mit den Betonungen auf den starken Zählzeiten.','comp:plyrc:lyseg.sec:lymel'],
+  ['Reime und Synonyme','Reime, Assonanzen und Synonyme auf Italienisch und Englisch, auch mit gleicher Silbenzahl.','comp:plyrc:lyseg.sec:rhw'],
+  ['Den ganzen Text prüfen','Titel, Hook und Refrains: wo sie vorkommen und ob die Strophe einen Kontrast bildet.','comp:plyrc:lyseg.song:lysong']]],
+ ['Exportieren','#7fc65a',[
+  ['Song als MIDI','Akkorde, Melodie, Bass und Schlagzeug für dein Musikprogramm.','@esporta'],
+  ['WAV-Audio','Der Song als Audiodatei.','@esporta'],
+  ['Leadsheet und Noten als PDF','Die Akkordsymbole oder die Noten mit Melodie und Text, zum Ausdrucken.','@esporta'],
+  ['Noten für die Band','Eine MusicXML-Datei für MuseScore, Sibelius, Finale oder Dorico.','@esporta'],
+  ['Akkorde und Text','Die Akkordsymbole über den Silben, zum Kopieren oder Drucken.','@esporta']]],
+ ['Gehör und Hand üben','#a78bfa',[
+  ['Deine Fortschritte','Tage in Folge, geschaffte Stufen und die nächste empfohlene Übung.','all:pprog'],
+  ['Tagesaufgabe','Jeden Tag eine andere Regel zum Komponieren, mit einem Tagebuch der Aufgaben.','all:pday'],
+  ['Gehörbildung','Höre zu und errate die Folge oder den Akkord, in drei Stufen.','all:pquiz'],
+  ['Vierstimmiger Satz','Schreibe wie in einem Choral: Die App zeigt Fehler und schlägt eine Lösung vor. Auch Generalbass ist dabei.','all:psatb'],
+  ['Kontrapunkt nach Gattungen','Eine Stimme über einem Cantus firmus, von der ersten bis zur fünften Gattung nach Fux.','all:pcp']]],
+ ['Analyse','#ff9a5b',[
+  ['Einen Song analysieren','Gib die Akkorde ein und entdecke Tonart, Stufen, Leihakkorde und versteckte berühmte Folgen.','ana:can:pan'],
+  ['Was eine Melodie einprägsam macht','Deine Melodie im Vergleich mit 28 berühmten Melodien.','ana:mel:pmemo'],
+  ['Meisteranalysen','Bach, Beethoven, die Beatles und andere, Akkord für Akkord erklärt, während sie erklingen.','ana:aut:pauth'],
+  ['Jazzharmonik','Erweiterungen, Skalen und Substitutionen zu jedem Akkord, und „Verjazzen“, um die Folge zu verwandeln.','ana:aut:pjazz'],
+  ['Historische Stimmungen','Wie die Tonarten in den Stimmungen der Vergangenheit klangen.','ana:temp:ptemp']]],
+ ['Nach deinem Geschmack','#9d93b8',[
+  ['Fünf Sprachen','Italienisch, Englisch, Französisch, Spanisch und Deutsch, über die Flagge oben.','esp:langb'],
+  ['Drei Farbthemen','Nacht, Tag und Jazzclub.','esp:palb'],
+  ['Notennamen','A H C oder A B C.','esp:nam'],
+  ['Eine App zum Installieren','Mit Chrome oder Edge installierst du sie auf Handy oder Computer, und sie läuft auch ohne Netz.',''],
+  ['Anleitung','Kurz erklärt, wie du jeden Bereich benutzt.','@guida'],
+  ['Geschichten der Harmonie','Von Pythagoras bis heute: Anekdoten zum Lesen und Folgen zum Hören.','@storie'],
+  ['Neuigkeiten der Version','Die neuesten Ergänzungen, immer griffbereit.','@news','5.4']]]];
+var NEWK='ruota.news',NEWSV=NEWS[0][0];
+function verCmp(a,b){var x=String(a).split('.'),y=String(b).split('.');return(+x[0]||0)-(+y[0]||0)||(+x[1]||0)-(+y[1]||0)}
+function newsDue(){var s=lsG(NEWK);return!s||verCmp(NEWSV,s)>0}
+/* all=true: tutto l'elenco (dal ribbon, dalla guida, dalla pagina); altrimenti solo ciò che è uscito dopo l'ultima visita */
+function newsOpen(all){var d=$('news'),s=lsG(NEWK),first=!lsG(WELK),L=NEWS.filter(function(n){return all||!s||verCmp(n[0],s)>0});
+ if(!all)L=L.slice(0,5);
+ $('newstit').textContent='Neu in Version '+NEWSV;
+ $('newslead').textContent=first&&!all?'Das ist neu in der App. Gleich danach wählst du, womit du anfängst.':'Das ist neu. Tippe auf einen Eintrag, um ihn auszuprobieren.';
+ $('newsok').textContent=first&&!all?'Weiter':'Verstanden';
+ $('newsl').innerHTML=L.map(function(n){return'<button type="button" class="wzc" data-f="'+esc(n[3])+'" style="--c:'+(n[0]===NEWSV?'var(--maj)':'var(--min)')+'"><small>v'+n[0]+'</small><b>'+esc(n[1])+'</b><span>'+esc(n[2])+'</span></button>'}).join('');
+ lsS(NEWK,NEWSV);if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}d.querySelector('.gdb').scrollTop=0;$('newsok').focus()}
+function dlgClose(d){if(d.open){if(d.close)d.close();else d.removeAttribute('open')}}
+/* alla prima visita, chiuse le novità, si passa al benvenuto */
+function newsNext(){dlgClose($('news'));if(VIEW==='fun')return;if(lsG(WELK))coachMaybe();else welOpen()}
+$('newsx').addEventListener('click',newsNext);$('newsok').addEventListener('click',newsNext);
+$('news').addEventListener('cancel',function(e){e.preventDefault();newsNext()});
+$('newsall').addEventListener('click',function(){dlgClose($('news'))});
+$('newsl').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b){dlgClose($('news'));funGo(b.dataset.f)}});
+$('vrib').addEventListener('click',function(){newsOpen(true)});
+$('newsagain').addEventListener('click',function(){dlgClose($('guide'));newsOpen(true)});
+$('guide').addEventListener('click',function(e){if(e.target.closest('a[href="#funzioni"]'))dlgClose($('guide'))});
+$('funnews').addEventListener('click',function(){newsOpen(true)});
+/* --- apertura di uno strumento --- */
+var FUNACT={
+ lab:function(){setView('esp');select(LAB);funShow('lab')},
+ wiz:function(){setView('comp');wzOpen(0)},
+ cmp:function(){setView('comp');$('cmpb').click()},
+ diary:function(){setView('comp');$('dyopen').click()},
+ brano:function(){setView('comp');setTimeout(function(){$('mbrano').open=true;funShow('simp')},60)},
+ esporta:function(){setView('comp');setTimeout(function(){$('mexp').open=true;funShow('mexp')},60)},
+ guida:function(){openGuide('guse')},storie:function(){openGuide('gstory')},news:function(){newsOpen(true)}};
+function funShow(id){setTimeout(function(){var e=$(id);if(!e)return;
+ if(!e.offsetParent&&e.closest('#tset')){if($('tmore').offsetParent&&!$('tset').classList.contains('open'))$('tmore').click();if(!e.offsetParent&&!$('tadvbox').classList.contains('open'))$('tadvb').click()}
+ var t=e.closest('label')||e,inT=t.closest('.transport,.top');if(!inT&&$('tmore').offsetParent&&$('tset').classList.contains('open'))$('tmore').click();
+ var r=t.getBoundingClientRect(),pt=[].slice.call(document.querySelectorAll('#ptabs,#anatabs,.alljump')).reduce(function(m,n){return Math.max(m,n.offsetHeight)},0),th=$('transport').offsetHeight;t.style.scrollMarginTop=(pt+14)+'px';
+ if(!inT&&(r.top<pt+14||r.bottom>innerHeight-th-10))t.scrollIntoView({block:r.height>(innerHeight-th-pt)*.6?'start':'center'});
+ t.classList.add('funhl');setTimeout(function(){t.classList.remove('funhl')},2600)},140)}
+function funGo(f){if(!f)return;lsS(WELK,'1');FUNJ=Date.now();
+ if(f[0]==='@'){FUNACT[f.slice(1)]();return}
+ if(f==='fun'){setView('fun');return}
+ var p=f.split(':'),v=p[0],el=p[p.length-1];
+ if(v==='ana')anaGo(p[1]);else setView(v);
+ if(v!=='ana')p.slice(1,-1).forEach(function(x){if(x.indexOf('.')>0){var q=x.split('.');$(q[0]).querySelector('[data-v="'+q[1]+'"]').click()}else if(v==='comp')openTab(x);else $(x).click()});
+ funShow(el)}
+/* --- pagina --- */
+function funNorm(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+function funRender(){var q=funNorm($('funq').value.trim()).split(/\s+/).filter(Boolean),n=0;
+ $('funb').innerHTML=FUN.map(function(g){var L=g[2].filter(function(x){var t=funNorm(g[0]+' '+x[0]+' '+x[1]);return q.every(function(w){return t.indexOf(w)>=0})});n+=L.length;if(!L.length)return'';
+  return'<section class="fung"><h3>'+esc(g[0])+'</h3><div class="funl">'+L.map(function(x){var tg=x[2]?'button':'div';return'<'+tg+(x[2]?' type="button" data-f="'+esc(x[2])+'"':' tabindex="-1"')+' class="wzc" style="--c:'+g[1]+(x[2]?'':';cursor:default')+'"><b>'+esc(x[0])+(x[3]===NEWSV?'<i>Neu</i>':'')+'</b><span>'+esc(x[1])+'</span></'+tg+'>'}).join('')+'</div></section>'}).join('');
+ $('funn').textContent=n?(q.length?(n===1?'1 Funktion gefunden':n+' Funktionen gefunden'):n+' Funktionen'):'Keine Funktion gefunden: Versuch es mit einem anderen Wort.'}
+$('funq').addEventListener('input',funRender);
+$('funb').addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b)funGo(b.dataset.f)});
+/* chi arriva da questa pagina e sceglie uno spazio dalla barra ha già scelto da dove partire: niente benvenuto */
+$('views').addEventListener('click',function(){if(VIEW==='fun')lsS(WELK,'1')},true);
+funRender();
 
 renderPicker();
 const h0=P.findIndex(p=>'#'+p.id===location.hash);
