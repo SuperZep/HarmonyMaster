@@ -2986,5 +2986,11 @@
  "sempre": "toujours",
  "semicroma": "double croche",
  "diminuito": "diminué",
- "la melodia": "la mélodie"
+ "la melodia": "la mélodie",
+ "La tua voce (WAV)": "Ta voix (WAV)",
+ "Il file audio di quello che hai cantato: si può ricaricare qui in un altro momento": "Le fichier audio de ce que tu as chanté : tu peux le recharger ici plus tard",
+ "Fatto: nello zip c'è la tua registrazione.": "C'est fait : ton enregistrement est dans le zip.",
+ "Registrazione salvata.": "Enregistrement sauvegardé.",
+ "La tua voce, capita meglio": "Ta voix, mieux comprise",
+ "«Canta e scrivi» segue chi cala o cresce mentre canta, distingue il vibrato dalle note e sbaglia meno con il rumore. E ora puoi salvare la registrazione, da «Esporta».": "« Chante et écris » te suit si tu descends ou montes en chantant, distingue le vibrato des notes et se trompe moins avec le bruit. Et tu peux maintenant sauvegarder l'enregistrement, depuis « Exporter »."
 }

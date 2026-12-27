@@ -742,7 +742,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </head>
 <body>
 <header class="top">
-<h1>Chord Wheel<button type="button" class="vrib" id="vrib" aria-haspopup="dialog" title="What's new in this version">v7.0</button></h1>
+<h1>Chord Wheel<button type="button" class="vrib" id="vrib" aria-haspopup="dialog" title="What's new in this version">v7.1</button></h1>
 <nav class="views" id="views" aria-label="App spaces"><button type="button" data-v="esp" aria-current="page">Explore</button><button type="button" data-v="comp">Compose</button><button type="button" data-v="all">Train</button><div class="vdrop" id="anadrop"><button type="button" data-v="ana" id="anab" aria-haspopup="true" aria-expanded="false" aria-controls="anamenu">Analyze<span class="vcar" aria-hidden="true">▾</span></button><div class="vmenu" id="anamenu" role="menu" aria-label="Parts of Analyze" hidden></div></div></nav>
 <div class="htools"><button class="tog" id="inst" type="button" hidden>Install the app</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guide" title="Guide and stories of harmony">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Note names">Do Re Mi</button><div class="pal lang"><button class="tog" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langm" aria-label="App language" title="App language"><span id="langf" class="lflag" aria-hidden="true"></span><span id="langc" aria-hidden="true">IT</span></button><div class="palm" id="langm" role="menu" aria-label="App language" hidden></div></div><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="App colors" title="App colors"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
@@ -5161,9 +5161,11 @@ function voDown(x,sr,fc){var fac=Math.max(1,Math.round(sr/11025)),n=24*fac+1,h=n
 function voPerc(a,p){if(!a.length)return 0;var b=Array.prototype.slice.call(a).sort(function(u,v){return u-v});return b[Math.max(0,Math.min(b.length-1,Math.round(p*(b.length-1))))]}
 /* interpolazione di Lagrange su sei punti intorno a t */
 function voLag(a,t,o){var v=0;for(var i=-2;i<=3;i++){var w=a[t+i]||0;for(var j=-2;j<=3;j++)if(j!==i)w*=(o-j)/(i-j);v+=w}return v}
+/* toglie ronzio di rete e colpi d'aria sotto la voce */
+function voHigh(y,sr,fc){for(var k=0;k<2;k++){var w=2*Math.PI*fc/sr,c=Math.cos(w),al=Math.sin(w)/1.414,a0=1+al,b0=(1+c)/2/a0,b1=-(1+c)/a0,a1=-2*c/a0,a2=(1-al)/a0,x1=0,x2=0,y1=0,y2=0;for(var i=0;i<y.length;i++){var x=y[i],v=b0*x+b1*x1+b0*x2-a1*y1-a2*y2;x2=x1;x1=x;y2=y1;y1=v;y[i]=v}}}
 async function voFrames(x,sr,onp){
  /* sotto i 1500 Hz per l'altezza: così i ticchettii del metronomo, molto più acuti, spariscono; fino a 3300 Hz per gli attacchi */
- var lo=voDown(x,sr,1500),hi=voDown(x,sr,3300),y=lo.y,z=hi.y,fs=lo.sr,hop=fs/100,W=Math.round(.046*fs),tM=Math.floor(fs/72),t0=Math.floor(fs/1050),N=Math.max(0,Math.floor((y.length-W-tM-2)/hop)),i,k,t;
+ var lo=voDown(x,sr,1500);voHigh(lo.y,lo.sr,68);var hi=voDown(x,sr,3300),y=lo.y,z=hi.y,fs=lo.sr,hop=fs/100,W=Math.round(.046*fs),tM=Math.floor(fs/72),t0=Math.floor(fs/1050),N=Math.max(0,Math.floor((y.length-W-tM-2)/hop)),i,k,t;
  var lev=new Float32Array(N),env=new Float32Array(N),C=[],d=new Float32Array(tM+2),raw=new Float32Array(tM+3),tl=Date.now();
  for(i=0;i<N;i++){var a=Math.round(i*hop),e=0,g=0,q;for(k=0;k<W;k++)e+=y[a+k]*y[a+k];lev[i]=10*Math.log10(e/W+1e-10);
   /* l'inviluppo degli attacchi usa una finestra corta centrata sul fotogramma */
@@ -5182,18 +5184,38 @@ async function voFrames(x,sr,onp){
    cur.push(best+o);bk.push(arg)}P=cur;back.push(bk)}
  var j=P.indexOf(Math.min.apply(null,P));for(i=N-1;i>=0;i--){var z0=C[i][j];f[i]=z0?z0.p:NaN;cl[i]=z0?z0.v:1;j=back[i][j]}
  return{f:f,cl:cl,lev:lev,env:env,dt:.01,at:.023,n:N}}
+/* chi canta senza strumenti cala o cresce a poco a poco: l'accordatura si segue nel tempo, con una media di circa sei secondi */
+function voDrift(f,tun){var N=f.length,H=25,M=Math.ceil(N/H)+1,A=[],i,k,o=new Float32Array(N),G=31,B=[],P=null;
+ for(k=0;k<M;k++)A.push([0,0,0]);for(i=2;i<N-2;i++)if(f[i]===f[i]&&Math.abs(f[i+2]-f[i-2])<.25){var z=A[Math.floor(i/H)];z[0]+=Math.cos(2*Math.PI*f[i]);z[1]+=Math.sin(2*Math.PI*f[i]);z[2]++}
+ /* percorso migliore su una griglia di 0,05 semitoni da -1,5 a +1,5 intorno all'inizio */
+ var S=61,g=function(s){return tun+(s-30)*.05};
+ for(k=0;k<M;k++){var C=[],b=[],a=A[k];for(var s=0;s<S;s++){var t=2*Math.PI*g(s),e=-(a[0]*Math.cos(t)+a[1]*Math.sin(t))/H,bv=1e9,ba=s;if(!P)bv=Math.abs(s-30)<=10?0:1e6;else for(var j=-2;j<=2;j++){var q=s+j;if(q<0||q>=S)continue;var c=P[q]+j*j*VO_DR;if(c<bv){bv=c;ba=q}}C.push(bv+e);b.push(ba)}P=C;B.push(b)}
+ var st=P.indexOf(Math.min.apply(null,P)),w=[];for(k=M-1;k>=0;k--){w[k]=g(st);st=B[k][st]}
+ for(i=0;i<N;i++){var u=i/H-.5,m=Math.max(0,Math.min(M-2,Math.floor(u))),r=Math.max(0,Math.min(1,u-m));o[i]=w[m]*(1-r)+w[m+1]*r}
+ return o}
+/* quanto costa spostare l'accordatura e quanto costa cambiare nota */
+var VO_DR=.5,VO_CH=14;
+/* altezze sulla scala: si provano le dodici tonalità insieme a piccoli scarti d'intonazione. Una nota a metà tra due semitoni va
+   dove la porta la tonalità; una nota cantata chiaramente fuori scala resta fuori scala */
+function voSnapKey(G){var n=G.length,K=[0,2,4,5,7,9,11],S=17,best=null,i,s,j;if(n<4)return;
+ for(var k=0;k<12;k++){var P=null,B=[],M=[],cst=[];for(i=0;i<12;i++)cst[i]=K.indexOf((i-k+12)%12)>=0?0:voOutKey((i-k+12)%12);
+  for(i=0;i<n;i++){var C=[],b=[],ms=[],w=Math.min(1,(G[i].b-G[i].a)/25);for(s=0;s<S;s++){var y=G[i].p-(s-8)*.05,lo=Math.floor(y),e=1e9,mm=lo;for(j=0;j<2;j++){var d=y-lo-j,c=w*(d*d*12.5)+cst[(((lo+j)%12)+12)%12];if(c<e){e=c;mm=lo+j}}
+    var bv=1e9,ba=s;if(!P)bv=Math.abs(s-8)*.12;else for(j=-3;j<=3;j++){var q=s+j;if(q<0||q>=S)continue;var c2=P[q]+j*j*.5;if(c2<bv){bv=c2;ba=q}}C.push(bv+e);b.push(ba);ms.push(mm)}P=C;B.push(b);M.push(ms)}
+  var v=Math.min.apply(null,P);if(!best||v<best.v)best={v:v,s:P.indexOf(v),B:B,M:M}}
+ s=best.s;for(i=n-1;i>=0;i--){var o=(s-8)*.05,g=G[i];g.m=best.M[i][s];g.un=Math.abs(g.p-o-g.m)>.4;g.p-=o;s=best.B[i][s]}}
+function voOutKey(r){return r===8?1.3:r===6||r===10?1.7:2.2}/* sensibile del minore, poi le alterazioni più comuni */
 function voNotes(F){var N=F.n,f=F.f,i,k,s,re=0,im=0,nn0=0;
  /* accordatura di chi canta: scarto medio dal semitono, sui tratti fermi */
  for(i=2;i<N-2;i++)if(f[i]===f[i]&&Math.abs(f[i+2]-f[i-2])<.25){re+=Math.cos(2*Math.PI*f[i]);im+=Math.sin(2*Math.PI*f[i]);nn0++}
- var tun=nn0>30&&Math.hypot(re,im)/nn0>.25?Math.atan2(im,re)/(2*Math.PI):0,LO=33,S=56,x=new Float32Array(N);
- for(i=0;i<N;i++)x[i]=f[i]-tun;
+ var tun=nn0>30&&Math.hypot(re,im)/nn0>.25?Math.atan2(im,re)/(2*Math.PI):0,LO=33,S=56,x=new Float32Array(N),off=voDrift(f,tun);
+ for(i=0;i<N;i++)x[i]=f[i]-off[i];
  /* ogni fotogramma è una nota o silenzio; cambiare costa, così vibrato e scivolate non diventano note */
- var P=new Float32Array(S+1),bk=[],CH=9;
+ var P=new Float32Array(S+1),bk=[],CH=VO_CH;
  for(i=0;i<N;i++){var mn=1e9,ar=0;for(s=0;s<=S;s++)if(P[s]<mn){mn=P[s];ar=s}var nP=new Float32Array(S+1),b=new Int16Array(S+1),v=x[i]===x[i];
   for(s=0;s<=S;s++){var stay=P[s],ch=mn+(s===S||ar===S?4:CH),o;if(s===S)o=v?2:0;else if(!v)o=1.1;else{var dd=x[i]-(LO+s);o=Math.min(4.5,dd*dd*3)}
    if(stay<=ch){nP[s]=stay+o;b[s]=s}else{nP[s]=ch+o;b[s]=ar}}bk.push(b);P=nP}
  var st0=0;for(s=1;s<=S;s++)if(P[s]<P[st0])st0=s;var path=new Int16Array(N);for(i=N-1;i>=0;i--){path[i]=st0;st0=bk[i][st0]}
- var seg=[];for(i=0;i<N;){k=i;while(k<N&&path[k]===path[i])k++;if(path[i]!==S)seg.push({a:i,b:k,s:LO+path[i]});i=k}
+ var seg=[];for(i=0;i<N;){k=i;while(k<N&&path[k]===path[i])k++;if(path[i]!==S){var v1=i;while(v1<k-1&&x[v1]!==x[v1])v1++;seg.push({a:v1,b:k,s:LO+path[i]})}i=k}
  var med=function(a,b){var q=[];for(var j=a;j<b;j++)if(x[j]===x[j])q.push(x[j]);return q.length?{m:voPerc(q,.5),r:voPerc(q,.8)-voPerc(q,.2)}:null},core=function(g){var l=g.b-g.a,z=med(g.a+Math.floor(l*.25),g.b-Math.floor(l*.15))||med(g.a,g.b);g.p=z?z.m:g.s;g.r=z?z.r:0;g.m=Math.round(g.p)};
  /* attacchi sulla stessa nota («na-na»): un avvallamento dell'intensità tra due picchi */
  var E=new Float32Array(N);for(i=0;i<N;i++)E[i]=((F.env[i-1]||F.env[i])+F.env[i]+(F.env[i+1]||F.env[i]))/3;
@@ -5208,17 +5230,22 @@ function voNotes(F){var N=F.n,f=F.f,i,k,s,re=0,im=0,nn0=0;
  /* le code e le rincorse brevi: chi canta scivola verso la nota dopo o parte da sotto */
  for(i=cut.length-1;i>=0;i--){var c0=cut[i],p0=cut[i-1],n0=cut[i+1],l0=c0.b-c0.a;if(l0>17||cut.length<2)continue;var u1=med(c0.a,c0.a+Math.ceil(l0/3)),u2=med(c0.b-Math.ceil(l0/3),c0.b),sl0=u1&&u2?u2.m-u1.m:0;
   if(p0&&!p0.j&&c0.a-p0.b<=1&&n0&&(n0.a-c0.b>1||c0.j)&&(c0.m-p0.m)*(n0.m-c0.m)>0&&Math.abs(sl0)>.3){p0.b=c0.b;p0.j=c0.j;cut.splice(i,1)}
-  else if(n0&&!c0.j&&n0.a-c0.b<=1&&(!p0||c0.a-p0.b>1||p0.j)&&Math.abs(n0.m-c0.m)<=2&&(n0.m-c0.m)*sl0>0&&Math.abs(sl0)>.3){n0.a=c0.a;cut.splice(i,1)}}
+  else if(n0&&(!c0.j||l0<=14&&Math.abs(sl0)>.6)&&n0.a-c0.b<=(c0.j?6:1)&&(!p0||c0.a-p0.b>1||p0.j)&&Math.abs(n0.m-c0.m)<=2&&(n0.m-c0.m)*sl0>0&&Math.abs(sl0)>.3){n0.a=c0.a;cut.splice(i,1)}}
+ /* la cresta di un vibrato lento non è una nota: è breve, vicina a una nota lunga che oscilla, e non sta mai ferma */
+ for(i=cut.length-1;i>=0;i--){var v0=cut[i],lv=v0.b-v0.a,a0=cut[i-1],a1=cut[i+1],to=null;if(lv>30)continue;var wd=function(g){var q=[];for(var j=g.a;j<g.b;j++)if(x[j]===x[j])q.push(x[j]);return voPerc(q,.9)-voPerc(q,.1)};
+  if(a0&&!a0.j&&v0.a-a0.b<=1&&Math.abs(a0.p-v0.p)<1.45&&a0.b-a0.a>=1.4*lv&&a0.r>.4)to=a0;if(a1&&!v0.j&&a1.a-v0.b<=1&&Math.abs(a1.p-v0.p)<1.45&&a1.b-a1.a>=1.4*lv&&a1.r>.4&&(!to||a1.b-a1.a>to.b-to.a))to=a1;
+  if(!to||wd(v0)<.3)continue;if(to===a0){a0.b=v0.b;a0.j=v0.j}else a1.a=v0.a;cut.splice(i,1);core(to)}
  /* unisce i pezzi troppo brevi e i cambi che, a conti fatti, sono la stessa nota */
  var out=[];cut.forEach(function(g){var p=out[out.length-1],adj=p&&g.a-p.b<=1;
-  if(adj&&!p.j&&g.m===p.m){p.b=g.b;p.j=g.j;core(p);return}
+  if(adj&&!p.j&&g.m===p.m&&Math.abs(g.p-p.p)<.6){p.b=g.b;p.j=g.j;core(p);return}
   if(g.b-g.a<8){if(adj&&!p.j&&p.b-p.a>=8)p.b=g.b;else if(g.b-g.a>=6)out.push(g);return}out.push(g)});
  /* l'attacco vero è dove l'intensità sale, non dove parte il soffio */
- out=out.filter(function(g){return g.b-g.a>=8});
+ /* un suono breve e molto più debole del canto è un ticchettio o un respiro */
+ var pk=voPerc(F.lev,.95);out.forEach(function(g){var v=-99,j;for(j=g.a;j<g.b;j++)v=Math.max(v,F.lev[j]);while(g.a<g.b-6&&F.lev[g.a]<v-13)g.a++;while(g.b>g.a+6&&F.lev[g.b-1]<v-20)g.b--});out=out.filter(function(g){var l=g.b-g.a,v=-99;for(var j=g.a;j<g.b;j++)v=Math.max(v,F.lev[j]);return l>=8&&(l>=14||v>pk-13)});voSnapKey(out);
+ for(i=out.length-1;i>0;i--){var ga=out[i-1],gb=out[i];if(gb.a-ga.b<=1&&!ga.j&&ga.m===gb.m){ga.b=gb.b;ga.j=gb.j;ga.p=(ga.p+gb.p)/2;out.splice(i,1)}}
  var notes=out.map(function(g){var c=0,n=0;for(var j=g.a;j<g.b;j++)if(x[j]===x[j]){c+=F.cl[j];n++}c=n?c/n:1;
-  return{t:g.a*F.dt+F.at,e:g.b*F.dt+F.at,p:g.p,m:g.m,q:Math.abs(g.p-g.m)>.33||c>.22||g.b-g.a<11||g.r>1.1?1:0}});
+  return{t:g.a*F.dt+F.at,e:g.b*F.dt+F.at,p:g.p,m:g.m,q:g.un||Math.abs(g.p-g.m)>.42||c>.22||g.b-g.a<11||g.r>1.1?1:0}});
  return{notes:notes,tun:tun}}
-var VOKP=null;
 function voKeyOf(N){/* N: {m,d}; Krumhansl con un aiuto alla prima e all'ultima nota */
  var KM=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],Km=[6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17],h=new Array(12).fill(0),tot=0;
  N.forEach(function(n){var d=Math.min(n.d,8);h[n.m%12]+=d;tot+=d});if(!tot)return{t:0,mi:0,r:0};
@@ -5230,7 +5257,7 @@ function voKeyOf(N){/* N: {m,d}; Krumhansl con un aiuto alla prima e all'ultima 
 function voAlign(ns,o){var bt=60/o.bpm,re=0,im=0,w=0,per=o.g>=4?1:.5;ns.forEach(function(n){var b=(n.t-o.lat)/bt/per;re+=Math.cos(2*Math.PI*b);im+=Math.sin(2*Math.PI*b);w++});
  if(w<3||Math.hypot(re,im)/w<.35)return o.lat;var s=Math.atan2(im,re)/(2*Math.PI)*per*bt;var l=o.lat+(Math.abs(s)<=.2?s:0);if(per===1)return l;
  /* cuffie senza fili: il ritardo può superare una croma. Se quasi tutte le note cadono in levare, si corregge di una croma */
- var on=function(L){return ns.filter(function(n){var b=(n.t-L)/bt;return Math.abs(b-Math.round(b))<.17}).length/w},b0=on(l),best=l;[1,-1].forEach(function(j){var L=l+j*per*bt;if(L-o.lat<=.45&&L-o.lat>=-.25&&on(L)>b0+.4){b0=on(L);best=L}});return best}
+ var on=function(L){var a=0,c=0;ns.forEach(function(n,i){var nx=ns[i+1],v=Math.min(2,((nx?nx.t:n.e)-n.t)/bt);v=v<.75?.15:v;c+=v;var b=(n.t-L)/bt;if(Math.abs(b-Math.round(b))<.2)a+=v});return c?a/c:0},b0=on(l),best=l;[1,-1].forEach(function(j){var L=l+j*per*bt;if(L-o.lat<=.45&&L-o.lat>=-.25&&on(L)>b0+.4){b0=on(L);best=L}});return best}
 function voQuant(ns,o){var u1=60/o.bpm/4,g=o.g,lev=function(u){return u%4===0?0:u%2===0?.1:.5},opt=[],i,k,h;
  var R=ns.map(function(n){return{u:(n.t-o.lat)/u1,e:(n.e-o.lat)/u1,n:n}});
  R.forEach(function(r){var c=Math.round(r.u/g)*g;opt.push([c-g,c,c+g].map(function(u){var d=(u-r.u)/Math.max(1.4,g*.7);return{u:u,c:d*d+(o.mb===12&&u%6===0?0:lev(((u%16)+16)%16))}}))});
@@ -5344,7 +5371,7 @@ function voIcon(d,dot){var n=d===16?'noteheadWhole':d===8?'noteheadHalf':'notehe
 function voNm(m){var s=VO.s;return nn(((m%12)+12)%12,spell({minor:s.key.mi},s.key.t,((m%12)+12)%12))}
 function voEdit(){var s=VO.s,b=$('vob'),K=[];for(var mi=0;mi<2;mi++)for(var t=0;t<12;t++)K.push([t+'|'+mi,keyLabel(t,!!mi)]);
  b.innerHTML=(VO.msg?'<p class="vomsg" role="alert">'+esc(VO.msg)+'</p>':'')+'<div class="votop"><label class="ctl">Title <input id="voname" class="tin" maxlength="40" value="'+esc(VO.name)+'" autocomplete="off"></label><label class="ctl">Key <select id="vokey">'+voOpt(K,s.key.t+'|'+s.key.mi)+'</select></label>'+(VO.raw?'<label class="ctl" title="Rewrites the rhythm from the recording: corrections made by hand to the notes are lost, but you can undo">Shortest note <select id="vogrid">'+voOpt([[4,'quarter'],[2,'eighth'],[1,'sixteenth']],s.g)+'</select></label>':'')+'<div class="voharm"><span class="gh" id="vohl">Chords</span><div class="seg sm2" id="voseg" role="group" aria-labelledby="vohl"><button type="button" data-l="0" title="Three or four chords, one per bar">Simple</button><button type="button" data-l="1" title="All the chords of the key">Classic</button><button type="button" data-l="2" title="Sevenths, secondary dominants and borrowed colors">Rich</button></div></div></div><p class="gh vost" id="vost"></p><div class="vopap" id="vopap" tabindex="0" role="group" aria-label="Score. Left and right arrows choose a note, up and down change its pitch"></div><div class="votb" id="votb"></div><p class="sronly" id="volive" aria-live="polite"></p>';
- $('vof').innerHTML='<div class="vopl"><button type="button" class="sm on" id="voplay"></button><span class="sa vomix" role="group" aria-label="What you want to hear">'+(VO.x?'<label class="ctl chk"><input type="checkbox" data-mx="v"'+(VO.mix.v?' checked':'')+'> my voice</label>':'')+'<label class="ctl chk"><input type="checkbox" data-mx="m"'+(VO.mix.m?' checked':'')+'> the melody</label><label class="ctl chk"><input type="checkbox" data-mx="c"'+(VO.mix.c?' checked':'')+'> the chords</label></span></div><div class="sa voend"><details class="menu" id="voexp"><summary class="sm">Export ▾</summary><div class="mpop"><button type="button" class="sm" data-x="pdf">Score as PDF</button><button type="button" class="sm" data-x="mid">MIDI</button><button type="button" class="sm" data-x="xml">MusicXML</button></div></details><details class="menu" id="voto"><summary class="sm on">Take to Compose ▾</summary><div class="mpop"><button type="button" class="sm" data-x="new">As a new song</button><button type="button" class="sm" data-x="add" id="voadd">At the end of the open song</button></div></details></div>';
+ $('vof').innerHTML='<div class="vopl"><button type="button" class="sm on" id="voplay"></button><span class="sa vomix" role="group" aria-label="What you want to hear">'+(VO.x?'<label class="ctl chk"><input type="checkbox" data-mx="v"'+(VO.mix.v?' checked':'')+'> my voice</label>':'')+'<label class="ctl chk"><input type="checkbox" data-mx="m"'+(VO.mix.m?' checked':'')+'> the melody</label><label class="ctl chk"><input type="checkbox" data-mx="c"'+(VO.mix.c?' checked':'')+'> the chords</label></span></div><div class="sa voend"><details class="menu" id="voexp"><summary class="sm">Export ▾</summary><div class="mpop"><button type="button" class="sm" data-x="pdf">Score as PDF</button><button type="button" class="sm" data-x="mid">MIDI</button><button type="button" class="sm" data-x="xml">MusicXML</button>'+(VO.x?'<button type="button" class="sm" data-x="wav" title="The audio file of what you sang: you can load it here again another time">Your voice (WAV)</button>':'')+'</div></details><details class="menu" id="voto"><summary class="sm on">Take to Compose ▾</summary><div class="mpop"><button type="button" class="sm" data-x="new">As a new song</button><button type="button" class="sm" data-x="add" id="voadd">At the end of the open song</button></div></details></div>';
  voEditDraw()}
 function voIdx(u){return VO.s.notes.findIndex(function(n){return u>=n.u&&u<n.u+n.d})}
 function voEditDraw(){voDraw();voBar();var s=VO.s,q=s.notes.filter(function(n){return n.q}).length;
@@ -5423,8 +5450,13 @@ function voPlay(){if(VO.play){voStop();return}if(!initAudio())return;var md=MELD
 function voOut(x){var s=VO.s,m=$('vost'),nm=slug(VO.name)||'melodia';if(!s.notes.length){m.textContent='The score has no notes.';return}
  if(x==='new'||x==='add'){voToComp(x==='add');return}
  try{if(x==='pdf')scoreSave(scorePdf(voWith(1,function(){return scoreLayout({exact:1,nomarks:1,sub:keyLabel(s.key.t,!!s.key.mi)+' · '+s.meter+' · '+s.bpm+' bpm · '+s.bars+' '+(s.bars===1?'bar':'bars')})}).pages),nm,m);
+  else if(x==='wav')voWav(nm,m);
   else if(x==='mid')saveZip(nm+'-midi',[{name:nm+'.mid',data:voWith(1,function(){return buildMidi(songItems(),VO.name)})}],m);
   else saveZip(nm+'-partitura',[{name:nm+'.musicxml',data:u8(voWith(1,function(){return bandXml(songItems(),VO.name,1)}))}],m,'Done: open the .musicxml file in the zip with MuseScore, Sibelius, Finale or Dorico.')}catch(e){console.error(e);m.textContent='I can\'t create the file.'}}
+/* la registrazione così com'è, con il tempo e il metro nel nome del file: servono per ricaricarla */
+function voWav(nm,m){var s=VO.s,b=voBuf(),f=nm+'-voce-'+s.bpm+'bpm-'+s.meter.replace('/','-')+'.wav',d;if(!b)return;d=wavBytes(b);
+ if(DL){saveZip(f.slice(0,-4),[{name:f,data:d}],m,'Done: your recording is in the zip.');return}
+ var u=URL.createObjectURL(new Blob([d],{type:'audio/wav'})),a=document.createElement('a');a.href=u;a.download=f;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);m.textContent='Recording saved.'}
 function voToComp(add){voStop();var s=VO.s,L=voSecs(1),k=voSk(s.key);
  if(add){/* la tonalità del brano resta la sua: accordi e note mantengono i suoni cantati */var df=(k-skey+12)%12;L.forEach(function(z){z.c=z.c.map(function(c){return[(c[0]+df)%12,c[1]]});if(z.md)z.md.c=(z.md.c+df)%12;else if(df)z.md={c:df,m:'ion'};(z.m||[]).forEach(function(n){n.d+=k-skey})})}
  /* la griglia di Componi mostra quasi due ottave: se serve, la melodia ci entra per intero cambiando ottava */
@@ -5452,7 +5484,7 @@ $('voce').addEventListener('click',function(e){var b=e.target.closest('button');
 $('voce').addEventListener('input',function(e){if(e.target.id==='vobpm')voBpm(+e.target.value);else if(e.target.id==='voname'){VO.name=e.target.value.trim().slice(0,40);voSave()}});
 $('voce').addEventListener('change',function(e){var t=e.target,s=VO.s,S=VO.set;
  if(t.id==='vometer')S.meter=t.value;else if(t.id==='vobars')S.bars=+t.value;else if(t.id==='voclk')S.clk=t.value;
- else if(t.id==='vofile'){var f=t.files[0];t.value='';if(!f||!initAudio())return;f.arrayBuffer().then(function(b){return new Promise(function(r,j){ac.decodeAudioData(b,r,j)})}).then(function(a){var n=Math.min(a.length,a.sampleRate*90),x=new Float32Array(n),c,i,d;for(c=0;c<a.numberOfChannels;c++){d=a.getChannelData(c);for(i=0;i<n;i++)x[i]+=d[i]/a.numberOfChannels}return voAnalyse(x,a.sampleRate,{from:'file',bars:32})}).catch(function(er){console.error(er);VO.msg='I can\'t read this audio file.';voRender()})}
+ else if(t.id==='vofile'){var f=t.files[0];t.value='';if(!f||!initAudio())return;var fm=/-(\d{2,3})bpm-(\d)-(\d)/.exec(f.name);if(fm&&+fm[1]>=50&&+fm[1]<=150){S.bpm=+fm[1];if(['4/4','3/4','6/8'].indexOf(fm[2]+'/'+fm[3])>=0)S.meter=fm[2]+'/'+fm[3]}f.arrayBuffer().then(function(b){return new Promise(function(r,j){ac.decodeAudioData(b,r,j)})}).then(function(a){var n=Math.min(a.length,a.sampleRate*90),x=new Float32Array(n),c,i,d;for(c=0;c<a.numberOfChannels;c++){d=a.getChannelData(c);for(i=0;i<n;i++)x[i]+=d[i]/a.numberOfChannels}return voAnalyse(x,a.sampleRate,{from:'file',bars:32})}).catch(function(er){console.error(er);VO.msg='I can\'t read this audio file.';voRender()})}
  else if(t.dataset.mx){VO.mix[t.dataset.mx]=t.checked?1:0;if(t.dataset.mx==='v'&&VO.play&&VO.play.v)VO.play.v.g.gain.value=t.checked?VO.gain:0}
  else if(t.id==='vokey'){voStop();var k=t.value.split('|');s.key={t:+k[0],mi:+k[1]};voRehar();if(VO.sel&&VO.sel.k==='c')VO.sel=null;voDone()}
  else if(t.id==='vogrid'){voStop();s.g=S.g=+t.value;voWrite();VO.sel=null;voDone()}
@@ -5483,6 +5515,7 @@ var V54=1;
    Destinazione: spazio[:passo…]:elemento. Un passo è una scheda di Componi (pvar, gmel…), «gruppo.valore» (il pulsante con quel data-v) o l'id di un pulsante da premere;
    l'ultimo pezzo è l'id da mostrare. «@nome» esegue FUNACT[nome]. */
 var NEWS=[
+ ['7.1','Your voice, better understood','“Sing and write” follows you if you drift flat or sharp while singing, tells vibrato from notes and makes fewer mistakes with noise. And now you can save the recording, from “Export”.','@voce'],
  ['7.0','From voice to score','Sing a melody to the metronome: the app writes the notes, suggests the chords and lets you correct everything on the staff while listening back to your voice.','@voce'],
  ['6.0','What next?','Stuck? In Compose, press “What next?”: hear three ways to continue your song, choose by ear and then find out which chords they were.','comp:adb'],
  ['5.4','All features on one page','A searchable list of what the app can do: tap an item and the tool opens. To see what\'s new again, tap the version number next to the title.','fun'],

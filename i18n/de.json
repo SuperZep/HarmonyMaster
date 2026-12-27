@@ -2986,5 +2986,11 @@
  "sempre": "immer",
  "semicroma": "Sechzehntel",
  "diminuito": "vermindert",
- "la melodia": "die Melodie"
+ "la melodia": "die Melodie",
+ "La tua voce (WAV)": "Deine Stimme (WAV)",
+ "Il file audio di quello che hai cantato: si può ricaricare qui in un altro momento": "Die Audiodatei von dem, was du gesungen hast: Du kannst sie hier später wieder laden",
+ "Fatto: nello zip c'è la tua registrazione.": "Fertig: Deine Aufnahme ist in der Zip-Datei.",
+ "Registrazione salvata.": "Aufnahme gespeichert.",
+ "La tua voce, capita meglio": "Deine Stimme, besser verstanden",
+ "«Canta e scrivi» segue chi cala o cresce mentre canta, distingue il vibrato dalle note e sbaglia meno con il rumore. E ora puoi salvare la registrazione, da «Esporta».": "„Singen und notieren“ folgt dir, wenn du beim Singen tiefer oder höher wirst, unterscheidet Vibrato von Noten und macht bei Geräuschen weniger Fehler. Und jetzt kannst du die Aufnahme speichern, unter „Export“."
 }

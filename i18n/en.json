@@ -2986,5 +2986,11 @@
  "sempre": "always",
  "semicroma": "sixteenth",
  "diminuito": "diminished",
- "la melodia": "the melody"
+ "la melodia": "the melody",
+ "La tua voce (WAV)": "Your voice (WAV)",
+ "Il file audio di quello che hai cantato: si può ricaricare qui in un altro momento": "The audio file of what you sang: you can load it here again another time",
+ "Fatto: nello zip c'è la tua registrazione.": "Done: your recording is in the zip.",
+ "Registrazione salvata.": "Recording saved.",
+ "La tua voce, capita meglio": "Your voice, better understood",
+ "«Canta e scrivi» segue chi cala o cresce mentre canta, distingue il vibrato dalle note e sbaglia meno con il rumore. E ora puoi salvare la registrazione, da «Esporta».": "“Sing and write” follows you if you drift flat or sharp while singing, tells vibrato from notes and makes fewer mistakes with noise. And now you can save the recording, from “Export”."
 }
