@@ -35,6 +35,7 @@ In italiano, [inglese](https://superzep.github.io/HarmonyMaster/en.html), [franc
 - **Guida** (pulsante «?» in alto a destra): «Come si usa», in breve, e «Storie di armonia», una linea del tempo da Pitagora ai giorni nostri con aneddoti e un pulsante per ascoltare il giro di cui si parla
 - Melodia per ogni sezione (griglia con le note sicure, «Proponi una melodia», traccia a parte nel MIDI)
 - Energia per sezione (leggera, media, piena) con piatto all'ingresso e stacco di batteria tra le sezioni
+- Ogni brano conserva tempo, stile, groove e strumenti; «Salva una copia dei brani» (menu «Brano») mette tutti i brani in un file, «Ripristina da una copia» li aggiunge senza sovrascrivere quelli che hai
 - «Condividi»: un link che contiene tutto il brano
 - Testo per sezione con il conteggio delle sillabe (con le sinalefi), confrontato con battute e melodia
 - Cambi di tonalità guidati: tra due sezioni in tonalità diverse l'app propone e inserisce gli accordi di passaggio
