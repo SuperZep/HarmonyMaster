@@ -358,5 +358,17 @@
  "♯IV",
  "type=\"button\" data-f=\"{0}\"",
  ";cursor:default",
- "ABC"
+ "ABC",
+ "flag8thUp",
+ "flag16thUp",
+ "allL",
+ "allR",
+ "octU",
+ "octD",
+ "barA",
+ "barD",
+ "title=\"{0}\" aria-label=\"{1}\"",
+ "voce: sezione non valida",
+ "{0} · {1} · {2} bpm · {3} {4}",
+ "{0} {1} · {2} {3} · {4} bpm{5}{6}"
 ]
