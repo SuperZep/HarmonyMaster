@@ -36,6 +36,7 @@ In italiano, [inglese](https://superzep.github.io/HarmonyMaster/en.html), [franc
 - Melodia per ogni sezione (griglia con le note sicure, dalla semibreve alla semicroma, «Proponi una melodia», traccia a parte nel MIDI)
 - Energia per sezione (leggera, media, piena) con piatto all'ingresso e stacco di batteria tra le sezioni
 - Ogni brano conserva tempo, stile, groove e strumenti; «Salva una copia di tutto» (menu «Brano») mette in un file brani, diario con le note vocali e progressi di Allena, «Ripristina da una copia» li aggiunge senza sovrascrivere quello che hai (vale anche per le copie dei soli brani fatte con la 7.2)
+- «Salva su Google Drive» (menu «Brano»): brani, diario con le note vocali e progressi sul Drive di chi usa l'app, gli stessi su ogni dispositivo. Salva da sola a ogni modifica finché vale il permesso di Google (circa un'ora, poi basta un tocco); se un brano cambia su due dispositivi restano entrambe le versioni. L'app vede solo i file che crea lei e non c'è un nostro server ([privacy e condizioni](https://superzep.github.io/HarmonyMaster/privacy.html)). Serve l'ID client OAuth in `GDCID` (index.html), registrato su Google Cloud per l'origine `https://superzep.github.io`
 - «Condividi»: un link che contiene tutto il brano
 - Testo per sezione con il conteggio delle sillabe (con le sinalefi), confrontato con battute e melodia
 - Cambi di tonalità guidati: tra due sezioni in tonalità diverse l'app propone e inserisce gli accordi di passaggio
