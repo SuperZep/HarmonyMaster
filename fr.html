@@ -205,6 +205,8 @@ i.ct{background:var(--maj)}i.tn{background:var(--min)}i.av{background:var(--av)}
 .qr{display:flex;flex-wrap:wrap;gap:8px;overflow:visible}.qr .qo{flex:1 1 170px;max-width:240px;min-height:64px;padding:8px 10px;display:flex;flex-direction:column;gap:3px;align-items:center;justify-content:center;white-space:normal;text-align:center}
 .ta{width:100%;font:16px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
 .ta:focus-visible{outline:3px solid var(--min);outline-offset:2px}
+.anor{margin-top:14px}#ares .h3s{margin-top:18px}
+.ansec{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}.ansec .h4{margin:0}
 .an{list-style:none;padding:0;margin:10px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
 .an li{display:grid;gap:4px;font-size:13px;color:var(--mut);padding:6px;border-radius:10px;border:1px solid var(--line)}
 .an li.bor{border-color:var(--dom)}.an li.sec{border-color:var(--min)}.an li.tri{border-color:var(--maj)}.an li.chr{border-style:dashed}
@@ -743,7 +745,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </head>
 <body>
 <header class="top">
-<h1>Roue des accords<button type="button" class="vrib" id="vrib" aria-haspopup="dialog" title="Nouveautés de cette version">v7.4</button></h1>
+<h1>Roue des accords<button type="button" class="vrib" id="vrib" aria-haspopup="dialog" title="Nouveautés de cette version">v7.5</button></h1>
 <nav class="views" id="views" aria-label="Espaces de l'appli"><button type="button" data-v="esp" aria-current="page">Explorer</button><button type="button" data-v="comp">Composer</button><button type="button" data-v="all">S'exercer</button><div class="vdrop" id="anadrop"><button type="button" data-v="ana" id="anab" aria-haspopup="true" aria-expanded="false" aria-controls="anamenu">Analyser<span class="vcar" aria-hidden="true">▾</span></button><div class="vmenu" id="anamenu" role="menu" aria-label="Parties d'Analyser" hidden></div></div></nav>
 <div class="htools"><button class="tog" id="inst" type="button" hidden>Installer l'appli</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guide" title="Guide et histoires d'harmonie">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Noms des notes">Do Re Mi</button><div class="pal lang"><button class="tog" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langm" aria-label="Langue de l'appli" title="Langue de l'appli"><span id="langf" class="lflag" aria-hidden="true"></span><span id="langc" aria-hidden="true">IT</span></button><div class="palm" id="langm" role="menu" aria-label="Langue de l'appli" hidden></div></div><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Couleurs de l'appli" title="Couleurs de l'appli"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
@@ -814,7 +816,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <div class="songbar" id="songbar"><input id="sname" class="sname" aria-label="Nom du morceau" maxlength="40"><select id="slib" aria-label="Mes morceaux"></select><button type="button" class="sm" id="sshare">Partager</button><button type="button" class="sm ic" id="hundo" aria-label="Annuler" title="Annuler (Ctrl+Z)">↶</button><button type="button" class="sm ic" id="hredo" aria-label="Rétablir (Ctrl+Y)" title="Rétablir (Ctrl+Y)">↷</button></div>
 <div class="gtop sthead"><h2 class="vh2">Le morceau</h2><span class="gt" id="ssum"></span><div class="legend" id="curvelg"></div>
 <div class="sa stmenu"><button type="button" class="sm on" id="vob2" title="Chante une mélodie : elle devient une partition avec les accords, à corriger et à mettre dans le morceau">Chante et écris</button><button type="button" class="sm on" id="adb" title="Tu es bloqué ? Écoute trois façons de continuer et choisis à l'oreille">Et maintenant ?</button><button type="button" class="sm rmb" id="rmb" title="Un parcours pas à pas, à partir d'un style et d'un morceau modèle">Parcours guidé</button><button type="button" class="sm" id="cmpb" title="Ton morceau à côté d'un morceau modèle : forme, durées, énergie, écoute comparée">Avant et après</button><label class="ctl" for="smeter">Mesure <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (valse)</option><option value="6/8">6/8</option></select></label>
-<details class="menu" id="mbrano"><summary class="sm">Morceau ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Ajouter une section</button><button type="button" class="sm" id="snew">Nouveau morceau</button><button type="button" class="sm" id="sreset">Repartir de l'exemple</button><button type="button" class="sm" id="simp" title="MusicXML de MuseScore, Sibelius, Finale, Dorico">Importer une partition</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden><button type="button" class="sm" id="sbak" title="Un fichier avec morceaux, journal et progrès, à conserver ou à emporter sur un autre appareil">Enregistrer une copie de tout</button><button type="button" class="sm" id="sres" title="Ajoute le contenu d'une copie enregistrée, sans toucher à ce que tu as">Restaurer une copie</button><input type="file" id="sresf" accept=".json,.zip,application/json" hidden><button type="button" class="sm" id="dyopen">Journal du compositeur</button><button type="button" class="sm" id="sdel" title="Supprimer ce morceau des morceaux enregistrés">Supprimer ce morceau</button></div></details>
+<details class="menu" id="mbrano"><summary class="sm">Morceau ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Ajouter une section</button><button type="button" class="sm" id="sana" title="Tonalité, degrés, emprunts et suites célèbres du morceau ouvert, section par section">Analyser le morceau</button><button type="button" class="sm" id="snew">Nouveau morceau</button><button type="button" class="sm" id="sreset">Repartir de l'exemple</button><button type="button" class="sm" id="simp" title="MusicXML de MuseScore, Sibelius, Finale, Dorico">Importer une partition</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden><button type="button" class="sm" id="sbak" title="Un fichier avec morceaux, journal et progrès, à conserver ou à emporter sur un autre appareil">Enregistrer une copie de tout</button><button type="button" class="sm" id="sres" title="Ajoute le contenu d'une copie enregistrée, sans toucher à ce que tu as">Restaurer une copie</button><input type="file" id="sresf" accept=".json,.zip,application/json" hidden><button type="button" class="sm" id="dyopen">Journal du compositeur</button><button type="button" class="sm" id="sdel" title="Supprimer ce morceau des morceaux enregistrés">Supprimer ce morceau</button></div></details>
 <details class="menu" id="mexp"><summary class="sm">Exporter ▾</summary><div class="mpop"><button class="sm" id="smid" type="button">MIDI</button><button class="sm" id="swav" type="button">Audio WAV</button><button class="sm" id="spdf" type="button">Grille PDF</button><button class="sm" id="sacc" type="button">Accords et paroles</button><button class="sm" id="spdfs" type="button" title="Mélodie, accords chiffrés et paroles mis en page, à imprimer ou à enregistrer en PDF">Partition PDF</button><button class="sm" id="sxml" type="button" title="MusicXML pour MuseScore, Sibelius, Finale, Dorico">Partition MusicXML</button></div></details></div></div>
 <div class="strow">
 <details class="menu endm" id="mintro"><summary class="endb"><b>Intro</b><span>choisir ▾</span></summary><div class="mpop"><label class="ctl" for="inty">Intro <select id="inty"></select></label><button type="button" class="sm" id="intgo">Mettre l'intro</button></div></details>
@@ -842,7 +844,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </section>
 <section class="ccol cmid" aria-label="Feuille de travail">
 <div class="card" id="pmelo">
-<div class="gtop"><div class="seg sm2" id="cvseg" role="group" aria-label="Vue"><button type="button" class="on" data-v="mel" aria-pressed="true">Mélodie<span class="lf"> et paroles</span></button><button type="button" data-v="voc" aria-pressed="false">Portée</button><button type="button" data-v="vl" aria-pressed="false" title="Les quatre voix qui se déplacent d'un accord à l'autre, avec les alertes de quintes et d'octaves parallèles">Voix</button></div><div class="sa"><div class="seg sm2" id="rlen" role="group" aria-label="Durée de la note"><button type="button" data-l=".5" title="croche"><span class="lf">croche</span><span class="ls">1/8</span></button><button type="button" data-l="1" class="on" title="noire"><span class="lf">noire</span><span class="ls">1/4</span></button><button type="button" data-l="2" title="blanche"><span class="lf">blanche</span><span class="ls">1/2</span></button><button type="button" data-l="4" title="ronde"><span class="lf">ronde</span><span class="ls">1</span></button></div><label class="ctl" for="mins"><span class="lf">Instrument</span><span class="ls" aria-hidden="true">♪</span> <select id="mins" aria-label="Instrument de la mélodie"></select></label><button type="button" class="sm on" id="rgen" title="Proposer une mélodie (une nouvelle à chaque clic)">Proposer<span class="lf"> une mélodie</span></button><button type="button" class="sm" id="motopen" title="Développer le motif (onglet Mélodie, à droite)">Développer<span class="lf"> le motif</span></button><button type="button" class="sm" id="rclr">Effacer</button></div></div>
+<div class="gtop"><div class="seg sm2" id="cvseg" role="group" aria-label="Vue"><button type="button" class="on" data-v="mel" aria-pressed="true">Mélodie<span class="lf"> et paroles</span></button><button type="button" data-v="voc" aria-pressed="false">Portée</button><button type="button" data-v="vl" aria-pressed="false" title="Les quatre voix qui se déplacent d'un accord à l'autre, avec les alertes de quintes et d'octaves parallèles">Voix</button></div><div class="sa"><div class="seg sm2" id="rlen" role="group" aria-label="Durée de la note"><button type="button" data-l=".25" title="double croche : la grille se divise en doubles croches"><span class="lf">double croche</span><span class="ls">1/16</span></button><button type="button" data-l=".5" title="croche"><span class="lf">croche</span><span class="ls">1/8</span></button><button type="button" data-l="1" class="on" title="noire"><span class="lf">noire</span><span class="ls">1/4</span></button><button type="button" data-l="2" title="blanche"><span class="lf">blanche</span><span class="ls">1/2</span></button><button type="button" data-l="4" title="ronde"><span class="lf">ronde</span><span class="ls">1</span></button></div><label class="ctl" for="mins"><span class="lf">Instrument</span><span class="ls" aria-hidden="true">♪</span> <select id="mins" aria-label="Instrument de la mélodie"></select></label><button type="button" class="sm on" id="rgen" title="Proposer une mélodie (une nouvelle à chaque clic)">Proposer<span class="lf"> une mélodie</span></button><button type="button" class="sm" id="motopen" title="Développer le motif (onglet Mélodie, à droite)">Développer<span class="lf"> le motif</span></button><button type="button" class="sm" id="rclr">Effacer</button></div></div>
 <p class="hint2">Touche la grille pour placer une note, touche-la de nouveau pour l'enlever ; la mélodie est à une seule voix, donc une nouvelle note remplace celles qu'elle recouvre. Les lignes corail sous chaque accord sont ses notes sûres ; les lignes sombres sont hors de la gamme, à utiliser seulement de passage. La mélodie se répète à chaque tour de la section, change de tonalité avec elle et finit dans le MIDI sur une piste à part.</p>
 <div class="scroll rollw"><svg id="roll" class="roll" role="img" aria-label="Grille de la mélodie : temps de gauche à droite, hauteur de bas en haut"></svg><svg id="lane" class="lane" role="img" aria-label="Syllabes des paroles sous les notes"></svg></div>
 <p class="gt" id="rinfo"></p>
@@ -984,7 +986,9 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </main><main class="view all" id="vana" aria-label="Analyser" hidden>
 <nav class="anatabs" id="anatabs" aria-label="Parties d'Analyser"></nav>
 <section id="pan" class="card wide" aria-labelledby="han"><h2 class="vh2" id="han">Analyser une chanson</h2>
-<p class="hint2">Écris les accords d'un morceau, avec les lettres anglaises (C, Am, F7) ou les noms latins (Do, Lam, Fa7), séparés par des espaces ou des barres de mesure. Je trouve la tonalité, les degrés, les emprunts, les dominantes secondaires et les suites célèbres cachées.</p>
+<p class="hint2">Je trouve la tonalité, les degrés, les emprunts, les dominantes secondaires et les suites célèbres cachées, dans le morceau ouvert dans Composer ou dans une chanson dont tu écris les accords : avec les lettres anglaises (C, Am, F7) ou les noms latins (Do, Lam, Fa7), séparés par des espaces ou des barres de mesure.</p>
+<div class="sa mrow"><button type="button" class="sm on" id="amy">Analyser mon morceau</button><span class="gt" id="amyn"></span></div>
+<p class="gt anor">Ou bien écris les accords d'une chanson :</p>
 <textarea id="atext" class="ta" aria-label="Accords de la chanson à analyser" rows="3" placeholder="Ex. : Do Lam Fa Sol | Do Mi7 Lam Fa"></textarea>
 <div class="sa mrow"><button type="button" class="sm on" id="ago">Analyser</button><button type="button" class="sm" id="aex">Essayer un exemple</button></div>
 <div id="ares"></div>
@@ -1077,7 +1081,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <li>Les morceaux s'enregistrent tout seuls dans ce navigateur ; tu les retrouves dans « Mes morceaux ». Pour en supprimer un : « Morceau ▾ » › « Supprimer ce morceau ». <b>Partager</b> crée un lien contenant tout le morceau. ↶ ↷ ou Ctrl+Z / Ctrl+Y annulent et rétablissent.</li></ul></details>
 <details class="gsec"><summary>4. Composer : les trois colonnes</summary><ul>
 <li><b>À gauche, la section</b> : nom, suite, répétitions, énergie et tonalité ; ses accords ; le <b>rythme harmonique</b> (durée de chaque accord, anticipations, pause finale) ; l'<b>arrangement</b> (basse, batterie, cordes, arpège, contrechant). « Ensemble » fait jouer la section par un <b>quatuor à cordes</b>, un <b>orchestre à cordes</b> ou un <b>big band</b> (saxophones, trompettes, trombones) : les voix suivent les accords en bougeant le moins possible, et le dessin change avec l'énergie de la section. Les parties finissent aussi dans le MIDI et dans la partition MusicXML.</li>
-<li><b>Au centre, la mélodie</b> : touche la grille pour mettre ou enlever une note, choisis la durée (1/8 est la croche, 1 la ronde). <b>Proposer</b> en invente une à chaque clic, <b>Motif</b> la développe, <b>Effacer</b> l'enlève. Sous les notes apparaissent les syllabes des paroles. <b>Portée</b> montre les accords avec leurs voix et leurs renversements. <b>Voix</b> anime soprano, alto, ténor et basse d'un accord à l'autre et allume en rouge les quintes et octaves parallèles ; compare les accords en blocs avec la conduite corrigée.</li>
+<li><b>Au centre, la mélodie</b> : touche la grille pour mettre ou enlever une note, choisis la durée (1/16 est la double croche, 1/8 la croche, 1 la ronde). Avec 1/16, la grille s'élargit et se divise en doubles croches. <b>Proposer</b> en invente une à chaque clic, <b>Motif</b> la développe, <b>Effacer</b> l'enlève. Sous les notes apparaissent les syllabes des paroles. <b>Portée</b> montre les accords avec leurs voix et leurs renversements. <b>Voix</b> anime soprano, alto, ténor et basse d'un accord à l'autre et allume en rouge les quintes et octaves parallèles ; compare les accords en blocs avec la conduite corrigée.</li>
 <li><b>À droite, les outils</b>, groupés selon ce que tu veux faire. <b>Accords</b> : <b>Variantes</b> moins prévisibles, <b>Réharmoniser</b> (huit styles à écouter à la file et à mélanger accord par accord avec « Comparer les styles »), <b>À la main</b> (une suite avec les accords de ton choix) et, sous « Plus », <b>Emprunts</b> (dominantes secondaires, accords du mode parallèle et sixte napolitaine, avec l'écoute avant et après), <b>Mode</b> (dans quel mode est chaque section et quelle couleur essayer ; « Rendre… » transforme accords et mélodie) et <b>Modulations</b>. <b>Mélodie</b> : <b>Notes sûres</b> sur chaque accord (avec ◆ la note de couleur du mode), <b>Développer le motif</b>, <b>Jouer ou chanter</b> (clavier, MIDI, micro ou fichier : l'appli trouve les accords). <b>Paroles</b> : vers, syllabes, accents et rimes. <b>Forme</b> : « Proposer un refrain » (ou un pont) qui fasse contraste, intro et fin. Sur téléphone, Composer montre une chose à la fois, depuis la rangée de boutons sous le morceau : <b>Accords</b> (la section, le rythme harmonique, l'arrangement et les outils pour les accords), <b>Mélodie</b> (la grille des notes et ses outils), <b>Paroles</b> et <b>Forme</b>.</li>
 <li>Pendant « Écouter le morceau », le panneau suit la section qui joue.</li></ul></details>
 <details class="gsec"><summary>5. Écrire les paroles</summary><ul>
@@ -1093,7 +1097,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <li><b>Contrepoint d'espèces</b> : écris une voix au-dessus d'un cantus firmus, de la première à la cinquième espèce de Fux, avec correction et solutions toujours différentes.</li></ul></details>
 <details class="gsec"><summary>7. Analyser</summary><ul>
 <li><b>Le menu « Analyser ▾ »</b> : la page est divisée en quatre parties (Chanson, Mélodie, Maîtres et jazz, Tempéraments) et en montre une à la fois. Choisis-la dans le menu du haut ou dans la rangée de boutons en tête de page ; l'appli retient la dernière ouverte.</li>
-<li><b>Analyser une chanson</b> : écris les accords (C Am F G ou bien Do Lam Fa Sol). L'appli trouve tonalité, degrés, accords empruntés et suites célèbres cachées.</li>
+<li><b>Analyser une chanson</b> : appuie sur « Analyser mon morceau » pour le morceau ouvert, ou écris les accords (C Am F G ou bien Do Lam Fa Sol). L'appli trouve tonalité, degrés, accords empruntés et suites célèbres cachées.</li>
 <li><b>Ce qui rend une mélodie mémorable</b> : tableau statistique sur 28 mélodies célèbres comparées à 1 505 chants populaires, résultats des études sur la pop et le rock, et « Analyser la mélodie » pour comparer la tienne à la zone des succès.</li>
 <li><b>Analyses de maîtres</b> : Bach, Beethoven, les Beatles, « Autumn Leaves » et Cohen expliqués accord par accord pendant l'écoute.</li>
 <li><b>Harmonie jazz</b> : pour chaque accord, les extensions, la gamme à jouer dessus et les substitutions (triton, ii–V, backdoor…) ; « Jazzifier » transforme la suite.</li>
@@ -1227,6 +1231,8 @@ s:[["I Got Rhythm","George e Ira Gershwin",1930,'les « rhythm changes » du j
 ];
 const SH=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'],FL=['C','Db','D','Eb','E','F','Gb','G','Ab','A','Bb','B'];
 const IT=LANG==='de'?{C:'C',D:'D',E:'E',F:'F',G:'G',A:'A',B:'H'}:{C:'Do',D:LANG==='fr'?'Ré':'Re',E:'Mi',F:'Fa',G:'Sol',A:'La',B:'Si'},PC={C:0,D:2,E:4,F:5,G:7,A:9,B:11};
+/* nome di una nota da lettera e alterazione (−2…2). In tedesco il Si è H e il Si♭ è B */
+const nmL=(l,a)=>st.ita?LANG==='de'&&l==='B'&&a<0?(a<-1?'B♭':'B'):IT[l]+ACCS[a+2]:l+ACCS[a+2],ACCS=['𝄫','♭','','♯','𝄪'];
 const Q={'':[0,4,7],m:[0,3,7],'7':[0,4,7,10],m7:[0,3,7,10],maj7:[0,4,7,11],m7b5:[0,3,6,10],aug:[0,4,8],dim7:[0,3,6,9],'6':[0,4,7,9],m6:[0,3,7,9],'9':[0,4,7,10,14],m9:[0,3,7,10,14],maj9:[0,4,7,11,14],dim:[0,3,6],sus4:[0,5,7],add9:[0,4,7,14]};
 /* Un altro basso si scrive nel tipo: 'm7/5' = m7 con al basso la nota 5 semitoni sopra la fondamentale. BQ toglie il basso, BN dà i semitoni (0 = fondamentale), FQ riporta il tipo alla sua funzione (9 → 7, 6 → triade). */
 Object.keys(Q).forEach(q=>{for(let n=1;n<12;n++)Q[q+'/'+n]=Q[q]});
@@ -1241,7 +1247,7 @@ const $=id=>document.getElementById(id);var VIEW='esp',ssel=0,restoring=false,sm
 const parse=s=>{const m=/^([A-G])([#b]?)(.*)$/.exec(s);return{pc:(PC[m[1]]+(m[2]==='#'?1:m[2]==='b'?-1:0)+12)%12,q:m[3]}};
 const flats=(p,t)=>p.minor?[2,7,0,5,10,3].includes(t):[5,10,3,8,1,6].includes(t);
 const spell=(p,t,pc)=>{const r=(pc-t+12)%12;return[1,3,8,10].includes(r)&&!(p.minor&&[3,8,10].includes(r))?true:r===6&&!flats(p,t)?false:flats(p,t)};
-const nn=(pc,fl)=>{const n=(fl?FL:SH)[pc];const acc=n.slice(1).replace('#','♯').replace('b','♭');return(st.ita?IT[n[0]]:n[0])+acc};
+const nn=(pc,fl)=>{const n=(fl?FL:SH)[pc];return nmL(n[0],n[1]==='b'?-1:n[1]?1:0)};
 const qn=q=>BQ(q).replace('b5','♭5').replace('aug','+');
 const LET='CDEFGAB',NAT=[0,2,4,5,7,9,11],STEP={0:0,1:1,2:1,3:2,4:2,5:3,6:4,7:4,8:4,9:5,10:6,11:6,d:6};
 function spellNote(m,rootPc,rootFlat,iv){
@@ -1251,7 +1257,7 @@ function spellNote(m,rootPc,rootFlat,iv){
 const ivOf=(q,m)=>{const x=((m%12)+12)%12,z=(Q[q]||Q['']).find(i=>i%12===x);return x===9&&BQ(q)==='dim7'?'d':z??x};
 /* la nota al basso si scrive per intervallo dalla fondamentale; se verrebbe un doppio accidente su una nota estranea, come vuole la tonalità */
 function bassSp(pc,q,fl,bf){const n=BN(q),b=(pc+n)%12;const x=spellNote(60+b,pc,fl,ivOf(q,n));if(Math.abs(x.acc)<2||(Q[BQ(q)]||[]).some(i=>i%12===n))return{l:LET[x.li],a:x.acc};const t=((bf??fl)?FL:SH)[b];return{l:t[0],a:t[1]==='b'?-1:t[1]?1:0}}
-const bassNm=(pc,q,fl,bf)=>{const x=bassSp(pc,q,fl,bf);return(st.ita?IT[x.l]:x.l)+['𝄫','♭','','♯','𝄪'][x.a+2]};
+const bassNm=(pc,q,fl,bf)=>{const x=bassSp(pc,q,fl,bf);return nmL(x.l,x.a)};
 const chNm=(pc,q,fl,bf)=>nn(pc,fl)+qn(q)+(BN(q)?'/'+bassNm(pc,q,fl,bf):'');
 /* il diminuito di settima di passaggio sale: in maggiore ♯i, ♯ii e ♯v si scrivono con il diesis */
 const dimUp=(p,t,pc,q)=>BQ(q)==='dim7'&&!p.minor&&[1,3,8].includes((pc-t+12)%12);
@@ -2273,10 +2279,14 @@ const tro=new ResizeObserver(()=>{document.body.style.paddingBottom=($('transpor
 if(!LIB[curName])LIB[curName]={song:JSON.parse(JSON.stringify(song)),skey,meter:smeter,snd:{...CS}};renderLib();snap();$('songbar').hidden=true;$('splay').hidden=true;$('lab').hidden=true;
 
 /* ---------- melodia della sezione ---------- */
-let rLen=1,rPh=-1;const RLO=-3,RHI=19,RH=13,RCW=28,RLX=34,RTY=22,MAJS=[0,2,4,5,7,9,11];
+/* la griglia è a crome; diventa a semicrome (e più larga, per poterle toccare) quando si sceglie la durata 1/16 o se la melodia ne contiene già */
+let rLen=1,rPh=-1,RCW=28,rFine=false;const RLO=-3,RHI=19,RH=13,RLX=34,RTY=22,MAJS=[0,2,4,5,7,9,11];
 function secOne(sc){const p=P.find(x=>x.id===sc.p),t=(skey+sc.k+12)%12,bpb=BPB(),beats=(p.beats||4)/4*bpb,list=p.lab?(sc.c||lab):p.ch.map(c=>{const x=parse(c);return[x.pc,x.q]});const dur=list.map((_,i)=>sc.rh&&sc.rh[i]!=null?sc.rh[i]:beats),start=[];let a=0;dur.forEach(d=>{start.push(a);a+=d});return{p,t,beats,list,dur,start,L:a,bpb}}
+const offGrid=x=>Math.abs(x*2-Math.round(x*2))>1e-3,hasSix=sc=>!!sc&&(sc.m||[]).some(n=>offGrid(n.b)||offGrid(n.l));
+/* cambia la larghezza dei tempi tenendo al suo posto il punto che si sta guardando */
+function setFine(sc){const f=rLen===.25||hasSix(sc);if(f===rFine)return;const w=$('roll').parentNode,svg=$('roll'),z=()=>svg.getBoundingClientRect().width/(+svg.getAttribute('width')||1)||1,at=(w.scrollLeft/z()-RLX)/RCW;rFine=f;RCW=f?64:28;requestAnimationFrame(()=>{w.scrollLeft=at>0?(at*RCW+RLX)*z():0})}
 function renderRoll(){
- const svg=$('roll'),sc=song[ssel];if(!svg||!sc)return;const{p,t,list,L,dur,start,bpb}=secOne(sc);
+ const svg=$('roll'),sc=song[ssel];if(!svg||!sc)return;setFine(sc);const{p,t,list,L,dur,start,bpb}=secOne(sc);
  if(!L){svg.innerHTML='';svg.setAttribute('width',300);svg.setAttribute('height',40);$('rinfo').textContent='La section n\'a pas d\'accords.';return}
  const rows=RHI-RLO+1,W=RLX+L*RCW+8,H=RTY+rows*RH+4,y=d=>RTY+(RHI-d)*RH;svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
  let s='';const fl=flats(p,t);
@@ -2285,7 +2295,7 @@ function renderRoll(){
  list.forEach(([o,q],i)=>{const tones=(Q[q]||Q['']).map(v=>(o+v)%12),x0=RLX+start[i]*RCW,cw=dur[i]*RCW;
   for(let d=RLO;d<=RHI;d++){const r=((d%12)+12)%12;const c=tones.includes(r)?'rgba(255,107,91,.26)':null;if(c)s+=`<rect x="${x0}" y="${y(d)+1}" width="${cw}" height="${RH-2}" fill="${c}"/>`}
   const pc=(o+t)%12;s+=`<text x="${x0+5}" y="15" class="cn">${esc(chNm(pc,q,fl))}</text>`});
- for(let b=0;b<=L;b+=.5){const x=RLX+b*RCW,bar=Math.abs(b/bpb-Math.round(b/bpb))<1e-6,beat=b%1===0;s+=`<line x1="${x}" x2="${x}" y1="${RTY}" y2="${H-4}" stroke="${bar?cv('rbar'):beat?cv('rbeat'):cv('rsub')}" stroke-width="${bar?1.5:1}"/>`}
+ for(let b=0;b<=L;b+=rFine?.25:.5){const x=RLX+b*RCW,bar=Math.abs(b/bpb-Math.round(b/bpb))<1e-6,beat=b%1===0;s+=`<line${b%.5?' opacity=".5"':''} x1="${x}" x2="${x}" y1="${RTY}" y2="${H-4}" stroke="${bar?cv('rbar'):beat?cv('rbeat'):cv('rsub')}" stroke-width="${bar?1.5:1}"/>`}
  for(let d=RLO;d<=RHI;d++)if(((t+d)%12+12)%12===t)s+=`<line x1="${RLX}" x2="${RLX+L*RCW}" y1="${y(d)+RH}" y2="${y(d)+RH}" stroke="${cv('rbar')}"/>`;
  (sc.m||[]).forEach(n=>{if(n.d<RLO||n.d>RHI||n.b>=L)return;s+=`<rect x="${RLX+n.b*RCW+1.5}" y="${y(n.d)+1.5}" width="${Math.max(6,Math.min(n.l,L-n.b)*RCW-3)}" height="${RH-3}" rx="3" fill="${cv('note')}" stroke="${cv('maj')}"${n.x?' stroke-dasharray="4 3" opacity=".8"':''}/>`});
  if(rPh>=0)s+=`<line x1="${RLX+rPh*RCW}" x2="${RLX+rPh*RCW}" y1="${RTY}" y2="${H-4}" stroke="${cv('maj')}" stroke-width="2"/>`;
@@ -2293,16 +2303,17 @@ function renderRoll(){
  if(typeof renderLyr==='function')renderLyr();if(V20){renderLane();fitRoll()}const n=(sc.m||[]).length;$('rinfo').textContent=n?`${n} notes sur ${L/bpb>=1?(Math.round(L/bpb*10)/10)+' mesures':L+' temps'}, répétées ${sc.r===1?'une fois':sc.r+' fois'} dans la section.`:'Aucune note : touche la grille ou « Proposer une mélodie ».';
 }
 $('roll').addEventListener('click',e=>{const sc=song[ssel];if(!sc)return;const{t,L}=secOne(sc),r=$('roll').getBoundingClientRect(),rf=r.width/(+$('roll').getAttribute('width')||r.width)||1,x=(e.clientX-r.left)/rf,yy=(e.clientY-r.top)/rf;
- if(x<RLX||yy<RTY)return;const b=Math.floor((x-RLX)/RCW*2)/2,d=RHI-Math.floor((yy-RTY)/RH);if(b<0||b>=L||d<RLO||d>RHI)return;
- const m=(sc.m||[]).slice(),hit=m.findIndex(n=>n.d===d&&b>=n.b&&b<n.b+n.l);
+ if(x<RLX||yy<RTY)return;const at=(x-RLX)/RCW,g=rFine?4:2,b=Math.floor(at*g+1e-6)/g,d=RHI-Math.floor((yy-RTY)/RH);if(b<0||b>=L||d<RLO||d>RHI)return;
+ const m=(sc.m||[]).slice(),hit=m.findIndex(n=>n.d===d&&at>=n.b&&at<n.b+n.l);
  if(hit>=0)m.splice(hit,1);else{const l=Math.min(rLen,L-b);for(let i=m.length-1;i>=0;i--){const n=m[i];if(n.b<b+l&&n.b+n.l>b){if(n.b<b)n.l=b-n.b;else m.splice(i,1)}}m.push({b,l,d});m.sort((a,c)=>a.b-c.b);if(initAudio()){if(ac.state==='suspended')ac.resume();melNote(60+t+d,ac.currentTime+.02,.35,.8)}}
  sc.m=m.map(n=>({...n}));saveSong();renderSong();renderRoll();if(V20)melChanged()});
-$('rlen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rLen=+b.dataset.l;document.querySelectorAll('#rlen button').forEach(x=>x.classList.toggle('on',x===b))});
+$('rlen').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rLen=+b.dataset.l;document.querySelectorAll('#rlen button').forEach(x=>x.classList.toggle('on',x===b));renderRoll()});
 $('rclr').addEventListener('click',()=>{const sc=song[ssel];if(!sc||!(sc.m||[]).length)return;delete sc.m;saveSong();renderSong();renderRoll();if(V20)melChanged()});
 function genMel(sc,hi){
  const{dur,start,list,bpb,t}=secOne(sc),out=[],ma=typeof maSec==='function'&&MDREADY?maSec(sc):null,SCL=ma?mdSet(ma.c,ma.md).map(p=>(p-t+12)%12):MAJS,RHY={4:[[[0,1],[1,.5],[1.5,.5],[2,1.5]],[[0,1.5],[1.5,.5],[2,1],[3,1]],[[.5,.5],[1,1],[2,.5],[2.5,1.5]],[[0,2],[2,1],[3,.5],[3.5,.5]],[[0,.5],[.5,.5],[1,1],[2,2]]],2:[[[0,1],[1,1]],[[0,1.5],[1.5,.5]],[[0,2]]],3:[[[0,1],[1,1],[2,1]],[[0,2],[2,1]]],1:[[[0,1]],[[0,.5],[.5,.5]]],1.5:[[[0,1],[1,.5]],[[0,1.5]]]},R68=[[[0,1],[1,.5],[1.5,1],[2.5,.5]],[[0,1.5],[1.5,1.5]],[[0,.5],[.5,.5],[1,.5],[1.5,1.5]]];
  const pick=a=>a[Math.floor(Math.random()*a.length)],sc2=[];for(let d=RLO;d<=RHI;d++)if(SCL.includes(((d%12)+12)%12))sc2.push(d);
- const rhy=d=>{if(smeter==='6/8'&&d===3)return pick(R68);if(RHY[d])return pick(RHY[d]);const ch=d>=8?4:bpb<=d?bpb:Math.min(4,Math.floor(d))||1;const a=rhy(ch),b=d-ch>0?rhy(d-ch):[];return a.concat(b.map(([x,l])=>[x+ch,l]))};
+ const R16=smeter==='6/8'?[[[0,.5],[.5,.25],[.75,.25],[1,.5]],[[0,.75],[.75,.25],[1,.5]],[[0,1],[1,.25],[1.25,.25]],[[0,1],[1,.5]],[[0,1.5]]]:[[[0,.5],[.5,.25],[.75,.25]],[[0,.25],[.25,.25],[.5,.5]],[[0,.75],[.75,.25]],[[0,.25],[.25,.5],[.75,.25]],[[0,.5],[.5,.5]],[[0,1]],[[0,1]]],U16=smeter==='6/8'?1.5:1;
+ const rhy=d=>{if(d<=.5)return[[0,d]];if(rLen===.25&&d>=U16){const a=pick(R16),b=d-U16>1e-6?rhy(d-U16):[];return a.concat(b.map(([x,l])=>[x+U16,l]))}if(smeter==='6/8'&&d===3)return pick(R68);if(RHY[d])return pick(RHY[d]);const ch=d>=8?4:bpb<=d?bpb:Math.min(4,Math.floor(d))||1;const a=rhy(ch),b=d-ch>0?rhy(d-ch):[];return a.concat(b.map(([x,l])=>[x+ch,l]))};
  let cur=(hi?11:7)+pick([0,2,5]);const half=Math.ceil(list.length/2),motif=rhy(dur[0]||bpb);
  list.forEach(([o,q],i)=>{const tones=(Q[q]||Q['']).map(v=>(o+v)%12),isT=d=>tones.includes(((d%12)+12)%12),D=dur[i],rh=(i===list.length-1)?[[0,Math.min(D,3)]]:(i%half===0&&D===dur[0]?motif:rhy(D));
   rh.forEach(([b,l],j)=>{let d;if(j===0){const cand=sc2.filter(isT);d=cand.reduce((a,c)=>Math.abs(c-cur)<Math.abs(a-cur)?c:a,cand[0]??cur)}else{const k=sc2.indexOf(cur),dir=cur>(hi?16:12)?-1:cur<(hi?7:4)?1:pick([-1,1,1,-1,0]);d=sc2[Math.max(0,Math.min(sc2.length-1,(k<0?0:k)+dir))];if(b===Math.floor(b)&&!isT(d)&&Math.random()<.6){const c=sc2.filter(isT);d=c.reduce((a,x)=>Math.abs(x-cur)<Math.abs(a-cur)?x:a,c[0]??d)}}
@@ -2419,8 +2430,8 @@ function bandXml(items,title,exact){
   t+=it.beats});
  lastV=saveV;st.ita=ita;
  const total=Math.max(MB,Math.ceil(q(t)/MB)*MB),NM=total/MB;
- const mono=(ev,key)=>{const g=new Map();ev.forEach(x=>{if(x.u>=total)return;let o=g.get(x.u);if(!o){o={u:x.u,e:x.e,ps:[],ly:x.ly};g.set(x.u,o)}o.e=Math.max(o.e,x.e);const v=key?x[key]:x.m;if(!o.ps.includes(v))o.ps.push(v)});
-  const a=[...g.values()].sort((x,y)=>x.u-y.u);a.forEach((x,i)=>{const nx=a[i+1]?a[i+1].u:total;x.e=Math.min(Math.max(x.e,x.u+1),nx,total);if(!exact&&a[i+1]&&nx-x.e<=1&&Math.floor(x.u/MB)===Math.floor(nx/MB))x.e=nx});return a};
+ const mono=(ev,key,ex)=>{const g=new Map();ev.forEach(x=>{if(x.u>=total)return;let o=g.get(x.u);if(!o){o={u:x.u,e:x.e,ps:[],ly:x.ly};g.set(x.u,o)}o.e=Math.max(o.e,x.e);const v=key?x[key]:x.m;if(!o.ps.includes(v))o.ps.push(v)});
+  const a=[...g.values()].sort((x,y)=>x.u-y.u);a.forEach((x,i)=>{const nx=a[i+1]?a[i+1].u:total;x.e=Math.min(Math.max(x.e,x.u+1),nx,total);if(!exact&&!ex&&a[i+1]&&nx-x.e<=1&&Math.floor(x.u/MB)===Math.floor(nx/MB))x.e=nx});return a};
  const keyAt=u=>{let f=KY.length?KY[0].f:0;KY.forEach(k=>{if(k.u<=u)f=k.f});return f};
  const harmAt=new Map();H.forEach(h=>{if(h.u<total)harmAt.set(h.u,h.ch)});
  function pieces(stream,m0,m1,splits){const out=[];let cur=m0;
@@ -2440,7 +2451,7 @@ function bandXml(items,title,exact){
    return`<note>${i?'<chord/>':''}${pit}<duration>${du}</duration>${tie}${inst}${tail}${opt.drum?'<stem>up</stem>':''}${extra}${opt.ns?`<staff>${staff}</staff>`:''}${i===0&&p.b1?`<beam number="1">${p.b1}</beam>`+(p.b2?`<beam number="2">${p.b2}</beam>`:''):''}${tied?`<notations>${tied}</notations>`:''}${i===0&&p.ly&&!opt.drum?`<lyric number="1"><syllabic>${p.ly.s}</syllabic><text>${esc(p.ly.t)}</text>${p.ly.x?'<extend/>':''}</lyric>`:''}</note>`}).join('')}
  const TS=smeter==='6/8'?[6,8]:smeter==='3/4'?[3,4]:[4,4];
  const parts=[];
- if(ML.length)parts.push({name:'Mélodie',abbr:'Mel.',prog:{flute:74,sax:66,violin:41,trumpet:57,clarinet:72,synth:81}[st.mel]||74,staves:[{s:mono(ML),clef:'<sign>G</sign><line>2</line>'}],harm:1});
+ if(ML.length)parts.push({name:'Mélodie',abbr:'Mel.',prog:{flute:74,sax:66,violin:41,trumpet:57,clarinet:72,synth:81}[st.mel]||74,staves:[{s:mono(ML,null,items.every(it=>(it.mel||[]).every(n=>Number.isInteger(n.o*4)&&Number.isInteger(n.l*4)))),clef:'<sign>G</sign><line>2</line>'}],harm:1});
  const gt=GTR(st.ins),cn=INS[st.ins]||'Accords',cp=({piano:1,soft:1,felt:1,ep:5,ep2:6,guitar:26,nylon:25,egtr:28,organ:17,harp:47,strings:49,harpsi:7,pad:90}[st.ins])||1;
  if(gt)parts.push({name:cn,abbr:'Guit.',prog:cp,tr:12,oct:1,staves:[{s:mono(C),clef:'<sign>G</sign><line>2</line>'}],harm:!ML.length});
  else parts.push({name:cn,abbr:'Acc.',prog:cp,staves:[{s:mono(C.filter(x=>x.m>=60)),clef:'<sign>G</sign><line>2</line>'},{s:mono(C.filter(x=>x.m<60)),clef:'<sign>F</sign><line>4</line>'}],harm:!ML.length});
@@ -2696,12 +2707,14 @@ function normQ(q){const raw=q;q=q.replace(/\(.*\)/g,'').replace(/♭/g,'b').repl
  const M=[[/^(maj7|maj|M7|Δ7?|7M|ma7)$/,'maj7'],[/^(maj9|M9|Δ9|9M|ma9)$/,'maj9'],[/^(maj1[13]|M1[13])$/,'maj9',1],[/^(m7b5|ø7?|-7b5|min7b5)$/,'m7b5'],[/^(dim7|°7|o7)$/,'dim7'],[/^(dim|°|o)$/,'dim'],[/^(m7|min7|-7|mi7)$/,'m7'],[/^(m9|min9|-9|mi9)$/,'m9'],[/^(m11|m13|min11|-11)$/,'m9',1],[/^(m6|min6|-6|mi6)$/,'m6'],[/^m69$/,'m6',1],[/^(m|min|-|mi)$/,'m'],[/^madd9$/,'m',1],[/^7$/,'7'],[/^9$/,'9'],[/^1[13]$/,'9',1],[/^(7b9|7#9|7alt|7#11|7b13|7#5|7\+|\+7|aug7|7b5)$/,'7',1],[/^(sus4?)$/,'sus4'],[/^(7sus4?|9sus4?|sus2)$/,'sus4',1],[/^(add9|2)$/,'add9'],[/^6$/,'6'],[/^(69|6add9)$/,'6',1],[/^$/,''],[/^5$/,'',1],[/^(aug|\+|#5)$/,'aug']];
  for(const[r,v,a]of M)if(r.test(q))return{q:v,approx:!!a};return{q:'',approx:!!raw}}
 /* una nota scritta all'italiana o con le lettere, per il basso dopo la barra */
-function noteTok(b){const m=/^(.+?)([#b♯♭]?)$/.exec(b);if(!m)return null;const x=ITN.find(z=>z[0]===m[1].toLowerCase()),p=x?x[1]:/^[A-G]$/.test(m[1])?PC[m[1]]:null;return p==null?null:(p+(!m[2]?0:m[2]==='#'||m[2]==='♯'?1:-1)+12)%12}
+/* in tedesco B è il Si♭, a meno che il testo non usi le sigle inglesi (Bb scritto, e nessun H) */
+let DEB=false;const deB=t=>{DEB=LANG==='de'&&st.ita&&(/(^|[\s|,;\/])H/.test(t)||!/(^|[\s|,;\/])B[b♭]/.test(t))};
+function noteTok(b){const m=/^(.+?)([#b♯♭]?)$/.exec(b);if(!m)return null;if(DEB&&m[1]==='B'&&!m[2])return 10;const x=ITN.find(z=>z[0]===m[1].toLowerCase()),p=x?x[1]:/^[A-G]$/.test(m[1])?PC[m[1]]:null;return p==null?null:(p+(!m[2]?0:m[2]==='#'||m[2]==='♯'?1:-1)+12)%12}
 function parseSong(txt){
- const out=[],bad=[];txt.replace(/\s-\s/g,' ').split(/[\s|,;]+/).filter(Boolean).forEach(tok=>{
+ deB(txt);const out=[],bad=[];txt.replace(/\s-\s/g,' ').split(/[\s|,;]+/).filter(Boolean).forEach(tok=>{
   const sl=tok.lastIndexOf('/'),bp=sl>0?noteTok(tok.slice(sl+1)):null;let t=bp!=null?tok.slice(0,sl):tok.replace(/\/9$/,'9').replace(/\/.*$/,''),pc=null,rest='';const lo=t.toLowerCase();
   for(const[n,v]of ITN)if(lo.startsWith(n)){pc=v;rest=t.slice(n.length);break}
-  if(pc==null){const m=/^([A-G])(.*)$/.exec(t);if(m){pc=PC[m[1]];rest=m[2]}}
+  if(pc==null){const m=/^([A-G])(.*)$/.exec(t);if(m){pc=PC[m[1]];rest=m[2];if(DEB&&m[1]==='B'&&!/^[#b♯♭]/.test(rest))pc=10}}
   if(pc==null){bad.push(tok);return}
   const a=/^([#b♯♭])/.exec(rest);if(a){pc=(pc+(a[1]==='#'||a[1]==='♯'?1:-1)+12)%12;rest=rest.slice(1)}
   const nq=normQ(rest),n=bp==null?0:(bp-pc+12)%12;out.push({pc,q:nq.q+(n?'/'+n:''),tok,approx:nq.approx})});
@@ -2728,20 +2741,45 @@ function famIn(cs,t,minor){
    if(ok){if(!found.some(f=>f.p===p))found.push({p,from:A[s].i,to:A[s+B.length-1].i,rot:r});break}}});
  return found.sort((a,b)=>a.from-b.from).slice(0,8);
 }
-let AN=null;
+let AN=null,ANS=null;
+const anCnt=fs=>{const cnt=g=>fs.filter(f=>f.tag===g).length;return`${fs.length} accords : ${cnt('dia')} diatoniques${cnt('bor')?`, ${cnt('bor')} ${cnt('bor')>1?'empruntés':'emprunté'}`:''}${cnt('sec')?`, ${cnt('sec')} ${cnt('sec')>1?'dominantes secondaires':'dominante secondaire'}`:''}${cnt('tri')?`, ${cnt('tri')} ${cnt('tri')>1?'substitutions':'substitution'} de triton`:''}${cnt('chr')?`, ${cnt('chr')} ${cnt('chr')>1?'chromatiques':'chromatique'}`:''}.`};
+const anOl=(cs,fs,t)=>`<ol class="an">${cs.map((c,i)=>`<li class="${fs[i].tag}"><span class="vch" style="--c:${COL[c.k]}">${esc(c.src?c.src.tok:c.name)}<small>${esc(roman((c.pc-t+12)%12,c.q))}</small></span><span>${esc(fs[i].l)}</span></li>`).join('')}</ol>`;
+/* una sezione del brano: tonalità dal giro scelto, dal modo se l'ha scelto chi scrive, stimata se gli accordi sono fatti a mano. nx = primo accordo della sezione dopo */
+function anSec(sc,nx){
+ const{p,t:t0,list}=secOne(sc),abs=a=>a.map(([o,q])=>({pc:((o+t0)%12+12)%12,q})),L=abs(list),pre=abs(sc.pre||[]);if(!L.length)return null;
+ const ma=sc.md?maSec(sc):null;let t=p.minor?(t0+9)%12:t0,mi=!!p.minor;
+ if(ma){t=ma.c;mi=ma.md.f[2]===3}else if(p.lab){const k=songKey(L);t=k.t;mi=k.minor}
+ const all=pre.concat(L),ext=all.concat(sc.r>1?L[0]:nx||[]),S=ma&&mdSet(ma.c,ma.md),cs=all.map(c=>mkCh(c.pc,c.q,t,mi)),
+  fs=all.map((c,i)=>{if(S&&(Q[c.q]||Q['']).every(x=>S.includes((c.pc+x)%12)))return{tag:'dia',l:'diatonique au mode'};const f=fn(ext,i,t,mi);return S&&f.tag==='dia'?{tag:'chr',l:'hors du mode'}:f});
+ return{t,mi,cs,fs,np:pre.length,key:ma?mdLbl(ma.c,ma.md):keyLabel(t,mi),fam:famIn(L,t,mi)}}
+function anSong(){
+ const G=[],firsts=song.map(s=>{const o=secOne(s),c=(s.pre||[])[0]||o.list[0];return c&&{pc:((c[0]+o.t)%12+12)%12,q:c[1]}});
+ song.forEach((s,i)=>{const nx=firsts.slice(i+1).find(Boolean),a=anSec(s,nx);if(!a)return;const id=JSON.stringify([s.n,a.key,a.np,a.cs.map(c=>[c.pc,c.q]),a.fs]),g=G.find(x=>x.id===id);if(g)g.n++;else G.push({id,i,n:1,a})});
+ AN=null;ANS=G;anMine();if(!G.length){$('ares').innerHTML='<p class="empty">Le morceau n\'a pas encore d\'accords : ajoutes-en dans Composer.</p>';return}
+ const keys=[...new Set(G.map(g=>g.a.key))],tot=G.reduce((u,g)=>u.concat(g.a.fs),[]);
+ $('ares').innerHTML=`<h3 class="h3s">${esc(curName)}</h3><p class="gh">${keys.length>1?'Tonalités du morceau':'Tonalité'}: <b>${esc(keys.join(', '))}</b>. ${G.length<song.length?'Les sections identiques n\'apparaissent qu\'une fois. ':''}${anCnt(tot)}</p>`+
+ G.map((g,j)=>`<section class="ansec"><div class="gtop"><h4 class="h4">${esc(SL(song[g.i].n))}${g.n>1?' ×'+g.n:''}</h4><div class="sa"><button type="button" class="sm" data-asp="${j}">Écouter</button><button type="button" class="sm" data-aop="${j}">Ouvrir dans Composer</button></div></div>
+ <p class="gt">${esc(g.a.key)}.${g.a.fs.length>1?' '+anCnt(g.a.fs):''}${g.a.np?' '+(g.a.np>1?`Les ${g.a.np} premiers accords préparent le changement de tonalité.`:'Le premier accord prépare le changement de tonalité.'):''}</p>${anOl(g.a.cs,g.a.fs,g.a.t)}
+ ${g.a.fam.length?`<p class="gt">Suites célèbres : <b>${[...new Set(g.a.fam.map(f=>f.p.name))].map(esc).join(', ')}</b>.</p>`:''}</section>`).join('');
+}
+function anMine(){const e=$('amyn');if(e)e.textContent=song.length===1?`Morceau ouvert : « ${curName} », une seule section.`:`Morceau ouvert : « ${curName} », ${song.length} sections.`}
 function analyze(){
+ ANS=null;
  const{out,bad}=parseSong($('atext').value);if(out.length<2){$('ares').innerHTML='<p class="empty">Écris au moins deux accords, par exemple : C G Am F ou Do Sol Lam Fa.</p>';AN=null;return}
  const k=songKey(out),t=k.t,mi=k.minor,cs=out.map(c=>({...mkCh(c.pc,c.q,t,mi),src:c}));const fs=cs.map((_,i)=>fn(cs,i,t,mi)),fam=famIn(cs,t,mi);AN={cs,t,mi};
- const cnt=g=>fs.filter(f=>f.tag===g).length;
- $('ares').innerHTML=`<p class="gh">Tonalité la plus probable : <b>${esc(keyLabel(t,mi))}</b>. ${cs.length} accords : ${cnt('dia')} diatoniques${cnt('bor')?`, ${cnt('bor')} ${cnt('bor')>1?'empruntés':'emprunté'}`:''}${cnt('sec')?`, ${cnt('sec')} ${cnt('sec')>1?'dominantes secondaires':'dominante secondaire'}`:''}${cnt('tri')?`, ${cnt('tri')} ${cnt('tri')>1?'substitutions':'substitution'} de triton`:''}${cnt('chr')?`, ${cnt('chr')} ${cnt('chr')>1?'chromatiques':'chromatique'}`:''}.</p>
+ $('ares').innerHTML=`<p class="gh">Tonalité la plus probable : <b>${esc(keyLabel(t,mi))}</b>. ${anCnt(fs)}</p>
  ${bad.length?`<p class="empty">Je n'ai pas reconnu : ${esc(bad.join(', '))}.</p>`:''}${out.some(c=>c.approx)?'<p class="empty">Certains chiffrages (onzièmes, treizièmes, altérés) sont simplifiés à l\'accord le plus proche.</p>':''}
- <ol class="an">${cs.map((c,i)=>`<li class="${fs[i].tag}"><span class="vch" style="--c:${COL[c.k]}">${esc(c.src.tok)}<small>${esc(roman((c.pc-t+12)%12,c.q))}</small></span><span>${esc(fs[i].l)}</span></li>`).join('')}</ol>
+ ${anOl(cs,fs,t)}
  <h4 class="h4">Suites célèbres cachées dans la chanson</h4>${fam.length?`<ul class="vw">${fam.map(f=>`<li><b>${esc(f.p.name)}</b> de l'accord ${f.from+1} au ${f.to+1}${f.rot?', en partant d\'un autre point de la suite':''}</li>`).join('')}</ul>`:'<p class="empty">Aucune suite de la roue n\'apparaît en entier.</p>'}
  <div class="sa"><button type="button" class="sm" id="aplay">Écouter</button><button type="button" class="sm on" id="alab">Ajouter au morceau</button></div>`;
 }
 $('ago').addEventListener('click',analyze);
 $('aex').addEventListener('click',()=>{$('atext').value='C Am F G | C E7 Am F | Fm C D7 G7 | Db7 C';analyze()});
-$('ares').addEventListener('click',e=>{if(!AN)return;if(e.target.id==='aplay')playQueue(AN.cs.map(ch=>({ch,beats:2})),false);else if(e.target.id==='alab')toLab(AN.cs.slice(0,12),AN.t)});
+$('amy').addEventListener('click',anSong);
+$('sana').addEventListener('click',()=>{anaGo('can');anSong()});
+let anPl=-1;
+$('ares').addEventListener('click',e=>{const b=e.target.closest('[data-asp],[data-aop]');if(b&&ANS){const j=+(b.dataset.asp??b.dataset.aop),i=ANS[j]&&ANS[j].i;if(!song[i])return;if(b.dataset.aop!=null){if(st.playing)stop();ssel=i;setView('comp');return}if(st.playing){stop();if(anPl===j){anPl=-1;return}}anPl=j;playQueue(secItems({...song[i],r:1},i),false);return}
+ if(!AN)return;if(e.target.id==='aplay')playQueue(AN.cs.map(ch=>({ch,beats:2})),false);else if(e.target.id==='alab')toLab(AN.cs.slice(0,12),AN.t)});
 $('atext').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))analyze()});
 var V20;
 /* ---------- sviluppo del motivo ---------- */
@@ -2757,7 +2795,7 @@ const MT=[
  ['inv','Renversement (miroir)','Là où le motif montait, il descend maintenant, avec les mêmes pas de gamme : il reste reconnaissable mais sonne nouveau.',m=>{const d0=m[0].d;return m.map(n=>({...n,d:dStep(d0,-(sIdx(n.d)-sIdx(d0)))}))}],
  ['ret','Rétrograde','Les mêmes notes lues à l\'envers, avec le rythme d\'origine. Cela marche comme réponse au milieu d\'une phrase.',m=>{const ds=m.map(n=>n.d).reverse();return m.map((n,i)=>({...n,d:ds[i]}))}],
  ['aug','Augmentation','Tout deux fois plus lent : un refrain plus ample, ou la fin d\'une phrase.',m=>m.map(n=>({...n,b:n.b*2,l:n.l*2}))],
- ['dim','Diminution','Deux fois plus rapide et répété : cela ajoute de l\'énergie, utile dans le pré-refrain.',(m,L)=>{const h=m.map(n=>({...n,b:n.b/2,l:n.l/2}));return h.concat(h.map(n=>({...n,b:n.b+L/2})))}],
+ ['dim','Diminution','Deux fois plus rapide et répété : cela ajoute de l\'énergie, utile dans le pré-refrain.',(m,L)=>{const h=[];m.forEach(n=>{const b=Math.floor(n.b*2+1e-6)/4;if(!h.length||b>h[h.length-1].b)h.push({...n,b,l:Math.max(.25,Math.round(n.l*2)/4)})});h.forEach((n,i)=>{if(h[i+1])n.l=Math.min(n.l,h[i+1].b-n.b)});return h.concat(h.map(n=>({...n,b:n.b+L/2})))}],
  ['shift','Décalage rythmique','Le motif part une croche plus tard : les notes importantes tombent en levée et la phrase devient syncopée.',(m,L)=>m.map(n=>({...n,b:n.b+.5})).filter(n=>n.b<L).map(n=>({...n,l:Math.min(n.l,L-n.b)}))],
  ['ask','Question','Même rythme, mais la dernière note s\'arrête sur un degré instable (le cinquième ou le deuxième) : la phrase reste ouverte et demande une réponse.',(m,L,mi)=>closeOn(m,L,mi?[4,11,7]:[7,2,11])],
  ['ans','Réponse','Même rythme, mais elle se termine sur la tonique ou la tierce : la phrase se résout, comme une cadence.',(m,L,mi)=>closeOn(m,L,mi?[9,0,4]:[0,4,7])]
@@ -2969,7 +3007,7 @@ function renderLane(){const svg=$('lane'),sc=song[ssel];if(!svg||!sc)return;cons
  const extra=al.syl.length-al.S*sc.r;if(al.S&&extra>0)o+=`<text x="${W-6}" y="15" text-anchor="end" class="lnh">+${extra}</text>`;svg.innerHTML=o}
 function fitRoll(){const rl=$('roll'),ln=$('lane'),w=document.querySelector('#pmelo .rollw'),mid=document.querySelector('.cmid');if(!rl||!w||!mid)return;const W=+rl.getAttribute('width')||0,H=+rl.getAttribute('height')||0;
  if(!document.documentElement.classList.contains('fitc')||!W||w.hidden||!w.offsetParent){if(W&&H&&matchMedia('(pointer:coarse) and (max-width:1000px)').matches){const f=1.4;rl.style.width=W*f+'px';rl.style.height=H*f+'px';const lw=+ln.getAttribute('width')||W;ln.style.width=lw*f+'px';ln.style.height=24*f+'px'}else rl.style.width=rl.style.height=ln.style.width=ln.style.height='';return}
- const mt=mid.getBoundingClientRect().top,top=w.getBoundingClientRect().top-mt+mid.scrollTop,info=$('rinfo').offsetHeight||22,aH=mid.clientHeight-top-info-24-34,aW=w.clientWidth-4,f=Math.max(.6,Math.min(1.5,aW/W,aH/H));
+ const mt=mid.getBoundingClientRect().top,top=w.getBoundingClientRect().top-mt+mid.scrollTop,info=$('rinfo').offsetHeight||22,aH=mid.clientHeight-top-info-24-34,aW=w.clientWidth-4,f=Math.max(.6,Math.min(1.5,rFine?9:aW/W,aH/H));
  rl.style.width=W*f+'px';rl.style.height=H*f+'px';const lw=+ln.getAttribute('width')||W;ln.style.width=lw*f+'px';ln.style.height=24*f+'px'}
 function fitComp(){const v=$('vcomp');if(!v)return;const wide=matchMedia('(min-width:1100px) and (min-height:620px)').matches&&VIEW==='comp';document.documentElement.classList.toggle('fitc',wide);if(RMREADY)rmPlace();if(!wide){v.style.height='';return}
  const top=v.getBoundingClientRect().top+scrollY,tr=$('transport').offsetHeight;v.style.height=Math.max(420,innerHeight-top-tr)+'px';fitRoll()}
@@ -3277,7 +3315,7 @@ function sxIv(q){return Q[q]||SXQX[q]||Q['']}
 function sxTones(c){var iv=sxIv(c.q);return iv.map(function(x){return(c.pc+x)%12})}
 function sxRole(c,m){return sxTones(c).indexOf(((m%12)+12)%12)}
 var SXF=0,SXRT=[[60,79],[55,74],[48,67],[40,60]];function sxOct(m){return nn(((m%12)+12)%12,false)+(Math.floor(m/12)-1)}
-function sxNm(m,c){if(SXF)return'';var ivx=ivOf(c.q,m-c.pc);var sp=spellNote(m,c.pc,spellQ({minor:!!SX.key.mi},SX.key.t,c.pc,c.q),ivx),L=LET[sp.li];return(st.ita?IT[L]:L)+['𝄫','♭','','♯','𝄪'][sp.acc+2]}
+function sxNm(m,c){if(SXF)return'';var ivx=ivOf(c.q,m-c.pc);var sp=spellNote(m,c.pc,spellQ({minor:!!SX.key.mi},SX.key.t,c.pc,c.q),ivx),L=LET[sp.li];return nmL(L,sp.acc)}
 function sxDom(c,key){var r=(c.pc-key.t+12)%12;return(r===7&&(c.q===''||c.q==='7'||c.q==='aug'))||(r===11&&(c.q==='dim'||c.q==='dim7'||c.q==='m7b5'))}
 function sxChordIss(c,v,key,k,out){
  var tn=sxTones(c),cnt=tn.map(function(){return 0}),lt=(key.t+11)%12;
@@ -3482,7 +3520,7 @@ var BCT={'':[0,4,7],m:[0,3,7],dim:[0,3,6],'7':[0,4,7,10],maj7:[0,4,7,11],m7:[0,3
 function bcIdent(set,key){var best=null;set.forEach(function(r){for(var q in BCT){var tn=BCT[q].map(function(x){return(r+x)%12});if(tn.length===set.length&&tn.every(function(x){return set.indexOf(x)>=0})){var sc=(q==='dim7'&&r!==(key.t+11)%12)?1:0;if(!best||sc<best.sc)best={pc:r,q:q,sc:sc}}}});return best}
 function bcParse(str,ks){var t=parseInt(ks,10)||0,mi=/m$/.test(ks)?1:0,key={t:t,mi:mi},km=bcKeyMap(t,mi),cs=[],B=[],bad=[],prev=null;
  String(str||'').trim().split(/[\s|,]+/).filter(Boolean).slice(0,16).forEach(function(tok){var m=/^(do|r[eé]|mi|fa|sol|la|si|[a-h])([#b♯♭]?)(?::)?([0-9#b♯♭n♮/]*)$/i.exec(tok);if(!m){bad.push(tok);return}
-  var L=(BCIT[m[1].toLowerCase()]||m[1].toUpperCase()),li=LET.indexOf(L),acc=m[2]==='#'||m[2]==='♯'?1:m[2]?-1:0,pc=(NAT[li]+acc+12)%12,fig=m[3]||'';
+  var L=(BCIT[m[1].toLowerCase()]||m[1].toUpperCase()),li=LET.indexOf(L),acc=m[2]==='#'||m[2]==='♯'?1:m[2]||LANG==='de'&&st.ita&&/^b$/i.test(m[1])?-1:0,pc=(NAT[li]+acc+12)%12,fig=m[3]||'';
   var S=bcIntervals(fig),set=[pc];Object.keys(S).forEach(function(n){n=+n;var l=(li+n-1)%7,x=km[l],a=S[n];if(a==='#')x+=1;else if(a==='b')x-=1;else if(a==='n')x=NAT[l];x=(x+12)%12;if(set.indexOf(x)<0)set.push(x)});
   var id=bcIdent(set,key);if(!id){bad.push(tok);return}
   var b=36+pc;while(b<40)b+=12;if(prev!=null){while(b-prev>6&&b-12>=40)b-=12;while(prev-b>6&&b+12<=58)b+=12}prev=b;B.push(b);cs.push({pc:id.pc,q:id.q,fig:fig,bp:pc})});
@@ -3609,7 +3647,7 @@ var MODI=[
 var MD={i:3};
 var MCOL=['#ffd166','#ffb36b','#ff8f6b','#e86a8a','#a46ad8','#6a6fd8','#3d4a8f'];
 function mdFl(t){return[1,3,8,10].indexOf(t)>=0}
-function mdNotes(md,t){var lt=LET.indexOf((mdFl(t)?FL:SH)[t][0]);return md.f.map(function(x,i){var pc=(t+x)%12,L=LET[(lt+i)%7],acc=((pc-NAT[LET.indexOf(L)])%12+18)%12-6;return(st.ita?IT[L]:L)+(['𝄫','♭','','♯','𝄪'][acc+2]||'')})}
+function mdNotes(md,t){var lt=LET.indexOf((mdFl(t)?FL:SH)[t][0]);return md.f.map(function(x,i){var pc=(t+x)%12,L=LET[(lt+i)%7],acc=((pc-NAT[LET.indexOf(L)])%12+18)%12-6;return nmL(L,acc)})}
 function mdDraw(){var svg=$('mdsvg');if(!svg)return;var cx=170,cy=170,R=150,r0=62,s='',n=MODI.length,t=st.tonic;
  var ms=null;try{if(typeof maRecs==='function'&&song[ssel]){var R0=maRecs(ssel);if(R0)ms={a:R0.a.i,t:R0.recs[0].i}}}catch(e){}
  MODI.forEach(function(md,i){var a0=-Math.PI/2+(i-.5)*2*Math.PI/n+.02,a1=a0+2*Math.PI/n-.04,on=i===MD.i,Ro=on?R+8:R;
@@ -4403,7 +4441,7 @@ function scoreRead(exact){
   m.L=time[0]*16/time[1];m.k=key;m.ts=time;M.push(m)});
  var sec=[],cur=null;M.forEach(function(m){if(!cur||m.marks.some(function(k){return k.u===0})){cur={has:false};sec.push(cur)}m.sec=cur;if(m.els.some(function(e){return!e.rest}))cur.has=true});
  return{M:M,mel:mel,tempo:tempo}}
-function chordTxt(h){var nm=st.ita?IT[h.s]:h.s,k=h.k;var suf=k==='m7b5'?'m7|5':k==='dim'?'°':k==='dim7'?'°7':k;return{r:nm,a:h.a,suf:suf,b:h.bs?'/'+(st.ita?IT[h.bs]:h.bs):'',ba:h.ba}}
+function chordTxt(h){var de=LANG==='de'&&st.ita,nm=st.ita?IT[h.s]:h.s,k=h.k;if(de&&h.s==='B'&&h.a===-1){nm='B';h={s:'B',a:0,k:k,bs:h.bs,ba:h.ba}}var bn=h.bs?st.ita?IT[h.bs]:h.bs:'';if(de&&h.bs==='B'&&h.ba===-1){bn='B';h={s:h.s,a:h.a,k:k,bs:h.bs,ba:0}}var suf=k==='m7b5'?'m7|5':k==='dim'?'°':k==='dim7'?'°7':k;return{r:nm,a:h.a,suf:suf,b:bn?'/'+bn:'',ba:h.ba}}
 /* o.w: larghezza del foglio per lo spartito a schermo (senza titolo né pagine); o.exact: durate senza arrotondamenti; o.nomarks: senza lettere delle sezioni; o.sub: riga sotto il titolo */
 function scoreLayout(o){
  o=o||{};var R=scoreRead(o.exact);if(!R)return null;var M=R.M,G=4,bare=!!o.w,PW=bare?o.w:EPW,PH=bare?1e6:EPH,EML=bare?6:46,EMR=bare?6:46;if(bare||o.nomarks)M.forEach(function(m,i){if(i)m.marks=[];else m.marks.forEach(function(k){k.t=''})});
@@ -4926,7 +4964,7 @@ var COACH={
   ['#psatb','Quatre voix et contrepoint','Écris comme dans les chorals de Bach ou à la manière de Fux : je te dis si tu respectes les règles.']],
  ana:[['#anab','Quatre parties','Analyser est divisé en quatre parties : Chanson, Mélodie, Maîtres et jazz, Tempéraments. Touche « Analyser ▾ » pour en choisir une.'],
   ['#anatabs','Changer de partie','D\'ici, tu passes d\'une partie à l\'autre sans rouvrir le menu.'],
-  ['#pan','Analyser une chanson','Écris les accords d\'un morceau (aussi en anglais) et appuie sur « Analyser » : degrés, emprunts et suites célèbres cachées.'],
+  ['#pan','Analyser une chanson','Appuie sur « Analyser mon morceau », ou écris les accords d\'une chanson (aussi en anglais) : degrés, emprunts et suites célèbres cachées.'],
   ['#pmemo','Ce qui rend une mélodie mémorable','Un tableau statistique sur 28 mélodies célèbres, les études sur la pop et le rock et un contrôle de ta mélodie avec les mêmes critères.'],
   ['#pauth','Analyses de maîtres','Des pièces de Bach, Beethoven, des Beatles et d\'autres, accord par accord, à écouter en lisant.'],
   ['#ptemp','Tempéraments historiques','Comment sonnait la musique avec les accords anciens.']]};
@@ -4973,7 +5011,7 @@ var V43=1;
 var ANAG=null;
 var ANAGR=[['can','Chanson','Accords d\'un morceau : degrés, emprunts, suites cachées',['pan']],['mel','Mélodie','Ce qui rend une mélodie mémorable',['pmemo']],['aut','Maîtres et jazz','Pièces de maîtres accord par accord, harmonie jazz',['pauth','pjazz']],['temp','Tempéraments','Tempéraments historiques à écouter',['ptemp']]];
 function anaCur(){var g=ANAG||lsG('ruota.anag')||'can';return ANAGR.some(function(x){return x[0]===g})?g:'can'}
-function anaApply(v){if(v&&v!=='ana'){anaMenu(false);return}var g=anaCur();ANAG=g;
+function anaApply(v){if(v&&v!=='ana'){anaMenu(false);return}var g=anaCur();ANAG=g;if(typeof anMine==='function'){anMine();if(ANS)anSong()}
  ANAGR.forEach(function(x){x[3].forEach(function(id){var e=$(id);if(e)e.hidden=x[0]!==g})});
  document.querySelectorAll('#anamenu button').forEach(function(b){b.setAttribute('aria-checked',b.dataset.ag===g?'true':'false')});
  document.querySelectorAll('#anatabs button').forEach(function(b){if(b.dataset.ag===g){b.setAttribute('aria-current','true');var t=$('anatabs');if(t.scrollWidth>t.clientWidth)t.scrollLeft=b.offsetLeft-t.clientWidth/2+b.offsetWidth/2}else b.removeAttribute('aria-current')});
@@ -5622,6 +5660,8 @@ var V54=1;
    Destinazione: spazio[:passo…]:elemento. Un passo è una scheda di Componi (pvar, gmel…), «gruppo.valore» (il pulsante con quel data-v) o l'id di un pulsante da premere;
    l'ultimo pezzo è l'id da mostrare. «@nome» esegue FUNACT[nome]. */
 var NEWS=[
+ ['7.5','Les doubles croches dans la mélodie','Choisis 1/16 parmi les durées : la grille s\'élargit et se divise en doubles croches. Avec 1/16 choisi, « Proposer » les utilise aussi.','comp:gmel:cvseg.mel:pmelo'],
+ ['7.5','Analyser mon morceau','Tonalité, degrés, emprunts et suites célèbres du morceau que tu écris, section par section, sans réécrire les accords.','ana:can:pan'],
  ['7.4','La copie contient désormais tout','Morceaux, journal avec notes vocales et progrès des exercices dans un seul fichier : enregistre-le et rouvre-le depuis le menu « Morceau », même sur un autre appareil.','@copia'],
  ['7.3','Nouveaux accords','Augmentés, septièmes diminuées, sixtes et neuvièmes : tu les trouves dans « Accords à la main », où tu peux aussi changer le type de chaque accord.','comp:ptlab:ptlab'],
  ['7.3','Choisis la note de basse','Do/Mi, Sol/Si, Fa/Sol : touche un accord et choisis la basse. Tu l\'entends, tu la vois dans la partition et tu la retrouves dans « Analyser une chanson ».','comp:ptlab:ptlab'],
@@ -5678,7 +5718,7 @@ var FUN=[
   ['Portée et renversements','Les accords sur la portée, avec des voix et des renversements à choisir.','comp:gmel:cvseg.voc:pvoc'],
   ['Voix en mouvement','Soprano, alto, ténor et basse d\'un accord à l\'autre, avec des avertissements sur les quintes et octaves parallèles.','comp:gmel:cvseg.vl:pvl']]],
  ['Composer : mélodie et paroles','#e879b9',[
-  ['Grille de la mélodie','Touche pour écrire les notes, ou laisse l\'appli proposer une mélodie sur les accords.','comp:gmel:cvseg.mel:pmelo'],
+  ['Grille de la mélodie','Touche pour écrire les notes, de la ronde à la double croche, ou laisse l\'appli proposer une mélodie sur les accords.','comp:gmel:cvseg.mel:pmelo','7.5'],
   ['Notes sûres','Les notes à utiliser sur chaque accord, les tensions et celles à éviter.','comp:pgd:pgd'],
   ['Développer le motif','Marche, renversement, question et réponse : quelques notes deviennent une phrase.','comp:pmot:pmot'],
   ['De la voix à la partition','Tu chantes au métronome et tu obtiens la partition avec les accords, à corriger note par note, puis à mettre dans le morceau ou à exporter.','@voce','7.0'],
@@ -5700,6 +5740,7 @@ var FUN=[
   ['Harmonie à quatre voix','Écris comme dans un choral : l\'appli signale les erreurs et propose une solution. Il y a aussi la basse continue.','all:psatb'],
   ['Contrepoint d\'espèces','Une voix au-dessus d\'un cantus firmus, de la première à la cinquième espèce de Fux.','all:pcp']]],
  ['Analyser','#ff9a5b',[
+  ['Analyser mon morceau','Le morceau ouvert dans Composer, section par section : tonalité, degrés, emprunts et suites célèbres.','ana:can:pan','7.5'],
   ['Analyser une chanson','Écris les accords et découvre la tonalité, les degrés, les emprunts et les suites célèbres cachées.','ana:can:pan'],
   ['Ce qui rend une mélodie mémorable','Ta mélodie comparée à 28 mélodies célèbres.','ana:mel:pmemo'],
   ['Analyses de maîtres','Bach, Beethoven, les Beatles et d\'autres, expliqués accord par accord pendant l\'écoute.','ana:aut:pauth'],
