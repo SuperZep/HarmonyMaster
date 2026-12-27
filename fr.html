@@ -743,7 +743,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </head>
 <body>
 <header class="top">
-<h1>Roue des accords<button type="button" class="vrib" id="vrib" aria-haspopup="dialog" title="Nouveautés de cette version">v7.3</button></h1>
+<h1>Roue des accords<button type="button" class="vrib" id="vrib" aria-haspopup="dialog" title="Nouveautés de cette version">v7.4</button></h1>
 <nav class="views" id="views" aria-label="Espaces de l'appli"><button type="button" data-v="esp" aria-current="page">Explorer</button><button type="button" data-v="comp">Composer</button><button type="button" data-v="all">S'exercer</button><div class="vdrop" id="anadrop"><button type="button" data-v="ana" id="anab" aria-haspopup="true" aria-expanded="false" aria-controls="anamenu">Analyser<span class="vcar" aria-hidden="true">▾</span></button><div class="vmenu" id="anamenu" role="menu" aria-label="Parties d'Analyser" hidden></div></div></nav>
 <div class="htools"><button class="tog" id="inst" type="button" hidden>Installer l'appli</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guide" title="Guide et histoires d'harmonie">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Noms des notes">Do Re Mi</button><div class="pal lang"><button class="tog" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langm" aria-label="Langue de l'appli" title="Langue de l'appli"><span id="langf" class="lflag" aria-hidden="true"></span><span id="langc" aria-hidden="true">IT</span></button><div class="palm" id="langm" role="menu" aria-label="Langue de l'appli" hidden></div></div><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Couleurs de l'appli" title="Couleurs de l'appli"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
@@ -814,7 +814,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <div class="songbar" id="songbar"><input id="sname" class="sname" aria-label="Nom du morceau" maxlength="40"><select id="slib" aria-label="Mes morceaux"></select><button type="button" class="sm" id="sshare">Partager</button><button type="button" class="sm ic" id="hundo" aria-label="Annuler" title="Annuler (Ctrl+Z)">↶</button><button type="button" class="sm ic" id="hredo" aria-label="Rétablir (Ctrl+Y)" title="Rétablir (Ctrl+Y)">↷</button></div>
 <div class="gtop sthead"><h2 class="vh2">Le morceau</h2><span class="gt" id="ssum"></span><div class="legend" id="curvelg"></div>
 <div class="sa stmenu"><button type="button" class="sm on" id="vob2" title="Chante une mélodie : elle devient une partition avec les accords, à corriger et à mettre dans le morceau">Chante et écris</button><button type="button" class="sm on" id="adb" title="Tu es bloqué ? Écoute trois façons de continuer et choisis à l'oreille">Et maintenant ?</button><button type="button" class="sm rmb" id="rmb" title="Un parcours pas à pas, à partir d'un style et d'un morceau modèle">Parcours guidé</button><button type="button" class="sm" id="cmpb" title="Ton morceau à côté d'un morceau modèle : forme, durées, énergie, écoute comparée">Avant et après</button><label class="ctl" for="smeter">Mesure <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (valse)</option><option value="6/8">6/8</option></select></label>
-<details class="menu" id="mbrano"><summary class="sm">Morceau ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Ajouter une section</button><button type="button" class="sm" id="snew">Nouveau morceau</button><button type="button" class="sm" id="sreset">Repartir de l'exemple</button><button type="button" class="sm" id="simp" title="MusicXML de MuseScore, Sibelius, Finale, Dorico">Importer une partition</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden><button type="button" class="sm" id="sbak" title="Un fichier avec tous tes morceaux, à conserver ou à emporter sur un autre appareil">Enregistrer une copie des morceaux</button><button type="button" class="sm" id="sres" title="Ajoute les morceaux d'une copie enregistrée, sans toucher à ceux que tu as">Restaurer une copie</button><input type="file" id="sresf" accept=".json,.zip,application/json" hidden><button type="button" class="sm" id="dyopen">Journal du compositeur</button><button type="button" class="sm" id="sdel" title="Supprimer ce morceau des morceaux enregistrés">Supprimer ce morceau</button></div></details>
+<details class="menu" id="mbrano"><summary class="sm">Morceau ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Ajouter une section</button><button type="button" class="sm" id="snew">Nouveau morceau</button><button type="button" class="sm" id="sreset">Repartir de l'exemple</button><button type="button" class="sm" id="simp" title="MusicXML de MuseScore, Sibelius, Finale, Dorico">Importer une partition</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden><button type="button" class="sm" id="sbak" title="Un fichier avec morceaux, journal et progrès, à conserver ou à emporter sur un autre appareil">Enregistrer une copie de tout</button><button type="button" class="sm" id="sres" title="Ajoute le contenu d'une copie enregistrée, sans toucher à ce que tu as">Restaurer une copie</button><input type="file" id="sresf" accept=".json,.zip,application/json" hidden><button type="button" class="sm" id="dyopen">Journal du compositeur</button><button type="button" class="sm" id="sdel" title="Supprimer ce morceau des morceaux enregistrés">Supprimer ce morceau</button></div></details>
 <details class="menu" id="mexp"><summary class="sm">Exporter ▾</summary><div class="mpop"><button class="sm" id="smid" type="button">MIDI</button><button class="sm" id="swav" type="button">Audio WAV</button><button class="sm" id="spdf" type="button">Grille PDF</button><button class="sm" id="sacc" type="button">Accords et paroles</button><button class="sm" id="spdfs" type="button" title="Mélodie, accords chiffrés et paroles mis en page, à imprimer ou à enregistrer en PDF">Partition PDF</button><button class="sm" id="sxml" type="button" title="MusicXML pour MuseScore, Sibelius, Finale, Dorico">Partition MusicXML</button></div></details></div></div>
 <div class="strow">
 <details class="menu endm" id="mintro"><summary class="endb"><b>Intro</b><span>choisir ▾</span></summary><div class="mpop"><label class="ctl" for="inty">Intro <select id="inty"></select></label><button type="button" class="sm" id="intgo">Mettre l'intro</button></div></details>
@@ -1753,7 +1753,8 @@ function buildMidi(items,title){
  const head=[...u8('MThd'),...u32(6),0,1,0,tracks.length,PQ>>8,PQ&255];
  return new Uint8Array([].concat(head,...tracks));
 }
-function crc32(u){let c=-1;for(let i=0;i<u.length;i++){c^=u[i];for(let k=0;k<8;k++)c=c&1?(c>>>1)^0xEDB88320:c>>>1}return(c^-1)>>>0}
+const CRCT=Array.from({length:256},(_,i)=>{for(let k=0;k<8;k++)i=i&1?(i>>>1)^0xEDB88320:i>>>1;return i});
+function crc32(u){let c=-1;for(let i=0;i<u.length;i++)c=CRCT[(c^u[i])&255]^c>>>8;return(c^-1)>>>0}
 function zipStore(files){
  const parts=[],cen=[];let off=0;const le16=n=>[n&255,n>>8&255],le32=n=>[n&255,n>>8&255,n>>16&255,n>>>24&255];
  files.forEach(f=>{const nm=u8(f.name),cr=crc32(f.data),sz=f.data.length,h=[...le32(0x04034b50),...le16(20),...le16(0x0800),...le16(0),...le16(0),...le16(0x21),...le32(cr),...le32(sz),...le32(sz),...le16(nm.length),...le16(0),...nm];
@@ -2068,7 +2069,7 @@ function playQueue(items,loop,onq,sty){
 function saveZip(base,files,msg,okT){
  const z=zipStore(files);
  if(DL){DL.save({filename:base+'.zip',data:z}).then(()=>{msg.textContent=okT||'C\'est fait : ouvre le zip et glisse le fichier .mid dans ton DAW.'}).catch(e=>{const c=e&&e.code;msg.textContent=c==='declined'?'Téléchargement annulé.':c==='rate_limited'?'Attends un instant et réessaie.':'Le téléchargement n\'est pas disponible ici : ouvre la page dans un navigateur sur ordinateur.'});return}
- try{const u=URL.createObjectURL(new Blob([z],{type:'application/zip'})),a=document.createElement('a');a.href=u;a.download=base+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent='Téléchargement lancé.'}catch(e){msg.textContent='Téléchargement indisponible dans cette vue.'}
+ try{const u=URL.createObjectURL(new Blob([z],{type:'application/zip'})),a=document.createElement('a');a.href=u;a.download=base+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.textContent=okT||'Téléchargement lancé.'}catch(e){msg.textContent='Téléchargement indisponible dans cette vue.'}
 }
 const mkCh=(pc,q,t,minor)=>({pc,q,k:kind(q),name:nameAbs(pc,q,t,minor)});
 
@@ -2158,7 +2159,7 @@ $('smid').addEventListener('click',()=>{const its=songItems();if(!its.length)ret
 
 /* ---------- spazi, sezione selezionata, annulla, brani ---------- */
 function curRel(sc){const p=P.find(x=>x.id===sc.p);if(p.lab)return(sc.c||lab).map(c=>c.slice());return p.ch.map(c=>{const x=parse(c);return[x.pc,x.q]})}
-function alert2(m){$('smsg').textContent=m;setTimeout(()=>{if($('smsg').textContent===m)$('smsg').textContent=''},5000)}
+function alert2(m,ms){$('smsg').textContent=m;setTimeout(()=>{if($('smsg').textContent===m)$('smsg').textContent=''},ms||5000)}
 function selSec(i){
  ssel=Math.max(0,Math.min(i,song.length-1));const sc=song[ssel],k=P.findIndex(p=>p.id===sc.p),p=P[k];
  restoring=true;if(p.lab){lab=(sc.c||lab).map(c=>c.slice());lsel=-1;syncLab()}
@@ -2211,7 +2212,7 @@ function libEnt(v){if(!v||!Array.isArray(v.song)||!v.song.length||!v.song.every(
 function libRead(){try{const r={},o=JSON.parse(localStorage.getItem('ruota.lib'));if(o&&typeof o==='object')for(const[k,v]of Object.entries(o)){const e=k!=='__proto__'&&libEnt(v);if(e)r[k.slice(0,40)]=e}return r}catch(e){return null}}
 /* l'app può essere aperta in più schede: prima di scrivere si rilegge l'elenco e si cambia solo ciò che serve.
    Se l'ultima scrittura non è riuscita (LIBF) vale l'elenco in memoria, che è più completo. */
-function libWrite(fn){const o=LIBF?null:libRead();if(o)LIB=o;fn(LIB);try{localStorage.setItem('ruota.lib',JSON.stringify(LIB));LIBF=false}catch(e){if(!LIBF)alert2('Impossible d\'enregistrer : l\'espace du navigateur est plein ou bloqué. Enregistre une copie des morceaux depuis le menu « Morceau ».');LIBF=true}}
+function libWrite(fn){const o=LIBF?null:libRead();if(o)LIB=o;fn(LIB);try{localStorage.setItem('ruota.lib',JSON.stringify(LIB));LIBF=false}catch(e){if(!LIBF)alert2('Impossible d\'enregistrer : l\'espace du navigateur est plein ou bloqué. Enregistre une copie depuis le menu « Morceau ».');LIBF=true}}
 LIB=libRead()||{};
 try{const c=JSON.parse(localStorage.getItem('ruota.cur'));if(c&&typeof c.name==='string'&&c.name.trim())curName=c.name.trim().slice(0,40);if(c&&Number.isInteger(c.skey))skey=(c.skey%12+12)%12;if(c&&['4/4','3/4','6/8'].includes(c.meter))smeter=c.meter}catch(e){}
 CSN=curName;CS=LIB[curName]&&LIB[curName].snd||sndDef();
@@ -2225,22 +2226,30 @@ addEventListener('storage',e=>{if(e.key!=='ruota.lib'||!e.newValue)return;const 
  if(!o){if(m)LIB[curName]=m}else if(JSON.stringify(o)!==JSON.stringify(m))libShow(o);
  renderLib()});
 function libShow(o){song=JSON.parse(JSON.stringify(o.song));skey=o.skey;smeter=o.meter;if(o.snd){CS=o.snd;CSN=curName}snap();if(VIEW==='comp'){sndPut(CS);selSec(ssel)}else ssel=Math.min(ssel,song.length-1)}
-/* copia di sicurezza: un file con tutti i brani. Il ripristino aggiunge e non sovrascrive mai un brano diverso con lo stesso nome */
-function bakSave(){libSave();const n=Object.keys(LIB).length,d=new Date(),z=x=>String(x).padStart(2,'0');
- dlFile(`ruota-dei-giri-brani-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.json`,JSON.stringify({app:'ruota-dei-giri',v:1,date:d.toISOString(),songs:LIB}),'application/json',`Copie enregistrée. Morceaux dans le fichier : ${n}.`)}
-async function bakLoad(file){try{let u=new Uint8Array(await file.arrayBuffer());
-  if(u[0]===0x50&&u[1]===0x4b){const z=await dyUnzip(u),k=Object.keys(z).find(x=>/\.json$/i.test(x));if(!k)throw 0;u=z[k]}
-  const o=JSON.parse(new TextDecoder().decode(u));if(!o||o.app!=='ruota-dei-giri'||!o.songs||typeof o.songs!=='object')throw 0;
+/* copia di sicurezza: uno zip con brani.json (brani e progressi di Allena) e con lo stesso contenuto dell'esportazione del diario (diario.json, diario.txt, audio/).
+   brani.json resta il primo file e tiene app e songs come nella v7.2, che copiava solo i brani in un .json: le due versioni si leggono a vicenda.
+   Il ripristino aggiunge e non sovrascrive mai un brano diverso con lo stesso nome né una pagina del diario */
+let BAKB=false;
+async function bakSave(){if(BAKB)return;BAKB=true;try{libSave();const n=Object.keys(LIB).length,d=new Date(),z=x=>String(x).padStart(2,'0'),dy=await dyFiles();
+ const files=[{name:'brani.json',data:u8(JSON.stringify({app:'ruota-dei-giri',v:2,date:d.toISOString(),songs:LIB,prog:PR,sfide:SG.log}))},...dy.files];
+ saveZip(`ruota-dei-giri-copia-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}`,files,$('smsg'),'Copie enregistrée. Morceaux : '+n+'. Pages du journal : '+DY.list.length+'. Notes vocales : '+dy.au+'.'+(dy.miss?` Notes vocales introuvables dans ce navigateur : ${dy.miss}.`:''))}
+ catch(e){alert2('Impossible de préparer la copie. Réessaie.')}finally{BAKB=false}}
+async function bakLoad(file){try{let u=new Uint8Array(await file.arrayBuffer()),z=null;
+  if(u[0]===0x50&&u[1]===0x4b){z=await dyUnzip(u);const k=z['brani.json']?'brani.json':Object.keys(z).find(x=>/\.json$/i.test(x)&&x!=='diario.json');if(!k&&!z['diario.json'])throw 0;u=k?z[k]:null}
+  let o={songs:{}},msg='';if(u){o=JSON.parse(new TextDecoder().decode(u));if(!o||o.app!=='ruota-dei-giri'||!o.songs||typeof o.songs!=='object')throw 0}
   libSave();const J=e=>JSON.stringify(libEnt(e)),ex=JSON.stringify(SPRESET.map(x=>newLg({...x})));let add=0,same=0,bad=0,here=null;
-  libWrite(l=>{for(const[k0,v]of Object.entries(o.songs)){const e=k0!=='__proto__'&&k0.trim()&&libEnt(v);if(!e){bad++;continue}
+  if(u){libWrite(l=>{for(const[k0,v]of Object.entries(o.songs)){const e=k0!=='__proto__'&&k0.trim()&&libEnt(v);if(!e){bad++;continue}
    const k=k0.slice(0,40),t=J(e);let n=k,i=1;
    /* il brano d'esempio mai toccato lascia il posto a quello della copia */
    while(l[n]&&J(l[n])!==t&&JSON.stringify(l[n].song)!==ex){n=k.slice(0,29)+' (copie '+(i++)+')'}
    if(l[n]&&J(l[n])===t){same++;continue}
    l[n]=e;add++;if(n===curName)here=e}});
-  if(here){libShow(here);libSave()}renderLib();
-  alert2('Morceaux ajoutés : '+add+'. Déjà présents : '+same+'.'+(bad?` Illisibles : ${bad}.`:'')+(add?' Tu les trouves dans « Mes morceaux ».':''))
- }catch(e){alert2('Ce fichier n\'est pas une copie des morceaux.')}}
+   if(here){libShow(here);libSave()}renderLib();
+   msg='Morceaux ajoutés : '+add+'. Déjà présents : '+same+'.'+(bad?` Illisibles : ${bad}.`:'')}
+  if(z&&z['diario.json']){const d=await dyMerge(z);if(d.full)msg+=' Espace du navigateur plein : le journal n\'a pas été ajouté.';else{msg+=' Pages du journal ajoutées : '+d.add+'. Notes vocales ajoutées : '+d.au+'.'+(DY.idbOk?'':' Ici, les notes vocales ne peuvent pas être conservées : garde le fichier de la copie.')}}
+  if(o.prog||o.sfide){prMerge(o.prog,o.sfide);msg+=' Progrès des exercices réunis aux tiens.'}
+  alert2(msg.trim(),15000)
+ }catch(e){alert2('Ce fichier n\'est pas une copie faite par cette appli.')}}
 $('sbak').addEventListener('click',bakSave);$('sres').addEventListener('click',()=>$('sresf').click());
 $('sresf').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)bakLoad(f)});
 function newSong(){libSave();let k=2,n='Nouveau morceau';while(LIB[n])n='Nouveau morceau '+(k++);curName=n;const p=P[st.i];song=[newLg({n:'Strofa',p:p.lab?'asse':p.id,r:2,k:0})];skey=0;smeter='4/4';ssel=0;H.a=[];H.i=-1;restoring=true;saveSong();restoring=false;snap();libSave();if(VIEW!=='comp')setView('comp');else selSec(0);$('sname').focus();$('sname').select()}
@@ -4864,19 +4873,28 @@ $('dyb').addEventListener('click',function(e){var b=e.target.closest('button');i
  if(b.dataset.del){var id2=b.dataset.del;if(DY.del!==id2){DY.del=id2;dyRender();setTimeout(function(){if(DY.del===id2){DY.del=0;dyRender()}},4000);return}DY.del=0;var k=DY.list.findIndex(function(x){return x.id===id2});if(k>=0){DY.list[k].au.forEach(function(a){dDel(a.id)});DY.list.splice(k,1);dySave()}msg.textContent='Page supprimée.';dyRender();return}
  if(b.dataset.open){var x=DY.list.find(function(y){return y.id===b.dataset.open});if(x)dyOpenSong(x.song)}});
 function dyExt(t){return/mp4|m4a|aac/.test(t)?'m4a':/ogg/.test(t)?'ogg':/mpeg|mp3/.test(t)?'mp3':/wav/.test(t)?'wav':'webm'}
-$('dyexp').addEventListener('click',function(){var msg=$('dymsg');if(!DY.list.length){msg.textContent='Le journal est vide.';return}var files=[],ids=[];DY.list.forEach(function(x){x.au.forEach(function(a){ids.push(a)})});
- Promise.all(ids.map(function(a){return dGet(a.id).then(function(b){return b?b.arrayBuffer().then(function(ab){files.push({name:'audio/'+a.id+'.'+dyExt(a.type),data:new Uint8Array(ab)})}):null})})).then(function(){
-  var txt=DY.list.map(function(x){return dyDate(x.d)+(x.t?' - '+x.t:'')+'\n'+(x.tags.length?'Émotions : '+x.tags.map(function(t){return(dyTag(t)||[,t])[1]}).join(', ')+'\n':'')+(x.x?x.x.trim()+'\n':'')+(x.au.length?'Notes vocales : '+x.au.map(function(a){return'audio/'+a.id+'.'+dyExt(a.type)}).join(', ')+'\n':'')+(x.song?'Morceau joint : '+(x.song.n||'')+'\n':'')}).join('\n----\n\n');
-  files.unshift({name:'diario.json',data:u8(JSON.stringify({v:1,app:'Roue des accords',entries:DY.list}))},{name:'diario.txt',data:u8(txt)});
-  saveZip('diario-del-compositore-'+new Date().toISOString().slice(0,10),files,msg,'Journal exporté : le zip contient les pages (diario.txt), les notes vocales et le fichier à réimporter (diario.json).')})});
+/* i file del diario, per l'esportazione e per la copia di sicurezza; miss = note vocali che questo browser non ha più */
+async function dyFiles(){var files=[],miss=0,ids=[];DY.list.forEach(function(x){x.au.forEach(function(a){ids.push(a)})});if(!DY.list.length)return{files:files,au:0,miss:0};
+ for(var a of ids){var b=await dGet(a.id);if(b)files.push({name:'audio/'+a.id+'.'+dyExt(a.type),data:new Uint8Array(await b.arrayBuffer())});else miss++}
+ var au=files.length,txt=DY.list.map(function(x){return dyDate(x.d)+(x.t?' - '+x.t:'')+'\n'+(x.tags.length?'Émotions : '+x.tags.map(function(t){return(dyTag(t)||[,t])[1]}).join(', ')+'\n':'')+(x.x?x.x.trim()+'\n':'')+(x.au.length?'Notes vocales : '+x.au.map(function(a){return'audio/'+a.id+'.'+dyExt(a.type)}).join(', ')+'\n':'')+(x.song?'Morceau joint : '+(x.song.n||'')+'\n':'')}).join('\n----\n\n');
+ files.unshift({name:'diario.json',data:u8(JSON.stringify({v:1,app:'Roue des accords',entries:DY.list}))},{name:'diario.txt',data:u8(txt)});return{files:files,au:au,miss:miss}}
+$('dyexp').addEventListener('click',function(){var msg=$('dymsg');if(!DY.list.length){msg.textContent='Le journal est vide.';return}dyFiles().then(function(r){
+  saveZip('diario-del-compositore-'+new Date().toISOString().slice(0,10),r.files,msg,'Journal exporté : le zip contient les pages (diario.txt), les notes vocales et le fichier à réimporter (diario.json).')})});
 $('dyimp').addEventListener('click',function(){$('dyimpf').click()});
 async function dyUnzip(u){var dv=new DataView(u.buffer,u.byteOffset,u.byteLength),e=-1;for(var i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}if(e<0)throw 0;var n=dv.getUint16(e+10,true),p=dv.getUint32(e+16,true),out={};
  for(var k=0;k<n;k++){var meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),fl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),name=new TextDecoder().decode(u.subarray(p+46,p+46+fl));p+=46+fl+xl+cl;
   var lf=dv.getUint16(lo+26,true),lx=dv.getUint16(lo+28,true),d=u.subarray(lo+30+lf+lx,lo+30+lf+lx+cs);out[name]=meth===8?await zz(d,true):meth===0?d:null}return out}
-$('dyimpf').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0],msg=$('dymsg');e.target.value='';if(!f)return;f.arrayBuffer().then(function(ab){return dyUnzip(new Uint8Array(ab))}).then(function(z){var j=z['diario.json'];if(!j)throw 0;var o=JSON.parse(new TextDecoder().decode(j));if(!o||!Array.isArray(o.entries))throw 0;var add=0,au=0,ps=[];
-  o.entries.forEach(function(x){if(!x||typeof x.id!=='string'||typeof x.d!=='string'||DY.list.some(function(y){return y.id===x.id}))return;var c={id:x.id.slice(0,40),d:x.d,t:String(x.t||'').slice(0,120),x:String(x.x||'').slice(0,8000),tags:(Array.isArray(x.tags)?x.tags:[]).filter(function(t){return!!dyTag(t)}),song:x.song&&Array.isArray(x.song.s)&&x.song.s.every(okSec)?x.song:null,au:[]};
-   (Array.isArray(x.au)?x.au:[]).forEach(function(a){if(!a||typeof a.id!=='string')return;var nm=Object.keys(z).find(function(k){return k.indexOf('audio/'+a.id+'.')===0});if(!nm||!z[nm])return;var b=new Blob([z[nm]],{type:a.type||'audio/webm'});c.au.push({id:a.id,dur:a.dur||0,type:a.type||'audio/webm'});ps.push(dPut(a.id,b));au++});DY.list.push(c);add++});
-  DY.list.sort(function(a,b){return a.d<b.d?1:-1});dySave();return Promise.all(ps).then(function(){msg.textContent=add?'J\'ai ajouté '+add+(add===1?' page':' pages')+(au?' e '+au+(au===1?' note vocale':' notes vocales'):'')+'.':'Aucune nouvelle page : tu les avais déjà toutes.';dyRender()})}).catch(function(){msg.textContent='Ce fichier n\'est pas un journal exporté depuis Roue des accords.'})});
+/* aggiunge le pagine di un diario esportato o di una copia; di una pagina che c'è già recupera solo le note vocali mancanti */
+async function dyMerge(z){var o=JSON.parse(new TextDecoder().decode(z['diario.json']));if(!o||!Array.isArray(o.entries))throw 0;
+ var add=0,au=0,put=[],lost=[],prev=DY.list,list=prev.slice(),names=Object.keys(z),file=function(id){var n=names.find(function(k){return k.indexOf('audio/'+id+'.')===0});return n&&z[n]};
+ o.entries.forEach(function(x){if(!x||typeof x.id!=='string'||typeof x.d!=='string')return;var had=DY.list.find(function(y){return y.id===x.id.slice(0,40)});if(had){had.au.forEach(function(a){lost.push([a,file(a.id)])});return}var c={id:x.id.slice(0,40),d:x.d,t:String(x.t||'').slice(0,120),x:String(x.x||'').slice(0,8000),tags:(Array.isArray(x.tags)?x.tags:[]).filter(function(t){return!!dyTag(t)}),song:x.song&&Array.isArray(x.song.s)&&x.song.s.every(okSec)?x.song:null,au:[]};
+   (Array.isArray(x.au)?x.au:[]).forEach(function(a){if(!a||typeof a.id!=='string')return;var d=file(a.id);if(!d)return;var t=typeof a.type==='string'?a.type:'audio/webm';c.au.push({id:a.id,dur:+a.dur||0,type:t});put.push([a.id,new Blob([d],{type:t})])});list.push(c);add++});
+ if(add){DY.list=list.sort(function(a,b){return a.d<b.d?1:-1});if(!dySave()){DY.list=prev;return{full:true,add:0,au:0}}}
+ for(var l of lost)if(l[1]&&!(await dGet(l[0].id)))put.push([l[0].id,new Blob([l[1]],{type:l[0].type})]);
+ for(var p of put){await dPut(p[0],p[1]);au++}
+ return{add:add,au:au}}
+$('dyimpf').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0],msg=$('dymsg');e.target.value='';if(!f)return;f.arrayBuffer().then(function(ab){return dyUnzip(new Uint8Array(ab))}).then(function(z){if(!z['diario.json'])throw 0;return dyMerge(z)}).then(function(r){if(r.full)return;var add=r.add,au=r.au;
+  msg.textContent=add?'J\'ai ajouté '+add+(add===1?' page':' pages')+(au?' e '+au+(au===1?' note vocale':' notes vocales'):'')+'.':au?'Tu avais déjà les pages : j\'ai récupéré les notes vocales manquantes.':'Aucune nouvelle page : tu les avais déjà toutes.';dyRender()}).catch(function(){msg.textContent='Ce fichier n\'est pas un journal exporté depuis Roue des accords.'})});
 var V39=1;
 
 /* ===== v41 (app v3.3): benvenuto «cosa vuoi fare?» e fumetti al primo ingresso ===== */
@@ -5113,6 +5131,14 @@ $('picker').addEventListener('scroll',pkUpd,{passive:true});addEventListener('re
 /* --- progressi in Allena --- */
 var PR={d:{},lv:{},pass:{},sx:{},cp:{}},PRH={sx:0,cp:0};try{var pr0=JSON.parse(localStorage.getItem('ruota.prog')||'null');if(pr0&&typeof pr0==='object')['d','lv','pass','sx','cp'].forEach(function(k){if(pr0[k]&&typeof pr0[k]==='object')PR[k]=pr0[k]})}catch(e){}
 function prSave(){try{localStorage.setItem('ruota.prog',JSON.stringify(PR))}catch(e){}}
+/* progressi di una copia: si tiene il meglio dei due, così ripristinare due volte la stessa copia non cambia niente */
+function prMerge(p,log){var ok=function(x){return x&&typeof x==='object'&&!Array.isArray(x)?x:{}},N=function(v){return Number.isFinite(v)&&v>0?Math.floor(v):0},day=/^\d{4}-\d\d-\d\d$/;p=ok(p);log=ok(log);
+ Object.keys(ok(p.d)).forEach(function(k){if(!day.test(k))return;var a=ok(p.d[k]),b=PR.d[k]||{q:0,qo:0,x:0},q=N(a.q),qo=Math.min(q,N(a.qo));if(q>b.q||q===b.q&&qo>b.qo){b.q=q;b.qo=qo}b.x=Math.max(b.x||0,N(a.x));PR.d[k]=b});
+ Object.keys(PRQN).forEach(function(m){[1,2,3].forEach(function(l){var k=m+l,a=ok(p.lv)[k],b=PR.lv[k]||[],d=ok(p.pass)[k];
+  if(Array.isArray(a)&&Math.min(a.length,10)>b.length)PR.lv[k]=a.slice(-10).map(function(v){return v?1:0});if(day.test(d)&&(!PR.pass[k]||d<PR.pass[k]))PR.pass[k]=d})});
+ ['sx','cp'].forEach(function(t){Object.keys(ok(p[t])).forEach(function(k){var v=p[t][k];if(k!=='__proto__'&&k.length<40&&(v===1||v===2)&&!(PR[t][k]>=v))PR[t][k]=v})});
+ Object.keys(log).forEach(function(k){var a=ok(log[k]),b=SG.log[k];if(day.test(k)&&typeof a.id==='string'&&(!b||a.ok===true&&!b.ok))SG.log[k]={id:a.id,song:typeof a.song==='string'?a.song.slice(0,40):'',ok:a.ok===true}});
+ prSave();sgSave();sgRender();prRender()}
 function prDay(){var k=sgDay();return PR.d[k]||(PR.d[k]={q:0,qo:0,x:0})}
 var PRLV=['Facile','Moyen','Difficile'],PRQN={giri:'Devine la suite',accordi:'Devine l\'accord'};
 var PRSX=[['ex1','Cadence parfaite'],['ex5','Cadence rompue'],['ex2','I vi ii V7 I'],['ex3','En mineur'],['ex4','Choral en Sol'],['bc1','Basse chiffrée 1'],['bc2','Basse chiffrée 2'],['bc4','Septièmes renversées'],['bc3','Mineur avec le ♯'],['bc5','Mineur avec le 6/5']];
@@ -5596,9 +5622,9 @@ var V54=1;
    Destinazione: spazio[:passo…]:elemento. Un passo è una scheda di Componi (pvar, gmel…), «gruppo.valore» (il pulsante con quel data-v) o l'id di un pulsante da premere;
    l'ultimo pezzo è l'id da mostrare. «@nome» esegue FUNACT[nome]. */
 var NEWS=[
+ ['7.4','La copie contient désormais tout','Morceaux, journal avec notes vocales et progrès des exercices dans un seul fichier : enregistre-le et rouvre-le depuis le menu « Morceau », même sur un autre appareil.','@copia'],
  ['7.3','Nouveaux accords','Augmentés, septièmes diminuées, sixtes et neuvièmes : tu les trouves dans « Accords à la main », où tu peux aussi changer le type de chaque accord.','comp:ptlab:ptlab'],
  ['7.3','Choisis la note de basse','Do/Mi, Sol/Si, Fa/Sol : touche un accord et choisis la basse. Tu l\'entends, tu la vois dans la partition et tu la retrouves dans « Analyser une chanson ».','comp:ptlab:ptlab'],
- ['7.2','Une copie de tous tes morceaux','Depuis le menu « Morceau », enregistre un fichier avec tous tes morceaux et rouvre-le quand tu veux, même sur un autre appareil.','@copia'],
  ['7.2','Chaque morceau avec son propre son','Le tempo, le style, le groove et les instruments restent maintenant enregistrés dans chaque morceau.','comp:slib'],
  ['7.1','Ta voix, mieux comprise','« Chante et écris » te suit si tu descends ou montes en chantant, distingue le vibrato des notes et se trompe moins avec le bruit. Et tu peux maintenant sauvegarder l\'enregistrement, depuis « Exporter ».','@voce'],
  ['7.0','De la voix à la partition','Chante une mélodie au métronome : l\'appli écrit les notes, propose les accords et te laisse tout corriger sur la portée en réécoutant ta voix.','@voce'],
@@ -5634,7 +5660,7 @@ var FUN=[
   ['Avant et après','Ton morceau à côté d\'un morceau célèbre : forme, énergie et mélodie comparées.','@cmp'],
   ['Journal du compositeur','Une page par jour de travail, avec les émotions, des notes vocales et le morceau de ce moment-là.','@diary'],
   ['Plusieurs morceaux, enregistrés tout seuls','Tes morceaux restent dans ce navigateur, chacun avec son tempo et ses sons. Tu peux annuler et rétablir chaque modification.','comp:slib'],
-  ['Copie de sauvegarde','Un fichier avec tous tes morceaux, à conserver ou à ouvrir sur un autre appareil.','@copia','7.2'],
+  ['Copie de sauvegarde','Un fichier avec morceaux, journal et progrès des exercices, à conserver ou à ouvrir sur un autre appareil.','@copia','7.4'],
   ['Partager par un lien','Un lien qui contient tout le morceau : la personne qui l\'ouvre peut l\'écouter et le modifier.','comp:sshare'],
   ['Importer une partition','Un fichier MusicXML devient un morceau avec sections, accords, mélodie et paroles.','@brano']]],
  ['Composer : accords et arrangement','#5aa9ff',[
