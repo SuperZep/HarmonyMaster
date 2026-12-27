@@ -18,7 +18,7 @@ In italiano, [inglese](https://superzep.github.io/HarmonyMaster/en.html), [franc
 - Voci e rivolti sul pentagramma, con condotta delle voci e basso che cammina
 - Forma del brano: strofa, ritornello, ponte a blocchi, ascolto completo e MIDI con i marcatori
 - Allenamento d'ascolto: riconosci giri e gradi, su tre livelli
-- Analizza una canzone: gradi, prestiti, dominanti secondarie e giri famosi nascosti
+- Analizza una canzone: gradi, prestiti, dominanti secondarie e giri famosi nascosti; «Analizza il mio brano» lo fa per il brano aperto, sezione per sezione
 
 ## Come è organizzata
 
@@ -33,7 +33,7 @@ In italiano, [inglese](https://superzep.github.io/HarmonyMaster/en.html), [franc
 - **Novità**: a ogni versione con qualcosa di nuovo, un pop-up ne mostra le aggiunte alla prima apertura; si rivede toccando il numero di versione accanto al titolo
 - **Tutte le funzioni** ([#funzioni](https://superzep.github.io/HarmonyMaster/#funzioni)): l'elenco di ciò che l'app sa fare, con la ricerca; ogni voce apre il suo strumento
 - **Guida** (pulsante «?» in alto a destra): «Come si usa», in breve, e «Storie di armonia», una linea del tempo da Pitagora ai giorni nostri con aneddoti e un pulsante per ascoltare il giro di cui si parla
-- Melodia per ogni sezione (griglia con le note sicure, «Proponi una melodia», traccia a parte nel MIDI)
+- Melodia per ogni sezione (griglia con le note sicure, dalla semibreve alla semicroma, «Proponi una melodia», traccia a parte nel MIDI)
 - Energia per sezione (leggera, media, piena) con piatto all'ingresso e stacco di batteria tra le sezioni
 - Ogni brano conserva tempo, stile, groove e strumenti; «Salva una copia di tutto» (menu «Brano») mette in un file brani, diario con le note vocali e progressi di Allena, «Ripristina da una copia» li aggiunge senza sovrascrivere quello che hai (vale anche per le copie dei soli brani fatte con la 7.2)
 - «Condividi»: un link che contiene tutto il brano
