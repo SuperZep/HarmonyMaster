@@ -742,7 +742,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </head>
 <body>
 <header class="top">
-<h1>Akkordrad<button type="button" class="vrib" id="vrib" aria-haspopup="dialog" title="Neu in dieser Version">v7.1</button></h1>
+<h1>Akkordrad<button type="button" class="vrib" id="vrib" aria-haspopup="dialog" title="Neu in dieser Version">v7.2</button></h1>
 <nav class="views" id="views" aria-label="Bereiche der App"><button type="button" data-v="esp" aria-current="page">Entdecken</button><button type="button" data-v="comp">Schreiben</button><button type="button" data-v="all">Üben</button><div class="vdrop" id="anadrop"><button type="button" data-v="ana" id="anab" aria-haspopup="true" aria-expanded="false" aria-controls="anamenu">Analyse<span class="vcar" aria-hidden="true">▾</span></button><div class="vmenu" id="anamenu" role="menu" aria-label="Teile der Analyse" hidden></div></div></nav>
 <div class="htools"><button class="tog" id="inst" type="button" hidden>App installieren</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Anleitung" title="Anleitung und Geschichten der Harmonie">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Notennamen">Do Re Mi</button><div class="pal lang"><button class="tog" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langm" aria-label="Sprache der App" title="Sprache der App"><span id="langf" class="lflag" aria-hidden="true"></span><span id="langc" aria-hidden="true">IT</span></button><div class="palm" id="langm" role="menu" aria-label="Sprache der App" hidden></div></div><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Farben der App" title="Farben der App"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
@@ -813,7 +813,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <div class="songbar" id="songbar"><input id="sname" class="sname" aria-label="Name des Songs" maxlength="40"><select id="slib" aria-label="Meine Songs"></select><button type="button" class="sm" id="sshare">Teilen</button><button type="button" class="sm ic" id="hundo" aria-label="Rückgängig" title="Rückgängig (Strg+Z)">↶</button><button type="button" class="sm ic" id="hredo" aria-label="Wiederholen (Strg+Y)" title="Wiederholen (Strg+Y)">↷</button></div>
 <div class="gtop sthead"><h2 class="vh2">Der Song</h2><span class="gt" id="ssum"></span><div class="legend" id="curvelg"></div>
 <div class="sa stmenu"><button type="button" class="sm on" id="vob2" title="Sing eine Melodie: Daraus werden Noten mit Akkorden, die du korrigieren und in den Song übernehmen kannst">Singen und notieren</button><button type="button" class="sm on" id="adb" title="Du kommst nicht weiter? Hör dir drei Fortsetzungen an und wähle nach Gehör">Und jetzt?</button><button type="button" class="sm rmb" id="rmb" title="Schritt für Schritt, ausgehend von einem Stil und einem Vorbild-Song">Geführter Weg</button><button type="button" class="sm" id="cmpb" title="Dein Song neben einem Vorbild: Form, Zeiten, Energie, Hörvergleich">Vorher und nachher</button><label class="ctl" for="smeter">Taktart <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (Walzer)</option><option value="6/8">6/8</option></select></label>
-<details class="menu" id="mbrano"><summary class="sm">Song ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Abschnitt hinzufügen</button><button type="button" class="sm" id="snew">Neuer Song</button><button type="button" class="sm" id="sreset">Mit dem Beispiel neu beginnen</button><button type="button" class="sm" id="simp" title="MusicXML aus MuseScore, Sibelius, Finale, Dorico">Partitur importieren</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden><button type="button" class="sm" id="dyopen">Kompositionstagebuch</button><button type="button" class="sm" id="sdel" title="Diesen Song aus den gespeicherten Songs löschen">Diesen Song löschen</button></div></details>
+<details class="menu" id="mbrano"><summary class="sm">Song ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Abschnitt hinzufügen</button><button type="button" class="sm" id="snew">Neuer Song</button><button type="button" class="sm" id="sreset">Mit dem Beispiel neu beginnen</button><button type="button" class="sm" id="simp" title="MusicXML aus MuseScore, Sibelius, Finale, Dorico">Partitur importieren</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden><button type="button" class="sm" id="sbak" title="Eine Datei mit allen deinen Songs, zum Aufbewahren oder für ein anderes Gerät">Kopie der Songs speichern</button><button type="button" class="sm" id="sres" title="Fügt die Songs einer gespeicherten Kopie hinzu, ohne deine vorhandenen zu ändern">Aus einer Kopie wiederherstellen</button><input type="file" id="sresf" accept=".json,.zip,application/json" hidden><button type="button" class="sm" id="dyopen">Kompositionstagebuch</button><button type="button" class="sm" id="sdel" title="Diesen Song aus den gespeicherten Songs löschen">Diesen Song löschen</button></div></details>
 <details class="menu" id="mexp"><summary class="sm">Export ▾</summary><div class="mpop"><button class="sm" id="smid" type="button">MIDI</button><button class="sm" id="swav" type="button">WAV-Audio</button><button class="sm" id="spdf" type="button">Leadsheet-PDF</button><button class="sm" id="sacc" type="button">Akkorde und Text</button><button class="sm" id="spdfs" type="button" title="Melodie, Akkordsymbole und Text im Notensatz, zum Drucken oder Speichern als PDF">Noten-PDF</button><button class="sm" id="sxml" type="button" title="MusicXML für MuseScore, Sibelius, Finale, Dorico">MusicXML-Partitur</button></div></details></div></div>
 <div class="strow">
 <details class="menu endm" id="mintro"><summary class="endb"><b>Intro</b><span>wählen ▾</span></summary><div class="mpop"><label class="ctl" for="inty">Intro <select id="inty"></select></label><button type="button" class="sm" id="intgo">Intro einfügen</button></div></details>
@@ -1552,16 +1552,16 @@ $('picker').addEventListener('click',e=>{const b=e.target.closest('.pick');if(b)
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const k=+b.dataset.k;if(P[st.i].lab){lsel=k;renderLab()}single(k)});
 $('play').addEventListener('click',()=>{if(st.playing){const k=st.qkind;stop();if(!(VIEW==='comp'&&k==='song'))return}if(VIEW==='comp')playSec();else play()});
 $('ton').addEventListener('change',e=>{st.tonic=+e.target.value;if(VIEW==='comp'&&song[ssel]){const sc=song[ssel],p=P.find(x=>x.id===sc.p);skey=(st.tonic-(p.minor?9:0)-sc.k+36)%12;saveSong();renderSong()}renderChips();if(VIEW==='comp')drawStaff();renderLab();if(R)R.notes()});
-$('bpm').addEventListener('input',e=>{st.bpm=+e.target.value;$('bpmv').textContent=st.bpm+' bpm'});
+$('bpm').addEventListener('input',e=>{st.bpm=+e.target.value;$('bpmv').textContent=st.bpm+' bpm'});$('bpm').addEventListener('change',()=>sndSave());
 try{const f=JSON.parse(localStorage.getItem('ruota.feel'));if(f){if([0,.5,1].includes(f.s))st.sw=f.s;if(typeof f.h==='boolean')st.hum=f.h}}catch(e){}
 $('feel').value=String(st.sw);$('hum').checked=st.hum;
 const saveFeel=()=>{try{localStorage.setItem('ruota.feel',JSON.stringify({s:st.sw,h:st.hum}))}catch(e){}};
-$('feel').addEventListener('change',e=>{st.sw=+e.target.value;saveFeel()});$('hum').addEventListener('change',e=>{st.hum=e.target.checked;saveFeel()});
-$('snd').addEventListener('change',e=>{st.ins=e.target.value;preloadCur();try{localStorage.setItem('ruota.snd',JSON.stringify({i:st.ins,l:st.mel}))}catch(x){}});
-$('mins').addEventListener('change',e=>{st.mel=e.target.value;preloadCur();try{localStorage.setItem('ruota.snd',JSON.stringify({i:st.ins,l:st.mel}))}catch(x){}});
+$('feel').addEventListener('change',e=>{st.sw=+e.target.value;saveFeel();sndSave()});$('hum').addEventListener('change',e=>{st.hum=e.target.checked;saveFeel()});
+$('snd').addEventListener('change',e=>{st.ins=e.target.value;preloadCur();sndSave();try{localStorage.setItem('ruota.snd',JSON.stringify({i:st.ins,l:st.mel}))}catch(x){}});
+$('mins').addEventListener('change',e=>{st.mel=e.target.value;preloadCur();sndSave();try{localStorage.setItem('ruota.snd',JSON.stringify({i:st.ins,l:st.mel}))}catch(x){}});
 /* v33: scarico subito i suoni dello strumento scelto e preparo l'audio al primo tocco, così l'ascolto parte già col suono giusto */
 setTimeout(()=>{try{preloadCur()}catch(e){}},600);['pointerdown','keydown'].forEach(ev=>document.addEventListener(ev,()=>{try{initAudio()}catch(e){}},{once:true,capture:true}));
-$('sty').addEventListener('change',e=>{st.sty=e.target.value});
+$('sty').addEventListener('change',e=>{st.sty=e.target.value;sndSave()});
 function namLb(){const b=$('nam');b.textContent=LANG==='de'?(st.ita?'A H C':'A B C'):st.ita?(LANG==='fr'?'Do Ré Mi':'Do Re Mi'):'C D E';b.setAttribute('aria-pressed',st.ita)}namLb();
 $('nam').addEventListener('click',e=>{st.ita=!st.ita;namLb();e.target.setAttribute('aria-pressed',st.ita);renderTon();renderChips();renderLab();if(R)R.notes()});
 $('fig').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){select(st.i-1);e.preventDefault()}else if(e.key==='ArrowRight'){select(st.i+1);e.preventDefault()}else if(e.key===' '){st.playing?stop():play();e.preventDefault()}});
@@ -2142,7 +2142,7 @@ function selSec(i){
 function updLabPanel(){const custom=VIEW==='comp'&&song[ssel]&&song[ssel].p==='laboratorio';$('labcta').hidden=!!custom;if(VIEW==='comp')$('lab').hidden=!custom;if(custom)renderLab()}
 function updUse(){const ub=$('usebox'),pp=typeof st!=='undefined'&&P[st.i];if(ub&&pp){if(!pp.lab){if(ub.previousElementSibling!==$('iera'))$('iera').after(ub);ub.classList.add('up')}else{if(ub.previousElementSibling!==$('esp-lab'))$('esp-lab').after(ub);ub.classList.remove('up')}}const sc=song[ssel];$('userep').textContent=sc?`Anstelle von „${SL(sc.n)}“ (Abschnitt ${ssel+1})`:'';$('userep').hidden=!sc}
 function setView(v,nav){
- const prevV=VIEW;VIEW=v;['esp','comp','all','ana','fun'].forEach(x=>{$('v'+x).hidden=x!==v});
+ const prevV=VIEW;VIEW=v;if(v==='comp'&&prevV!=='comp')sndPut(CS);['esp','comp','all','ana','fun'].forEach(x=>{$('v'+x).hidden=x!==v});
  document.querySelectorAll('#views button').forEach(b=>{if(b.dataset.v===v)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
  $(v==='comp'?'comp-chips':'esp-chips').append($('chips'));$(v==='comp'?'comp-lab':'esp-lab').append($('lab'));
  $('splay').hidden=v!=='comp';$('mid').hidden=v!=='esp';$('play').hidden=v==='all'||v==='ana'||v==='fun';$('transport').hidden=v==='fun';if(v==='fun'&&st.playing)stop();$('credits').hidden=v!=='esp';$('songbar').hidden=v!=='comp';
@@ -2164,16 +2164,59 @@ function updUR(){$('hundo').disabled=H.i<=0;$('hredo').disabled=H.i>=H.a.length-
 function goH(d){const j=H.i+d;if(j<0||j>=H.a.length)return;H.i=j;const o=JSON.parse(H.a[j]);restoring=true;song=o.song;skey=o.skey;smeter=o.smeter||'4/4';saveSong();restoring=false;libSave();updUR();if(VIEW!=='comp')setView('comp');else selSec(ssel)}
 $('hundo').addEventListener('click',()=>goH(-1));$('hredo').addEventListener('click',()=>goH(1));
 /* brani salvati */
-let LIB={},curName='Mein Song';
-try{const o=JSON.parse(localStorage.getItem('ruota.lib'));if(o&&typeof o==='object')for(const[k,v]of Object.entries(o))if(v&&Array.isArray(v.song)&&v.song.length&&v.song.every(okSec))LIB[k.slice(0,40)]={song:v.song.slice(0,16),skey:Number.isInteger(v.skey)?(v.skey%12+12)%12:0,meter:['4/4','3/4','6/8'].includes(v.meter)?v.meter:'4/4'}}catch(e){}
+let LIB={},curName='Mein Song',LIBF=false;
+/* v56: ogni brano tiene le sue impostazioni d'ascolto (snd). CS = quelle del brano aperto, CSN = il nome del brano a cui appartengono.
+   Fuori da Componi i comandi in basso servono a Esplora: lì CS non cambia, e tornando in Componi si riapplica. */
+let CS=null,CSN='';
+const sndDef=()=>({bpm:92,sty:'pop',ins:DEFINS.pop||'piano',mel:st.mel,sw:st.sw});
+function sndOk(o){if(!o||typeof o!=='object'||!Number.isFinite(o.bpm)||!Object.keys(STY).includes(o.sty))return null;
+ return{bpm:Math.max(40,Math.min(240,Math.round(o.bpm))),sty:o.sty,ins:Object.keys(INS).includes(o.ins)?o.ins:'piano',mel:Object.keys(MELS).includes(o.mel)?o.mel:'flute',sw:[0,.5,1].includes(o.sw)?o.sw:0}}
+/* durante un'anteprima (percorso guidato, prima e dopo) il tempo vero del brano è in WZ.bpm0 */
+function sndNow(){const w=typeof WZ!=='undefined'&&WZ?WZ.bpm0:null;return{bpm:Math.round(w!=null?w:st.bpm),sty:st.sty,ins:st.ins,mel:st.mel,sw:st.sw}}
+function sndPut(o){Object.assign(st,o);renderSel();$('bpm').value=st.bpm;$('bpmv').textContent=st.bpm+' bpm';$('feel').value=String(st.sw);if(ac)preloadCur()}
+function sndSave(){if(VIEW==='comp')libSave()}
+/* un brano salvato, controllato e rimesso in ordine; null se non è leggibile */
+function libEnt(v){if(!v||!Array.isArray(v.song)||!v.song.length||!v.song.every(okSec))return null;
+ const e={song:v.song.slice(0,16),skey:Number.isInteger(v.skey)?(v.skey%12+12)%12:0,meter:['4/4','3/4','6/8'].includes(v.meter)?v.meter:'4/4'},s=sndOk(v.snd);if(s)e.snd=s;return e}
+function libRead(){try{const r={},o=JSON.parse(localStorage.getItem('ruota.lib'));if(o&&typeof o==='object')for(const[k,v]of Object.entries(o)){const e=k!=='__proto__'&&libEnt(v);if(e)r[k.slice(0,40)]=e}return r}catch(e){return null}}
+/* l'app può essere aperta in più schede: prima di scrivere si rilegge l'elenco e si cambia solo ciò che serve.
+   Se l'ultima scrittura non è riuscita (LIBF) vale l'elenco in memoria, che è più completo. */
+function libWrite(fn){const o=LIBF?null:libRead();if(o)LIB=o;fn(LIB);try{localStorage.setItem('ruota.lib',JSON.stringify(LIB));LIBF=false}catch(e){if(!LIBF)alert2('Speichern nicht möglich: Der Speicher des Browsers ist voll oder gesperrt. Speichere eine Kopie der Songs über das Menü „Song“.');LIBF=true}}
+LIB=libRead()||{};
 try{const c=JSON.parse(localStorage.getItem('ruota.cur'));if(c&&typeof c.name==='string'&&c.name.trim())curName=c.name.trim().slice(0,40);if(c&&Number.isInteger(c.skey))skey=(c.skey%12+12)%12;if(c&&['4/4','3/4','6/8'].includes(c.meter))smeter=c.meter}catch(e){}
-function libSave(){LIB[curName]={song:JSON.parse(JSON.stringify(song)),skey,meter:smeter};try{localStorage.setItem('ruota.lib',JSON.stringify(LIB));localStorage.setItem('ruota.cur',JSON.stringify({name:curName,skey,meter:smeter}))}catch(e){}renderLib()}
+CSN=curName;CS=LIB[curName]&&LIB[curName].snd||sndDef();
+function libSave(){if(VIEW==='comp'||CSN!==curName){CS=sndNow();CSN=curName}
+ libWrite(l=>{l[curName]={song:JSON.parse(JSON.stringify(song)),skey,meter:smeter,snd:{...CS}}});try{localStorage.setItem('ruota.cur',JSON.stringify({name:curName,skey,meter:smeter}))}catch(e){}renderLib()}
 function renderLib(){const ks=Object.keys(LIB);$('slib').innerHTML='<option value="\u0002" selected>Meine Songs ('+ks.length+')</option>'+ks.sort((a,b)=>a.localeCompare(b,LANG)).map(n=>`<option${n===curName?' disabled':''}>${esc(n)}${n===curName?' · geöffnet':''}</option>`).join('')+'<option value="\u0001">+ Neuer Song</option>';if(document.activeElement!==$('sname'))$('sname').value=curName}
-function loadSong(n){const o=LIB[n];if(!o)return;libSave();curName=n;song=JSON.parse(JSON.stringify(o.song));skey=o.skey;smeter=o.meter||'4/4';ssel=0;H.a=[];H.i=-1;restoring=true;saveSong();restoring=false;snap();libSave();selSec(0)}
+/* keep=false: il brano aperto non va salvato (è stato appena eliminato) */
+function loadSong(n,keep=true){if(!LIB[n])return;if(keep)libSave();const o=LIB[n];if(!o)return;curName=n;song=JSON.parse(JSON.stringify(o.song));skey=o.skey;smeter=o.meter||'4/4';CS=o.snd||sndDef();CSN=n;sndPut(CS);ssel=0;H.a=[];H.i=-1;restoring=true;saveSong();restoring=false;snap();libSave();selSec(0)}
+/* un'altra scheda ha salvato: aggiorno l'elenco e, se ha cambiato il brano aperto qui, lo mostro com'è adesso (Annulla torna indietro) */
+addEventListener('storage',e=>{if(e.key!=='ruota.lib'||!e.newValue)return;const r=libRead();if(!r)return;const o=r[curName],m=LIB[curName];LIB=r;
+ if(!o){if(m)LIB[curName]=m}else if(JSON.stringify(o)!==JSON.stringify(m))libShow(o);
+ renderLib()});
+function libShow(o){song=JSON.parse(JSON.stringify(o.song));skey=o.skey;smeter=o.meter;if(o.snd){CS=o.snd;CSN=curName}snap();if(VIEW==='comp'){sndPut(CS);selSec(ssel)}else ssel=Math.min(ssel,song.length-1)}
+/* copia di sicurezza: un file con tutti i brani. Il ripristino aggiunge e non sovrascrive mai un brano diverso con lo stesso nome */
+function bakSave(){libSave();const n=Object.keys(LIB).length,d=new Date(),z=x=>String(x).padStart(2,'0');
+ dlFile(`ruota-dei-giri-brani-${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())}.json`,JSON.stringify({app:'ruota-dei-giri',v:1,date:d.toISOString(),songs:LIB}),'application/json',`Kopie gespeichert. Songs in der Datei: ${n}.`)}
+async function bakLoad(file){try{let u=new Uint8Array(await file.arrayBuffer());
+  if(u[0]===0x50&&u[1]===0x4b){const z=await dyUnzip(u),k=Object.keys(z).find(x=>/\.json$/i.test(x));if(!k)throw 0;u=z[k]}
+  const o=JSON.parse(new TextDecoder().decode(u));if(!o||o.app!=='ruota-dei-giri'||!o.songs||typeof o.songs!=='object')throw 0;
+  libSave();const J=e=>JSON.stringify(libEnt(e)),ex=JSON.stringify(SPRESET.map(x=>newLg({...x})));let add=0,same=0,bad=0,here=null;
+  libWrite(l=>{for(const[k0,v]of Object.entries(o.songs)){const e=k0!=='__proto__'&&k0.trim()&&libEnt(v);if(!e){bad++;continue}
+   const k=k0.slice(0,40),t=J(e);let n=k,i=1;
+   /* il brano d'esempio mai toccato lascia il posto a quello della copia */
+   while(l[n]&&J(l[n])!==t&&JSON.stringify(l[n].song)!==ex){n=k.slice(0,29)+' (Kopie '+(i++)+')'}
+   if(l[n]&&J(l[n])===t){same++;continue}
+   l[n]=e;add++;if(n===curName)here=e}});
+  if(here){libShow(here);libSave()}renderLib();
+  alert2('Hinzugefügte Songs: '+add+'. Schon vorhanden: '+same+'.'+(bad?` Nicht lesbar: ${bad}.`:'')+(add?' Du findest sie unter „Meine Songs“.':''))
+ }catch(e){alert2('Diese Datei ist keine Kopie der Songs.')}}
+$('sbak').addEventListener('click',bakSave);$('sres').addEventListener('click',()=>$('sresf').click());
+$('sresf').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)bakLoad(f)});
 function newSong(){libSave();let k=2,n='Neuer Song';while(LIB[n])n='Neuer Song '+(k++);curName=n;const p=P[st.i];song=[newLg({n:'Strofa',p:p.lab?'asse':p.id,r:2,k:0})];skey=0;smeter='4/4';ssel=0;H.a=[];H.i=-1;restoring=true;saveSong();restoring=false;snap();libSave();if(VIEW!=='comp')setView('comp');else selSec(0);$('sname').focus();$('sname').select()}
 $('slib').addEventListener('change',e=>{if(e.target.value==='\u0001')newSong();else loadSong(e.target.value)});
-$('sname').addEventListener('change',e=>{const n=e.target.value.trim().slice(0,40);if(!n||n===curName||LIB[n]){e.target.value=curName;if(LIB[n]&&n!==curName)alert2('Es gibt schon einen Song mit diesem Namen.');return}delete LIB[curName];curName=n;libSave()});
-let delArm=0;$('sdel').addEventListener('click',()=>{const b=$('sdel');if(Date.now()-delArm>4000){delArm=Date.now();b.textContent='Zum Löschen noch einmal tippen';b.classList.add('warn');setTimeout(()=>{b.textContent='Diesen Song löschen';b.classList.remove('warn')},4000);return}delArm=0;b.textContent='Diesen Song löschen';b.classList.remove('warn');delete LIB[curName];const rest=Object.keys(LIB);if(rest.length)loadSong(rest[0]);else{curName='Mein Song';song=SPRESET.map(x=>newLg({...x}));skey=0;smeter='4/4';ssel=0;H.a=[];H.i=-1;restoring=true;saveSong();restoring=false;snap();libSave();selSec(0)}});
+$('sname').addEventListener('change',e=>{const n=e.target.value.trim().slice(0,40);if(!n||n===curName||LIB[n]){e.target.value=curName;if(LIB[n]&&n!==curName)alert2('Es gibt schon einen Song mit diesem Namen.');return}const old=curName;libWrite(l=>{delete l[old]});if(LIB[n]){libSave();e.target.value=curName;alert2('Es gibt schon einen Song mit diesem Namen.');return}curName=n;libSave()});
+let delArm=0;$('sdel').addEventListener('click',()=>{const b=$('sdel');if(Date.now()-delArm>4000){delArm=Date.now();b.textContent='Zum Löschen noch einmal tippen';b.classList.add('warn');setTimeout(()=>{b.textContent='Diesen Song löschen';b.classList.remove('warn')},4000);return}delArm=0;b.textContent='Diesen Song löschen';b.classList.remove('warn');libWrite(l=>{delete l[curName]});const rest=Object.keys(LIB);if(rest.length)loadSong(rest[0],false);else{curName='Mein Song';song=SPRESET.map(x=>newLg({...x}));skey=0;smeter='4/4';ssel=0;H.a=[];H.i=-1;restoring=true;saveSong();restoring=false;snap();libSave();selSec(0)}});
 $('tadvb').addEventListener('click',e=>{e.stopPropagation();const o=$('tadvbox').classList.toggle('open');$('tadvb').setAttribute('aria-expanded',o)});document.addEventListener('pointerdown',e=>{const b=$('tadvbox');if(b.classList.contains('open')&&!e.target.closest('#tadvbox,#tadvb')){b.classList.remove('open');$('tadvb').setAttribute('aria-expanded',false)}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('tadvbox').classList.contains('open')){$('tadvbox').classList.remove('open');$('tadvb').setAttribute('aria-expanded',false);$('tadvb').focus()}});
 $('tmore').addEventListener('click',()=>{const o=$('tset').classList.toggle('open');$('tmore').setAttribute('aria-expanded',o)});
 /* tastiera: spazio, annulla, ripeti */
@@ -2188,7 +2231,7 @@ document.querySelectorAll('.hint2').forEach(p=>{const d=document.createElement('
  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){n.querySelectorAll('button').forEach(b=>{const on=b.dataset.to===e.target.id;b.classList.toggle('on',on);if(on&&n.offsetParent)n.scrollTo({left:b.offsetLeft-n.clientWidth/2+b.offsetWidth/2,behavior:'smooth'})})}})},{rootMargin:'-70px 0px -60% 0px'});Object.keys(L).forEach(id=>$(id)&&io.observe($(id)))}})})();
 (function(){const fx=()=>{const b=$('splay');if(b&&['Song anhören','Ganzer Song'].includes(b.textContent))b.textContent=TL('Song anhören','Ganzer Song');const l=$('plab');if(l&&['Abschnitt anhören','Abschnitt'].includes(l.textContent))l.textContent=TL('Abschnitt anhören','Abschnitt')};fx();addEventListener('resize',fx)})();
 const tro=new ResizeObserver(()=>{document.body.style.paddingBottom=($('transport').offsetHeight+12)+'px';document.documentElement.style.setProperty('--trh',$('transport').offsetHeight+'px')});tro.observe($('transport'));
-if(!LIB[curName])LIB[curName]={song:JSON.parse(JSON.stringify(song)),skey};renderLib();snap();$('songbar').hidden=true;$('splay').hidden=true;$('lab').hidden=true;
+if(!LIB[curName])LIB[curName]={song:JSON.parse(JSON.stringify(song)),skey,meter:smeter,snd:{...CS}};renderLib();snap();$('songbar').hidden=true;$('splay').hidden=true;$('lab').hidden=true;
 
 /* ---------- melodia della sezione ---------- */
 let rLen=1,rPh=-1;const RLO=-3,RHI=19,RH=13,RCW=28,RLX=34,RTY=22,MAJS=[0,2,4,5,7,9,11];
@@ -4067,8 +4110,8 @@ $('wzx').addEventListener('click',wzClose);
 $('wiz').addEventListener('cancel',function(e){e.preventDefault();wzClose()});
 function rmApply(o){if(st.playing)stop();st.sty=o.sty;st.ins=o.ins;if(o.mel)st.mel=o.mel;st.bpm=o.bpm;st.sw=o.sw||0;WZ.bpm0=null;renderSel();$('bpm').value=st.bpm;$('bpmv').textContent=st.bpm+' bpm';$('feel').value=String(st.sw);saveFeel();try{localStorage.setItem('ruota.snd',JSON.stringify({i:st.ins,l:st.mel}))}catch(x){}if(ac)preloadCur()}
 function rmStart(sid,i,isNew){var s=rmStyle(sid),o=rmCfg({s:sid,i:i}),g=o.song,ttl=g?'Inspiriert von '+g.n:'Mein Song ('+low(s.n)+')',x=rmSpec(o.g),sk=x.mi?(o.t+3)%12:o.t;
- wzClose();rmApply(o);
- if(isNew){libSave();curName=rmNewName(ttl);song=[newLg(rmSecFrom(o.g,'Strofa','v',1,s))];skey=sk;smeter=o.meter;ssel=0;H.a=[];H.i=-1;restoring=true;saveSong();restoring=false;snap();libSave()}
+ wzClose();if(isNew)libSave();rmApply(o);
+ if(isNew){curName=rmNewName(ttl);song=[newLg(rmSecFrom(o.g,'Strofa','v',1,s))];skey=sk;smeter=o.meter;ssel=0;H.a=[];H.i=-1;restoring=true;saveSong();restoring=false;snap();libSave()}
  else{skey=sk;if(smeter!==o.meter){smeter=o.meter;song.forEach(function(z){delete z.rh;delete z.an})}if(!song.some(function(z){return z.n==='Strofa'}))song.unshift(rmSecFrom(o.g,'Strofa','v',1,s));saveSong()}
  var v0=song.find(function(z){return z.n==='Strofa'});
  RMAP[curName]={s:sid,i:i,d:{car:1},g0:JSON.stringify(curRel(v0)),v:'giro',min:0};RMOK={};rmSave();RMASKED[curName]=1;
@@ -5515,6 +5558,8 @@ var V54=1;
    Destinazione: spazio[:passo…]:elemento. Un passo è una scheda di Componi (pvar, gmel…), «gruppo.valore» (il pulsante con quel data-v) o l'id di un pulsante da premere;
    l'ultimo pezzo è l'id da mostrare. «@nome» esegue FUNACT[nome]. */
 var NEWS=[
+ ['7.2','Eine Kopie aller deiner Songs','Über das Menü „Song“ speicherst du eine Datei mit allen Songs und öffnest sie, wann du willst, auch auf einem anderen Gerät.','@copia'],
+ ['7.2','Jeder Song mit seinem eigenen Klang','Tempo, Stil, Groove und Instrumente bleiben jetzt in jedem Song gespeichert.','comp:slib'],
  ['7.1','Deine Stimme, besser verstanden','„Singen und notieren“ folgt dir, wenn du beim Singen tiefer oder höher wirst, unterscheidet Vibrato von Noten und macht bei Geräuschen weniger Fehler. Und jetzt kannst du die Aufnahme speichern, unter „Export“.','@voce'],
  ['7.0','Von der Stimme zu den Noten','Sing eine Melodie zum Metronom: Die App schreibt die Noten, schlägt Akkorde vor und lässt dich alles im Notensystem korrigieren, während du deine Stimme noch einmal anhörst.','@voce'],
  ['6.0','Und jetzt?','Du kommst nicht weiter? Drücke in „Schreiben“ auf „Und jetzt?“: Du hörst drei Fortsetzungen deines Songs, wählst nach Gehör und erfährst dann, welche Akkorde es waren.','comp:adb'],
@@ -5548,7 +5593,8 @@ var FUN=[
   ['Refrain vorschlagen','Folgen, die sich vom gewählten Abschnitt abheben, mit einer höheren Melodie.','comp:gfor:pchor'],
   ['Vorher und nachher','Dein Song neben einem berühmten: Form, Energie und Melodie im Vergleich.','@cmp'],
   ['Kompositionstagebuch','Eine Seite für jeden Arbeitstag, mit Gefühlen, Sprachnotizen und dem Song von diesem Moment.','@diary'],
-  ['Mehrere Songs, automatisch gespeichert','Deine Songs bleiben in diesem Browser. Du kannst jede Änderung rückgängig machen und wiederholen.','comp:slib'],
+  ['Mehrere Songs, automatisch gespeichert','Deine Songs bleiben in diesem Browser, jeder mit seinem Tempo und seinen Klängen. Du kannst jede Änderung rückgängig machen und wiederholen.','comp:slib'],
+  ['Sicherungskopie','Eine Datei mit allen deinen Songs, zum Aufbewahren oder zum Öffnen auf einem anderen Gerät.','@copia','7.2'],
   ['Mit einem Link teilen','Ein Link, der den ganzen Song enthält: Wer ihn öffnet, kann ihn anhören und bearbeiten.','comp:sshare'],
   ['Noten importieren','Eine MusicXML-Datei wird zum Song mit Abschnitten, Akkorden, Melodie und Text.','@brano']]],
  ['Schreiben: Akkorde und Arrangement','#5aa9ff',[
@@ -5629,6 +5675,7 @@ var FUNACT={
  cmp:function(){setView('comp');$('cmpb').click()},
  diary:function(){setView('comp');$('dyopen').click()},
  brano:function(){setView('comp');setTimeout(function(){$('mbrano').open=true;funShow('simp')},60)},
+ copia:function(){setView('comp');setTimeout(function(){$('mbrano').open=true;funShow('sbak')},60)},
  esporta:function(){setView('comp');setTimeout(function(){$('mexp').open=true;funShow('mexp')},60)},
  guida:function(){openGuide('guse')},storie:function(){openGuide('gstory')},news:function(){newsOpen(true)}};
 function funShow(id){setTimeout(function(){var e=$(id);if(!e)return;
