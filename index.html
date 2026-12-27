@@ -466,6 +466,14 @@ button.vrib{border:0;cursor:pointer}button.vrib:focus-visible{outline:3px solid 
 .fun .wzc i{font:700 11px/1 Inter,sans-serif;font-style:normal;margin-left:8px;padding:3px 7px;border-radius:999px;background:var(--maj);color:var(--on);vertical-align:middle;white-space:nowrap}
 .funhl{outline:3px solid var(--maj)!important;outline-offset:4px;border-radius:12px}
 @media(max-width:600px){#news{width:100vw;max-width:100vw;max-height:100dvh}.funl{gap:8px}}
+/* v60 (app v8.0): Google Drive */
+#gdd{width:min(560px,94vw);max-height:90vh;padding:0;border:1px solid var(--line);border-radius:18px;background:var(--bg2);color:var(--ink);box-shadow:0 30px 80px rgba(0,0,0,.5);overflow:hidden}
+#gdd[open]{display:flex;flex-direction:column}#gdd::backdrop{background:rgba(5,3,8,.6);backdrop-filter:blur(3px)}#gdd .gdh{flex-wrap:nowrap}#gdd .gdh h2{margin-right:auto}#gdd .wzf:empty{display:none}
+#gdd a{color:inherit;text-underline-offset:3px}#gdd .gdl{margin:0 0 12px;padding-left:20px;display:grid;gap:8px}#gdd .gdm{margin:0 0 14px;padding:10px 12px;border-left:3px solid var(--maj);background:var(--bg);border-radius:6px}#gdd .gdo{margin-right:auto}
+button.gdrv{display:inline-flex;align-items:center;gap:6px;padding:0 10px;overflow:visible;line-height:1}button.gdrv[hidden]{display:none}button.gdrv svg{width:22px;height:22px;flex:none}button.gdrv.bad{border-color:var(--maj);color:var(--maj)}button.gdrv span:empty{display:none}
+@media(max-width:700px),(max-height:500px) and (max-width:1000px){button.gdrv:not(.bad){display:none}.top .htools button.gdrv.bad{padding:0 6px}button.gdrv.bad span{display:none}}
+/* sui telefoni stretti l'avviso prende per un momento il posto dei nomi delle note, così il titolo non si taglia */
+@media(max-width:480px){.top .htools button.gdrv.bad~.nam{display:none}}
 /* Ribbon con la versione dell'app (v1.0: +0.1 per aggiornamenti minori, +1 per quelli maggiori) */
 .vrib{display:inline-flex;align-items:center;vertical-align:middle;position:relative;top:-.12em;height:26px;margin-left:14px;padding:0 16px 0 10px;font:800 14px/1 system-ui,sans-serif;letter-spacing:.04em;color:#fff;background:linear-gradient(100deg,#ff5f6d 0%,#ff9f43 45%,#7d5bff 100%);clip-path:polygon(0 0,100% 0,calc(100% - 9px) 50%,100% 100%,0 100%);border-radius:4px 0 0 4px;text-shadow:0 1px 1px rgba(0,0,0,.35);white-space:nowrap;user-select:none}
 body.compv .vrib{height:22px;font-size:12px;margin-left:10px}
@@ -744,9 +752,9 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 </head>
 <body>
 <header class="top">
-<h1>Ruota dei giri<button type="button" class="vrib" id="vrib" aria-haspopup="dialog" title="Novità di questa versione">v7.5</button></h1>
+<h1>Ruota dei giri<button type="button" class="vrib" id="vrib" aria-haspopup="dialog" title="Novità di questa versione">v8.0</button></h1>
 <nav class="views" id="views" aria-label="Spazi dell'app"><button type="button" data-v="esp" aria-current="page">Esplora</button><button type="button" data-v="comp">Componi</button><button type="button" data-v="all">Allena</button><div class="vdrop" id="anadrop"><button type="button" data-v="ana" id="anab" aria-haspopup="true" aria-expanded="false" aria-controls="anamenu">Analizza<span class="vcar" aria-hidden="true">▾</span></button><div class="vmenu" id="anamenu" role="menu" aria-label="Parti di Analizza" hidden></div></div></nav>
-<div class="htools"><button class="tog" id="inst" type="button" hidden>Installa l'app</button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guida" title="Guida e storie di armonia">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Nomi delle note">Do Re Mi</button><div class="pal lang"><button class="tog" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langm" aria-label="Lingua dell'app" title="Lingua dell'app"><span id="langf" class="lflag" aria-hidden="true"></span><span id="langc" aria-hidden="true">IT</span></button><div class="palm" id="langm" role="menu" aria-label="Lingua dell'app" hidden></div></div><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colori dell'app" title="Colori dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
+<div class="htools"><button class="tog" id="inst" type="button" hidden>Installa l'app</button><button class="tog gdrv" id="gdb" type="button" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.2A3.9 3.9 0 0 1 17.5 18.5Z"/></svg><span></span></button><button class="tog helpb" id="helpb" type="button" aria-haspopup="dialog" aria-label="Guida" title="Guida e storie di armonia">?</button><button class="tog nam" id="nam" type="button" aria-pressed="true" title="Nomi delle note">Do Re Mi</button><div class="pal lang"><button class="tog" id="langb" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="langm" aria-label="Lingua dell'app" title="Lingua dell'app"><span id="langf" class="lflag" aria-hidden="true"></span><span id="langc" aria-hidden="true">IT</span></button><div class="palm" id="langm" role="menu" aria-label="Lingua dell'app" hidden></div></div><div class="pal"><button class="tog" id="palb" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Colori dell'app" title="Colori dell'app"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 0 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16.6A4.4 4.4 0 0 0 21 10.8C21 6.5 17 3 12 3Zm-5.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3-4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm5 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Zm3 4a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3Z"/></svg></button><div class="palm" id="palm" role="menu" hidden></div></div></div>
 </header>
 <main class="app view" id="vesp" aria-label="Esplora">
 <section aria-label="Ruota dei giri">
@@ -815,7 +823,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <div class="songbar" id="songbar"><input id="sname" class="sname" aria-label="Nome del brano" maxlength="40"><select id="slib" aria-label="I miei brani"></select><button type="button" class="sm" id="sshare">Condividi</button><button type="button" class="sm ic" id="hundo" aria-label="Annulla" title="Annulla (Ctrl+Z)">↶</button><button type="button" class="sm ic" id="hredo" aria-label="Ripeti (Ctrl+Y)" title="Ripeti (Ctrl+Y)">↷</button></div>
 <div class="gtop sthead"><h2 class="vh2">Il brano</h2><span class="gt" id="ssum"></span><div class="legend" id="curvelg"></div>
 <div class="sa stmenu"><button type="button" class="sm on" id="vob2" title="Canta una melodia: diventa uno spartito con gli accordi, da correggere e portare nel brano">Canta e scrivi</button><button type="button" class="sm on" id="adb" title="Ti sei bloccato? Ascolta tre modi di continuare e scegli a orecchio">E adesso?</button><button type="button" class="sm rmb" id="rmb" title="Un percorso passo passo, a partire da uno stile e da un brano modello">Percorso guidato</button><button type="button" class="sm" id="cmpb" title="Il tuo brano accanto a un brano modello: forma, tempi, energia, ascolto a confronto">Prima e dopo</button><label class="ctl" for="smeter">Metro <select id="smeter"><option value="4/4">4/4</option><option value="3/4">3/4 (valzer)</option><option value="6/8">6/8</option></select></label>
-<details class="menu" id="mbrano"><summary class="sm">Brano ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Aggiungi sezione</button><button type="button" class="sm" id="sana" title="Tonalità, gradi, prestiti e giri famosi del brano aperto, sezione per sezione">Analizza il brano</button><button type="button" class="sm" id="snew">Nuovo brano</button><button type="button" class="sm" id="sreset">Ricomincia dall'esempio</button><button type="button" class="sm" id="simp" title="MusicXML da MuseScore, Sibelius, Finale, Dorico">Importa partitura</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden><button type="button" class="sm" id="sbak" title="Un file con brani, diario e progressi, da conservare o portare su un altro dispositivo">Salva una copia di tutto</button><button type="button" class="sm" id="sres" title="Aggiunge quello che c'è in una copia salvata, senza toccare quello che hai">Ripristina da una copia</button><input type="file" id="sresf" accept=".json,.zip,application/json" hidden><button type="button" class="sm" id="dyopen">Diario del compositore</button><button type="button" class="sm" id="sdel" title="Elimina questo brano dai brani salvati">Elimina questo brano</button></div></details>
+<details class="menu" id="mbrano"><summary class="sm">Brano ▾</summary><div class="mpop"><button type="button" class="sm" id="sadd">Aggiungi sezione</button><button type="button" class="sm" id="sana" title="Tonalità, gradi, prestiti e giri famosi del brano aperto, sezione per sezione">Analizza il brano</button><button type="button" class="sm" id="snew">Nuovo brano</button><button type="button" class="sm" id="sreset">Ricomincia dall'esempio</button><button type="button" class="sm" id="simp" title="MusicXML da MuseScore, Sibelius, Finale, Dorico">Importa partitura</button><input type="file" id="simpf" accept=".musicxml,.xml,.mxl,.mscz" hidden><button type="button" class="sm" id="gdopen" title="Brani, diario e progressi sul tuo Google Drive, su ogni dispositivo">Salva su Google Drive</button><button type="button" class="sm" id="sbak" title="Un file con brani, diario e progressi, da conservare o portare su un altro dispositivo">Salva una copia di tutto</button><button type="button" class="sm" id="sres" title="Aggiunge quello che c'è in una copia salvata, senza toccare quello che hai">Ripristina da una copia</button><input type="file" id="sresf" accept=".json,.zip,application/json" hidden><button type="button" class="sm" id="dyopen">Diario del compositore</button><button type="button" class="sm" id="sdel" title="Elimina questo brano dai brani salvati">Elimina questo brano</button></div></details>
 <details class="menu" id="mexp"><summary class="sm">Esporta ▾</summary><div class="mpop"><button class="sm" id="smid" type="button">MIDI</button><button class="sm" id="swav" type="button">Audio WAV</button><button class="sm" id="spdf" type="button">Sigla PDF</button><button class="sm" id="sacc" type="button">Accordi e parole</button><button class="sm" id="spdfs" type="button" title="Melodia, sigle e testo impaginati, da stampare o salvare in PDF">Partitura PDF</button><button class="sm" id="sxml" type="button" title="MusicXML per MuseScore, Sibelius, Finale, Dorico">Partitura MusicXML</button></div></details></div></div>
 <div class="strow">
 <details class="menu endm" id="mintro"><summary class="endb"><b>Intro</b><span>scegli ▾</span></summary><div class="mpop"><label class="ctl" for="inty">Intro <select id="inty"></select></label><button type="button" class="sm" id="intgo">Metti l'intro</button></div></details>
@@ -1054,7 +1062,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <div class="gdb">
 <div id="guse" role="tabpanel">
 <p class="glead">Ruota dei giri ti aiuta a trovare gli accordi, a costruire un brano e a scriverne melodia e testo. È divisa in quattro spazi, che scegli in alto: <b>Esplora</b>, <b>Componi</b>, <b>Allena</b> e <b>Analizza</b>. Ogni riquadro ha una <b>ⓘ</b> con la spiegazione dettagliata.</p>
-<p class="glead"><button type="button" class="sm" id="welagain">Rivedi il benvenuto e i suggerimenti</button> <button type="button" class="sm" id="newsagain">Novità</button> <a class="sm smlink" href="#funzioni">Tutte le funzioni</a></p>
+<p class="glead"><button type="button" class="sm" id="welagain">Rivedi il benvenuto e i suggerimenti</button> <button type="button" class="sm" id="newsagain">Novità</button> <a class="sm smlink" href="#funzioni">Tutte le funzioni</a> <a class="sm smlink" href="./privacy.html" target="_blank" rel="noopener">Privacy e condizioni</a></p>
 <details class="gsec" open><summary>1. Esplora: scegli un giro</summary><ul>
 <li><b>Ruota 3D</b>: trascina per farla girare, tocca un disco per sceglierlo e ascoltarlo. Con le frecce ← → passi al giro vicino.</li>
 <li><b>Mappa delle emozioni</b>: i giri sono disposti da scuri a luminosi e da calmi a tesi; con «Assi» puoi guardarli anche per <b>energia</b> o <b>sorpresa</b>. Le parole sullo sfondo (nostalgico, epico, sognante…) dicono che aria si respira in ogni zona. Tocca un punto vuoto per avere tre giri nuovi con quel carattere. Le <b>stelle</b> sono canzoni famose: sotto la mappa leggi a quali somiglia il tuo giro. I <b>numeri</b> sono le sezioni del tuo brano, unite da frecce: è il viaggio emotivo da strofa a ritornello a ponte. Mentre il giro suona, un cerchio segue accordo per accordo quanto è teso o luminoso il momento.</li>
@@ -1072,7 +1080,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <li>In alto ogni <b>blocco</b> è una sezione (strofa, ritornello, ponte…): toccalo per lavorarci, usa <b>+</b> per aggiungerne. La larghezza è la durata.</li>
 <li>La linea sopra i blocchi è la <b>curva del brano</b>: altezza della melodia, energia e tensione, con la ★ sul culmine.</li>
 <li><b>Intro</b> e <b>Finale</b>, ai lati, aggiungono un inizio e una chiusa pronti.</li>
-<li><b>Brano ▾</b>: aggiungi una sezione, crea un brano nuovo, ricomincia dall'esempio o importa una partitura MusicXML. <b>Esporta ▾</b>: MIDI, audio WAV, sigla in PDF, <b>partitura in PDF</b> (melodia con sigle e testo, impaginata come uno spartito: anteprima, PDF e stampa), partitura per band in MusicXML e accordi e parole.</li>
+<li><b>Brano ▾</b>: aggiungi una sezione, crea un brano nuovo, ricomincia dall'esempio o importa una partitura MusicXML. «Salva su Google Drive» ti fa ritrovare brani, diario e progressi su ogni dispositivo. <b>Esporta ▾</b>: MIDI, audio WAV, sigla in PDF, <b>partitura in PDF</b> (melodia con sigle e testo, impaginata come uno spartito: anteprima, PDF e stampa), partitura per band in MusicXML e accordi e parole.</li>
 <li><b>Canta e scrivi</b>: canti una melodia a metronomo, meglio con «na-na» e in cuffia, e l'app la scrive sul pentagramma con gli accordi (semplici, classici o ricchi). Le note incerte sono arancioni, con un punto di domanda. Tocca una nota per cambiarne altezza e durata, dividerla, unirla o toglierla; tocca una sigla per cambiare l'accordo. Puoi riascoltare la tua voce insieme allo spartito, poi lo esporti o lo porti in Componi. La voce resta sul tuo dispositivo.</li>
 <li><b>E adesso?</b>: quando ti blocchi, l'app riprende la fine della sezione scelta e la continua in tre modi, A, B e C, senza mostrarti gli accordi. Scegli a orecchio: solo dopo vedi quali accordi sono, perché funzionano e in quale canzone famosa si sente la stessa mossa. Col tempo l'app impara i tuoi gusti (restano solo in questo browser) e ti propone anche qualcosa che usi poco.</li>
 <li><b>Prima e dopo</b>: il tuo brano accanto a uno dei brani modello del percorso guidato. Confronta forma, durata, tempo, quando arriva il ritornello, energia e melodia; ascolta la tua strofa e quella del modello una dopo l'altra e leggi cosa cambiare.</li>
@@ -1156,6 +1164,7 @@ html.fite #vesp .info{position:static;top:auto;max-height:none;min-height:0;over
 <dialog id="voce" aria-labelledby="votit"><div class="gdh"><h2 id="votit">Dalla voce allo spartito</h2><button type="button" class="sm" id="voagain" hidden>Nuova registrazione</button><button type="button" class="sm ic" id="vox" aria-label="Chiudi">✕</button></div><div class="gdb" id="vob"></div><div class="wzf" id="vof"></div></dialog>
 <dialog id="news" aria-labelledby="newstit"><div class="gdh"><h2 id="newstit"></h2><button type="button" class="sm ic" id="newsx" aria-label="Chiudi">✕</button></div><div class="gdb"><p class="wellead" id="newslead"></p><div class="newsl" id="newsl"></div></div>
 <div class="wzf"><a class="sm smlink" id="newsall" href="#funzioni">Vedi tutte le funzioni</a><button type="button" class="sm on" id="newsok"></button></div></dialog>
+<dialog id="gdd" aria-labelledby="gdtit"><div class="gdh"><h2 id="gdtit">Google Drive</h2><button type="button" class="sm ic" id="gdx" aria-label="Chiudi">✕</button></div><div class="gdb" id="gdbody"></div><div class="wzf" id="gdf"></div></dialog>
 <dialog id="wiz" aria-labelledby="wztit"><div class="gdh"><h2 id="wztit">In che stile vuoi comporre?</h2><button type="button" class="sm ic" id="wzx" aria-label="Chiudi">✕</button></div><div class="gdb" id="wzb"></div><div class="wzf" id="wzf"></div></dialog>
 <div id="lanepop" role="menu" hidden></div>
 <div class="transport" id="transport" role="region" aria-label="Ascolto e impostazioni">
@@ -2196,6 +2205,8 @@ function updUR(){$('hundo').disabled=H.i<=0;$('hredo').disabled=H.i>=H.a.length-
 function goH(d){const j=H.i+d;if(j<0||j>=H.a.length)return;H.i=j;const o=JSON.parse(H.a[j]);restoring=true;song=o.song;skey=o.skey;smeter=o.smeter||'4/4';saveSong();restoring=false;libSave();updUR();if(VIEW!=='comp')setView('comp');else selSec(ssel)}
 $('hundo').addEventListener('click',()=>goH(-1));$('hredo').addEventListener('click',()=>goH(1));
 /* brani salvati */
+/* ogni salvataggio avvisa anche Google Drive (blocco v60); all'avvio GD non c'è ancora */
+function gdHook(){if(typeof GD!=='undefined'&&GD)gdTouch()}
 let LIB={},curName='Il mio brano',LIBF=false;
 /* v56: ogni brano tiene le sue impostazioni d'ascolto (snd). CS = quelle del brano aperto, CSN = il nome del brano a cui appartengono.
    Fuori da Componi i comandi in basso servono a Esplora: lì CS non cambia, e tornando in Componi si riapplica. */
@@ -2213,7 +2224,7 @@ function libEnt(v){if(!v||!Array.isArray(v.song)||!v.song.length||!v.song.every(
 function libRead(){try{const r={},o=JSON.parse(localStorage.getItem('ruota.lib'));if(o&&typeof o==='object')for(const[k,v]of Object.entries(o)){const e=k!=='__proto__'&&libEnt(v);if(e)r[k.slice(0,40)]=e}return r}catch(e){return null}}
 /* l'app può essere aperta in più schede: prima di scrivere si rilegge l'elenco e si cambia solo ciò che serve.
    Se l'ultima scrittura non è riuscita (LIBF) vale l'elenco in memoria, che è più completo. */
-function libWrite(fn){const o=LIBF?null:libRead();if(o)LIB=o;fn(LIB);try{localStorage.setItem('ruota.lib',JSON.stringify(LIB));LIBF=false}catch(e){if(!LIBF)alert2('Non riesco a salvare: lo spazio del browser è pieno o bloccato. Salva una copia dal menu «Brano».');LIBF=true}}
+function libWrite(fn){const o=LIBF?null:libRead();if(o)LIB=o;fn(LIB);gdHook();try{localStorage.setItem('ruota.lib',JSON.stringify(LIB));LIBF=false}catch(e){if(!LIBF)alert2('Non riesco a salvare: lo spazio del browser è pieno o bloccato. Salva una copia dal menu «Brano».');LIBF=true}}
 LIB=libRead()||{};
 try{const c=JSON.parse(localStorage.getItem('ruota.cur'));if(c&&typeof c.name==='string'&&c.name.trim())curName=c.name.trim().slice(0,40);if(c&&Number.isInteger(c.skey))skey=(c.skey%12+12)%12;if(c&&['4/4','3/4','6/8'].includes(c.meter))smeter=c.meter}catch(e){}
 CSN=curName;CS=LIB[curName]&&LIB[curName].snd||sndDef();
@@ -2245,7 +2256,7 @@ async function bakLoad(file){try{let u=new Uint8Array(await file.arrayBuffer()),
    while(l[n]&&J(l[n])!==t&&JSON.stringify(l[n].song)!==ex){n=k.slice(0,29)+` (copia ${i++})`}
    if(l[n]&&J(l[n])===t){same++;continue}
    l[n]=e;add++;if(n===curName)here=e}});
-   if(here){libShow(here);libSave()}renderLib();
+   if(here){libShow(here);gdKeep();libSave()}renderLib();
    msg=`Brani aggiunti: ${add}. Già presenti: ${same}.`+(bad?` Non leggibili: ${bad}.`:'')}
   if(z&&z['diario.json']){const d=await dyMerge(z);if(d.full)msg+=' Spazio del browser pieno: il diario non è stato aggiunto.';else{msg+=` Pagine del diario aggiunte: ${d.add}. Note vocali aggiunte: ${d.au}.`+(DY.idbOk?'':' Qui le note vocali non si possono conservare: tieni il file della copia.')}}
   if(o.prog||o.sfide){prMerge(o.prog,o.sfide);msg+=' Progressi di Allena uniti a quelli che hai.'}
@@ -3895,7 +3906,7 @@ var SFIDE=[
 function sgDay(d){d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function sgPick(day,off){var h=0;for(var i=0;i<day.length;i++)h=(h*31+day.charCodeAt(i))>>>0;return SFIDE[(h+(off||0))%SFIDE.length]}
 var SG={off:0,log:{}};try{SG.log=JSON.parse(localStorage.getItem('ruota.sfide')||'{}')||{}}catch(e){}
-function sgSave(){try{localStorage.setItem('ruota.sfide',JSON.stringify(SG.log))}catch(e){}}
+function sgSave(){try{localStorage.setItem('ruota.sfide',JSON.stringify(SG.log));gdHook()}catch(e){}}
 function sgStreak(){var n=0,d=new Date();for(;;){var k=sgDay(d);if(SG.log[k]&&SG.log[k].ok){n++;d.setDate(d.getDate()-1)}else break}return n}
 function sgRender(){var day=sgDay(),L=SG.log[day],ch=L&&L.id?SFIDE.find(function(x){return x.id===L.id})||sgPick(day,SG.off):sgPick(day,SG.off);SG.cur=ch;
  var it=new Intl.DateTimeFormat(LOC,{day:'numeric',month:'long'}).format(new Date()),done=L&&L.ok;
@@ -4858,7 +4869,7 @@ var V39RM=1;
 var DTAGS=[['gioia','Gioia','#ffb347'],['speranza','Speranza','#7bd389'],['tenerezza','Tenerezza','#ff9ecf'],['calma','Calma','#5fd3c6'],['meraviglia','Meraviglia','#9ad0ff'],['energia','Energia','#ffd23f'],['nostalgia','Nostalgia','#c39bd3'],['malinconia','Malinconia','#6c8cff'],['solitudine','Solitudine','#8a9bb0'],['mistero','Mistero','#a58fe0'],['tensione','Tensione','#ff7f50'],['rabbia','Rabbia','#ff5a5a']];
 var DY={list:[],ed:null,filt:'',q:'',rec:null,rt:0,urls:{},mem:{},del:0,idbOk:true};
 try{var dy0=JSON.parse(localStorage.getItem('ruota.diario'));if(Array.isArray(dy0))DY.list=dy0.filter(function(x){return x&&typeof x.id==='string'&&typeof x.d==='string'})}catch(e){}
-function dySave(){try{localStorage.setItem('ruota.diario',JSON.stringify(DY.list));return true}catch(e){$('dymsg').textContent='Spazio del browser pieno: esporta il diario e cancella qualche pagina vecchia.';return false}}
+function dySave(){try{localStorage.setItem('ruota.diario',JSON.stringify(DY.list));gdHook();return true}catch(e){$('dymsg').textContent='Spazio del browser pieno: esporta il diario e cancella qualche pagina vecchia.';return false}}
 var DIDB=null;function didb(){if(!DIDB)DIDB=new Promise(function(res,rej){try{var r=indexedDB.open('ruota-diario',1);r.onupgradeneeded=function(){r.result.createObjectStore('au')};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}}catch(e){rej(e)}});return DIDB}
 function dyTx(mode,fn){return didb().then(function(db){return new Promise(function(res,rej){var tx=db.transaction('au',mode),st2=tx.objectStore('au'),q=fn(st2);tx.oncomplete=function(){res(q&&q.result)};tx.onerror=function(){rej(tx.error)}})})}
 function dPut(k,b){DY.mem[k]=b;return dyTx('readwrite',function(s){return s.put(b,k)}).catch(function(){DY.idbOk=false})}
@@ -4942,10 +4953,13 @@ $('dyimp').addEventListener('click',function(){$('dyimpf').click()});
 async function dyUnzip(u){var dv=new DataView(u.buffer,u.byteOffset,u.byteLength),e=-1;for(var i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}if(e<0)throw 0;var n=dv.getUint16(e+10,true),p=dv.getUint32(e+16,true),out={};
  for(var k=0;k<n;k++){var meth=dv.getUint16(p+10,true),cs=dv.getUint32(p+20,true),fl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true),name=new TextDecoder().decode(u.subarray(p+46,p+46+fl));p+=46+fl+xl+cl;
   var lf=dv.getUint16(lo+26,true),lx=dv.getUint16(lo+28,true),d=u.subarray(lo+30+lf+lx,lo+30+lf+lx+cs);out[name]=meth===8?await zz(d,true):meth===0?d:null}return out}
+/* una pagina del diario letta da fuori, controllata e rimessa in ordine; null se non è leggibile */
+function dyClean(x){if(!x||typeof x.id!=='string'||typeof x.d!=='string')return null;return{id:x.id.slice(0,40),d:x.d,t:String(x.t||'').slice(0,120),x:String(x.x||'').slice(0,8000),tags:(Array.isArray(x.tags)?x.tags:[]).filter(function(t){return!!dyTag(t)}),song:x.song&&Array.isArray(x.song.s)&&x.song.s.every(okSec)?x.song:null,
+ au:(Array.isArray(x.au)?x.au:[]).filter(function(a){return a&&typeof a.id==='string'}).map(function(a){return{id:a.id,dur:+a.dur||0,type:typeof a.type==='string'?a.type:'audio/webm'}})}}
 /* aggiunge le pagine di un diario esportato o di una copia; di una pagina che c'è già recupera solo le note vocali mancanti */
 async function dyMerge(z){var o=JSON.parse(new TextDecoder().decode(z['diario.json']));if(!o||!Array.isArray(o.entries))throw 0;
  var add=0,au=0,put=[],lost=[],prev=DY.list,list=prev.slice(),names=Object.keys(z),file=function(id){var n=names.find(function(k){return k.indexOf('audio/'+id+'.')===0});return n&&z[n]};
- o.entries.forEach(function(x){if(!x||typeof x.id!=='string'||typeof x.d!=='string')return;var had=DY.list.find(function(y){return y.id===x.id.slice(0,40)});if(had){had.au.forEach(function(a){lost.push([a,file(a.id)])});return}var c={id:x.id.slice(0,40),d:x.d,t:String(x.t||'').slice(0,120),x:String(x.x||'').slice(0,8000),tags:(Array.isArray(x.tags)?x.tags:[]).filter(function(t){return!!dyTag(t)}),song:x.song&&Array.isArray(x.song.s)&&x.song.s.every(okSec)?x.song:null,au:[]};
+ o.entries.forEach(function(x){if(!x||typeof x.id!=='string'||typeof x.d!=='string')return;var had=DY.list.find(function(y){return y.id===x.id.slice(0,40)});if(had){had.au.forEach(function(a){lost.push([a,file(a.id)])});return}var c=dyClean(x);c.au=[];
    (Array.isArray(x.au)?x.au:[]).forEach(function(a){if(!a||typeof a.id!=='string')return;var d=file(a.id);if(!d)return;var t=typeof a.type==='string'?a.type:'audio/webm';c.au.push({id:a.id,dur:+a.dur||0,type:t});put.push([a.id,new Blob([d],{type:t})])});list.push(c);add++});
  if(add){DY.list=list.sort(function(a,b){return a.d<b.d?1:-1});if(!dySave()){DY.list=prev;return{full:true,add:0,au:0}}}
  for(var l of lost)if(l[1]&&!(await dGet(l[0].id)))put.push([l[0].id,new Blob([l[1]],{type:l[0].type})]);
@@ -5197,7 +5211,7 @@ $('pkl').addEventListener('click',function(){pkMove(-1)});$('pkr').addEventListe
 $('picker').addEventListener('scroll',pkUpd,{passive:true});addEventListener('resize',pkUpd);try{new ResizeObserver(pkUpd).observe($('picker'))}catch(e){}
 /* --- progressi in Allena --- */
 var PR={d:{},lv:{},pass:{},sx:{},cp:{}},PRH={sx:0,cp:0};try{var pr0=JSON.parse(localStorage.getItem('ruota.prog')||'null');if(pr0&&typeof pr0==='object')['d','lv','pass','sx','cp'].forEach(function(k){if(pr0[k]&&typeof pr0[k]==='object')PR[k]=pr0[k]})}catch(e){}
-function prSave(){try{localStorage.setItem('ruota.prog',JSON.stringify(PR))}catch(e){}}
+function prSave(){try{localStorage.setItem('ruota.prog',JSON.stringify(PR));gdHook()}catch(e){}}
 /* progressi di una copia: si tiene il meglio dei due, così ripristinare due volte la stessa copia non cambia niente */
 function prMerge(p,log){var ok=function(x){return x&&typeof x==='object'&&!Array.isArray(x)?x:{}},N=function(v){return Number.isFinite(v)&&v>0?Math.floor(v):0},day=/^\d{4}-\d\d-\d\d$/;p=ok(p);log=ok(log);
  Object.keys(ok(p.d)).forEach(function(k){if(!day.test(k))return;var a=ok(p.d[k]),b=PR.d[k]||{q:0,qo:0,x:0},q=N(a.q),qo=Math.min(q,N(a.qo));if(q>b.q||q===b.q&&qo>b.qo){b.q=q;b.qo=qo}b.x=Math.max(b.x||0,N(a.x));PR.d[k]=b});
@@ -5699,6 +5713,7 @@ var V54=1;
    Destinazione: spazio[:passo…]:elemento. Un passo è una scheda di Componi (pvar, gmel…), «gruppo.valore» (il pulsante con quel data-v) o l'id di un pulsante da premere;
    l'ultimo pezzo è l'id da mostrare. «@nome» esegue FUNACT[nome]. */
 var NEWS=[
+ ['8.0',"I tuoi brani su ogni dispositivo","Collega il tuo Google Drive: brani, diario e progressi si salvano da soli e li ritrovi su telefono, tablet e computer. L'app vede solo i file che crea lei.",'@drive'],
  ['7.5',"Le semicrome nella melodia","Scegli 1/16 tra le durate: la griglia si allarga e si divide in semicrome. Con 1/16 scelto, anche «Proponi» le usa.",'comp:gmel:cvseg.mel:pmelo'],
  ['7.5',"Analizza il mio brano","Tonalità, gradi, prestiti e giri famosi del brano che stai scrivendo, sezione per sezione, senza riscrivere gli accordi.",'ana:can:pan'],
  ['7.4',"La copia ora contiene tutto","Brani, diario con le note vocali e progressi di Allena in un solo file: dal menu «Brano» lo salvi e lo riapri, anche su un altro dispositivo.",'@copia'],
@@ -5739,6 +5754,7 @@ var FUN=[
   ["Prima e dopo","Il tuo brano accanto a un brano famoso: forma, energia e melodia a confronto.",'@cmp'],
   ["Diario del compositore","Una pagina per ogni giorno di lavoro, con emozioni, note vocali e il brano di quel momento.",'@diary'],
   ["Più brani, salvati da soli","I brani restano in questo browser, ognuno con il suo tempo e i suoi suoni. Puoi annullare e ripetere ogni modifica.",'comp:slib'],
+  ["Salva su Google Drive","Brani, diario e progressi sul tuo Drive, gli stessi su ogni dispositivo in cui ti colleghi.",'@drive','8.0'],
   ["Copia di sicurezza","Un file con brani, diario e progressi di Allena, da conservare o da aprire su un altro dispositivo.",'@copia','7.4'],
   ["Condividi con un link","Un link che contiene tutto il brano: chi lo apre lo ascolta e lo modifica.",'comp:sshare'],
   ["Importa una partitura","Un file MusicXML diventa un brano con sezioni, accordi, melodia e testo.",'@brano']]],
@@ -5823,6 +5839,7 @@ var FUNACT={
  cmp:function(){setView('comp');$('cmpb').click()},
  diary:function(){setView('comp');$('dyopen').click()},
  brano:function(){setView('comp');setTimeout(function(){$('mbrano').open=true;funShow('simp')},60)},
+ drive:function(){setView('comp');GD.msg='';gdDlg()},
  copia:function(){setView('comp');setTimeout(function(){$('mbrano').open=true;funShow('sbak')},60)},
  esporta:function(){setView('comp');setTimeout(function(){$('mexp').open=true;funShow('mexp')},60)},
  guida:function(){openGuide('guse')},storie:function(){openGuide('gstory')},news:function(){newsOpen(true)}};
@@ -5850,6 +5867,201 @@ $('funb').addEventListener('click',function(e){var b=e.target.closest('[data-f]'
 /* chi arriva da questa pagina e sceglie uno spazio dalla barra ha già scelto da dove partire: niente benvenuto */
 $('views').addEventListener('click',function(){if(VIEW==='fun')lsS(WELK,'1')},true);
 funRender();
+
+/* ===== v60 (app v8.0): salvataggio sul Google Drive di chi usa l'app =====
+   Nessun nostro server: il browser parla da solo con Google. Permesso drive.file = solo i file creati da questa app.
+   Il permesso (token) dura circa un'ora e dal solo browser non si può rinnovare senza un tocco: scaduto, compare «Riprendi».
+   Su Drive, nella cartella «Ruota dei giri»: ruota-dei-giri.json (brani, progressi, pagine del diario; bakLoad lo legge) e un file per ogni nota vocale.
+   Si riconoscono da appProperties {ruota:'dati'|'audio'|'cartella'}, non dal nome.
+   Unione a tre: GDK.b tiene l'impronta di ogni elemento com'era sul Drive l'ultima volta. Cambiato da una parte sola: vale quella (anche se è stato eliminato);
+   cambiato da entrambe: restano tutti e due, il mio con «(2)» nel nome; eliminato di qua e cambiato di là: resta quello cambiato. */
+var GDCID='',GDSCO='https://www.googleapis.com/auth/drive.file',GDA='https://www.googleapis.com/drive/v3/files',GDU='https://www.googleapis.com/upload/drive/v3/files',GDFM='application/vnd.google-apps.folder';
+var GDK='ruota.gd',GDTK='ruota.gdt';
+var GDHOST=/^(superzep\.github\.io|localhost)$/i.test(location.hostname);
+var GD={run:0,again:0,ap:0,tm:0,t0:0,st:'',msg:'',note:'',first:1,raw:{},rr:'',gis:null,tries:0};
+function gdGet(k){try{var o=JSON.parse(lsG(k));return o&&typeof o==='object'?o:{}}catch(e){return{}}}
+function gdPut(s){if(gdGet(GDK).on)lsS(GDK,JSON.stringify(s))}
+function gdTok(){var t=gdGet(GDTK);return t.t&&t.exp>Date.now()+60000?t.t:''}
+/* impronta di un valore: non dipende dall'ordine delle chiavi, che cambia da un browser all'altro */
+function gdCan(v){if(Array.isArray(v))return'['+v.map(function(x){return gdCan(x===undefined?null:x)}).join()+']';if(v&&typeof v==='object')return'{'+Object.keys(v).filter(function(k){return v[k]!==undefined}).sort().map(function(k){return JSON.stringify(k)+':'+gdCan(v[k])}).join()+'}';return JSON.stringify(v)}
+function gdH(v){if(!v)return'';var s=gdCan(v),a=0xdeadbeef,b=0x41c6ce57;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return(b>>>0).toString(36)+(a>>>0).toString(36)}
+var GDEX=null;function gdIsEx(e){if(!GDEX)GDEX=gdCan(SPRESET.map(function(x){return newLg(Object.assign({},x))}));return gdCan(e.song)===GDEX}
+/* --- contenuto di questo browser --- */
+/* un'altra scheda può aver salvato: diario e progressi si rileggono, altrimenti la copia vecchia in memoria sembrerebbe una modifica */
+function gdFresh(){try{var a=lsG('ruota.diario');if(a&&a!==JSON.stringify(DY.list)){a=JSON.parse(a);if(Array.isArray(a)){DY.list=a.filter(function(x){return x&&typeof x.id==='string'&&typeof x.d==='string'});gdDyShow()}}}catch(e){}
+ try{var p=lsG('ruota.prog'),s=lsG('ruota.sfide');if(p&&p!==JSON.stringify(PR)||s&&s!==JSON.stringify(SG.log))gdProgSet(JSON.parse(p||'{}'),JSON.parse(s||'{}'))}catch(e){}}
+function gdDyShow(){if($('diary').open&&!DY.ed)dyRender()}
+function gdProgSet(p,s){PR.d={};PR.lv={};PR.pass={};PR.sx={};PR.cp={};SG.log={};prMerge(p,s)}
+function gdSongs(b){var o=LIBF?LIB:libRead()||LIB,r={};Object.keys(o).forEach(function(n){var e=libEnt(o[n]);/* il brano d'esempio mai toccato non occupa il Drive */if(e&&(b[n]||!gdIsEx(e)))r[n]=e});return r}
+function gdPages(){var r={};DY.list.forEach(function(x){var c=dyClean(x);if(c)r[c.id]=c});return r}
+function gdMap(o){var r={};Object.keys(o).forEach(function(k){r[k]=gdH(o[k])});return r}
+function gdProg(){return gdH({p:PR,s:SG.log})}
+function gdBase(st){var b=st.b||{};return{s:b.s||{},d:b.d||{},pl:b.pl||'',pr:b.pr||''}}
+function gdDirty(st){var b=gdBase(st),same=function(x,y){var k=Object.keys(x);return k.length===Object.keys(y).length&&k.every(function(n){return x[n]===y[n]})};
+ return!same(gdMap(gdSongs(b.s)),b.s)||!same(gdMap(gdPages()),b.d)||gdProg()!==b.pl}
+/* --- unione: porta qui le novità di r (il file del Drive) e restituisce le impronte da ricordare; null = c'è chi sta scrivendo, si riprova dopo --- */
+function gdMerge(r,b0){var b={s:b0.s,d:b0.d,pl:b0.pl,pr:b0.pr};gdFresh();
+ /* dati del browser cancellati: non vuol dire che l'utente ha eliminato tutto */
+ if(!lsG('ruota.lib'))b.s={};if(!lsG('ruota.diario'))b.d={};
+ var S=gdSongs(b.s),rs={},raw={},set={},del=[],conf=[],cn='';
+ Object.keys(r.songs||{}).forEach(function(k){if(k==='__proto__'||!k.trim())return;var e=libEnt(r.songs[k]);if(e)rs[k.slice(0,40)]=e;else raw[k]=r.songs[k]});
+ var free=function(n){var i=2,m;do m=n.slice(0,34)+' ('+i++ +')';while(LIB[m]||rs[m]||set[m]);return m};
+ Object.keys(Object.assign({},S,rs)).forEach(function(n){var L=S[n],R=rs[n],l=gdH(L),q=gdH(R),z=b.s[n]||'';if(l===q)return;
+  if(l===z){if(R)set[n]=R;else del.push(n);return}
+  if(q===z||!R)return;
+  if(!L){set[n]=R;return}
+  if(gdCan([L.song,L.skey,L.meter])===gdCan([R.song,R.skey,R.meter]))return;
+  var m=free(n);set[m]=L;set[n]=R;conf.push([n,m]);if(n===curName)cn=m});
+ var here=!cn&&(set[curName]||del.indexOf(curName)>=0),ae=document.activeElement;
+ if(here&&VIEW==='comp'&&ae&&ae.matches('input:not([type=checkbox]):not([type=range]),textarea'))return null;
+ var P0=gdPages(),rd={},ds={},dd=[],now={};
+ (Array.isArray(r.diario)?r.diario:[]).forEach(function(x){var c=dyClean(x);if(c)rd[c.id]=c});
+ Object.keys(Object.assign({},P0,rd)).forEach(function(n){var L=P0[n],R=rd[n],l=gdH(L),q=gdH(R),z=b.d[n]||'';if(l===q)return;
+  if(l===z){if(R)ds[n]=R;else dd.push(n)}
+  else if(q===z)return;
+  else if(!R){now[n]=1;return}
+  else if(!L)ds[n]=R;
+  else{var c=JSON.parse(JSON.stringify(L));c.id=dyId('d');c.t=((c.t||'').slice(0,115)+' (2)').trim();ds[c.id]=c;ds[n]=R;conf.push(null)}});
+ GD.ap=1;try{
+  if(Object.keys(set).length||del.length)libWrite(function(l){del.forEach(function(n){delete l[n]});Object.keys(set).forEach(function(n){l[n]=set[n]})});
+  if(cn){if(RMAP[curName]){RMAP[cn]=RMAP[curName];rmSave()}RMASKED[cn]=1;if(CSN===curName)CSN=cn;curName=cn;gdKeep()}
+  else if(here)gdOpen(set,b.s[curName]);
+  renderLib();
+  if(Object.keys(ds).length||dd.length){var prev=DY.list,au0=[],au1={};
+   prev.forEach(function(x){if(ds[x.id]||dd.indexOf(x.id)>=0)(x.au||[]).forEach(function(a){au0.push(a.id)})});
+   DY.list=prev.filter(function(x){return!ds[x.id]&&dd.indexOf(x.id)<0}).concat(Object.keys(ds).map(function(k){return ds[k]})).sort(function(x,y){return x.d<y.d?1:-1});
+   if(!dySave()){DY.list=prev;throw{gd:'full'}}
+   /* la pagina aperta nell'editor è cambiata altrove: quella che si sta scrivendo diventa una pagina a sé */
+   if(DY.ed&&(ds[DY.ed.id]||dd.indexOf(DY.ed.id)>=0)){DY.ed.id=dyId('d')}
+   DY.list.forEach(function(x){(x.au||[]).forEach(function(a){au1[a.id]=1})});if(DY.ed)DY.ed.au.forEach(function(a){au1[a.id]=1});
+   au0.forEach(function(a){if(!au1[a])dDel(a)});gdDyShow()}
+  var pl=gdProg(),pr=gdH({p:r.prog,s:r.sfide}),same=pl===b.pl;
+  if(!b.pl){prMerge(r.prog,r.sfide);same=gdProg()===pr}
+  else if(pr!==b.pr){if(same)gdProgSet(r.prog,r.sfide);else prMerge(r.prog,r.sfide)}
+ }finally{GD.ap=0}
+ if(LIBF)throw{gd:'full'};
+ conf.forEach(function(c){GD.note=c?'«'+c[0]+'» è cambiato anche su un altro dispositivo: li ho tenuti entrambi. La versione di questo dispositivo ora si chiama «'+c[1]+'».':'Una pagina del diario è cambiata su due dispositivi: le ho tenute entrambe.'});
+ if(conf.length)alert2(GD.note,15000);
+ return{b:{s:gdMap(rs),d:gdMap(rd),pl:same?gdProg():'-',pr:pr},raw:raw,re:Object.keys(now)}}
+/* il brano aperto va riscritto anche dove l'app lo ritrova alla prossima apertura */
+function gdKeep(){restoring=true;saveSong();restoring=false;lsS('ruota.cur',JSON.stringify({name:curName,skey:skey,meter:smeter}))}
+function gdOpen(set,h){if(set[curName]){libShow(set[curName]);gdKeep();return}
+ /* il brano aperto è stato eliminato (o ha cambiato nome) su un altro dispositivo */
+ if(st.playing)stop();var ks=Object.keys(LIB),n=Object.keys(set).find(function(k){return gdH(set[k])===h})||ks[0];
+ if(!n){n='Il mio brano';var e={song:SPRESET.map(function(x){return newLg(Object.assign({},x))}),skey:0,meter:'4/4'};libWrite(function(l){l[n]=e})}
+ curName=n;ssel=0;H.a=[];H.i=-1;libShow(LIB[n]);gdKeep()}
+/* --- chiamate a Google --- */
+async function gdApi(url,o){o=o||{};var t=gdTok();if(!t)throw{gd:'pause'};var c=new AbortController(),tm=setTimeout(function(){c.abort()},o.big?180000:30000),x;
+ try{x=await fetch(url,{method:o.m||'GET',headers:Object.assign({Authorization:'Bearer '+t},o.h||{}),body:o.b,signal:c.signal,cache:'no-store'});
+  if(x.ok)return o.raw?x:o.blob?await x.blob():await x.json()}
+ catch(e){throw{gd:'net'}}finally{clearTimeout(tm)}
+ var j={},why='';try{j=await x.json();why=JSON.stringify(j.error||'')}catch(e){}
+ if(x.status===401){lsS(GDTK,null);throw{gd:'pause'}}
+ if(x.status===404)throw{gd:'404'};
+ if(/storageQuotaExceeded/.test(why))throw{gd:'quota'};
+ if(/accessNotConfigured|SERVICE_DISABLED/.test(why))throw{gd:'api'};
+ if(/insufficientPermissions|insufficientScopes|SCOPE_INSUFFICIENT/i.test(why)){lsS(GDTK,null);throw{gd:'scope'}}
+ throw{gd:x.status===429||x.status>=500||/[rR]ateLimit/.test(why)?'net':'err',code:x.status}}
+function gdList(kind,fields){return gdPaged(GDA+'?spaces=drive&pageSize=200&orderBy=createdTime&fields='+encodeURIComponent('nextPageToken,files('+fields+')')+'&q='+encodeURIComponent("trashed=false and appProperties has { key='ruota' and value='"+kind+"' }"))}
+async function gdPaged(u){var a=[],p='';do{var j=await gdApi(u+(p?'&pageToken='+encodeURIComponent(p):''));a=a.concat(j.files||[]);p=j.nextPageToken||''}while(p);return a}
+function gdJson(m,b){return{m:m,h:{'Content-Type':'application/json; charset=UTF-8'},b:JSON.stringify(b)}}
+function gdBin(o){return gdApi(GDA+'/'+encodeURIComponent(o.id),gdJson('PATCH',{trashed:true})).catch(function(e){if(e.gd!=='404')throw e})}
+/* crea (id vuoto) o aggiorna un file; oltre i 4,5 MB Google vuole l'invio in due tempi */
+async function gdSend(id,meta,blob){var f='&fields=id,headRevisionId',url=GDU+(id?'/'+encodeURIComponent(id):''),m=id?'PATCH':'POST';
+ if(blob.size>4.5e6){var h={'Content-Type':'application/json; charset=UTF-8','X-Upload-Content-Type':blob.type},r=await gdApi(url+'?uploadType=resumable'+f,{m:m,h:h,b:JSON.stringify(meta),raw:1}),loc=r.headers.get('Location');if(!loc)throw{gd:'err'};return gdApi(loc,{m:'PUT',b:blob,big:1})}
+ var s='ruota'+Math.random().toString(36).slice(2);return gdApi(url+'?uploadType=multipart'+f,{m:m,big:1,h:{'Content-Type':'multipart/related; boundary='+s},b:new Blob(['--'+s+'\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n'+JSON.stringify(meta)+'\r\n--'+s+'\r\nContent-Type: '+blob.type+'\r\n\r\n',blob,'\r\n--'+s+'--'])})}
+async function gdRead(id,rev){var x=await gdApi(GDA+'/'+encodeURIComponent(id)+(rev?'/revisions/'+encodeURIComponent(rev):'')+'?alt=media',{blob:1}),o;try{o=JSON.parse(await x.text())}catch(e){throw{gd:'bad'}}
+ if(!o||o.app!=='ruota-dei-giri'||!o.songs||typeof o.songs!=='object')throw{gd:'bad'};if(o.gd>1)throw{gd:'old'};return o}
+/* --- un giro completo di salvataggio --- */
+async function gdFind(s){var L=await gdList('dati','id,headRevisionId'),extra=[];
+ if(!L.length&&s.fid)try{var m=await gdApi(GDA+'/'+encodeURIComponent(s.fid)+'?fields=id,headRevisionId,trashed');if(!m.trashed)L=[m]}catch(e){if(e.gd!=='404')throw e}
+ /* due dispositivi collegati nello stesso momento possono creare due file: vale il più vecchio, gli altri si uniscono e vanno nel cestino */
+ for(var x of L.slice(1)){var w=gdMerge(await gdRead(x.id),x.id===s.fid?gdBase(s):{s:{},d:{},pl:'',pr:''});if(!w)throw{gd:'wait'};extra.push(x)}
+ if(!s.dir){var D=await gdList('cartella','id');s.dir=D.length?D[0].id:''}
+ var id=L.length?L[0].id:'';if(id!==s.fid||!id){s.fid=id;s.b=null;s.rev=''}
+ return extra}
+async function gdRun(){var s=gdGet(GDK),extra=[];
+ if(!s.email){var u=(await gdApi('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)')).user||{};s.email=u.emailAddress||'';gdPut(s)}
+ if(GD.first){extra=await gdFind(s);gdPut(s)}
+ for(var i=0;i<6;i++){
+  if(s.fid){var m;try{m=await gdApi(GDA+'/'+encodeURIComponent(s.fid)+'?fields=id,headRevisionId,trashed')}catch(e){if(e.gd!=='404')throw e;m={trashed:true}}
+   /* file buttato via dal Drive: si usa quello rifatto da un altro dispositivo, se c'è, altrimenti se ne crea uno con quello che c'è qui */
+   if(m.trashed){s.fid=s.rev=s.dir='';s.b=null;s.au={};GD.raw={};GD.rr='';extra=extra.concat(await gdFind(s));if(s.fid)continue}
+   else if(m.headRevisionId!==s.rev||GD.rr!==s.rev&&gdDirty(s)){var w=gdMerge(await gdRead(s.fid),gdBase(s));if(!w)throw{gd:'wait'};
+    s.b=w.b;s.rev=m.headRevisionId;GD.raw=w.raw;GD.rr=s.rev;s.au=s.au||{};DY.list.forEach(function(x){if(w.re.indexOf(x.id)>=0)(x.au||[]).forEach(function(a){delete s.au[a.id]})});gdPut(s)}}
+  gdFresh();if(s.fid&&!gdDirty(s))break;
+  if(!s.dir){s.dir=(await gdApi(GDA+'?fields=id',gdJson('POST',{name:'Ruota dei giri',mimeType:GDFM,appProperties:{ruota:'cartella'}}))).id;gdPut(s)}
+  if(s.fid&&(await gdApi(GDA+'/'+encodeURIComponent(s.fid)+'?fields=headRevisionId')).headRevisionId!==s.rev)continue;
+  var b0=gdBase(s),S=gdSongs(b0.s),D1=gdPages(),songs=Object.assign({},S);Object.keys(GD.raw).forEach(function(k){songs[songs[k]?k+' (?)':k]=GD.raw[k]});
+  var h=gdProg(),nb={s:gdMap(S),d:gdMap(D1),pl:h,pr:h},was=s.rev,
+   body=new Blob([JSON.stringify({app:'ruota-dei-giri',v:2,gd:1,date:new Date().toISOString(),songs:songs,prog:PR,sfide:SG.log,diario:Object.keys(D1).map(function(k){return D1[k]})})],{type:'application/json'}),r;
+  try{r=await gdSend(s.fid,s.fid?{}:{name:'ruota-dei-giri.json',mimeType:'application/json',parents:[s.dir],appProperties:{ruota:'dati'}},body)}
+  catch(e){if(e.gd==='404'&&!s.fid&&!s.dirT){s.dir='';s.dirT=1;continue}throw e}
+  /* un altro dispositivo ha salvato proprio in mezzo: la sua versione è rimasta tra le revisioni, si recupera e si unisce */
+  if(s.fid&&was){var V=[];try{V=(await gdApi(GDA+'/'+encodeURIComponent(s.fid)+'/revisions?pageSize=1000&fields=revisions(id)')).revisions||[]}catch(e){if(e.gd==='pause')throw e}
+   var k=V.findIndex(function(x){return x.id===r.headRevisionId}),p=k>0&&V[k-1].id;
+   if(p&&p!==was&&V.some(function(x){return x.id===was})&&!gdMerge(await gdRead(s.fid,p),b0))throw{gd:'wait'}}
+  delete s.dirT;s.fid=r.id;s.rev=r.headRevisionId;s.b=nb;GD.rr=s.rev;if(!LIBF)gdPut(s)}
+ for(var x of extra)await gdBin(x);
+ GD.first=0;await gdAudio(s);s.last=Date.now();if(!LIBF)gdPut(s);else throw{gd:'full'}}
+/* note vocali: s.au[id]=1 quando il file è sul Drive */
+async function gdAudio(s){s.au=s.au||{};var ref={},up=[],dn=[],gone,a;DY.list.forEach(function(x){(x.au||[]).forEach(function(q){ref[q.id]=q})});
+ for(a in ref){var bl=await dGet(a);if(!bl)dn.push(a);else if(!s.au[a])up.push(a)}
+ gone=Object.keys(s.au).filter(function(k){return!ref[k]});if(!dn.length)GD.tries=0;if(!up.length&&!gone.length&&(!dn.length||GD.tries>=5))return;
+ var on={};(await gdList('audio','id,appProperties')).forEach(function(f){on[(f.appProperties||{}).nota]=f.id});
+ for(a of up){var b=await dGet(a);if(b&&!on[a]){var t=ref[a].type||b.type||'audio/webm';if(!s.dir)break;await gdSend('',{name:a+'.'+dyExt(t),mimeType:t,parents:[s.dir],appProperties:{ruota:'audio',nota:a}},new Blob([b],{type:t}))}s.au[a]=1;gdPut(s)}
+ var got=0,left=0;for(a of dn){if(!on[a]){left++;continue}var c=await gdApi(GDA+'/'+encodeURIComponent(on[a])+'?alt=media',{blob:1,big:1});await dPut(a,new Blob([c],{type:ref[a].type||c.type}));s.au[a]=1;got++;gdPut(s)}
+ GD.tries=left?GD.tries+1:0;
+ for(a of gone){if(on[a])await gdBin({id:on[a]});delete s.au[a];gdPut(s)}
+ if(got)gdDyShow()}
+function gdTouch(){if(GD.ap||!gdGet(GDK).on)return;if(!GD.t0)GD.t0=Date.now();clearTimeout(GD.tm);GD.tm=setTimeout(gdSync,Date.now()-GD.t0>20000?0:4000)}
+async function gdSync(){clearTimeout(GD.tm);GD.t0=0;if(!GDHOST||!gdGet(GDK).on)return;if(GD.run){GD.again=1;return}
+ if(!gdTok()){gdState('pause');return}if(navigator.onLine===false){gdState('net');return}
+ GD.run=1;GD.again=0;if(GD.st!=='ok')gdState('sync');var got=true,wait=0,job=async function(l){if(l===null){got=false;return}await gdRun()};
+ try{if(navigator.locks)await navigator.locks.request('ruota-gd',{ifAvailable:true},job);else await job(1);if(!got)wait=5000;gdState('ok')}
+ catch(e){var k=e&&e.gd||'err';if(!e||!e.gd)console.error(e);if(k==='wait'){wait=8000;gdState('ok')}else{if(k==='404'){k='net';GD.first=1}gdState(k)}}
+ finally{GD.run=0}
+ if(!gdGet(GDK).on){gdState('');return}
+ if(GD.again||wait){GD.again=0;clearTimeout(GD.tm);GD.tm=setTimeout(gdSync,wait||1500)}}
+/* --- collegamento --- */
+function gdLoadGis(){if(!GD.gis)GD.gis=new Promise(function(ok,no){if(window.google&&google.accounts&&google.accounts.oauth2){ok();return}var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.async=true;s.onload=function(){ok()};s.onerror=function(){GD.gis=null;s.remove();no()};document.head.appendChild(s)});return GD.gis}
+function gdAuth(first){GD.msg='';var bad=function(m){GD.msg=m;gdUi();if(!$('gdd').open)gdDlg()};
+ gdLoadGis().then(function(){var s=gdGet(GDK),c={client_id:GDCID,scope:GDSCO,prompt:first?'select_account':'',callback:function(r){
+   if(!r||r.error||!r.access_token){bad(r&&r.error==='access_denied'?'Non hai dato il permesso: senza, l\'app non può salvare sul tuo Drive.':'Google non ha completato il collegamento. Riprova.');return}
+   if(!google.accounts.oauth2.hasGrantedAllScopes(r,GDSCO)){bad('Manca il permesso per i file dell\'app: riprova e lascia la spunta su Google Drive.');return}
+   lsS(GDTK,JSON.stringify({t:r.access_token,exp:Date.now()+(+r.expires_in||3600)*1000}));gdIn(first)},
+  error_callback:function(e){var t=e&&e.type;if(t==='popup_closed')bad('Hai chiuso la finestra di Google prima di finire.');else if(t==='popup_failed_to_open')bad('Il browser ha bloccato la finestra di Google: consenti i pop-up per questo sito e riprova.');else bad('Google non ha completato il collegamento. Riprova.')}};
+  if(!first&&s.email)c.login_hint=s.email;google.accounts.oauth2.initTokenClient(c).requestAccessToken()},function(){bad('Non riesco a raggiungere Google: controlla la connessione e riprova.')})}
+/* l'account può essere un altro rispetto all'ultima volta: in quel caso le impronte vecchie non valgono */
+async function gdIn(first){var s=gdGet(GDK),em='';try{em=((await gdApi('https://www.googleapis.com/drive/v3/about?fields=user(emailAddress)')).user||{}).emailAddress||''}catch(e){gdState(e.gd||'err');if(!s.on){lsS(GDTK,null);GD.msg=gdText(e.gd||'err');gdUi();return}}
+ if(!s.on||em&&em!==s.email)s={on:1,email:em};lsS(GDK,JSON.stringify(s));GD.first=1;GD.raw={};GD.rr='';GD.tries=0;gdState('sync');gdSync()}
+function gdOut(){lsS(GDK,null);lsS(GDTK,null);clearTimeout(GD.tm);GD.note='';GD.msg='Drive scollegato. I brani restano qui e il file resta sul tuo Drive.';gdState('')}
+/* --- schermo --- */
+function gdText(k){return{ok:'Tutto salvato',sync:'Salvataggio in corso…',pause:'In pausa: il permesso di Google è scaduto',net:'Drive non raggiungibile: riprovo da solo',quota:'Il tuo Google Drive è pieno',full:'Lo spazio di questo browser è pieno: il Drive è a posto, ma qui non entra altro',bad:'Il file sul Drive non è leggibile: non l\'ho toccato',old:'Sul Drive c\'è una versione più nuova: ricarica la pagina per aggiornare l\'app',api:'Google Drive non è ancora attivo per questa app',scope:'Manca il permesso per i file dell\'app: collegati di nuovo'}[k]||'Qualcosa non ha funzionato: riprovo da solo'}
+function gdState(k){GD.st=k;gdUi()}
+function gdUi(){var s=gdGet(GDK),on=GDHOST&&!!s.on,k=GD.st||(gdTok()?'ok':'pause'),b=$('gdb'),bad=k!=='ok'&&k!=='sync';
+ b.hidden=!on;b.className='tog gdrv'+(bad?' bad':'');b.lastElementChild.textContent=k==='pause'||k==='scope'?'Riprendi':'';
+ b.title=b.ariaLabel=on?'Google Drive: '+low(gdText(k)):'Google Drive';
+ if(!$('gdd').open)return;var h='';
+ if(!GDHOST)h='<p class="wellead">Il salvataggio su Google Drive funziona nell\'app all\'indirizzo <a href="https://superzep.github.io/HarmonyMaster/" target="_blank" rel="noopener">superzep.github.io/HarmonyMaster</a>.</p>';
+ else if(!on)h='<p class="wellead">Ritrovi brani, diario e progressi di Allena su ogni dispositivo in cui ti colleghi.</p><ul class="gdl"><li>L\'app salva da sola a ogni modifica, sul <b>tuo</b> Drive: non passa niente da un nostro server.</li><li>Vede solo i file che crea lei, nella cartella «Ruota dei giri». Il resto del Drive le resta chiuso.</li><li>Quello che hai già qui si unisce a quello che c\'è sul Drive. Se un brano è cambiato su due dispositivi, li tieni entrambi.</li><li>Il permesso di Google dura circa un\'ora: quando scade, tocchi la nuvola in alto per riprendere.</li></ul>';
+ else h='<p class="wellead" role="status">'+esc(gdText(k))+'</p><p class="gt">'+(s.email?'Collegato come '+esc(s.email)+'. ':'')+(s.last?'Ultimo salvataggio: '+esc(new Date(s.last).toLocaleString(LOC,{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'}))+'.':'')+'</p>'+(bad?'<p>Intanto le modifiche restano salvate in questo browser.</p>':'')+(GD.note?'<p>'+esc(GD.note)+'</p>':'')+(s.dir?'<p><a href="https://drive.google.com/drive/folders/'+encodeURIComponent(s.dir)+'" target="_blank" rel="noopener">Apri la cartella sul Drive</a></p>':'');
+ $('gdbody').innerHTML=(GD.msg?'<p class="gdm" role="alert">'+esc(GD.msg)+'</p>':'')+h+'<p class="gt"><a href="./privacy.html" target="_blank" rel="noopener">Privacy e condizioni</a></p>';
+ $('gdf').innerHTML=!GDHOST?'':!on?'<button type="button" class="sm on" data-g="in">Collega Google Drive</button>':'<button type="button" class="sm gdo" data-g="out">Scollega</button>'+(k==='pause'||k==='scope'?'<button type="button" class="sm on" data-g="re">Riprendi il salvataggio</button>':'<button type="button" class="sm on" data-g="now"'+(k==='sync'?' disabled':'')+'>Salva adesso</button>')}
+function gdDlg(){var d=$('gdd');document.querySelectorAll('details.menu[open]').forEach(function(m){m.open=false});if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}gdUi();if(GDHOST)gdLoadGis().catch(function(){})}
+$('gdopen').addEventListener('click',function(){GD.msg='';gdDlg()});
+$('gdb').addEventListener('click',function(){if((GD.st==='pause'||GD.st==='scope')&&navigator.onLine!==false)gdAuth(false);else{GD.msg='';gdDlg()}});
+$('gdx').addEventListener('click',function(){dlgClose($('gdd'))});
+$('gdf').addEventListener('click',function(e){var b=e.target.closest('[data-g]');if(!b)return;var g=b.dataset.g;if(g==='in')gdAuth(true);else if(g==='re')gdAuth(false);else if(g==='out')gdOut();else{GD.first=1;GD.tries=0;gdState('sync');gdSync()}});
+addEventListener('storage',function(e){if(e.key==='ruota.diario'||e.key==='ruota.prog'||e.key==='ruota.sfide'){GD.ap=1;try{gdFresh()}finally{GD.ap=0}}else if(e.key===GDTK||e.key===GDK&&!e.newValue){GD.st='';gdUi();if(gdTok())gdSync()}});
+addEventListener('online',gdSync);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible'||gdGet(GDK).on&&!GD.run&&gdTok()&&gdDirty(gdGet(GDK)))gdSync()});
+setInterval(function(){if(document.visibilityState==='visible')gdSync()},60000);
+if(GDHOST&&gdGet(GDK).on){
+ /* elenco dei brani sparito o illeggibile: non sono brani eliminati, si riprende tutto dal Drive */
+ if(!lsG('ruota.lib')||!libRead())(function(s){s.b=null;s.rev='';gdPut(s)})(gdGet(GDK));
+ gdLoadGis().catch(function(){});setTimeout(gdSync,1500)}
+gdUi();
 
 renderPicker();
 const h0=P.findIndex(p=>'#'+p.id===location.hash);
