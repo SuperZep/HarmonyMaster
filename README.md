@@ -35,13 +35,14 @@ In italiano, [inglese](https://superzep.github.io/HarmonyMaster/en.html), [franc
 - **Guida** (pulsante «?» in alto a destra): «Come si usa», in breve, e «Storie di armonia», una linea del tempo da Pitagora ai giorni nostri con aneddoti e un pulsante per ascoltare il giro di cui si parla
 - Melodia per ogni sezione (griglia con le note sicure, «Proponi una melodia», traccia a parte nel MIDI)
 - Energia per sezione (leggera, media, piena) con piatto all'ingresso e stacco di batteria tra le sezioni
-- Ogni brano conserva tempo, stile, groove e strumenti; «Salva una copia dei brani» (menu «Brano») mette tutti i brani in un file, «Ripristina da una copia» li aggiunge senza sovrascrivere quelli che hai
+- Ogni brano conserva tempo, stile, groove e strumenti; «Salva una copia di tutto» (menu «Brano») mette in un file brani, diario con le note vocali e progressi di Allena, «Ripristina da una copia» li aggiunge senza sovrascrivere quello che hai (vale anche per le copie dei soli brani fatte con la 7.2)
 - «Condividi»: un link che contiene tutto il brano
 - Testo per sezione con il conteggio delle sillabe (con le sinalefi), confrontato con battute e melodia
 - Cambi di tonalità guidati: tra due sezioni in tonalità diverse l'app propone e inserisce gli accordi di passaggio
 - Ritmo armonico libero: durata di ogni accordo, anticipi di una croma, battute di pausa; tempi 4/4, 3/4 e 6/8
 - «Proponi il ritornello» (o il ponte): giri che fanno contrasto con la sezione scelta, da ascoltare e aggiungere con una melodia più alta
 - Strumenti campionati: pianoforte, pianoforte dolce, piano felpato, due piani elettrici, chitarra acustica, classica ed elettrica, organo, arpa, archi, basso elettrico e contrabbasso; per la melodia flauto, sax, violino, tromba, clarinetto o synth
+- Sedici tipi di accordo, compresi aumentati, diminuiti di settima, seste e none, ognuno con la nota al basso che vuoi (Do/Mi, Fa/Sol): in «Accordi a mano», «Analizza una canzone» e nelle partiture importate ed esportate
 - Export del brano: MIDI, audio WAV, sigla in PDF e partitura per band in MusicXML (melodia, accordi, basso, batteria) da aprire con MuseScore, Sibelius, Finale o Dorico
 - «Importa partitura»: carica un MusicXML (.musicxml, .xml, .mxl) e lo trasforma in un brano con sezioni, accordi (dalle sigle o ricavati dalle note), melodia e testo
 - App installabile e utilizzabile offline (pulsante «Installa l'app» su Chrome ed Edge)
