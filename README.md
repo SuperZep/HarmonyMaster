@@ -42,6 +42,7 @@ In italiano, [inglese](https://superzep.github.io/HarmonyMaster/en.html), [franc
 - Ritmo armonico libero: durata di ogni accordo, anticipi di una croma, battute di pausa; tempi 4/4, 3/4 e 6/8
 - «Proponi il ritornello» (o il ponte): giri che fanno contrasto con la sezione scelta, da ascoltare e aggiungere con una melodia più alta
 - Strumenti campionati: pianoforte, pianoforte dolce, piano felpato, due piani elettrici, chitarra acustica, classica ed elettrica, organo, arpa, archi, basso elettrico e contrabbasso; per la melodia flauto, sax, violino, tromba, clarinetto o synth
+- Sedici tipi di accordo, compresi aumentati, diminuiti di settima, seste e none, ognuno con la nota al basso che vuoi (Do/Mi, Fa/Sol): in «Accordi a mano», «Analizza una canzone» e nelle partiture importate ed esportate
 - Export del brano: MIDI, audio WAV, sigla in PDF e partitura per band in MusicXML (melodia, accordi, basso, batteria) da aprire con MuseScore, Sibelius, Finale o Dorico
 - «Importa partitura»: carica un MusicXML (.musicxml, .xml, .mxl) e lo trasforma in un brano con sezioni, accordi (dalle sigle o ricavati dalle note), melodia e testo
 - App installabile e utilizzabile offline (pulsante «Installa l'app» su Chrome ed Edge)
